@@ -1,5 +1,36 @@
 # Microbiology Changelog
 
+## 2026-08-26 — Sidebar menu navigation + readability refresh
+
+Restyled the dashboard with an admin-style layout (user request; kept the
+single-file, build-free architecture — no React/npm rewrite).
+
+- **Fixed left sidebar (`#sidenav`)** is now the single navigation control:
+  brand block, the five dashboard tabs (the existing `#tabnav` element moved
+  inside it, so `showTab`, the click listener, URL-hash restore and the
+  GSO-focus mode all work unchanged), an **"On this page"** section subnav
+  (`#secnav`, per-tab card anchors with smooth scroll + IntersectionObserver
+  scrollspy), a **Quick views** group (one-click preset filters — markup for
+  the previously dead `#bookmark_bar [data-bm]` handler: 2025 pathogen watch,
+  Non-compliant only, Central sector, Ready-to-eat foods), and the **Deep-dive
+  modules** links (Sankey, Risk Matrix, Treemap, Sunburst, Taxa Network,
+  Streamgraph, Comprehensive Report, Lab Hub) moved out of the removed
+  `#suite_bar` strip. "Copy view link" lives at the sidebar foot.
+- **Mobile (<1100px):** sidebar becomes an off-canvas drawer behind a fixed
+  hamburger (`#nav_burger`) with a backdrop; Esc / backdrop / any menu click
+  closes it.
+- **Readability:** base font 14.5px / line-height 1.6, cards rounded (12px)
+  with hover lift and `scroll-margin-top` for anchor jumps, pill-shaped chips
+  and toggles, larger KPI values, zebra table rows, consistent 8px button
+  radius, `:focus-visible` outlines.
+- 17 cards gained stable `id="card_*"` anchors for the section subnav.
+
+Verified: `node --check` on the emitted JS; headless-Chrome screenshots at
+1440px (overview + `#tab=gso`) and 390px (drawer); runtime harness confirmed
+the compliance chips still filter exactly (5,852 / 14,946 / 20,881 reset),
+quick views apply, tab switch re-renders the section subnav, drawer toggles.
+Totals unchanged (20,881 rows).
+
 ## 2026-08-20 — Careful audit: 3 fixes + removable active-filter pills
 
 Full re-audit of `build_dashboard_combined.py` (data half + JS render/interaction

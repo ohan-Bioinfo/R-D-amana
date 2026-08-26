@@ -1007,6 +1007,117 @@ tbody tr:hover { background: var(--sand-100); }
   .chip, .sec-chip, .toggle { font-size: 11px; padding: 6px 10px; white-space: normal; text-align: center; }
 }
 
+/* ═══════════════════════════════════════════════════════════════════
+   Admin sidebar menu + readability refresh (2026-08-26)
+   Appended last so these rules win the cascade over the refinements
+   above (equal specificity, later source order).
+   ═══════════════════════════════════════════════════════════════════ */
+html { scroll-behavior: smooth; }
+body { font-size: 14.5px; line-height: 1.6; }
+
+/* ── Sidebar shell ───────────────────────────────────────────────── */
+#sidenav { position: fixed; top: 0; left: 0; bottom: 0; width: 262px; z-index: 200;
+  background: linear-gradient(180deg, var(--green-900) 0%, #0d4a2c 55%, var(--green-900) 100%);
+  color: #e9f2ec; display: flex; flex-direction: column; padding: 18px 14px 16px;
+  border-right: 3px solid var(--gold-500); overflow-y: auto; overscroll-behavior: contain; }
+#sidenav::-webkit-scrollbar { width: 6px; }
+#sidenav::-webkit-scrollbar-thumb { background: rgba(200,168,90,0.35); border-radius: 3px; }
+.sn-brand { display: flex; gap: 11px; align-items: center; padding: 2px 6px 14px;
+  border-bottom: 1px solid rgba(200,168,90,0.35); margin-bottom: 6px; }
+.sn-brand .sn-logo { width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0;
+  background: var(--logo) center/cover no-repeat #fffdf8; border: 2px solid var(--gold-500); }
+.sn-brand .sn-t1 { font-family: 'Tajawal', sans-serif; font-weight: 700; font-size: 13.5px; color: #fffdf8; }
+.sn-brand .sn-t2 { font-size: 9.5px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-200); }
+.sn-group { font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--gold-500); margin: 14px 8px 6px; font-weight: 700; }
+
+/* The existing tab nav, restyled as vertical menu items inside the sidebar.
+   JS hooks (#tabnav, showTab, click listener) are unchanged. */
+#sidenav .tabnav { display: flex; flex-direction: column; gap: 4px; margin: 0;
+  border: none; background: transparent; padding: 0; position: static; }
+#sidenav .tabnav button { width: 100%; text-align: left; border: none; border-radius: 8px;
+  background: transparent; color: #cfe3d6; padding: 10px 12px; font-size: 13px;
+  display: flex; align-items: center; gap: 9px; border-left: 3px solid transparent;
+  letter-spacing: 0.2px; margin: 0; }
+#sidenav .tabnav button .ar { margin-left: auto; color: rgba(233,242,236,0.5); font-size: 10.5px; }
+#sidenav .tabnav button:hover { background: rgba(255,255,255,0.08); color: #fff; }
+#sidenav .tabnav button.active { background: rgba(200,168,90,0.18); color: #fff;
+  border-left-color: var(--gold-500); border-bottom: none; }
+#sidenav .tabnav button.active::before { content: ""; margin: 0; }
+
+/* "On this page" section links (scrollspy target) */
+#secnav { display: flex; flex-direction: column; gap: 2px; }
+#secnav a { display: flex; align-items: center; gap: 7px; padding: 6px 10px 6px 18px;
+  color: rgba(233,242,236,0.72); text-decoration: none; font-size: 12px;
+  border-radius: 6px; border-left: 3px solid transparent; }
+#secnav a::before { content: "›"; color: var(--gold-500); font-size: 13px; }
+#secnav a:hover { background: rgba(255,255,255,0.07); color: #fff; }
+#secnav a.active { color: #fff; border-left-color: var(--gold-500);
+  background: rgba(200,168,90,0.15); }
+
+/* Quick views + deep-dive module links share one menu-link style */
+.sn-links { display: flex; flex-direction: column; gap: 2px; }
+.sn-links a, .sn-links button { display: flex; align-items: center; gap: 8px;
+  padding: 7px 10px 7px 18px; color: rgba(233,242,236,0.78); text-decoration: none;
+  font-size: 12px; border: none; border-radius: 6px; background: none; cursor: pointer;
+  text-align: left; font-family: inherit; width: 100%; }
+.sn-links a:hover, .sn-links button:hover { background: rgba(255,255,255,0.07); color: #fff; }
+#sidenav #btn_copy_link { margin-top: 16px; background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(200,168,90,0.45); color: #fff; border-radius: 8px;
+  padding: 9px 12px; font-size: 12px; font-weight: 600; cursor: pointer; text-align: center; }
+#sidenav #btn_copy_link:hover { background: rgba(200,168,90,0.25); }
+
+/* Content column shifts right of the fixed sidebar on desktop */
+@media (min-width: 1100px) {
+  .masthead, .page-body, footer { margin-left: 262px; }
+  .masthead-inner, .page-body { max-width: 1480px; }
+}
+
+/* Mobile: sidebar becomes an off-canvas drawer behind a hamburger */
+#nav_burger { display: none; position: fixed; top: 12px; left: 12px; z-index: 400;
+  width: 42px; height: 42px; border-radius: 10px; border: 1px solid rgba(200,168,90,0.5);
+  background: var(--green-700); color: #fff; font-size: 18px; cursor: pointer;
+  box-shadow: 0 4px 14px rgba(10,61,36,0.35); opacity: 0.92; }
+#nav_backdrop { display: none; position: fixed; inset: 0;
+  background: rgba(10,25,18,0.55); z-index: 150; }
+@media (max-width: 1099px) {
+  #sidenav { transform: translateX(-105%); transition: transform 0.25s ease;
+    box-shadow: 0 0 44px rgba(0,0,0,0.35); }
+  body.nav-open #sidenav { transform: none; }
+  body.nav-open #nav_backdrop { display: block; }
+  #nav_burger { display: block; }
+}
+
+/* GSO-only focus view: no menu chrome at all */
+body.focus-gso #sidenav, body.focus-gso #nav_burger, body.focus-gso #nav_backdrop { display: none !important; }
+@media (min-width: 1100px) {
+  body.focus-gso .masthead, body.focus-gso .page-body, body.focus-gso footer { margin-left: 0; }
+}
+
+/* ── Readability refresh ─────────────────────────────────────────── */
+.card { border-radius: 12px; padding: 20px; scroll-margin-top: 84px;
+  transition: box-shadow 0.18s ease, transform 0.18s ease; }
+.card::before { border-radius: 12px 12px 0 0; }
+.card:hover { box-shadow: 0 10px 26px -10px rgba(10,61,36,0.22); }
+.kpi { border-radius: 12px; transition: box-shadow 0.18s ease, transform 0.18s ease; }
+.kpi:hover { box-shadow: 0 8px 20px -8px rgba(10,61,36,0.2); transform: translateY(-1px); }
+.kpi::before { border-radius: 12px 0 0 12px; }
+.kpi .value { font-size: 30px; }
+h2 { font-size: 14px; letter-spacing: 1.6px; }
+.card-sub { font-size: 12px; line-height: 1.65; }
+.chip { border-radius: 999px; padding: 5px 13px; }
+.toggle { border-radius: 999px; }
+.btn { border-radius: 8px; }
+.btn-reset { border-radius: 8px; }
+.filter-section { border-radius: 12px; }
+.year-bar { border-radius: 10px; box-shadow: 0 4px 14px -6px rgba(10,61,36,0.15); }
+tbody tr:nth-child(even) { background: rgba(244,236,222,0.35); }
+tbody tr:hover { background: var(--sand-100); }
+:focus-visible { outline: 2px solid var(--green-500); outline-offset: 2px; }
+@media (max-width: 768px) {
+  .card { padding: 12px; }
+}
+
 </style>
 </head>
 <body>
@@ -1026,6 +1137,47 @@ tbody tr:hover { background: var(--sand-100); }
   </div>
 </header>
 
+<button id="nav_burger" aria-label="Open menu">☰</button>
+<div id="nav_backdrop"></div>
+<aside id="sidenav" aria-label="Dashboard menu">
+  <div class="sn-brand">
+    <div class="sn-logo"></div>
+    <div>
+      <div class="sn-t1">Microbiology Lab</div>
+      <div class="sn-t2">Decision Dashboard</div>
+    </div>
+  </div>
+  <div class="sn-group">Dashboard</div>
+  <nav class="tabnav" id="tabnav">
+    <button data-tab="overview" class="active">📊 Overview <span class="ar">نظرة عامة</span></button>
+    <button data-tab="location">📍 Location <span class="ar">المواقع</span></button>
+    <button data-tab="products">🍱 Products <span class="ar">المنتجات</span></button>
+    <button data-tab="organisms">🦠 Organisms &amp; tests <span class="ar">الكائنات</span></button>
+    <button data-tab="gso">📋 GSO &amp; Quality <span class="ar">الجودة</span></button>
+  </nav>
+  <div class="sn-group">On this page</div>
+  <div id="secnav"></div>
+  <div class="sn-group">Quick views</div>
+  <div class="sn-links" id="bookmark_bar">
+    <button data-bm="path2025">🦠 2025 pathogen watch</button>
+    <button data-bm="noncomp">⛔ Non-compliant only</button>
+    <button data-bm="central">🏙️ Central sector</button>
+    <button data-bm="rte">🥗 Ready-to-eat foods</button>
+  </div>
+  <div class="sn-group">Deep-dive modules</div>
+  <div class="sn-links">
+    <a href="microbiology_sankey.html" target="_blank">🌊 Sankey Flow</a>
+    <a href="microbiology_heatmap_matrix.html" target="_blank">🗺️ Risk Matrix</a>
+    <a href="microbiology_treemap.html" target="_blank">🌳 Treemap</a>
+    <a href="microbiology_sunburst.html" target="_blank">☀️ Sunburst</a>
+    <a href="microbiology_network.html" target="_blank">🕸️ Taxa Network</a>
+    <a href="microbiology_streamgraph.html" target="_blank">📈 Streamgraph</a>
+    <a href="microbiology_comprehensive_report.html" target="_blank">📄 Comprehensive Report</a>
+    <a href="../index.html">🏛️ Lab Hub</a>
+  </div>
+  <button class="btn" id="btn_copy_link">🔗 Copy view link</button>
+</aside>
+
 <div class="page-body">
 <h1>Riyadh Municipality Lab</h1>
 
@@ -1044,16 +1196,8 @@ tbody tr:hover { background: var(--sand-100); }
   <span class="year-bar-label" style="margin-right:2px">Active</span>
 </div>
 
-<div class="year-bar" id="suite_bar" style="gap:8px; background:linear-gradient(135deg, var(--green-900), var(--green-700)); color:#faf6ee; padding:10px 14px; border-radius:6px; margin-bottom:14px">
-  <span class="year-bar-label" style="color:var(--gold-200); font-weight:700">🔬 Deep-Dive Modules</span>
-  <a class="btn" href="microbiology_sankey.html" target="_blank" style="background:rgba(255,255,255,0.12); color:#fff; border:1px solid rgba(200,168,90,0.4); text-decoration:none">🌊 Sankey Flow</a>
-  <a class="btn" href="microbiology_heatmap_matrix.html" target="_blank" style="background:rgba(255,255,255,0.12); color:#fff; border:1px solid rgba(200,168,90,0.4); text-decoration:none">🗺️ Risk Matrix</a>
-  <a class="btn" href="microbiology_treemap.html" target="_blank" style="background:rgba(255,255,255,0.12); color:#fff; border:1px solid rgba(200,168,90,0.4); text-decoration:none">🌳 Treemap</a>
-  <a class="btn" href="microbiology_sunburst.html" target="_blank" style="background:rgba(255,255,255,0.12); color:#fff; border:1px solid rgba(200,168,90,0.4); text-decoration:none">☀️ Sunburst D3</a>
-  <a class="btn" href="microbiology_network.html" target="_blank" style="background:rgba(255,255,255,0.12); color:#fff; border:1px solid rgba(200,168,90,0.4); text-decoration:none">🕸️ Taxa Network</a>
-  <a class="btn" href="microbiology_streamgraph.html" target="_blank" style="background:rgba(255,255,255,0.12); color:#fff; border:1px solid rgba(200,168,90,0.4); text-decoration:none">📈 Streamgraph</a>
-  <button class="btn" id="btn_copy_link" style="margin-left:auto; background:rgba(255,255,255,0.15); color:#fff; border:1px solid rgba(255,255,255,0.3)">🔗 Copy view link</button>
-</div>
+<!-- Deep-dive module links and quick-view bookmarks live in the sidebar
+     menu (#sidenav) since 2026-08-26. -->
 
 <div class="filter-section">
   <div class="section-title">Time, Compliance & Facility Privacy</div>
@@ -1135,17 +1279,12 @@ tbody tr:hover { background: var(--sand-100); }
      repeat-offender filter is active. Kept at the top so it's seen immediately. -->
 <div id="slice-banner" style="display:none; background:#fef3c7; border:1px solid #fbbf24; border-radius:4px; padding:10px 14px; font-size:12px; color:#92400e; margin-bottom:14px"></div>
 
-<nav class="tabnav" id="tabnav">
-  <button data-tab="overview" class="active">📊 Overview <span class="ar">نظرة عامة</span></button>
-  <button data-tab="location">📍 Location <span class="ar">المواقع</span></button>
-  <button data-tab="products">🍱 Products <span class="ar">المنتجات</span></button>
-  <button data-tab="organisms">🦠 Organisms &amp; tests <span class="ar">الكائنات</span></button>
-  <button data-tab="gso">📋 GSO &amp; Quality <span class="ar">الجودة</span></button>
-</nav>
+<!-- The tab nav moved into the sidebar (#sidenav) on 2026-08-26; the menu
+     there is the single navigation control now. -->
 <div class="grid">
 <section class="tabpanel" data-tab="overview">
 
-  <div class="card full">
+  <div id="card_map" class="card full">
     <h2>Riyadh map — bubble size = total samples · colour = metric</h2>
     <div class="toggle-row" style="margin-bottom:10px; flex-wrap:wrap; align-items:center">
       <span class="muted" style="font-size:11px; text-transform:uppercase; letter-spacing:1px">Metric</span>
@@ -1161,12 +1300,12 @@ tbody tr:hover { background: var(--sand-100); }
     <div id="chart_map" class="chart" style="min-height:560px"></div>
   </div>
 
-  <div class="card full">
+  <div id="card_trend" class="card full">
     <h2>Non-compliance rate &amp; per-microbe rate over time <span class="section-note" style="font-size:11px">(click legend to toggle organisms)</span></h2>
     <div id="chart_trend" class="chart"></div>
   </div>
 
-  <div class="card full">
+  <div id="card_topmicrobes" class="card full">
     <h2>Top 10 failed tests (microbes)</h2>
     <div class="card-sub">Failing-<b>sample</b> count per organism/test (e.g. العدد الكلي, استافيلوكوكس اورياس). Respects the year and microbe/pathogen filters. In a 2025-only view each bar also shows the official Annual-Report <b>test</b>-level non-compliant / total count (test-level &ge; sample-level, since a re-tested sample is counted per test); the table below gives the full total / compliant / non-compliant breakdown for every organism.</div>
     <div id="top-microbes" style="overflow:auto"></div>
@@ -1176,17 +1315,17 @@ tbody tr:hover { background: var(--sand-100); }
 </section>
 <section class="tabpanel" data-tab="location" hidden>
 
-  <div class="card full" data-needs-year="2025">
+  <div id="card_sector" class="card full" data-needs-year="2025">
     <h2>Sectors — total samples &amp; non-compliance <span class="year-required-badge">2025 source</span></h2>
     <div id="chart_sector" class="chart"></div>
   </div>
 
-  <div class="card full">
+  <div id="card_heatmap" class="card full">
     <h2>Severity tier × GSO 1016 category</h2>
     <div id="chart_heatmap" class="chart"></div>
   </div>
 
-  <div class="card full" data-needs-year="2025">
+  <div id="card_repeat" class="card full" data-needs-year="2025">
     <h2>Repeat-offender chains <span class="year-required-badge">2025 source</span></h2>
     <div class="card-sub">
       "Max non-compliance streak (90d)" = the highest count of non-compliant samples this chain ever
@@ -1199,24 +1338,24 @@ tbody tr:hover { background: var(--sand-100); }
 </section>
 <section class="tabpanel" data-tab="products" hidden>
 
-  <div class="card full">
+  <div id="card_gsocat" class="card full">
     <h2>GSO 1016 categories — total samples &amp; non-compliance</h2>
     <div id="chart_gso_cat" class="chart" style="min-height:480px"></div>
   </div>
 
-  <div class="card full">
+  <div id="card_sampletype" class="card full">
     <h2>Sample-type distribution</h2>
     <div class="card-sub">Decision-making buckets (produce, dairy, swab, etc.) by year. Useful for spotting bucket drift after keyword changes.</div>
     <div id="chart_sample_type" class="chart" style="min-height:420px"></div>
   </div>
 
-  <div class="card full">
+  <div id="card_subtypes" class="card full">
     <h2>Top 10 most-contaminated subtypes</h2>
     <div class="card-sub">Grouped by the specific <code>sample_name</code> (e.g. تبولة, جبنة فيتا) with its GSO 1016 parent category. Minimum 20 samples per row (5 when a microbe/severity filter is active). 🧫 = environmental surface swab, not a food product.</div>
     <div id="top-subtypes" style="overflow:auto"></div>
   </div>
 
-  <div class="card full tall" data-needs-year="2025">
+  <div id="card_chains" class="card full tall" data-needs-year="2025">
     <h2>Top 15 chains by non-compliant samples <span class="year-required-badge">2025 source</span></h2>
     <div id="chart_chains" class="chart tall"></div>
   </div>
@@ -1224,7 +1363,7 @@ tbody tr:hover { background: var(--sand-100); }
 </section>
 <section class="tabpanel" data-tab="organisms" hidden>
 
-  <div class="card full">
+  <div id="card_tests" class="card full">
     <h2>Non-compliant tests · pathogens vs indicators <span class="section-note" style="font-size:11px">(click a bar to drill down)</span></h2>
     <div class="seg-toggle" id="tests_toggle">
       <button data-t="pathogen" class="active">Pathogens</button>
@@ -1234,7 +1373,7 @@ tbody tr:hover { background: var(--sand-100); }
     <div id="tests_drilldown"></div>
   </div>
 
-  <div class="card full">
+  <div id="card_sevmonth" class="card full">
     <h2>Severity breakdown by month</h2>
     <div id="chart_severity_month" class="chart"></div>
   </div>
@@ -1242,30 +1381,30 @@ tbody tr:hover { background: var(--sand-100); }
 </section>
 <section class="tabpanel" data-tab="gso" hidden>
 
-  <div class="card full">
+  <div id="card_gsoaudit" class="card full">
     <h2>GSO 1016 panel completeness &amp; lab-vs-standard disagreements</h2>
     <div class="card-sub">Panel metrics rely on the GSO 1016 reference mapping and per-test records, which only exist for 2024. <b>2025 samples get GSO codes by sample-name matching</b> (learned from 2024 + curated overrides; flagged <code>gso_code_assigned_by_name</code>) — but the 2025 source records verdicts, not the tests run, so panel completeness and limit cross-checks stay <b>2024-only</b> until the lab provides 2025 test-level data. Incomplete panels are split into <b>systematic</b> gaps (the lab skips that test for ≥90% of samples under the same GSO code — a standing practice gap) and <b>sporadic</b> gaps (the test is normally run but was missing for that sample). Test-name spelling aliases between the reference and the lab sheets are normalised before counting (see CHANGELOG 2026-08-08). Results written with a comparison prefix (<code>&gt;10</code> / <code>&lt;10</code>) are treated as below the reporting limit — satisfactory / pass — per the lab's confirmed convention (MR, 2026-08-09). A name-rule layer (<b>2025 only</b>) re-codes 2025 samples whose name unambiguously implies a GSO category: cooked/prepared items (سلطة مطبوخة, etc.) → Ready-to-Eat/Prepared (P), and صوص (sauce) items → Sauces/Condiments (G). <b>2024 keeps the lab's native codes</b> so the panel audit above judges each sample against the code it was actually tested under; see the re-coded count below. <b>Full write-up:</b> <a href="microbiology_comprehensive_report.html" target="_blank" rel="noopener" style="color:var(--green-700);font-weight:600;text-decoration:underline">📄 Microbiology Comprehensive Report ↗</a> — statistics, GSO challenges, numerical ledger &amp; roadmap.</div>
     <div id="gso_audit" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap:14px; margin-top:10px"></div>
   </div>
 
-  <div class="card full">
+  <div id="card_gsotable" class="card full">
     <h2>GSO 1016 categories — sortable table</h2>
     <div class="card-sub">Click a column header to sort. Represents the numbers; makes no scope judgment.</div>
     <div id="gso_info_table" style="overflow-x:auto"></div>
   </div>
 
-  <div class="card full">
+  <div id="card_dq" class="card full">
     <h2>Data-quality summary</h2>
     <div class="card-sub">Counts of flagged rows and structural issues in the current filtered view. These are informational — the rows are kept in the dataset.</div>
     <div id="data_quality_summary" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap:14px; margin-top:10px"></div>
   </div>
 
-  <div class="card full">
+  <div id="card_yoy" class="card full">
     <h2>Year-on-year comparison</h2>
     <div id="chart_yoy" class="chart"></div>
   </div>
 
-  <div class="card full">
+  <div id="card_dow" class="card full">
     <h2>Sampling cadence by day-of-week</h2>
     <div id="chart_dow" class="chart"></div>
   </div>
@@ -1450,6 +1589,7 @@ function applyBookmark(name) {
   else if (name === 'central') { state.sector.add('Central'); }
   else if (name === 'noncomp') { state.compliance.add('Non-compliant'); }
   else if (name === 'rte') { state.gso_category.add('Ready to Eat Foods'); }
+  document.body.classList.remove('nav-open');   // quick views live in the sidebar drawer
   syncAllChips();
   applyFilters();
 }
@@ -3330,6 +3470,8 @@ function showTab(name) {
   window.__activeTab = name;
   document.querySelectorAll('#tabnav button').forEach(b =>
     b.classList.toggle('active', b.dataset.tab === name));
+  document.body.classList.remove('nav-open');   // close mobile drawer on tab switch
+  if (typeof renderSecNav === 'function') renderSecNav(name);
   document.querySelectorAll('.tabpanel').forEach(p => {
     const on = p.dataset.tab === name;
     p.hidden = !on;
@@ -3495,6 +3637,72 @@ function exportModalCSV() {
 }
 
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeRecordsModal(); });
+
+// ─── Sidebar menu: section subnav + scrollspy + mobile drawer (2026-08-26) ───
+// "On this page" lists the cards of the active tab; clicking one switches the
+// tab (if needed) and smooth-scrolls to the card. A scrollspy highlights the
+// link for the card currently in view.
+const SEC_NAV = {
+  overview:  [['card_map', 'Riyadh map'],
+              ['card_trend', 'Non-compliance over time'],
+              ['card_topmicrobes', 'Top failed tests']],
+  location:  [['card_sector', 'Sectors'],
+              ['card_heatmap', 'Severity × GSO category'],
+              ['card_repeat', 'Repeat-offender chains']],
+  products:  [['card_gsocat', 'GSO categories'],
+              ['card_sampletype', 'Sample-type distribution'],
+              ['card_subtypes', 'Most-contaminated subtypes'],
+              ['card_chains', 'Top chains']],
+  organisms: [['card_tests', 'Non-compliant tests'],
+              ['card_sevmonth', 'Severity by month']],
+  gso:       [['card_gsoaudit', 'Panel completeness'],
+              ['card_gsotable', 'GSO categories table'],
+              ['card_dq', 'Data quality'],
+              ['card_yoy', 'Year-on-year'],
+              ['card_dow', 'Day of week']],
+};
+let _secObserver = null;
+function observeSections() {
+  if (_secObserver) _secObserver.disconnect();
+  if (!('IntersectionObserver' in window)) return;
+  const links = Array.from(document.querySelectorAll('#secnav a'));
+  const byId = new Map(links.map(a => [a.dataset.sec, a]));
+  _secObserver = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      links.forEach(l => l.classList.remove('active'));
+      const a = byId.get(en.target.id);
+      if (a) a.classList.add('active');
+    });
+  }, { rootMargin: '-90px 0px -65% 0px' });
+  byId.forEach((a, id) => {
+    const el = document.getElementById(id);
+    if (el && !el.closest('.tabpanel').hidden) _secObserver.observe(el);
+  });
+}
+function renderSecNav(tab) {
+  const host = document.getElementById('secnav');
+  if (!host) return;
+  host.innerHTML = (SEC_NAV[tab] || []).map(([id, label]) =>
+    '<a href="#' + id + '" data-sec="' + id + '">' + escapeHtml(label) + '</a>').join('');
+  host.querySelectorAll('a').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    const el = document.getElementById(a.dataset.sec);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.body.classList.remove('nav-open');
+  }));
+  observeSections();
+}
+(function initSidebar() {
+  const burger = document.getElementById('nav_burger');
+  const backdrop = document.getElementById('nav_backdrop');
+  if (burger) burger.addEventListener('click', () => document.body.classList.toggle('nav-open'));
+  if (backdrop) backdrop.addEventListener('click', () => document.body.classList.remove('nav-open'));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') document.body.classList.remove('nav-open');
+  });
+  renderSecNav(window.__activeTab || 'overview');
+})();
 
 deserializeState(location.hash);
 applyFilters();
