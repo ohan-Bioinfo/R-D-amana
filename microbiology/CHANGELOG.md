@@ -1,5 +1,38 @@
 # Microbiology Changelog
 
+## 2026-08-26 — Dashboard converted to a JS app (`app/`); report now assembled from it
+
+The dashboard is no longer a Python-held HTML template. The markup, styles and
+logic were extracted verbatim out of `build_dashboard_combined.py`'s `TEMPLATE`
+string into a real, source-of-truth JavaScript app:
+
+- **`app/index.html`** — the dashboard markup; loads `styles.css` and
+  `app.js` (Plotly still from CDN). Served over HTTP it fetches its data.
+- **`app/styles.css`** — the former inline `<style>` block; the logo now
+  references `app/assets/riyadh_emblem.jpg` instead of a build-time data URI.
+- **`app/app.js`** — the former inline `<script>` block, wrapped in
+  `startDashboard(PAYLOAD)`. Bootstrap: if `window.__EMBEDDED_PAYLOAD__` is set
+  (single-file report) it starts from that, otherwise it fetches
+  `dashboard_data.json` (with a visible error banner if opened via `file://`).
+  Functions used by inline `on*` markup attributes (`state`, `applyFilters`,
+  the records-modal handlers, `toggleFacilityNames`) are re-exported to
+  `window` at the end of `startDashboard` so the unchanged markup keeps working.
+- **`app/dashboard_data.json`** — the payload (`data` + `facets` +
+  `generated_at`), written by the build script; ~7.2 MB, 20,881 rows.
+
+`scripts/build_dashboard_combined.py` lost its 3,100-line `TEMPLATE` string;
+`main()` now writes `app/dashboard_data.json` and **assembles**
+`reports/microbiology_dashboard.html` FROM the app files (inlining styles.css
+with the base64 logo, embedding the payload, asserting each splice point exists
+exactly once). The report remains a fully self-contained file that works
+anywhere, byte-equivalent in behaviour to before (verified: compliance-chip
+filter gives 5,852 non-compliant in both the app and the report).
+
+`server.py`: added `microbiology/app/` to `ALLOW_PREFIX` and
+`DELIVERABLE_PREFIX` so the app is served (incl. `dashboard_data.json`) and its
+`index.html` gets the floating Hub/Sign-out nav. `build_landing.py` +
+`microbiology/index.html` gained an "Interactive App (JS)" tile.
+
 ## 2026-08-26 — Sidebar menu navigation + readability refresh
 
 Restyled the dashboard with an admin-style layout (user request; kept the

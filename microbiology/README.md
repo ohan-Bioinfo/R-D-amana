@@ -17,7 +17,7 @@ self-contained, shareable HTML deliverables.
 *(2023 was dropped from this workstream. Any 22,596 / 19,658 / `data_combined_dashboard.html`
 references in old docs are stale — the canonical figure is 20,880.)*
 
-## Deliverables (in `reports/`)
+## Deliverables (in `reports/`, app in `app/`)
 
 - **`microbiology_dashboard.html`** — the interactive decision dashboard
   (filters, cross-filtering, URL-hash views + bookmarks, Riyadh map).
@@ -25,8 +25,14 @@ references in old docs are stale — the canonical figure is 20,880.)*
   (Year → Sector → GSO Category → Organism), Riyadh-emblem branded, bilingual,
   with a shareable deep-link.
 
-Both are one self-contained file each (Plotly + fonts inlined from `vendor/`);
-share the file, open in any browser, no server.
+Both reports are one self-contained file each (Plotly + fonts inlined from
+`vendor/`); share the file, open in any browser, no server.
+
+The dashboard also lives as a real JS app in **`app/`** (`index.html` +
+`styles.css` + `app.js` + `dashboard_data.json`) — that directory is the source
+of truth; the single-file report is assembled from it by
+`build_dashboard_combined.py`. The app needs to be served over HTTP (it fetches
+`dashboard_data.json`), e.g. `python server.py` from the repo root.
 
 ## Rebuild
 
@@ -52,7 +58,7 @@ rebuilds `microbiology_dashboard.html`. The demo is a separate command.
 | `enrich_2024.py` | Adds pathogen/indicator/severity/repeat-offender columns. `--year 2024`. |
 | `enrich_gso.py` | Applies GSO product info, panel-completeness, lab-vs-GSO cross-check. |
 | `parse_gso_reference.py` | One-time parse of the GSO 1016 table → `schemas/gso_1016_reference.yaml` (only re-run if the source table changes). |
-| `build_dashboard_combined.py` | Builds `microbiology_dashboard.html` from all `cleaned/data<YEAR>.parquet`. |
+| `build_dashboard_combined.py` | Writes `app/dashboard_data.json` and assembles `microbiology_dashboard.html` from `app/` + all `cleaned/data<YEAR>.parquet`. |
 
 **Demo**
 | `build_micro_sunburst.py` | Builds the sunburst view (`microbiology_sunburst.html`). |
@@ -73,6 +79,8 @@ microbiology/
 ├── 2025-original/                 Data 2025.xlsx, Annual Report 2025.xlsx, Data_2025.csv
 ├── schemas/                       lab_data_2024_v2.yaml, lab_data_2025_v1.yaml, gso_1016_reference.yaml
 ├── assets/riyadh_emblem.jpg       Riyadh Municipality logo (used by dashboard + demo)
+├── app/                           the dashboard as a JS app (index.html, styles.css, app.js,
+│                                  assets/, dashboard_data.json) — source of truth for the report
 ├── vendor/                        offline-inlined Plotly 2.35.2 + fonts
 ├── scripts/                       10 active scripts + refresh.sh + correction CSVs
 ├── cleaned/                       data2024.parquet, data2025.parquet, data2024_long.parquet

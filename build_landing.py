@@ -672,6 +672,7 @@ LABS = [
         gso="reports/microbiology_dashboard.html#tab=gso&focus=1",
         report="reports/microbiology_comprehensive_report.html",
         viz=[
+            ("🧪", "Interactive App (JS)", "app/index.html", "dashboard as a JS app · serve over HTTP"),
             ("◎", "Sunburst", "reports/microbiology_sunburst.html", "Plotly · zoomable culture plate"),
             ("◐", "Sunburst · D3", "reports/microbiology_sunburst2.html", "D3 · sunburst-chart"),
             ("🔀", "Sankey", "reports/microbiology_sankey.html", "sector → food → organism → severity"),

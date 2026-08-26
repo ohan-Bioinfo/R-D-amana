@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أمانة منطقة الرياض · R&amp;D Microbiology Decision Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=DM+Mono:wght@400;500&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="logo"></div>
+    <div class="titleblock">
+      <h2 class="title-ar">أمانة منطقة الرياض · مختبر صحة الغذاء والمياه</h2>
+      <div class="title-en">Riyadh Municipality · Research &amp; Development</div>
+      <div class="subtitle-block">Microbiology Decision Dashboard</div>
+    </div>
+    <div class="meta-strip">
+      <span class="label">Last build</span>
+      <span class="val" id="build-stamp">—</span>
+    </div>
+  </div>
+</header>
+
+<button id="nav_burger" aria-label="Open menu">☰</button>
+<div id="nav_backdrop"></div>
+<aside id="sidenav" aria-label="Dashboard menu">
+  <div class="sn-brand">
+    <div class="sn-logo"></div>
+    <div>
+      <div class="sn-t1">Microbiology Lab</div>
+      <div class="sn-t2">Decision Dashboard</div>
+    </div>
+  </div>
+  <div class="sn-group">Dashboard</div>
+  <nav class="tabnav" id="tabnav">
+    <button data-tab="overview" class="active">📊 Overview <span class="ar">نظرة عامة</span></button>
+    <button data-tab="location">📍 Location <span class="ar">المواقع</span></button>
+    <button data-tab="products">🍱 Products <span class="ar">المنتجات</span></button>
+    <button data-tab="organisms">🦠 Organisms &amp; tests <span class="ar">الكائنات</span></button>
+    <button data-tab="gso">📋 GSO &amp; Quality <span class="ar">الجودة</span></button>
+  </nav>
+  <div class="sn-group">On this page</div>
+  <div id="secnav"></div>
+  <div class="sn-group">Quick views</div>
+  <div class="sn-links" id="bookmark_bar">
+    <button data-bm="path2025">🦠 2025 pathogen watch</button>
+    <button data-bm="noncomp">⛔ Non-compliant only</button>
+    <button data-bm="central">🏙️ Central sector</button>
+    <button data-bm="rte">🥗 Ready-to-eat foods</button>
+  </div>
+  <div class="sn-group">Deep-dive modules</div>
+  <div class="sn-links">
+    <a href="microbiology_sankey.html" target="_blank">🌊 Sankey Flow</a>
+    <a href="microbiology_heatmap_matrix.html" target="_blank">🗺️ Risk Matrix</a>
+    <a href="microbiology_treemap.html" target="_blank">🌳 Treemap</a>
+    <a href="microbiology_sunburst.html" target="_blank">☀️ Sunburst</a>
+    <a href="microbiology_network.html" target="_blank">🕸️ Taxa Network</a>
+    <a href="microbiology_streamgraph.html" target="_blank">📈 Streamgraph</a>
+    <a href="microbiology_comprehensive_report.html" target="_blank">📄 Comprehensive Report</a>
+    <a href="../index.html">🏛️ Lab Hub</a>
+  </div>
+  <button class="btn" id="btn_copy_link">🔗 Copy view link</button>
+</aside>
+
+<div class="page-body">
+<h1>Riyadh Municipality Lab</h1>
+
+<div class="year-bar" id="year_bar">
+  <span class="year-bar-label">Year</span>
+  <div class="chips" id="f_year"></div>
+  <span class="filter-pill" id="filter_status">All filters cleared</span>
+  <span class="filter-pill" style="background:var(--sand-100)">💡 click any chart to filter</span>
+  <button class="btn-reset" id="btn_reset" style="margin-left:auto" disabled>Reset all filters</button>
+</div>
+
+<!-- Active-filter summary: one removable pill per active constraint, so users
+     can see and undo individual filters (esp. after cross-filtering by clicking
+     charts) without a full Reset. (enhancement 2026-08-20) -->
+<div class="active-filters" id="active_filters" style="display:none; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:14px">
+  <span class="year-bar-label" style="margin-right:2px">Active</span>
+</div>
+
+<!-- Deep-dive module links and quick-view bookmarks live in the sidebar
+     menu (#sidenav) since 2026-08-26. -->
+
+<div class="filter-section">
+  <div class="section-title">Time, Compliance & Facility Privacy</div>
+  <div class="filters">
+    <div class="filter-group">
+      <label>Date range</label>
+      <div class="date-range">
+        <input type="date" id="f_date_from">
+        <input type="date" id="f_date_to">
+      </div>
+    </div>
+    <div class="filter-group">
+      <label>Compliance</label>
+      <div class="chips" id="f_compliance"></div>
+    </div>
+    <div class="filter-group">
+      <label>Severity tier</label>
+      <div class="chips" id="f_severity"></div>
+    </div>
+    <div class="filter-group">
+      <label>Facility Names / أسماء المنشآت</label>
+      <button class="btn" id="btn_toggle_facility" onclick="toggleFacilityNames()" style="padding:6px 12px; font-family:'Tajawal',sans-serif; font-size:12px; font-weight:600; border-radius:6px; cursor:pointer; background:var(--gold-200); color:var(--gold-800); border:1px solid var(--gold-400)">👁️ إظهار أسماء المنشآت (Show Names)</button>
+    </div>
+    <div class="filter-group" style="min-width: 200px;">
+      <label>Min Facility/Chain Volume: <b id="val_min_vol">1</b> sample(s)</label>
+      <input type="range" id="f_min_vol" min="1" max="25" value="1" style="width:100%; accent-color:var(--green-700); cursor:pointer" oninput="state.min_vol = parseInt(this.value, 10) || 1; document.getElementById('val_min_vol').textContent = this.value; applyFilters();">
+    </div>
+  </div>
+</div>
+
+<div class="filter-section">
+  <div class="section-title">Location <span class="section-note">— filter by sector (قطاع): 5 municipal sectors</span></div>
+  <div class="filters">
+    <div class="filter-group">
+      <label>Sector (قطاع)</label>
+      <div class="chips ar" id="f_sector"></div>
+    </div>
+  </div>
+</div>
+
+<div class="filter-section">
+  <div class="section-title">Sample product <span class="section-note">— GSO 1016 categories span both years (2025 derived from sample_type)</span></div>
+  <div class="filters">
+    <div class="filter-group" style="grid-column: 1 / -1;">
+      <label>GSO 1016 category</label>
+      <div class="chips" id="f_gso_category"></div>
+    </div>
+  </div>
+</div>
+
+<div class="filter-section">
+  <div class="section-title">Microbe — by organism / class</div>
+  <div class="filters">
+    <div class="filter-group" style="grid-column: 1 / -1;">
+      <label>Click chips to include failures involving that organism (OR semantics)</label>
+      <div class="chips ar" id="f_microbe"></div>
+    </div>
+  </div>
+</div>
+
+<div class="filter-section">
+  <div class="section-title">Severity quick filters</div>
+  <div class="filters">
+    <div class="filter-group" style="grid-column: 1 / -1;">
+      <div class="toggle-row">
+        <div class="toggle" id="t_pathogen">Pathogen only <span class="section-note">(any year)</span></div>
+        <div class="toggle" id="t_repeat">Repeat offender (≥2 non-compliant in 90d) <span class="section-note">(any year)</span></div>
+        <div class="toggle" id="x_raw_meat">Exclude meat &amp; poultry <span class="section-note">(reduces noise on Salmonella etc.)</span></div>
+        <div class="toggle" id="btn_inspect_records" onclick="openRecordsModal()" style="background:var(--green-700); color:#fff; font-weight:600; border-color:var(--green-700); cursor:pointer">🔍 Inspect Sample Records (<span id="modal_record_count">0</span>)</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="kpis" id="kpis"></div>
+
+<!-- Slice-active banner — appears only when severity / microbe / pathogen-only /
+     repeat-offender filter is active. Kept at the top so it's seen immediately. -->
+<div id="slice-banner" style="display:none; background:#fef3c7; border:1px solid #fbbf24; border-radius:4px; padding:10px 14px; font-size:12px; color:#92400e; margin-bottom:14px"></div>
+
+<!-- The tab nav moved into the sidebar (#sidenav) on 2026-08-26; the menu
+     there is the single navigation control now. -->
+<div class="grid">
+<section class="tabpanel" data-tab="overview">
+
+  <div id="card_map" class="card full">
+    <h2>Riyadh map — bubble size = total samples · colour = metric</h2>
+    <div class="toggle-row" style="margin-bottom:10px; flex-wrap:wrap; align-items:center">
+      <span class="muted" style="font-size:11px; text-transform:uppercase; letter-spacing:1px">Metric</span>
+      <div class="toggle active" data-metric="failure_rate">% non-compliance</div>
+      <div class="toggle" data-metric="pathogen_rate">% pathogen</div>
+      <div class="toggle" data-metric="volume">Total samples</div>
+      <span style="width:18px"></span>
+      <span class="muted" style="font-size:11px; text-transform:uppercase; letter-spacing:1px">Tiles</span>
+      <div class="toggle active" data-tiles="light">Light</div>
+      <div class="toggle" data-tiles="streets">Streets</div>
+      <div class="toggle" data-tiles="dark">Dark</div>
+    </div>
+    <div id="chart_map" class="chart" style="min-height:560px"></div>
+  </div>
+
+  <div id="card_trend" class="card full">
+    <h2>Non-compliance rate &amp; per-microbe rate over time <span class="section-note" style="font-size:11px">(click legend to toggle organisms)</span></h2>
+    <div id="chart_trend" class="chart"></div>
+  </div>
+
+  <div id="card_topmicrobes" class="card full">
+    <h2>Top 10 failed tests (microbes)</h2>
+    <div class="card-sub">Failing-<b>sample</b> count per organism/test (e.g. العدد الكلي, استافيلوكوكس اورياس). Respects the year and microbe/pathogen filters. In a 2025-only view each bar also shows the official Annual-Report <b>test</b>-level non-compliant / total count (test-level &ge; sample-level, since a re-tested sample is counted per test); the table below gives the full total / compliant / non-compliant breakdown for every organism.</div>
+    <div id="top-microbes" style="overflow:auto"></div>
+    <div id="official-test-table" style="margin-top:16px; overflow:auto"></div>
+  </div>
+
+</section>
+<section class="tabpanel" data-tab="location" hidden>
+
+  <div id="card_sector" class="card full" data-needs-year="2025">
+    <h2>Sectors — total samples &amp; non-compliance <span class="year-required-badge">2025 source</span></h2>
+    <div id="chart_sector" class="chart"></div>
+  </div>
+
+  <div id="card_heatmap" class="card full">
+    <h2>Severity tier × GSO 1016 category</h2>
+    <div id="chart_heatmap" class="chart"></div>
+  </div>
+
+  <div id="card_repeat" class="card full" data-needs-year="2025">
+    <h2>Repeat-offender chains <span class="year-required-badge">2025 source</span></h2>
+    <div class="card-sub">
+      "Max non-compliance streak (90d)" = the highest count of non-compliant samples this chain ever
+      accumulated in any rolling 90-day window. A chain that hit 8 means it had 8 non-compliant samples
+      within a single 90-day stretch — a sustained problem, not just a one-off bad sample.
+    </div>
+    <div id="repeat_table"></div>
+  </div>
+
+</section>
+<section class="tabpanel" data-tab="products" hidden>
+
+  <div id="card_gsocat" class="card full">
+    <h2>GSO 1016 categories — total samples &amp; non-compliance</h2>
+    <div id="chart_gso_cat" class="chart" style="min-height:480px"></div>
+  </div>
+
+  <div id="card_sampletype" class="card full">
+    <h2>Sample-type distribution</h2>
+    <div class="card-sub">Decision-making buckets (produce, dairy, swab, etc.) by year. Useful for spotting bucket drift after keyword changes.</div>
+    <div id="chart_sample_type" class="chart" style="min-height:420px"></div>
+  </div>
+
+  <div id="card_subtypes" class="card full">
+    <h2>Top 10 most-contaminated subtypes</h2>
+    <div class="card-sub">Grouped by the specific <code>sample_name</code> (e.g. تبولة, جبنة فيتا) with its GSO 1016 parent category. Minimum 20 samples per row (5 when a microbe/severity filter is active). 🧫 = environmental surface swab, not a food product.</div>
+    <div id="top-subtypes" style="overflow:auto"></div>
+  </div>
+
+  <div id="card_chains" class="card full tall" data-needs-year="2025">
+    <h2>Top 15 chains by non-compliant samples <span class="year-required-badge">2025 source</span></h2>
+    <div id="chart_chains" class="chart tall"></div>
+  </div>
+
+</section>
+<section class="tabpanel" data-tab="organisms" hidden>
+
+  <div id="card_tests" class="card full">
+    <h2>Non-compliant tests · pathogens vs indicators <span class="section-note" style="font-size:11px">(click a bar to drill down)</span></h2>
+    <div class="seg-toggle" id="tests_toggle">
+      <button data-t="pathogen" class="active">Pathogens</button>
+      <button data-t="indicator">Indicators</button>
+    </div>
+    <div id="chart_tests" class="chart" style="min-height:420px"></div>
+    <div id="tests_drilldown"></div>
+  </div>
+
+  <div id="card_sevmonth" class="card full">
+    <h2>Severity breakdown by month</h2>
+    <div id="chart_severity_month" class="chart"></div>
+  </div>
+
+</section>
+<section class="tabpanel" data-tab="gso" hidden>
+
+  <div id="card_gsoaudit" class="card full">
+    <h2>GSO 1016 panel completeness &amp; lab-vs-standard disagreements</h2>
+    <div class="card-sub">Panel metrics rely on the GSO 1016 reference mapping and per-test records, which only exist for 2024. <b>2025 samples get GSO codes by sample-name matching</b> (learned from 2024 + curated overrides; flagged <code>gso_code_assigned_by_name</code>) — but the 2025 source records verdicts, not the tests run, so panel completeness and limit cross-checks stay <b>2024-only</b> until the lab provides 2025 test-level data. Incomplete panels are split into <b>systematic</b> gaps (the lab skips that test for ≥90% of samples under the same GSO code — a standing practice gap) and <b>sporadic</b> gaps (the test is normally run but was missing for that sample). Test-name spelling aliases between the reference and the lab sheets are normalised before counting (see CHANGELOG 2026-08-08). Results written with a comparison prefix (<code>&gt;10</code> / <code>&lt;10</code>) are treated as below the reporting limit — satisfactory / pass — per the lab's confirmed convention (MR, 2026-08-09). A name-rule layer (<b>2025 only</b>) re-codes 2025 samples whose name unambiguously implies a GSO category: cooked/prepared items (سلطة مطبوخة, etc.) → Ready-to-Eat/Prepared (P), and صوص (sauce) items → Sauces/Condiments (G). <b>2024 keeps the lab's native codes</b> so the panel audit above judges each sample against the code it was actually tested under; see the re-coded count below. <b>Full write-up:</b> <a href="microbiology_comprehensive_report.html" target="_blank" rel="noopener" style="color:var(--green-700);font-weight:600;text-decoration:underline">📄 Microbiology Comprehensive Report ↗</a> — statistics, GSO challenges, numerical ledger &amp; roadmap.</div>
+    <div id="gso_audit" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap:14px; margin-top:10px"></div>
+  </div>
+
+  <div id="card_gsotable" class="card full">
+    <h2>GSO 1016 categories — sortable table</h2>
+    <div class="card-sub">Click a column header to sort. Represents the numbers; makes no scope judgment.</div>
+    <div id="gso_info_table" style="overflow-x:auto"></div>
+  </div>
+
+  <div id="card_dq" class="card full">
+    <h2>Data-quality summary</h2>
+    <div class="card-sub">Counts of flagged rows and structural issues in the current filtered view. These are informational — the rows are kept in the dataset.</div>
+    <div id="data_quality_summary" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap:14px; margin-top:10px"></div>
+  </div>
+
+  <div id="card_yoy" class="card full">
+    <h2>Year-on-year comparison</h2>
+    <div id="chart_yoy" class="chart"></div>
+  </div>
+
+  <div id="card_dow" class="card full">
+    <h2>Sampling cadence by day-of-week</h2>
+    <div id="chart_dow" class="chart"></div>
+  </div>
+
+</section>
+</div>
+
+<footer>Generated from data&lt;YEAR&gt;.parquet (auto-discovered) — <span id="meta_rows">…</span> rows · date range <span id="meta_range">…</span></footer>
+
+<script src="app.js" charset="utf-8"></script>
+</div><!-- /.page-body -->
+
+<!-- Interactive Raw Sample Records Modal -->
+<div id="records_modal" class="modal-backdrop" style="display:none" onclick="if(event.target===this)closeRecordsModal()">
+  <div class="modal-content">
+    <div class="modal-header">
+      <div>
+        <h3 style="margin:0; font-family:'Tajawal',sans-serif; color:var(--green-900)">🔍 Sample Records Inspection</h3>
+        <div class="muted" style="font-size:12px" id="modal_subtitle">Showing matching rows for active filters</div>
+      </div>
+      <div style="display:flex; gap:10px; align-items:center">
+        <button class="btn" onclick="exportModalCSV()" style="background:var(--gold-500); color:#fff; border:none; font-weight:600">📥 Export CSV</button>
+        <button class="btn" onclick="closeRecordsModal()" style="font-size:16px; font-weight:bold; cursor:pointer">✕</button>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div style="display:flex; gap:12px; margin-bottom:14px; align-items:center; flex-wrap:wrap">
+        <input type="text" id="modal_search" oninput="renderModalTable()" placeholder="Search by Sample ID, Facility, Sample Name..." style="flex:1; min-width:240px; padding:8px 12px; border:1px solid var(--sand-200); border-radius:6px; font-size:13px">
+        <select id="modal_verdict_filter" onchange="renderModalTable()" style="padding:8px 12px; border:1px solid var(--sand-200); border-radius:6px; font-size:13px">
+          <option value="ALL">All Verdicts</option>
+          <option value="FAIL">Non-compliant Only</option>
+          <option value="PASS">Compliant Only</option>
+        </select>
+        <div class="badge" id="modal_page_info" style="font-family:'DM Mono',monospace; font-size:11px">Page 1</div>
+      </div>
+      <div class="modal-table-wrap" style="max-height:55vh; overflow-y:auto; border:1px solid var(--sand-200); border-radius:6px">
+        <table class="data-table" id="modal_table" style="width:100%; font-size:12.5px">
+          <thead>
+            <tr>
+              <th>Year</th>
+              <th>Date</th>
+              <th>Sample ID</th>
+              <th>Sample Name</th>
+              <th>Facility / Chain</th>
+              <th>Sector</th>
+              <th>Category</th>
+              <th>Verdict / Tests</th>
+            </tr>
+          </thead>
+          <tbody id="modal_tbody"></tbody>
+        </table>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:14px">
+        <div class="muted" style="font-size:12px" id="modal_pagination_label">Showing 0-0 of 0</div>
+        <div style="display:flex; gap:6px">
+          <button class="btn" id="modal_prev_btn" onclick="prevModalPage()">← Prev</button>
+          <button class="btn" id="modal_next_btn" onclick="nextModalPage()">Next →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>أمانة منطقة الرياض · Riyadh Municipality Research &amp; Development</footer>
+</body>
+</html>

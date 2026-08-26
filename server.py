@@ -21,12 +21,13 @@ COOKIE = "rnd_auth"
 TOKEN = "ok"  # demo gate — the credential (demo/demo) is the only secret
 
 ALLOW_PREFIX = ("microbiology/reports/", "chemistry/reports/", "genome/reports/",
-                "Gemini-reports/",
+                "Gemini-reports/", "microbiology/app/",
                 "microbiology/index.html", "chemistry/index.html", "genome/index.html")
 # Deliverable HTML (dashboards, sunbursts, reports) has no built-in nav — the
 # server injects a floating Hub/Sign-out control so viewers are never stranded.
 # The lab hub + lab index pages have their own nav, so they are excluded.
-DELIVERABLE_PREFIX = ("microbiology/reports/", "chemistry/reports/", "Gemini-reports/")
+DELIVERABLE_PREFIX = ("microbiology/reports/", "chemistry/reports/", "Gemini-reports/",
+                      "microbiology/app/")
 MIME = {".html": "text/html; charset=utf-8", ".css": "text/css",
         ".js": "application/javascript", ".jpg": "image/jpeg",
         ".jpeg": "image/jpeg", ".png": "image/png", ".svg": "image/svg+xml",
