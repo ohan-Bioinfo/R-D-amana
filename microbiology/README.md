@@ -17,29 +17,32 @@ self-contained, shareable HTML deliverables.
 *(2023 was dropped from this workstream. Any 22,596 / 19,658 / `data_combined_dashboard.html`
 references in old docs are stale — the canonical figure is 20,880.)*
 
-## Deliverables (in `reports/`, app in `app/`)
+## Deliverables (in `reports/`, sources in `app/`)
 
-- **`microbiology_dashboard.html`** — the interactive decision dashboard
-  (filters, cross-filtering, URL-hash views + bookmarks, Riyadh map).
-- **`microbiology_sunburst.html`** — the "Culture Plate" zoomable sunburst view
-  (Year → Sector → GSO Category → Organism), Riyadh-emblem branded, bilingual,
-  with a shareable deep-link.
+- **`microbiology_dashboard.html`** — THE dashboard (single published
+  version): interactive decision board — filters, cross-filtering, URL-hash
+  views + bookmarks, Riyadh map. One self-contained file (Plotly + fonts +
+  data inlined from `vendor/`) — share the file, open in any browser, no
+  server.
+- **`microbiology_sunburst2.html`** — the D3 "Culture Plate" zoomable
+  sunburst (Year → Sector → GSO Category → Organism), brand-kit styled,
+  bilingual, with a shareable deep-link. The only deep-dive visualization
+  linked from the dashboard (2026-08-27).
 
-Both reports are one self-contained file each (Plotly + fonts inlined from
-`vendor/`); share the file, open in any browser, no server.
-
-The dashboard also lives as a real JS app in **`app/`** (`index.html` +
-`styles.css` + `app.js` + `dashboard_data.json`) — that directory is the source
-of truth; the single-file report is assembled from it by
-`build_dashboard_combined.py`. The app needs to be served over HTTP (it fetches
-`dashboard_data.json`), e.g. `python server.py` from the repo root.
+> **`app/` is build source, not a second dashboard** (2026-08-27): the
+> `index.html` + `styles.css` + `app.js` + `dashboard_data.json` in `app/`
+> are what you edit; `build_dashboard_combined.py` inlines them into the
+> single-file report above. The app directory is no longer linked from any
+> landing page — users only ever open `reports/microbiology_dashboard.html`.
+> (`microbiology_sunburst.html` — the old Plotly sunburst — is superseded by
+> the D3 version and unlinked.)
 
 ## Rebuild
 
 ```bash
 cd microbiology
 ./scripts/refresh.sh                              # full: re-clean 2024+2025 → enrich → dashboard (~3 min)
-.venv/bin/python scripts/build_micro_sunburst.py      # rebuild the sunburst view
+.venv/bin/python scripts/build_micro_sunburst2.py     # rebuild the D3 sunburst view
 ```
 `refresh.sh` regenerates the parquets **deterministically** (byte-identical) and
 rebuilds `microbiology_dashboard.html`. The demo is a separate command.

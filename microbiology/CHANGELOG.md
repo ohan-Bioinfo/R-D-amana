@@ -1,5 +1,44 @@
 # Microbiology Changelog
 
+## 2026-08-27 — One dashboard only: `app/` demoted to build source
+
+There were never two dashboards — `reports/microbiology_dashboard.html` is
+assembled from `app/` (index.html + styles.css + app.js + dashboard_data.json)
+by `build_dashboard_combined.py`, so both always showed the same content.
+But both were linked, which looked like two dashboards. Now:
+
+- The **single-file report is the only published dashboard** (works by
+  double-click, no server) — the landing "Dashboard" and "GSO & Quality"
+  portals already pointed to it.
+- Removed the landing page's "Interactive App (JS)" card (the HTTP-only app
+  copy); the Visualisations section now lists only the D3 sunburst.
+- Lab Hub microbiology card: "◎ 7 visualisations" → "◐ Sunburst (D3)".
+- README rewritten: `app/` documented as build source, not a second
+  dashboard; Plotly sunburst marked superseded/unlinked.
+
+## 2026-08-27 — Brand kit palette applied to the whole dashboard + landing pages
+
+The Riyadh Region Municipality brand palette (sampled from `Bran-name.pdf`
+mockups: green `#026947`, teal `#45b19a`, light blue `#6b9ccd`, navy
+`#1b1c58`, orange `#dc8359`) now drives every surface, replacing the Najdi
+heritage green/sand/gold scheme:
+
+- **`app/styles.css`**: `:root` remap — brand greens, brand orange in place
+  of burnished gold, cool white/grey neutrals in place of warm sand,
+  navy-tinted ink, brand teal/orange data-semantic colours; all hardcoded
+  heritage values (`rgba(14,92,54…)`, `rgba(200,168,90…)`, `#fffdf8`,
+  `#faf6ee`) swapped to brand equivalents. Semantic danger reds kept (the
+  kit defines no red).
+- **`app/app.js`**: year accent colours 2024 `#7c3aed` → brand light blue
+  `#6b9ccd`, 2025 `#3b82f6` → brand green `#026947`, fallback → `#3e6d9e`;
+  chart hover tooltip surface moved to the new neutrals.
+- **Landing pages** (`index.html` Lab Hub + `microbiology/index.html`):
+  dark green + gold theme remapped — brand greens/teal, brand orange
+  accents (`#c5a059` → `#dc8359`, `#e6d5a1` → `#f0b98a`), brand blue
+  periwinkles, all gold rgba tints → orange.
+- Report rebuilt; all three pages verified headless (dashboard overview,
+  microbiology landing, Lab Hub).
+
 ## 2026-08-27 — D3 sunburst is the only deep-dive visualization + readability/colour rework
 
 Per user direction, all other deep-dive visualizations (Sankey, Risk Matrix,

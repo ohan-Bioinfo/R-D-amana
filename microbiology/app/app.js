@@ -18,11 +18,12 @@ const SEVERITY_COLOR = {
   multi_pathogen: '#b91c1c'    // deep red — most serious
 };
 const SEVERITY_ORDER = ['indicator_only', 'pathogen', 'multi_pathogen'];
-// Per-year accent colours. Any year not listed here falls back to '#3b82f6'
-// — covers future years without code changes. Keep keys as numeric type so
+// Per-year accent colours (brand kit 2026-08-27: light blue / brand green).
+// Any year not listed here falls back to the darker brand blue — covers
+// future years without code changes. Keep keys as numeric type so
 // state.years (which stores numbers) can index this dict.
-const YEAR_COLOR = { 2024: '#7c3aed', 2025: '#3b82f6' };
-const YEAR_COLOR_DEFAULT = '#3b82f6';
+const YEAR_COLOR = { 2024: '#6b9ccd', 2025: '#026947' };
+const YEAR_COLOR_DEFAULT = '#3e6d9e';
 const yearColor = y => YEAR_COLOR[y] || YEAR_COLOR_DEFAULT;
 const yearBadgeClass = y => 'y' + String(y).slice(2);   // 2023 → 'y23', 2024 → 'y24', 2025 → 'y25'
 const DOW_LABELS = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
@@ -677,7 +678,7 @@ function reactChart(id, traces, layout, config) {
   if (!layout.font.family || /Segoe/.test(layout.font.family)) layout.font.family = CHART_FONT;
   if (!layout.font.color) layout.font.color = '#3d4256';
   layout.hoverlabel = Object.assign(
-    { font: { family: CHART_FONT, size: 12 }, bgcolor: '#fffdf8', bordercolor: '#e8dcc4' },
+    { font: { family: CHART_FONT, size: 12 }, bgcolor: '#ffffff', bordercolor: '#dde5e0' },
     layout.hoverlabel || {});
   Plotly.react(id, traces, layout, config || PLOTLY_CONFIG);
 }
