@@ -890,11 +890,16 @@ function renderKpis(rowsBase) {
 
   const cards = [
     // ── Sample-level overview (4 cards) ─────────────────────
-    { label: 'Total samples', value: fmtNum(total),
-      sub: testSplit
-        ? 'samples failing ' + testSplit.en + ' · per-test totals in the cards beside this one'
-        : 'across ' + new Set(rowsFull.map(r => r[COLS.year])).size + ' year(s) · matches the filter',
-      cls: '' },
+    // With a single test chip selected the first card becomes the per-test
+    // TOTAL, so Total = Compliant + Non-compliant reconcile on the same
+    // basis (the failing-sample count moves to the sub-line).
+    testSplit
+      ? { label: 'Total tests', value: fmtNum(testSplit.total),
+          sub: testSplit.en + ' · ' + fmtNum(total) + ' samples failing this test in the current view',
+          cls: '' }
+      : { label: 'Total samples', value: fmtNum(total),
+          sub: 'across ' + new Set(rowsFull.map(r => r[COLS.year])).size + ' year(s) · matches the filter',
+          cls: '' },
     testSplit
       ? { label: 'Compliant tests', value: fmtNum(testSplit.compliant),
           sub: testSplit.en + ' · ' + testSplit.src, cls: 'good' }

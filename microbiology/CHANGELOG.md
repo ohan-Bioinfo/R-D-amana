@@ -1,5 +1,17 @@
 # Microbiology Changelog
 
+## 2026-08-27 — Single-test view: "Total samples" card becomes the per-test Total
+
+Follow-up to the per-test KPI split below: the first card still showed the
+failing-sample count (e.g. Salmonella → 177), which did not reconcile with
+the Compliant/Non-compliant test cards beside it. With a single test chip
+selected, the first card is now **Total tests** = the per-test total for the
+active years (so Total = Compliant + Non-compliant on the same basis), and
+the failing-sample count moves to its sub-line. Verified with Salmonella:
+15,132 total / 14,937 compliant / 195 non-compliant / 98.7% (2024 our
+records 6,827/55 + 2025 official 8,305/140), sub "177 samples failing this
+test in the current view". No test chip → unchanged sample-level card.
+
 ## 2026-08-27 — KPI cards show the real per-test split when one test chip is selected
 
 The microbe chip filter keeps only samples that FAILED the selected test, so
