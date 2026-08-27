@@ -1,5 +1,57 @@
 # Microbiology Changelog
 
+## 2026-08-27 — D3 sunburst is the only deep-dive visualization + readability/colour rework
+
+Per user direction, all other deep-dive visualizations (Sankey, Risk Matrix,
+Treemap, Plotly sunburst, Taxa Network, Streamgraph) were dropped from
+navigation — the module HTML files remain on disk under `reports/` but are no
+longer linked:
+
+- `app/index.html` sidebar → report rebuilt: "Deep-dive modules" now lists
+  only `microbiology_sunburst2.html` (D3), the Comprehensive Report and the
+  Lab Hub.
+- `microbiology/index.html` landing: viz grid reduced to the Interactive App
+  and the D3 sunburst ("8 interactive views" → 2).
+
+Sunburst (`scripts/build_micro_sunburst2.py`) readability + colour rework,
+keeping the municipal green/gold identity:
+
+- **Refined contamination/pathogen scale**: perceptually even 6-stop ramp
+  `#1a7a4a → #689e54 → #bea848 → #c47c3a → #9e3f26 → #6e1a12` (was a muddy
+  5-stop olive/sand ramp with poor luminance separation). Volume ramp
+  brightened (`#f2f4f9 → #9db3d4 → #006040`). CSS anchors and colorbar
+  gradients updated to match.
+- **Wedge labels**: angular orientation (follows the arc — more characters
+  fit, fewer dropped labels) + dark ink with a light halo
+  (`paint-order:stroke`) so text stays readable on dark brick wedges; the
+  library default was flat #222.
+- **Root wedge excluded** (`excludeRoot(true)`): the nucleus readout owns the
+  centre; the "All samples" label underneath it was noise.
+- **Colorbar ticks** are real values now (0/12/24/36/48/60% · 0–30% pathogen
+  · volume quartiles) — previously half the ticks were blank strings.
+- **Tooltip** shows the full breakdown: samples, non-compliant count + %,
+  compliant, and unknown validity when present.
+- Copy referencing "second design / parity with the Plotly view" removed.
+
+**Brand kit applied** (`Bran-name.pdf` — note: the file on disk is truncated,
+~13.6 MB of the ~19.8 MB linearized original, so its spec pages are missing;
+colours were sampled from the intact mockup pages, and the existing IBM Plex
+Sans Arabic / Tajawal / Space Grotesk stack was kept as it already matches
+the kit's look):
+
+- Palette: brand green `#026947`, teal `#45b19a`, light blue `#6b9ccd`,
+  navy `#1b1c58`, orange `#dc8359` (replaces the old gold accent), purple
+  `#37223e`.
+- Contamination scale is now green → teal → sand → brand orange → deep
+  brick; volume scale paper → light blue → navy; sparkline and all UI
+  accents moved to the brand green/orange/blue.
+
+Verified headless: default view (clean centre, readable angular labels,
+ticked colorbar) and deep-link restore (`#f=Y·2025|S·Central` → Central
+readouts 4,703 / 24.9%). Note: the click-zoom *transition* does not render
+under headless virtual-time in either the old or new build — pre-existing
+headless quirk, not a regression.
+
 ## 2026-08-27 — Single-test view: "Total samples" card becomes the per-test Total
 
 Follow-up to the per-test KPI split below: the first card still showed the

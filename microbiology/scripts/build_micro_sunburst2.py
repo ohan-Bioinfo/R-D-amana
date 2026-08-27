@@ -160,11 +160,16 @@ __FONTS__
 __LIB__
 <style>
 :root{
-  --green:#006040; --green-2:#004d33; --green-tint:#e4ede9; --green-line:#bcd3c7;
-  --peri:#8e9fc7; --peri-2:#5f70a2; --white:#f7f8f5; --field:#e7e8e0; --panel:#fbfcfa; --panel-2:#f4f6f1;
-  --ink:#1b2320; --muted:#6a736d; --hair:#d5dbd2; --gold:#b08a2e;
-  /* data (contamination) scale anchors - Najdi Heritage */
-  --c0:#22853f; --c1:#7b9144; --c2:#c8a85a; --c3:#a86a34; --c4:#7a2616;
+  /* Riyadh Region Municipality brand kit (Bran-name.pdf, sampled 2026-08-27):
+     green #026947 · teal #45b19a · light blue #6b9ccd · navy #1b1c58 ·
+     orange #dc8359 · purple #37223e */
+  --green:#026947; --green-2:#014d34; --green-tint:#e2efea; --green-line:#b5d2c6;
+  --peri:#6b9ccd; --peri-2:#3e6d9e; --navy:#1b1c58; --purple:#37223e;
+  --white:#f7f8f5; --field:#e7e8e0; --panel:#fbfcfa; --panel-2:#f4f6f1;
+  --ink:#1b2320; --muted:#6a736d; --hair:#d5dbd2; --gold:#dc8359;
+  /* contamination scale anchors — brand-aligned: green → teal → sand →
+     orange → deep brick (semantic danger end) */
+  --c0:#026947; --c1:#45b19a; --c2:#e0d08a; --c3:#dc8359; --c4:#a83c2a; --c5:#6e1a12;
 }
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--field);color:var(--ink);
@@ -252,7 +257,11 @@ header.mast::after{content:"";position:absolute;left:0;bottom:-2px;width:130px;h
 footer{margin-top:24px;display:flex;gap:16px;align-items:center;color:var(--muted);font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.4px;flex-wrap:wrap;border-top:1px solid var(--hair);padding-top:14px}
 footer a{color:var(--peri-2)}
 .footer-note .ar{font-family:'Tajawal',sans-serif;direction:rtl}
-.sunburst-tooltip{font-family:'IBM Plex Sans Arabic',sans-serif!important;font-size:12px!important;background:rgba(27,35,32,.92)!important;border-radius:8px!important;padding:7px 10px!important;max-width:260px!important}
+.sunburst-tooltip{font-family:'IBM Plex Sans Arabic',sans-serif!important;font-size:12.5px!important;background:rgba(27,35,32,.94)!important;border-radius:8px!important;padding:8px 11px!important;max-width:280px!important;line-height:1.55!important}
+/* Wedge labels (2026-08-27): dark ink with a light halo — readable on every
+   wedge colour from the refined scale; the library's default flat #222 on
+   dark-red wedges was illegible. */
+#plate svg text{fill:#182420;font-weight:600;paint-order:stroke;stroke:rgba(251,253,250,.9);stroke-width:3px;stroke-linejoin:round}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head>
 <body><div class="wrap">
@@ -266,7 +275,7 @@ footer a{color:var(--peri-2)}
 </header>
 
 <div class="lede">Every sample, plated and cultured — <b>__TOTAL__</b> readings, a D3 rendering of the culture plate that <span class="r">spoiled</span> outward through year, sector, category, organism.</div>
-<div class="sub">A second design on the D3 <b>sunburst-chart</b> package (vasturiano), now at full parity with the Plotly view. Click a wedge to zoom; centre or breadcrumb to climb out; hover for the reading. <span class="ar">تصميم بديل بمكتبة D3 — انقر للتكبير.</span></div>
+<div class="sub">Interactive D3 sunburst (the <b>sunburst-chart</b> package by vasturiano) — the dashboard's deep-dive view. Click a wedge to zoom; centre or breadcrumb to climb out; hover for the reading. <span class="ar">عرض تفاعلي بمكتبة D3 — انقر للتكبير.</span></div>
 <div class="statline">
   <span class="st">Samples <b>__TOTAL__</b> · عينة</span>
   <span class="st hot">Non-compliant <b>__STAT_NC_PCT__</b> of known validity · غير مطابق</span>
@@ -330,17 +339,23 @@ footer a{color:var(--peri-2)}
 const DATA=__DATA__, MONTHS=__MONTHS__, VOLMAX=__VOLMAX__;
 const fmt=n=>Number(n).toLocaleString();
 let metric='nc', focus=null;
-const CULT=[[0,[34,133,63]],[0.25,[123,145,68]],[0.5,[200,168,90]],[0.75,[168,106,52]],[1,[122,38,22]]];
-const VOL=[[0,[236,238,246]],[0.5,[127,151,196]],[1,[0,96,64]]];
+// Brand-kit aligned (see :root note): CULT = contamination/pathogen scale
+// (brand green → teal → sand → brand orange → deep brick); VOL = volume
+// scale (paper → brand light blue → brand navy).
+const CULT=[[0,[2,105,71]],[0.2,[69,177,154]],[0.4,[224,208,138]],[0.6,[220,131,89]],[0.8,[168,60,42]],[1,[110,26,18]]];
+const VOL=[[0,[242,244,249]],[0.5,[107,156,205]],[1,[27,28,88]]];
+const CULT_CSS='linear-gradient(90deg,#026947,#45b19a,#e0d08a,#dc8359,#a83c2a,#6e1a12)';
+const VOL_CSS='linear-gradient(90deg,#f2f4f9,#6b9ccd,#1b1c58)';
 function interp(stops,t){t=Math.max(0,Math.min(1,t));
   for(let i=0;i<stops.length-1;i++){const [t0,c0]=stops[i],[t1,c1]=stops[i+1];
     if(t>=t0&&t<=t1){const f=(t-t0)/(t1-t0);
       return `rgb(${Math.round(c0[0]+(c1[0]-c0[0])*f)},${Math.round(c0[1]+(c1[1]-c0[1])*f)},${Math.round(c0[2]+(c1[2]-c0[2])*f)})`;}}
-  return 'rgb(122,38,22)';}
+  return 'rgb(110,26,18)';}
 function mconf(){
-  if(metric==='path') return {cmax:30,lab:'% pathogen',grad:'linear-gradient(90deg,#22853f,#7b9144,#c8a85a,#a86a34,#7a2616)',ticks:['0','','15','','30%']};
-  if(metric==='vol')  return {cmax:VOLMAX,lab:'samples (volume)',grad:'linear-gradient(90deg,#eceef6,#7f97c4,#006040)',ticks:['0','','','',(VOLMAX>=1000?(VOLMAX/1000).toFixed(1)+'k':''+VOLMAX)]};
-  return {cmax:60,lab:'% contaminated',grad:'linear-gradient(90deg,#22853f,#7b9144,#c8a85a,#a86a34,#7a2616)',ticks:['0','','30','','60%']};
+  if(metric==='path') return {cmax:30,lab:'% pathogen',grad:CULT_CSS,ticks:['0%','6%','12%','18%','24%','30%']};
+  if(metric==='vol')  return {cmax:VOLMAX,lab:'samples (volume)',grad:VOL_CSS,
+    ticks:[0,0.25,0.5,0.75,1].map(f=>{const v=Math.round(VOLMAX*f);return v>=1000?(v/1000).toFixed(1)+'k':''+v;})};
+  return {cmax:60,lab:'% contaminated',grad:CULT_CSS,ticks:['0%','12%','24%','36%','48%','60%']};
 }
 function nodeColor(o){o=o.data||o;const n=o.n||1,nu=o.nu||0,known=Math.max(n-nu,1),c=mconf();
   if(metric==='vol') return interp(VOL,(o.n||0)/c.cmax);
@@ -354,8 +369,8 @@ function sparkline(vals){const w=300,h=38,max=Math.max(1,...vals),n=vals.length;
   const pts=vals.map((v,i)=>[6+i*(w-12)/(n-1),h-4-(h-8)*v/max]);
   const d=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
   return `<svg width="100%" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" style="display:block">
-    <path d="${d} L ${(w-6).toFixed(1)} ${h-4} L 6 ${h-4} Z" fill="rgba(0,96,64,.12)"/>
-    <path d="${d}" fill="none" stroke="#006040" stroke-width="1.6"/></svg>`;}
+    <path d="${d} L ${(w-6).toFixed(1)} ${h-4} L 6 ${h-4} Z" fill="rgba(2,105,71,.12)"/>
+    <path d="${d}" fill="none" stroke="#026947" stroke-width="1.6"/></svg>`;}
 function showStats(d){d=d||DATA;
   document.getElementById('s_title').textContent=d.name;
   const n=d.n,nc=d.nc,nu=d.nu||0,ok=n-nc-nu,known=Math.max(n-nu,1);
@@ -392,9 +407,18 @@ const chart=new Sunburst(el)
   .data(DATA).width(side).height(side)
   .label('name').size('value').color(nodeColor)
   .radiusScaleExponent(1).minSliceAngle(0.4).transitionDuration(750)
+  // Angular labels follow the arc — more characters fit per wedge than the
+  // default radial orientation, so far fewer labels get dropped.
+  .labelOrientation('angular')
+  // Don't draw the root wedge: the nucleus readout occupies the centre, and
+  // the "All samples" label under it was visual noise.
+  .excludeRoot(true)
   .tooltipTitle(d=>(d.data||d).name)
-  .tooltipContent(d=>{d=d.data||d;const n=d.n||1;
-    return `${fmt(d.n)} samples &middot; ${(100*(d.nc||0)/n).toFixed(1)}% contaminated`;})
+  .tooltipContent(d=>{d=d.data||d;const n=d.n||1,nc=d.nc||0,nu=d.nu||0,ok=n-nc-nu,known=Math.max(n-nu,1);
+    return `<b>${fmt(n)}</b> samples<br>`
+      + `<span style="color:#f2b1a0">${fmt(nc)} non-compliant (${(100*nc/known).toFixed(1)}%)</span><br>`
+      + `<span style="color:#a8d5b9">${fmt(ok)} compliant</span>`
+      + (nu?`<br><span style="color:#c3c9d4">${fmt(nu)} unknown validity</span>`:'');})
   .onHover(node=>showStats(node?node.data:(focus?focus.data:DATA)))
   .onClick(node=>{if(!node){if(focus&&focus.parent)focusTo(focus.parent);return;}
     focusTo(node===focus&&node.parent?node.parent:node);});
