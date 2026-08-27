@@ -850,18 +850,73 @@ function renderKpis(rowsBase) {
       : 'no sample with ≥5 in view',
     cls: mostContam.nc > 0 ? 'bad' : '' };
 
+  // ── Single-test view: real per-test Compliant/Non-compliant split ─────────
+  // The microbe chip filter keeps only samples that FAILED the selected test,
+  // so the sample-level compliance cards collapse to "0 compliant / N
+  // non-compliant" and look broken. When exactly one named test chip is active
+  // (not the Indicator meta-chip), swap those three cards to the real per-test
+  // split: 2024 from our test-level records, 2025 from the official Annual
+  // Report (testStatsFor). Annual figures can't be sub-filtered, so when other
+  // dimension filters are also active the sub-line says so.
+  const _singleTest = (state.microbe.size === 1 && !state.microbe.has(INDICATOR_TOKEN))
+    ? Array.from(state.microbe)[0] : null;
+  let testSplit = null;
+  if (_singleTest) {
+    const _sYears = state.years.size ? Array.from(state.years).sort() : [2024, 2025];
+    let _t = 0, _nc = 0, _en = null;
+    const _src = [], _miss = [];
+    for (const y of _sYears) {
+      const st = testStatsFor(y);
+      const rec = st && st.tests[_singleTest];
+      if (rec) {
+        _t += rec.total; _nc += rec.nc; _en = _en || rec.en;
+        _src.push(st.official ? y + ' official report' : y + ' our records');
+      } else _miss.push(y);
+    }
+    if (_src.length) {
+      const _subFiltered = state.sector.size > 0 || state.severity.size > 0
+        || state.gso_category.size > 0 || state.compliance.size > 0
+        || state.pathogen_only || state.repeat_only || state.exclude_raw_meat
+        || state.min_vol > 1
+        || state.date_from !== FACETS.date_min || state.date_to !== FACETS.date_max;
+      testSplit = {
+        total: _t, nc: _nc, compliant: _t - _nc, en: _en || _singleTest,
+        src: _src.join(' + ')
+           + (_miss.length ? ' · no per-test data for ' + _miss.join(', ') : '')
+           + (_subFiltered ? ' · annual figures (not sub-filtered)' : ''),
+      };
+    }
+  }
+
   const cards = [
     // ── Sample-level overview (4 cards) ─────────────────────
     { label: 'Total samples', value: fmtNum(total),
-      sub: 'across ' + new Set(rowsFull.map(r => r[COLS.year])).size + ' year(s) · matches the filter',
+      sub: testSplit
+        ? 'samples failing ' + testSplit.en + ' · per-test totals in the cards beside this one'
+        : 'across ' + new Set(rowsFull.map(r => r[COLS.year])).size + ' year(s) · matches the filter',
       cls: '' },
-    { label: 'Compliant samples', value: fmtNum(compliantN),
-      sub: total > 0 ? pct(compliantN, total).toFixed(1) + '% of ' + fmtNum(total) + ' total' : 'no data',
-      cls: 'good' },
-    { label: 'Non-compliant samples', value: fmtNum(nonCompliant),
-      sub: total > 0 ? pct(nonCompliant, total).toFixed(1) + '% of ' + fmtNum(total) + ' total' : 'no data',
-      cls: nonCompliant > 0 ? 'bad' : 'good' },
-    compRateCard,
+    testSplit
+      ? { label: 'Compliant tests', value: fmtNum(testSplit.compliant),
+          sub: testSplit.en + ' · ' + testSplit.src, cls: 'good' }
+      : { label: 'Compliant samples', value: fmtNum(compliantN),
+          sub: total > 0 ? pct(compliantN, total).toFixed(1) + '% of ' + fmtNum(total) + ' total' : 'no data',
+          cls: 'good' },
+    testSplit
+      ? { label: 'Non-compliant tests', value: fmtNum(testSplit.nc),
+          sub: testSplit.en + ' · ' + pct(testSplit.nc, testSplit.total).toFixed(1)
+               + '% of ' + fmtNum(testSplit.total) + ' tests',
+          cls: testSplit.nc > 0 ? 'bad' : 'good' }
+      : { label: 'Non-compliant samples', value: fmtNum(nonCompliant),
+          sub: total > 0 ? pct(nonCompliant, total).toFixed(1) + '% of ' + fmtNum(total) + ' total' : 'no data',
+          cls: nonCompliant > 0 ? 'bad' : 'good' },
+    testSplit
+      ? { label: 'Test compliance rate',
+          value: pct(testSplit.compliant, testSplit.total).toFixed(1) + '%',
+          sub: fmtNum(testSplit.compliant) + ' / ' + fmtNum(testSplit.total) + ' '
+               + testSplit.en + ' tests compliant · ' + testSplit.src,
+          cls: pct(testSplit.compliant, testSplit.total) >= 95 ? 'good'
+             : pct(testSplit.compliant, testSplit.total) >= 80 ? 'warn' : 'bad' }
+      : compRateCard,
     // ── Severity breakdown (3 cards) ────────────────────────
     { label: 'Pathogen failures', value: fmtNum(pathogenFails),
       sub: total > 0 ? pct(pathogenFails, total).toFixed(2) + '% pathogen-failure rate — not a compliance figure' : 'no data',

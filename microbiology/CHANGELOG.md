@@ -1,5 +1,28 @@
 # Microbiology Changelog
 
+## 2026-08-27 — KPI cards show the real per-test split when one test chip is selected
+
+The microbe chip filter keeps only samples that FAILED the selected test, so
+the sample-level compliance KPIs collapsed to "0 compliant / N non-compliant"
+and looked broken. Now, when exactly one named test chip is active (not the
+Indicator meta-chip), the three compliance cards switch to the real per-test
+figures via `testStatsFor(year)` (2024 our records, 2025 official report,
+summed across the active years):
+
+- "Compliant samples" → **Compliant tests**, "Non-compliant samples" →
+  **Non-compliant tests** (with % of that test's total), "Compliance rate" →
+  **Test compliance rate** — each sub-line names the test and its source(s).
+- "Total samples" keeps the failing-sample count, with a sub-line pointing to
+  the per-test cards.
+- When other dimension filters (sector, date, severity, …) are also active the
+  sub-line flags the figures as "annual figures (not sub-filtered)"; a
+  selected year with no per-test data is noted as "no per-test data for …".
+- Multiple chips or the Indicator meta-chip → previous behaviour unchanged.
+
+Verified headless: E. coli → both years 12,949 / 554 / 95.9% of 13,503;
+2025-only 7,078 / 264 / 96.4% (official); 2024-only 5,871 / 290 / 95.3%
+(our records).
+
 ## 2026-08-27 — Per-test statistics: 2024 from our test-level records (authoritative), 2025 official
 
 Implemented in the `app/` sources (report re-assembled from them).
