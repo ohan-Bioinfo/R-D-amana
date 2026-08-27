@@ -43,8 +43,8 @@ _RULES = [
     (("acidity", "حموضة"), "Acidity"), (("sucrose", "سكروز"), "Sucrose"),
     (("glucose", "fructose"), "Glucose+Fructose"), (("sensory", "حسي"), "Sensory"), (("ph",), "pH"),
 ]
-CULT = [(0.0, (34, 133, 63)), (0.25, (123, 145, 68)), (0.5, (200, 168, 90)),
-        (0.75, (168, 106, 52)), (1.0, (122, 38, 22))]
+CULT = [(0.0, (2, 105, 71)), (0.2, (69, 177, 154)), (0.4, (224, 208, 138)),
+        (0.6, (220, 131, 89)), (0.8, (168, 60, 42)), (1.0, (110, 26, 18))]
 
 
 def cult_hex(rate: float) -> str:
@@ -57,7 +57,7 @@ def cult_hex(rate: float) -> str:
             return "#%02x%02x%02x" % (int(round(c0[0] + (c1[0]-c0[0])*f)),
                                       int(round(c0[1] + (c1[1]-c0[1])*f)),
                                       int(round(c0[2] + (c1[2]-c0[2])*f)))
-    return "#7a2616"
+    return "#6e1a12"
 
 
 def normalize_analyte(raw) -> str:
@@ -213,11 +213,13 @@ __FONTS__
 __LIB__
 <style>
 :root{
-  --green:#006040; --green-2:#004d33; --green-tint:#e4ede9; --green-line:#bcd3c7;
-  --peri:#8e9fc7; --peri-2:#5f70a2; --white:#f7f8f5; --field:#e7e8e0; --panel:#fbfcfa;
-  --ink:#1b2320; --muted:#6a736d; --hair:#d5dbd2; --gold:#b08a2e;
-  /* data (contamination) scale anchors - Clinical Tune */
-  --c0:#22853f; --c1:#7b9144; --c2:#c8a85a; --c3:#a86a34; --c4:#7a2616;
+  /* Riyadh Region Municipality brand kit (Bran-name.pdf, sampled 2026-08-27) —
+     same palette as the microbiology pages */
+  --green:#026947; --green-2:#014d34; --green-tint:#e2efea; --green-line:#b5d2c6;
+  --peri:#6b9ccd; --peri-2:#3e6d9e; --white:#f7f8f5; --field:#e7e8e0; --panel:#fbfcfa;
+  --ink:#1b2320; --muted:#6a736d; --hair:#d5dbd2; --gold:#dc8359;
+  /* data (contamination) scale anchors — brand-aligned */
+  --c0:#026947; --c1:#45b19a; --c2:#e0d08a; --c3:#dc8359; --c4:#a83c2a; --c5:#6e1a12;
 }
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--field);color:var(--ink);
@@ -245,7 +247,7 @@ header.mast::after{content:"";position:absolute;left:0;bottom:-2px;width:130px;h
 .hint{text-align:center;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted);padding:6px 6px 2px}
 .cbar{display:flex;align-items:center;gap:10px;margin:8px 8px 2px}
 .cbar .lab{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted);min-width:110px}
-.cbar .grad{flex:1;height:10px;border-radius:6px;border:1px solid var(--hair);background:linear-gradient(90deg,var(--c0),var(--c1),var(--c2),var(--c3),var(--c4))}
+.cbar .grad{flex:1;height:10px;border-radius:6px;border:1px solid var(--hair);background:linear-gradient(90deg,var(--c0),var(--c1),var(--c2),var(--c3),var(--c4),var(--c5))}
 .cbar .ends{font-family:'IBM Plex Mono',monospace;font-size:9.5px;color:var(--muted)}
 .slip{background:var(--panel);border:1px solid var(--hair);border-radius:14px;overflow:hidden;position:sticky;top:16px}
 .slip .head{padding:14px 16px 12px;border-bottom:1px dashed var(--hair);background:linear-gradient(180deg,var(--green-tint),var(--panel))}
@@ -274,7 +276,8 @@ header.mast::after{content:"";position:absolute;left:0;bottom:-2px;width:130px;h
 footer{margin-top:24px;display:flex;gap:16px;align-items:center;color:var(--muted);font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.4px;flex-wrap:wrap;border-top:1px solid var(--hair);padding-top:14px}
 footer a{color:var(--peri-2)}
 .footer-note .ar{font-family:'Tajawal',sans-serif;direction:rtl}
-.sunburst-tooltip{font-family:'IBM Plex Sans Arabic',sans-serif!important;font-size:12px!important;background:rgba(27,35,32,.92)!important;border-radius:8px!important;padding:7px 10px!important;max-width:260px!important}
+.sunburst-tooltip{font-family:'IBM Plex Sans Arabic',sans-serif!important;font-size:12.5px!important;background:rgba(27,35,32,.94)!important;border-radius:8px!important;padding:8px 11px!important;max-width:280px!important;line-height:1.55!important}
+#plate svg text{fill:#182420;font-weight:600;paint-order:stroke;stroke:rgba(251,253,250,.9);stroke-width:3px;stroke-linejoin:round}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head>
 <body><div class="wrap">
@@ -329,8 +332,8 @@ function sparkline(vals){
   const pts=vals.map((v,i)=>[6+i*(w-12)/(n-1),h-4-(h-8)*v/max]);
   const d=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
   return `<svg width="100%" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" style="display:block">
-    <path d="${d} L ${(w-6).toFixed(1)} ${h-4} L 6 ${h-4} Z" fill="rgba(0,96,64,.12)"/>
-    <path d="${d}" fill="none" stroke="#006040" stroke-width="1.6"/></svg>`;
+    <path d="${d} L ${(w-6).toFixed(1)} ${h-4} L 6 ${h-4} Z" fill="rgba(2,105,71,.12)"/>
+    <path d="${d}" fill="none" stroke="#026947" stroke-width="1.6"/></svg>`;
 }
 function showStats(d){
   d=d||DATA;
@@ -354,6 +357,9 @@ const chart=new Sunburst(el)
   .data(DATA).width(side).height(side)
   .label('name').size('value').color('color')
   .radiusScaleExponent(1).minSliceAngle(0.4).transitionDuration(750)
+  // Angular labels follow the arc — more characters fit per wedge (same
+  // readability treatment as the microbiology sunburst, 2026-08-27).
+  .labelOrientation('angular')
   .tooltipTitle((d)=>d.name)
   .tooltipContent((d)=>`${fmt(d.n)} samples &middot; ${(d.rate||0)}% non-compliant`)
   .onHover((node)=>showStats(node?node.data:DATA));

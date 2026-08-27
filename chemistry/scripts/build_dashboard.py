@@ -365,31 +365,31 @@ TEMPLATE = r"""<!DOCTYPE html>
    ═══════════════════════════════════════════════════════════════════ */
 :root {
   /* Heritage palette */
-  --green-900:#0a3d24;     /* deep Najdi / logo seal */
-  --green-700:#0e5c36;     /* primary brand */
-  --green-500:#22853f;     /* hover / chart series */
-  --green-100:#dcefe1;     /* compliant pill bg */
+  --green-900:#01331f;     /* deep Najdi / logo seal */
+  --green-700:#026947;     /* primary brand */
+  --green-500:#2e9e74;     /* hover / chart series */
+  --green-100:#dcefe6;     /* compliant pill bg */
 
-  --gold-700:#9a7b2a;      /* burnished gold ink */
-  --gold-500:#c8a85a;      /* primary accent */
-  --gold-200:#f0e3bf;      /* accent wash */
+  --gold-700:#b96a34;      /* burnished gold ink */
+  --gold-500:#dc8359;      /* primary accent */
+  --gold-200:#f7e2d2;      /* accent wash */
 
   --clay-700:#7a2616;      /* deep clay (non-comp ink) */
   --clay-500:#a8331a;      /* clay red — replaces generic red */
   --clay-100:#f7d9d0;      /* non-comp pill bg */
 
-  --sand-50: #faf6ee;      /* page background — warm paper */
-  --sand-100:#f4ecde;      /* card hover / chip rest */
-  --sand-200:#e8dcc4;      /* hairline borders, warm */
-  --sand-300:#d4c5a4;      /* darker dividers */
+  --sand-50: #f7f9f7;      /* page background — warm paper */
+  --sand-100:#eef2ef;      /* card hover / chip rest */
+  --sand-200:#dde5e0;      /* hairline borders, warm */
+  --sand-300:#c4cfc8;      /* darker dividers */
 
-  --ink-900: #1a1f2c;      /* primary text — midnight */
+  --ink-900: #1b1c3f;      /* primary text — midnight */
   --ink-700: #3d4256;
   --ink-500: #6c6f7e;      /* muted ink */
 
   /* Legacy aliases so existing code still resolves */
   --bg: var(--sand-50);
-  --bg-2: #fffdf8;         /* card paper */
+  --bg-2: #ffffff;         /* card paper */
   --bg-3: var(--sand-100);
   --fg: var(--ink-900);
   --muted: var(--ink-500);
@@ -400,8 +400,8 @@ TEMPLATE = r"""<!DOCTYPE html>
   --bad: var(--clay-500);
   --crit: var(--clay-700);
 
-  --shadow: 0 1px 0 rgba(154,123,42,0.04), 0 4px 12px -4px rgba(10,61,36,0.08);
-  --shadow-warm: 0 1px 0 rgba(154,123,42,0.05), 0 8px 24px -8px rgba(122,38,22,0.12);
+  --shadow: 0 1px 0 rgba(185,106,52,0.04), 0 4px 12px -4px rgba(10,61,36,0.08);
+  --shadow-warm: 0 1px 0 rgba(185,106,52,0.05), 0 8px 24px -8px rgba(122,38,22,0.12);
 
   --logo: url("__LOGO_DATA_URI__");
   --najdi-pattern: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60' opacity='0.06'><path d='M30 0 L60 30 L30 60 L0 30 Z M30 12 L48 30 L30 48 L12 30 Z' fill='%23faf6ee'/></svg>");
@@ -442,14 +442,14 @@ html, body { background: var(--sand-50); color: var(--ink-900); margin: 0;
   font-size: 14px; font-feature-settings: 'kern', 'liga', 'tnum' }
 body { padding: 0 0 60px;
   background-image:
-    radial-gradient(ellipse 1200px 600px at 50% -200px, rgba(14,92,54,0.06), transparent 60%),
+    radial-gradient(ellipse 1200px 600px at 50% -200px, rgba(2,105,71,0.06), transparent 60%),
     var(--najdi-pattern);
 }
 
 /* ─── Heritage masthead ──────────────────────────────────────────── */
 .masthead { position: relative; padding: 0; margin: 0 0 18px;
   background: linear-gradient(180deg, var(--green-900) 0%, var(--green-700) 100%);
-  color: #faf6ee; overflow: hidden; border-bottom: 4px solid var(--gold-500); }
+  color: #f7f9f7; overflow: hidden; border-bottom: 4px solid var(--gold-500); }
 .masthead::before { content: ""; position: absolute; inset: 0;
   background:
     url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 40' opacity='0.05'><path d='M0 20 Q15 0 30 20 T60 20 T90 20 T120 20' stroke='%23f0e3bf' stroke-width='1.5' fill='none'/></svg>") repeat-x bottom/120px 40px;
@@ -457,27 +457,27 @@ body { padding: 0 0 60px;
 .masthead-inner { display: flex; align-items: center; gap: 22px;
   padding: 22px 30px 24px; position: relative; z-index: 1; max-width: 1600px; margin: 0 auto; }
 .masthead .logo { width: 72px; height: 72px; border-radius: 50%;
-  background: var(--logo) center/cover no-repeat #fffdf8;
+  background: var(--logo) center/cover no-repeat #ffffff;
   border: 3px solid var(--gold-500); flex-shrink: 0;
   box-shadow: 0 4px 16px rgba(0,0,0,0.25); }
 .masthead .titleblock { flex: 1; min-width: 0 }
 .masthead .title-ar { font-family: 'Tajawal', sans-serif; font-weight: 700;
   font-size: 22px; letter-spacing: 0.5px; line-height: 1.1; direction: rtl;
-  color: #fffdf8; margin: 0; text-shadow: 0 1px 2px rgba(0,0,0,0.2); }
+  color: #ffffff; margin: 0; text-shadow: 0 1px 2px rgba(0,0,0,0.2); }
 .masthead .title-en { font-family: 'Tajawal', sans-serif; font-weight: 500;
   font-size: 13px; letter-spacing: 4px; text-transform: uppercase;
   color: var(--gold-200); margin: 6px 0 0; opacity: 0.92; }
 .masthead .subtitle-block { font-family: 'Cormorant Garamond', 'Tajawal', serif;
   font-style: italic; font-size: 16px; color: var(--gold-500);
   margin-top: 10px; letter-spacing: 0.3px;
-  border-top: 1px solid rgba(200,168,90,0.3); padding-top: 8px; }
+  border-top: 1px solid rgba(220,131,89,0.3); padding-top: 8px; }
 .masthead .meta-strip { font-family: 'DM Mono', monospace;
   font-size: 11px; color: var(--gold-200); text-align: right;
   letter-spacing: 1px; opacity: 0.75; flex-shrink: 0;
-  border-left: 1px solid rgba(200,168,90,0.3); padding-left: 20px; }
+  border-left: 1px solid rgba(220,131,89,0.3); padding-left: 20px; }
 .masthead .meta-strip .label { display: block; font-size: 9px;
   text-transform: uppercase; letter-spacing: 2px; opacity: 0.7; margin-bottom: 2px; }
-.masthead .meta-strip .val { font-size: 14px; font-weight: 500; color: #fffdf8; }
+.masthead .meta-strip .val { font-size: 14px; font-weight: 500; color: #ffffff; }
 
 .page-body { padding: 28px 42px 60px; max-width: 1640px; margin: 0 auto; }
 
@@ -506,21 +506,21 @@ h2::before { content: "۞"; color: var(--gold-500); margin-right: 8px;
    border-radius: 4px; font-size: 12px; cursor: pointer; user-select: none;
    white-space: nowrap; font-family: 'Tajawal', sans-serif; font-weight: 500;
    color: var(--ink-700); transition: all 0.12s ease }
-.chip:hover { border-color: var(--green-700); background: #fffdf8; color: var(--green-900) }
+.chip:hover { border-color: var(--green-700); background: #ffffff; color: var(--green-900) }
 .chip.active { background: var(--green-700); border-color: var(--green-700);
-   color: #faf6ee; font-weight: 600; box-shadow: 0 2px 4px rgba(14,92,54,0.25) }
+   color: #f7f9f7; font-weight: 600; box-shadow: 0 2px 4px rgba(2,105,71,0.25) }
 .sec-chip { padding: 10px 18px; background: var(--bg-2); border: 1px solid var(--sand-200);
    border-radius: 4px; cursor: pointer; font-size: 13px; user-select: none;
    white-space: nowrap; color: var(--ink-700); font-family: 'Tajawal', sans-serif;
    font-weight: 500; transition: all 0.12s ease; border-left: 3px solid var(--sand-200); }
 .sec-chip:hover { border-color: var(--green-700); border-left-color: var(--gold-500); color: var(--green-900) }
 .sec-chip.active { background: var(--green-900); border-color: var(--green-900);
-   border-left-color: var(--gold-500); color: #faf6ee; font-weight: 600 }
-.search { width: 100%; padding: 8px 12px; background: #fffdf8;
+   border-left-color: var(--gold-500); color: #f7f9f7; font-weight: 600 }
+.search { width: 100%; padding: 8px 12px; background: #ffffff;
    border: 1px solid var(--sand-200); border-radius: 4px; color: var(--ink-900);
    font-size: 13px; font-family: 'IBM Plex Sans Arabic', sans-serif; transition: 0.2s }
 .search:focus { outline: none; border-color: var(--green-700);
-   box-shadow: 0 0 0 3px rgba(14,92,54,0.12) }
+   box-shadow: 0 0 0 3px rgba(2,105,71,0.12) }
 
 .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
    gap: 18px; margin-bottom: 22px }
@@ -607,15 +607,15 @@ td { font-variant-numeric: tabular-nums }
    border-radius: 2px; color: var(--green-900); font-size: 12px; cursor: pointer;
    font-family: 'Tajawal', sans-serif; font-weight: 500; letter-spacing: 0.3px;
    transition: all 0.12s ease }
-.btn:hover { background: var(--green-700); color: #faf6ee }
+.btn:hover { background: var(--green-700); color: #f7f9f7 }
 .btn.primary { background: var(--green-700); border-color: var(--green-700);
-   color: #faf6ee; font-weight: 600 }
+   color: #f7f9f7; font-weight: 600 }
 .btn.primary:hover { background: var(--green-900); border-color: var(--green-900) }
 
 .yoy { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; align-items: stretch }
 .yoy .yoy-cell { padding: 24px 22px; background: var(--sand-100);
    border-radius: 2px; text-align: center; border-top: 3px solid var(--sand-300) }
-.yoy .yoy-cell:nth-child(2) { background: #fffdf8; border-top-color: var(--gold-500) }
+.yoy .yoy-cell:nth-child(2) { background: #ffffff; border-top-color: var(--gold-500) }
 .yoy .yoy-year { font-size: 10px; color: var(--gold-700); letter-spacing: 2.2px;
    text-transform: uppercase; font-family: 'Tajawal', sans-serif; font-weight: 600 }
 .yoy .yoy-fail { font-size: 28px; font-weight: 500; margin: 8px 0;
@@ -651,7 +651,7 @@ footer::before { content: "۞"; color: var(--gold-500); margin-right: 8px;
   .masthead .title-ar { font-size: 18px; }
   .masthead .title-en { font-size: 11px; white-space: normal; line-height: 1.4; }
   .masthead .subtitle-block { font-size: 14px; }
-  .masthead .meta-strip { text-align: left; border-left: none; padding-left: 0; padding-top: 10px; border-top: 1px solid rgba(200,168,90,0.3); margin-top: 4px; width: 100%; }
+  .masthead .meta-strip { text-align: left; border-left: none; padding-left: 0; padding-top: 10px; border-top: 1px solid rgba(220,131,89,0.3); margin-top: 4px; width: 100%; }
   
   .wrap, .container { padding: 8px; width: 100%; box-sizing: border-box; }
   .grid, .filter-grid, .kpis, .global-banner, .portals, .labs, .yoy { 
@@ -1267,12 +1267,12 @@ try {
       return `${monthAbbr[parseInt(m,10)-1]} ${y}`;
     });
     Plotly.newPlot('chart-monthly', [
-      {x: labels, y: months.map(m => monthly[m].v),  name: 'Compliant',     type: 'bar', marker:{color:'#059669', line:{color:'#047857',width:0.5}},
+      {x: labels, y: months.map(m => monthly[m].v),  name: 'Compliant',     type: 'bar', marker:{color:'#45b19a', line:{color:'#2e8a72',width:0.5}},
         hovertemplate: '<b>%{x}</b><br>Compliant: %{y:,}<extra></extra>'},
       {x: labels, y: months.map(m => monthly[m].i),  name: 'Non-compliant', type: 'bar', marker:{color:'#dc2626', line:{color:'#991b1b',width:0.5}},
         hovertemplate: '<b>%{x}</b><br>Non-compliant: %{y:,}<extra></extra>'},
     ], {barmode:'stack', paper_bgcolor:'transparent', plot_bgcolor:'transparent',
-        font:{color:'#1c2742', family:'Inter, system-ui, sans-serif'},
+        font:{color:'#1b1c58', family:'Inter, system-ui, sans-serif'},
         margin:{t:10,r:10,b:70,l:55}, height:320,
         xaxis: {tickangle: -45, tickfont:{size:11}, gridcolor:'#e5e7eb', showline:true, linecolor:'#cbd5e1'},
         yaxis: {gridcolor:'#e5e7eb', title:{text:'Samples', font:{size:12}}, zeroline:true, zerolinecolor:'#cbd5e1'},
@@ -1301,9 +1301,9 @@ try {
     Plotly.newPlot('chart-validity', [{
       labels: Object.keys(c), values: Object.values(c),
       type: 'pie', hole: 0.55,
-      marker: {colors: ['#059669', '#dc2626']},
+      marker: {colors: ['#45b19a', '#dc2626']},
       textinfo: 'label+percent', textposition: 'outside',
-    }], {paper_bgcolor:'transparent', font:{color:'#1c2742'},
+    }], {paper_bgcolor:'transparent', font:{color:'#1b1c58'},
         margin:{t:10,r:10,b:10,l:10}, height:300, showlegend:false}, PLOTLY_CONFIG);
     // Click-to-filter: tapping a slice toggles that compliance filter.
     const _vaN = document.getElementById('chart-validity');
@@ -1469,12 +1469,12 @@ try {
       marker: {color: colors, line: {color: '#fff', width: 1}},
       text: entries.map(e => `${e[1]}  ·  ${(e[1]*100/grandTotal).toFixed(1)}%`),
       textposition: 'outside',
-      textfont: {size: 11, color: '#1c2742'},
+      textfont: {size: 11, color: '#1b1c58'},
       hovertemplate: '<b>%{y}</b><br>Non-compliant: %{x:,}<br>%{customdata:.1f}% of non-compliant tests<extra></extra>',
       customdata: entries.map(e => e[1]*100/grandTotal),
       cliponaxis: false,
     }], {paper_bgcolor:'transparent', plot_bgcolor:'transparent',
-        font:{color:'#1c2742', family:'Inter, system-ui, sans-serif'},
+        font:{color:'#1b1c58', family:'Inter, system-ui, sans-serif'},
         margin:{t:10, r:80, b:35, l:280},
         height: Math.max(240, entries.length * 26 + 70),
         xaxis: {gridcolor:'#e5e7eb', title: {text:'Non-compliance count', font:{size:12}}, range:[0, top*1.18]},
@@ -1544,7 +1544,7 @@ try {
       return;
     }
     const years = Array.from(new Set(items.flatMap(i => Object.keys(i.byYear).map(Number)))).sort();
-    const YEAR_COLOR = { 2024: '#9a7b2a', 2025: '#0e5c36' };
+    const YEAR_COLOR = { 2024: '#6b9ccd', 2025: '#026947' };
     const labels = items.map(i => i.cat);
     const traces = years.map(yr => ({
       type: 'bar', x: labels,
@@ -1558,16 +1558,16 @@ try {
       x: labels, y: items.map(i => i.rate),
       name: 'Non-compliance %', yaxis: 'y2',
       line: { color: '#a8331a', width: 3, shape: 'spline' },
-      marker: { size: 9, line: { color: '#fffdf8', width: 1.5 } },
+      marker: { size: 9, line: { color: '#ffffff', width: 1.5 } },
       hovertemplate: '<b>%{x}</b><br>Non-compliance: %{y:.1f}%<extra></extra>',
     });
     Plotly.newPlot('chart-gso', traces, {
       paper_bgcolor: 'transparent', plot_bgcolor: 'transparent',
-      font: { color: '#1a1f2c', family: 'IBM Plex Sans Arabic, sans-serif' },
+      font: { color: '#1b1c3f', family: 'IBM Plex Sans Arabic, sans-serif' },
       barmode: 'stack', bargap: 0.22,
       margin: { l: 50, r: 60, t: 18, b: 110 },
-      xaxis: { tickangle: -25, automargin: true, gridcolor: '#e8dcc4' },
-      yaxis: { title: 'Samples', gridcolor: '#e8dcc4' },
+      xaxis: { tickangle: -25, automargin: true, gridcolor: '#dde5e0' },
+      yaxis: { title: 'Samples', gridcolor: '#dde5e0' },
       yaxis2: { overlaying: 'y', side: 'right', title: '% non-compliance', range: [0, 100], showgrid: false },
       legend: { orientation: 'h', y: -0.35 },
       hovermode: 'x unified',
@@ -1615,7 +1615,7 @@ try {
     const maxInv = Math.max(1, top[0].inv);
     const tr = top.map((it, i) => {
       const barW = Math.max(20, 200 * it.inv / maxInv);
-      const cls = it.rate >= 50 ? '#a8331a' : it.rate >= 30 ? '#c8a85a' : '#7a8aa7';
+      const cls = it.rate >= 50 ? '#a8331a' : it.rate >= 30 ? '#dc8359' : '#7a8aa7';
       return '<tr>'
         + '<td style="text-align:right; color:#6c6f7e; width:30px">' + (i+1) + '</td>'
         + '<td class="ar" style="font-weight:600">' + escapeHtml(it.name) + '</td>'
@@ -1623,11 +1623,11 @@ try {
         + '<td style="text-align:right; font-variant-numeric:tabular-nums; font-weight:600">' + it.inv + '</td>'
         + '<td style="text-align:right; color:#6c6f7e">/ ' + it.total.toLocaleString() + '</td>'
         + '<td style="text-align:right">' + it.rate.toFixed(1) + '%</td>'
-        + '<td style="width:200px"><div style="height:10px; background:#e8dcc4; border-radius:5px; overflow:hidden">'
+        + '<td style="width:200px"><div style="height:10px; background:#dde5e0; border-radius:5px; overflow:hidden">'
         +   '<div style="height:100%; width:' + barW + 'px; background:' + cls + '"></div></div></td>'
         + '</tr>';
     }).join('');
-    node.innerHTML = '<table style="width:100%; font-size:13px"><thead><tr style="color:#9a7b2a; font-size:11px; text-transform:uppercase; letter-spacing:0.8px">'
+    node.innerHTML = '<table style="width:100%; font-size:13px"><thead><tr style="color:#b96a34; font-size:11px; text-transform:uppercase; letter-spacing:0.8px">'
       + '<th></th><th>Subtype</th><th>GSO category</th><th style="text-align:right">Non-comp</th><th style="text-align:right">Total</th><th style="text-align:right">Rate</th><th></th></tr></thead>'
       + '<tbody>' + tr + '</tbody></table>';
   }
@@ -1672,14 +1672,14 @@ try {
       mode: 'markers+text',
       marker: {
         size: sizes, sizemode: 'diameter',
-        color: rates, colorscale: [[0, '#0e5c36'], [0.5, '#c8a85a'], [1, '#a8331a']],
+        color: rates, colorscale: [[0, '#026947'], [0.5, '#dc8359'], [1, '#a8331a']],
         cmin: 0, cmax: Math.max(10, ...rates), opacity: 0.85,
         showscale: true,
         colorbar: { title: { text: '% non-comp', side: 'right' }, thickness: 12, len: 0.6, x: 1 },
       },
       text: present.map((s, i) => `${s}<br>${totals[i].toLocaleString()}`),
       textposition: 'top center',
-      textfont: { size: 13, color: '#1a1f2c', family: 'Tajawal, sans-serif' },
+      textfont: { size: 13, color: '#1b1c3f', family: 'Tajawal, sans-serif' },
       customdata: present.map((s, i) => [totals[i], invs[i], rates[i]]),
       hovertemplate: '<b>%{text}</b> samples<br>%{customdata[1]:,} non-compliant · %{customdata[2]:.1f}%<extra></extra>',
     }], {
@@ -1848,17 +1848,17 @@ try {
     const totalLabels = arr.map((e, i) => `${e[1].total.toLocaleString()}  ·  ${failPcts[i].toFixed(1)}%`);
     Plotly.newPlot('chart-municipalities', [
       {x: names, y: comp, name: 'Compliant',     type: 'bar',
-        marker:{color:'#059669', line:{color:'#047857',width:0.5}},
+        marker:{color:'#45b19a', line:{color:'#2e8a72',width:0.5}},
         hovertemplate: '<b>%{x}</b><br>Compliant: %{y:,}<extra></extra>'},
       {x: names, y: inv,  name: 'Non-compliant', type: 'bar',
         marker:{color:'#dc2626', line:{color:'#991b1b',width:0.5}},
         hovertemplate: '<b>%{x}</b><br>Non-compliant: %{y:,}<extra></extra>'},
       // Invisible trace to anchor outside-bar text on top of the stack
       {x: names, y: arr.map(e => 0), type: 'bar', showlegend: false, opacity: 0,
-        text: totalLabels, textposition: 'outside', textfont:{size:11, color:'#1c2742'},
+        text: totalLabels, textposition: 'outside', textfont:{size:11, color:'#1b1c58'},
         hoverinfo: 'skip', cliponaxis: false},
     ], {barmode:'stack', paper_bgcolor:'transparent', plot_bgcolor:'transparent',
-        font:{color:'#1c2742', family:'Inter, system-ui, sans-serif'},
+        font:{color:'#1b1c58', family:'Inter, system-ui, sans-serif'},
         margin:{t:30, r:20, b:60, l:55},
         height: 360,
         xaxis: {tickangle: -25, tickfont:{size:12}, showline:true, linecolor:'#cbd5e1'},

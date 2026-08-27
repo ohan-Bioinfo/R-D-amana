@@ -5,6 +5,33 @@ the convention in `microbiology/CHANGELOG.md`.
 
 ---
 
+## 2026-08-27 — Brand kit palette applied to all chemistry pages
+
+Same Riyadh Region Municipality brand palette as the microbiology rebrand
+(sampled from `Bran-name.pdf`: green `#026947`, teal `#45b19a`, light blue
+`#6b9ccd`, navy `#1b1c58`, orange `#dc8359`), replacing the heritage
+green/sand/gold scheme:
+
+- **`index.html`** landing: dark green + gold theme remapped to brand
+  greens/teal with orange accents.
+- **`scripts/build_dashboard.py`** → `reports/chemistry_dashboard.html`
+  rebuilt: `:root` remap (brand greens, orange instead of gold, cool
+  white/grey neutrals instead of warm sand, navy ink), compliant-series
+  chart colour → brand teal, year accents 2024 `#6b9ccd` / 2025 `#026947`.
+- **`scripts/build_chem_sunburst2.py`** (D3) → rebuilt: brand 6-stop
+  contamination ramp (Python-baked wedge colours + CSS anchors + colorbar),
+  angular wedge labels with light halo, richer tooltip styling — same
+  readability treatment as the microbiology D3 sunburst.
+- **`scripts/build_chem_sunburst.py`** (Plotly) → rebuilt: brand CULTURE /
+  VOLSCALE ramps, anchors, colorbar gradients, sparkline and colorway.
+- **`reports/chemistry_comprehensive_report.html`**: same light-theme token
+  remap applied in place (no builder script — standalone file).
+
+Verified headless: dashboard, D3 sunburst, landing. Both sunburst links kept
+on the chemistry landing (unlike micro, which dropped the Plotly version).
+
+---
+
 ## 2026-08-20 — Cross-filter: validity + Riyadh-map charts click-to-filter
 
 Brought the chemistry dashboard toward micro's interactivity. Two more charts are

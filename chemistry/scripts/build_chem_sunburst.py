@@ -228,12 +228,12 @@ __FONTS__
 __PLOTLY__
 <style>
 :root{
-  --green:#006040; --green-2:#004d33; --green-tint:#e4ede9; --green-line:#bcd3c7;
-  --peri:#8e9fc7; --peri-2:#5f70a2; --peri-tint:#eceef6;
+  --green:#026947; --green-2:#014d34; --green-tint:#e4ede9; --green-line:#bcd3c7;
+  --peri:#6b9ccd; --peri-2:#3e6d9e; --peri-tint:#eef3f9;
   --white:#f7f8f5; --field:#e7e8e0; --panel:#fbfcfa;
-  --ink:#1b2320; --muted:#6a736d; --hair:#d5dbd2; --gold:#b08a2e;
+  --ink:#1b2320; --muted:#6a736d; --hair:#d5dbd2; --gold:#dc8359;
   /* data (contamination) scale anchors - Najdi Heritage */
-  --c0:#22853f; --c1:#7b9144; --c2:#c8a85a; --c3:#a86a34; --c4:#7a2616;
+  --c0:#026947; --c1:#45b19a; --c2:#e0d08a; --c3:#dc8359; --c4:#a83c2a; --c5:#6e1a12;
 }
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--field);color:var(--ink);
@@ -279,7 +279,7 @@ header.mast::after{content:"";position:absolute;left:0;bottom:-2px;width:130px;h
   box-shadow:inset 0 0 0 1px var(--green-line), inset 0 0 44px rgba(0,72,48,.10),
              0 18px 40px -22px rgba(0,60,40,.42);
   background:
-    repeating-radial-gradient(circle at 50% 50%, rgba(0,96,64,.045) 0 2px, transparent 2px 15px),
+    repeating-radial-gradient(circle at 50% 50%, rgba(2,105,71,.045) 0 2px, transparent 2px 15px),
     radial-gradient(circle at 50% 42%, #fcfefc 0%, #edf3ee 72%);
   overflow:hidden}
 #plate{width:100%;height:100%}
@@ -423,17 +423,17 @@ footer{margin-top:24px;display:flex;gap:16px;align-items:center;color:var(--mute
 </div>
 <script>
 const NODES=__NODES__, STATS=__STATS__, MONTHS=__MONTHS__, VOLMAX=__VOLMAX__;
-const CULTURE=[[0,'#22853f'],[0.35,'#7b9144'],[0.6,'#c8a85a'],[0.8,'#a86a34'],[1,'#7a2616']];
-const VOLSCALE=[[0,'#eceef6'],[0.5,'#7f97c4'],[1,'#006040']];
+const CULTURE=[[0,'#026947'],[0.2,'#45b19a'],[0.4,'#e0d08a'],[0.6,'#dc8359'],[0.8,'#a83c2a'],[1,'#6e1a12']];
+const VOLSCALE=[[0,'#f2f4f9'],[0.5,'#6b9ccd'],[1,'#1b1c58']];
 const PARENT={}; NODES.ids.forEach((id,i)=>PARENT[id]=NODES.parents[i]);
 let metric='nc', focus='ALL';
 
 function mconf(){
   if(metric==='vol') return {scale:VOLSCALE,cmax:VOLMAX,lab:'samples (volume)',
-    grad:'linear-gradient(90deg,#eceef6,#7f97c4,#006040)',
+    grad:'linear-gradient(90deg,#f2f4f9,#6b9ccd,#1b1c58)',
     ticks:['0','','','', (VOLMAX>=1000?(VOLMAX/1000).toFixed(1)+'k':''+VOLMAX)]};
   return {scale:CULTURE,cmax:25,lab:'% non-compliant',
-    grad:'linear-gradient(90deg,#22853f,#7b9144,#c8a85a,#a86a34,#7a2616)',
+    grad:'linear-gradient(90deg,#026947,#45b19a,#e0d08a,#dc8359,#a83c2a,#6e1a12)',
     ticks:['0','','12','','25%']};
 }
 function colorVals(){
@@ -445,7 +445,7 @@ function colorVals(){
 }
 const layout={margin:{l:6,r:6,t:6,b:6},paper_bgcolor:'rgba(0,0,0,0)',
   font:{family:"'IBM Plex Sans Arabic','Space Grotesk',sans-serif",color:'#1b2320',size:11},
-  sunburstcolorway:['#22853f'],extendsunburstcolorway:true};
+  sunburstcolorway:['#026947'],extendsunburstcolorway:true};
 const config={displayModeBar:false,responsive:true};
 
 function draw(){
@@ -479,8 +479,8 @@ function sparkline(vals){
   const d=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
   const area=d+` L ${(w-6).toFixed(1)} ${h-4} L 6 ${h-4} Z`;
   return `<svg width="100%" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" style="display:block">
-    <path d="${area}" fill="rgba(0,96,64,.12)"/>
-    <path d="${d}" fill="none" stroke="#006040" stroke-width="1.6"/></svg>`;
+    <path d="${area}" fill="rgba(2,105,71,.12)"/>
+    <path d="${d}" fill="none" stroke="#026947" stroke-width="1.6"/></svg>`;
 }
 function labelFor(id){
   if(id==='ALL') return 'All samples';

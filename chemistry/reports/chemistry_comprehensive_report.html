@@ -15,11 +15,11 @@
    Chemistry differs by content & iconography only — never by palette.
    ═══════════════════════════════════════════════════════════════ */
 :root {
-  --green-900:#0a3d24; --green-700:#0e5c36; --green-500:#22853f; --green-100:#dcefe1;
-  --gold-700:#9a7b2a;  --gold-500:#c8a85a;  --gold-200:#f0e3bf;
+  --green-900:#01331f; --green-700:#026947; --green-500:#2e9e74; --green-100:#dcefe6;
+  --gold-700:#b96a34;  --gold-500:#dc8359;  --gold-200:#f7e2d2;
   --clay-700:#7a2616;  --clay-500:#a8331a;  --clay-100:#f7d9d0;
-  --sand-50:#faf6ee;   --sand-100:#f4ecde;  --sand-200:#e8dcc4;  --sand-300:#d4c5a4;
-  --ink-900:#1a1f2c;   --ink-700:#3d4256;   --ink-500:#6c6f7e;
+  --sand-50:#f7f9f7;   --sand-100:#eef2ef;  --sand-200:#dde5e0;  --sand-300:#c4cfc8;
+  --ink-900:#1b1c3f;   --ink-700:#3d4256;   --ink-500:#6c6f7e;
   --bg: var(--sand-50); --fg: var(--ink-900); --muted: var(--ink-500); --line: var(--sand-200);
 
   --amber-500:#f59e0b; --amber-100:#fef3c7; --amber-700:#92400e;
@@ -33,7 +33,7 @@
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body {
   background: var(--bg);
-  background-image: radial-gradient(ellipse 1200px 600px at 50% -200px, rgba(14,92,54,0.06), transparent 60%);
+  background-image: radial-gradient(ellipse 1200px 600px at 50% -200px, rgba(2,105,71,0.06), transparent 60%);
   color: var(--fg);
   font-family: 'IBM Plex Sans Arabic', 'Tajawal', system-ui, sans-serif;
   font-size: 14px; line-height: 1.65;
@@ -44,7 +44,7 @@ body {
 /* ─── Masthead ────────────────────────────────────────────────── */
 .masthead {
   background: linear-gradient(180deg, var(--green-900) 0%, var(--green-700) 100%);
-  color: #faf6ee; border-bottom: 4px solid var(--gold-500);
+  color: #f7f9f7; border-bottom: 4px solid var(--gold-500);
   padding: clamp(22px, 5vw, 32px) var(--gutter) clamp(20px, 4vw, 28px);
   position: relative; overflow: hidden;
 }
@@ -74,7 +74,7 @@ body {
 
 /* ─── Table of Contents ──────────────────────────────────────── */
 .toc {
-  background: #fffdf8; border: 1px solid var(--line); border-radius: 14px;
+  background: #ffffff; border: 1px solid var(--line); border-radius: 14px;
   padding: 20px clamp(18px, 4vw, 28px); margin: 28px 0;
   box-shadow: 0 2px 12px -4px rgba(10,61,36,0.08);
 }
@@ -136,7 +136,7 @@ code { font-family: 'DM Mono', monospace; font-size: 0.9em;
   gap: 14px; margin: 18px 0 24px;
 }
 .kpi {
-  background: #fffdf8; border: 1px solid var(--line); border-radius: 12px;
+  background: #ffffff; border: 1px solid var(--line); border-radius: 12px;
   padding: 16px 18px; box-shadow: 0 1px 4px rgba(10,61,36,0.06);
   transition: transform 0.15s, box-shadow 0.15s;
 }
@@ -164,7 +164,7 @@ code { font-family: 'DM Mono', monospace; font-size: 0.9em;
 }
 .table-wrap.is-scrollable::after { opacity: 1; }
 .data-table { width: 100%; border-collapse: collapse; font-size: 13px;
-  background: #fffdf8; min-width: 460px; }
+  background: #ffffff; min-width: 460px; }
 .data-table th {
   background: var(--green-900); color: var(--gold-200); text-align: left;
   padding: 10px 14px; font-size: 11px; text-transform: uppercase;
@@ -183,7 +183,7 @@ code { font-family: 'DM Mono', monospace; font-size: 0.9em;
 
 /* ─── Priority Cards ─────────────────────────────────────────── */
 .priority-card {
-  background: #fffdf8; border: 1px solid var(--line); border-radius: 12px;
+  background: #ffffff; border: 1px solid var(--line); border-radius: 12px;
   padding: 16px clamp(16px, 4vw, 22px); margin: 12px 0;
   border-left: 4px solid var(--gold-500);
   box-shadow: 0 1px 6px rgba(10,61,36,0.05);
@@ -210,7 +210,7 @@ code { font-family: 'DM Mono', monospace; font-size: 0.9em;
 .inv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
   gap: 12px; margin: 16px 0 24px; }
 .inv-card {
-  background: #fffdf8; border: 1px solid var(--line); border-radius: 10px;
+  background: #ffffff; border: 1px solid var(--line); border-radius: 10px;
   padding: 14px 16px; transition: transform 0.12s, box-shadow 0.12s;
 }
 .inv-card:hover { transform: translateY(-1px); box-shadow: 0 3px 12px rgba(10,61,36,0.08); }
@@ -225,7 +225,7 @@ code { font-family: 'DM Mono', monospace; font-size: 0.9em;
 .timeline-item { position: relative; margin-bottom: 18px; }
 .timeline-item::before { content: ""; position: absolute; left: -22px; top: 6px;
   width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--green-500);
-  background: #fffdf8; }
+  background: #ffffff; }
 .timeline-item.t2::before { border-color: var(--gold-500); }
 .timeline-item.t3::before { border-color: var(--amber-500); }
 .timeline-item.t4::before { border-color: var(--clay-500); }
