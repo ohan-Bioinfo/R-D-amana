@@ -463,3 +463,41 @@ tbody tr:hover { background: var(--sand-100); }
 @media (max-width: 768px) {
   .card { padding: 12px; }
 }
+
+/* ═══════════════════════════════════════════════════════════════════
+   Live chip counts + collapsible sidebar (2026-08-27)
+   ═══════════════════════════════════════════════════════════════════ */
+/* Count badge inside every filter chip; zero-count chips dim */
+.chip-n { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 999px;
+  background: rgba(14,92,54,0.1); color: var(--green-700); font-size: 10px;
+  font-weight: 600; font-variant-numeric: tabular-nums; }
+.chip.active .chip-n { background: rgba(255,255,255,0.28); color: inherit; }
+.chip.chip-zero { opacity: 0.55; }
+.chip.chip-zero.active { opacity: 1; }
+
+/* Collapse toggle — desktop only (mobile keeps the drawer) */
+.sn-collapse { display: none; margin-top: 10px; align-items: center; justify-content: center;
+  gap: 6px; padding: 8px 10px; border-radius: 8px; border: 1px solid rgba(200,168,90,0.45);
+  background: rgba(255,255,255,0.08); color: #fff; font-size: 12px; cursor: pointer;
+  width: 100%; font-family: inherit; }
+.sn-collapse:hover { background: rgba(200,168,90,0.25); }
+
+@media (min-width: 1100px) {
+  .sn-collapse { display: flex; }
+  #sidenav { transition: width 0.25s ease, transform 0.25s ease; }
+  .masthead, .page-body, footer { transition: margin-left 0.25s ease; }
+  body.nav-collapsed #sidenav { width: 64px; padding: 14px 8px; }
+  body.nav-collapsed .masthead, body.nav-collapsed .page-body,
+  body.nav-collapsed footer { margin-left: 64px; }
+  body.nav-collapsed .sn-brand { padding: 2px 0 12px; justify-content: center; }
+  body.nav-collapsed .sn-brand-txt,
+  body.nav-collapsed .sn-group,
+  body.nav-collapsed #secnav,
+  body.nav-collapsed .sn-links,
+  body.nav-collapsed #btn_copy_link,
+  body.nav-collapsed #sidenav .tabnav button .sn-txt,
+  body.nav-collapsed #sidenav .tabnav button .ar,
+  body.nav-collapsed .sn-collapse .sn-txt { display: none; }
+  body.nav-collapsed #sidenav .tabnav button { justify-content: center; padding: 10px 0; gap: 0; }
+  body.nav-collapsed .sn-collapse { padding: 8px 0; }
+}

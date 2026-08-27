@@ -32,18 +32,18 @@
 <aside id="sidenav" aria-label="Dashboard menu">
   <div class="sn-brand">
     <div class="sn-logo"></div>
-    <div>
+    <div class="sn-brand-txt">
       <div class="sn-t1">Microbiology Lab</div>
       <div class="sn-t2">Decision Dashboard</div>
     </div>
   </div>
   <div class="sn-group">Dashboard</div>
   <nav class="tabnav" id="tabnav">
-    <button data-tab="overview" class="active">📊 Overview <span class="ar">نظرة عامة</span></button>
-    <button data-tab="location">📍 Location <span class="ar">المواقع</span></button>
-    <button data-tab="products">🍱 Products <span class="ar">المنتجات</span></button>
-    <button data-tab="organisms">🦠 Organisms &amp; tests <span class="ar">الكائنات</span></button>
-    <button data-tab="gso">📋 GSO &amp; Quality <span class="ar">الجودة</span></button>
+    <button data-tab="overview" class="active" title="Overview"><span class="sn-ic">📊</span><span class="sn-txt">Overview</span> <span class="ar">نظرة عامة</span></button>
+    <button data-tab="location" title="Location"><span class="sn-ic">📍</span><span class="sn-txt">Location</span> <span class="ar">المواقع</span></button>
+    <button data-tab="products" title="Products"><span class="sn-ic">🍱</span><span class="sn-txt">Products</span> <span class="ar">المنتجات</span></button>
+    <button data-tab="organisms" title="Organisms &amp; tests"><span class="sn-ic">🦠</span><span class="sn-txt">Organisms &amp; tests</span> <span class="ar">الكائنات</span></button>
+    <button data-tab="gso" title="GSO &amp; Quality"><span class="sn-ic">📋</span><span class="sn-txt">GSO &amp; Quality</span> <span class="ar">الجودة</span></button>
   </nav>
   <div class="sn-group">On this page</div>
   <div id="secnav"></div>
@@ -66,6 +66,7 @@
     <a href="../index.html">🏛️ Lab Hub</a>
   </div>
   <button class="btn" id="btn_copy_link">🔗 Copy view link</button>
+  <button id="nav_collapse" class="sn-collapse" title="Collapse menu">«&nbsp;<span class="sn-txt">Collapse</span></button>
 </aside>
 
 <div class="page-body">

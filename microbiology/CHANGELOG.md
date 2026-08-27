@@ -1,5 +1,33 @@
 # Microbiology Changelog
 
+## 2026-08-27 — Live chip counts on every filter + collapsible sidebar
+
+Implemented in the `app/` sources (report re-assembled from them).
+
+- **Live count badges on all filter chips** (`setChipCount` + `.chip-n`).
+  Year, compliance, sector, severity and GSO-category chips now show the
+  matching-sample count, refreshed on every `applyFilters`. Each group's
+  counts are computed over rows passing ALL filters EXCEPT that group
+  (`isPass(r, skipKey)`), so a chip previews what clicking it would add
+  under the current view — e.g. with 2025 selected the compliance chips read
+  8,526 / 3,038 / 0 while the 2024 chip still shows 9,317. Zero-count chips
+  dim (`.chip-zero`). Microbe chips moved to the same badge mechanism and the
+  same exclusion semantics (previously their counts collapsed to the selected
+  organisms only); the "Any indicator-class failure" meta-chip now carries a
+  live count too. The min-volume slider is intentionally not reflected in the
+  badges (facility-level threshold, not a categorical facet).
+- **Collapsible sidebar on desktop** (`#nav_collapse`, `body.nav-collapsed`):
+  folds the menu to a 64px icon rail (logo + 5 tab icons with tooltips),
+  freeing ~200px of chart width; the choice persists in localStorage and a
+  window-resize nudge lets Plotly reflow after the 0.25s transition. Mobile
+  drawer (<1100px) is unchanged — the toggle is hidden there.
+
+Verified headless (1440px + 800px): badge values match the payload exactly in
+initial / year-filtered / year+compliance states (9,317·11,564 · 14,946·5,852·83
+· 8,526·3,038·0 · 2,814·3,038), collapse toggles 262px↔64px and hides the
+sub-menus, persistence flag written. Same harness green against the assembled
+single-file report via file://. Totals unchanged (20,881 rows).
+
 ## 2026-08-26 — Dashboard converted to a JS app (`app/`); report now assembled from it
 
 The dashboard is no longer a Python-held HTML template. The markup, styles and

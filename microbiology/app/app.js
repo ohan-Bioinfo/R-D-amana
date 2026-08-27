@@ -102,6 +102,9 @@ function buildChips(parentId, items, stateKey, valueMap, labelMap) {
     el.textContent = labelMap ? (labelMap[it] || it) : it;
     el.dataset.value = v;
     el.title = it;  // raw value as tooltip so long labels stay discoverable
+    const _cn = document.createElement('span');   // live-count badge (2026-08-27)
+    _cn.className = 'chip-n';
+    el.appendChild(_cn);
     el.addEventListener('click', () => {
       el.classList.toggle('active');
       if (state[stateKey].has(v)) state[stateKey].delete(v);
@@ -110,6 +113,14 @@ function buildChips(parentId, items, stateKey, valueMap, labelMap) {
     });
     parent.appendChild(el);
   });
+}
+
+// Live count badge inside a filter chip; zero-count chips dim. (2026-08-27)
+function setChipCount(el, n) {
+  let b = el.querySelector('.chip-n');
+  if (!b) { b = document.createElement('span'); b.className = 'chip-n'; el.appendChild(b); }
+  b.textContent = n.toLocaleString();
+  el.classList.toggle('chip-zero', n === 0);
 }
 
 // Cross-filter: a chart click toggles the SAME state Set the manual chips use,
@@ -269,31 +280,35 @@ document.querySelectorAll('#bookmark_bar [data-bm]').forEach(b =>
   b.addEventListener('click', () => applyBookmark(b.dataset.bm)));
 document.getElementById('btn_copy_link').addEventListener('click', copyViewLink);
 
-// Microbe chips: one per pathogen (frequency-ordered, count in label) + a final
+// Microbe chips: one per pathogen (frequency-ordered) + a final
 // 'Indicator' chip representing the whole indicator class. OR semantics — selecting
 // multiple chips keeps samples that match ANY of them.
-// Updates microbe-chip labels with live counts from the filtered scope so
-// chip text reflects what clicking returns under the current year + scope
-// filter (fixes the bug where chip counts were frozen at all-years totals).
+// Live count badges are refreshed on every applyFilters with the microbe group
+// itself EXCLUDED from the scope, so other organisms' counts stay visible while
+// one is selected (consistent with the other chip groups, 2026-08-27).
+// A sample counts once per organism it failed.
 function refreshMicrobeChipCounts(rowsScope) {
   const live = new Map();
+  let indAny = 0;
   for (const r of rowsScope) {
     const seen = new Set();
+    let hasInd = false;
     for (const t of (r[COLS.failed_tests] || [])) {
-      if (seen.has(t)) continue;
-      seen.add(t);
-      live.set(t, (live.get(t) || 0) + 1);
+      if (!seen.has(t)) {
+        seen.add(t);
+        live.set(t, (live.get(t) || 0) + 1);
+      }
+      if (INDICATOR_SET.has(t)) hasInd = true;
     }
+    if (hasInd) indAny++;
   }
   document.querySelectorAll('#f_microbe .chip').forEach(el => {
     const name = el.dataset.value;
-    if (!name || name === '__INDICATOR__') return;
-    const n = live.get(name) || 0;
-    el.textContent = n > 0 ? `${name} (${n})` : `${name} (0)`;
+    const n = name === INDICATOR_TOKEN ? indAny : (live.get(name) || 0);
+    setChipCount(el, n);
     el.title = n === 0
-      ? 'No failures of this organism in the current data — clicking returns 0 rows.'
-      : `${n} samples failed this organism in the current view.`;
-    el.style.opacity = n === 0 ? '0.55' : '';
+      ? 'No failures of this organism in the current view — clicking returns 0 rows.'
+      : n.toLocaleString() + ' samples failed this organism in the current view.';
   });
 }
 
@@ -314,16 +329,15 @@ function refreshMicrobeChipCounts(rowsScope) {
     chips.forEach(p => {
       const el = document.createElement('div');
       el.className = 'chip';
-      // Label: "name (N)" — count of samples in our cleaned data where this
-      // organism appears in failed_tests. No external/manual baseline.
-      const labelStr = p.count > 0 ? `${p.name} (${p.count})` : `${p.name} (0)`;
-      el.textContent = labelStr;
+      // Label is the organism name; the live count lives in the badge span
+      // (updated by refreshMicrobeChipCounts on every filter change).
+      el.textContent = p.name;
+      setChipCount(el, p.count);
       el.dataset.value = p.name;
       // Tooltip uses only our data
       el.title = p.count === 0
-        ? 'No failures of this organism in the current data — clicking returns 0 rows.'
+        ? 'No failures of this organism in the current view — clicking returns 0 rows.'
         : `${p.count} samples failed this organism in the current view.`;
-      if (p.count === 0) el.style.opacity = '0.55';
       el.addEventListener('click', () => {
         el.classList.toggle('active');
         if (state.microbe.has(p.name)) state.microbe.delete(p.name);
@@ -497,7 +511,7 @@ function applyFilters() {
 
   // Pre-bind active filters to skip empty-state checks in the hot path.
   const activeChips = CHIP_FILTERS.filter(f => state[f.state_key].size > 0)
-    .map(f => ({ set: state[f.state_key], col: COLS[f.col_key] }));
+    .map(f => ({ key: f.state_key, set: state[f.state_key], col: COLS[f.col_key] }));
   const activeShowOnly = SHOW_ONLY_TOGGLES.filter(t => state[t.state_key]);
   const activeExcludes = EXCLUDE_TOGGLES.filter(t => state[t.state_key]);
 
@@ -545,16 +559,21 @@ function applyFilters() {
   // contributes to ONE `rowsFiltered` set that feeds every
   // chart and KPI. (Replaces the old scope/slice/active split, where severity
   // and microbe drove only 5 of 15 figures and appeared to do nothing.)
-  function isPass(r) {
+  // `skipKey` (2026-08-27): when set, that one chip group is ignored — used by
+  // the live chip counts so each group's badges reflect every filter but its own.
+  function isPass(r, skipKey) {
     if (r[cD] && (r[cD] < dFrom || r[cD] > dTo)) return false;
-    if (complianceActive) {
+    if (skipKey !== 'compliance' && complianceActive) {
       const status = r[cF] === 1 ? 'Non-compliant' : r[cF] === 0 ? 'Compliant' : 'Unknown';
       if (!fCo.has(status)) return false;
     }
-    for (const f of activeChips) if (!f.set.has(r[f.col])) return false;
+    for (const f of activeChips) {
+      if (f.key === skipKey) continue;
+      if (!f.set.has(r[f.col])) return false;
+    }
     for (const e of activeExcludes) if (e.test(r)) return false;
     for (const t of activeShowOnly) if (!t.test(r)) return false;
-    if (microActive) {
+    if (skipKey !== 'microbe' && microActive) {
       let m = false;
       const tests = r[COLS.failed_tests] || [];
       for (const t of tests) {
@@ -596,6 +615,35 @@ function applyFilters() {
       banner.style.display = 'none';
     }
   }
+
+  // ─── Live counts on every chip group (2026-08-27) ─────────────────────────
+  // Each group's badges count rows passing ALL filters EXCEPT that group, so a
+  // chip shows what clicking it would add under the current view. The min-volume
+  // slider is deliberately not reflected (facility-level threshold, not a facet).
+  const _countScope = {};
+  function scopeExcluding(k) {
+    if (!_countScope[k]) _countScope[k] = ROWS.filter(r => isPass(r, k));
+    return _countScope[k];
+  }
+  function countGroup(parentId, skipKey, valFn, numeric) {
+    const parent = document.getElementById(parentId); if (!parent) return;
+    const counts = new Map();
+    for (const r of scopeExcluding(skipKey)) {
+      const v = valFn(r);
+      counts.set(v, (counts.get(v) || 0) + 1);
+    }
+    parent.querySelectorAll('.chip').forEach(el => {
+      const v = numeric ? parseInt(el.dataset.value, 10) : el.dataset.value;
+      setChipCount(el, counts.get(v) || 0);
+    });
+  }
+  countGroup('f_year', 'years', r => r[COLS.year], true);
+  countGroup('f_compliance', 'compliance',
+    r => r[cF] === 1 ? 'Non-compliant' : r[cF] === 0 ? 'Compliant' : 'Unknown');
+  countGroup('f_sector', 'sector', r => r[COLS.sector]);
+  countGroup('f_severity', 'severity', r => r[COLS.severity]);
+  countGroup('f_gso_category', 'gso_category', r => r[COLS.gso_category]);
+  refreshMicrobeChipCounts(scopeExcluding('microbe'));
 
   renderAll(rowsFiltered);
   const _hash = serializeState();
@@ -2100,7 +2148,8 @@ function renderAll(rows) {
   document.getElementById('meta_range').textContent = FACETS.date_min + ' → ' + FACETS.date_max;
   window.__mapRows = rows;   // map metric/tile toggles re-render on this set
 
-  refreshMicrobeChipCounts(rows);
+  // Chip counts are refreshed in applyFilters (with each group's own filter
+  // excluded from its scope) — not here. (2026-08-27)
   renderKpis(rows);
   renderDataQualitySummary(rows);
   renderGsoAudit(rows);
@@ -2271,7 +2320,8 @@ function renderSecNav(tab) {
   const host = document.getElementById('secnav');
   if (!host) return;
   host.innerHTML = (SEC_NAV[tab] || []).map(([id, label]) =>
-    '<a href="#' + id + '" data-sec="' + id + '">' + escapeHtml(label) + '</a>').join('');
+    '<a href="#' + id + '" data-sec="' + id + '"><span class="sn-txt">'
+    + escapeHtml(label) + '</span></a>').join('');
   host.querySelectorAll('a').forEach(a => a.addEventListener('click', e => {
     e.preventDefault();
     const el = document.getElementById(a.dataset.sec);
@@ -2289,6 +2339,32 @@ function renderSecNav(tab) {
     if (e.key === 'Escape') document.body.classList.remove('nav-open');
   });
   renderSecNav(window.__activeTab || 'overview');
+})();
+
+// Collapsible sidebar (2026-08-27): on desktop the menu folds to an icon-only
+// rail to give charts the full width; the choice persists in localStorage.
+// The mobile drawer (<1100px) is unaffected — the toggle button is hidden there.
+(function initCollapse() {
+  const btn = document.getElementById('nav_collapse');
+  if (!btn) return;
+  const sync = () => {
+    const c = document.body.classList.contains('nav-collapsed');
+    btn.innerHTML = c ? '»' : '«&nbsp;<span class="sn-txt">Collapse</span>';
+    btn.title = c ? 'Expand menu' : 'Collapse menu';
+  };
+  if (localStorage.getItem('micro_nav_collapsed') === '1') {
+    document.body.classList.add('nav-collapsed');
+  }
+  sync();
+  btn.addEventListener('click', () => {
+    document.body.classList.toggle('nav-collapsed');
+    localStorage.setItem('micro_nav_collapsed',
+      document.body.classList.contains('nav-collapsed') ? '1' : '0');
+    sync();
+    // Plotly's responsive mode listens for window resize — nudge it after the
+    // 0.25s margin transition so charts reflow to the new content width.
+    setTimeout(() => window.dispatchEvent(new Event('resize')), 280);
+  });
 })();
 
 deserializeState(location.hash);
