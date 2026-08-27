@@ -799,23 +799,26 @@ function renderKpis(rowsBase) {
   // 2024 = the REAL per-test count from our data (36,461 test records). 2025 has
   // NO per-test source in the raw (Data 2025.xlsx records only the failed test
   // per sample), so the 2025 total is taken from the official Annual Report
-  // "Test" sheet. This is an annual figure — not sub-filtered by chart filters.
-  const OUR_TESTS_DONE = { 2024: 36461 };              // real, our per-test data
-  const OFFICIAL_TESTS = { 2024: 36596, 2025: 46309 }; // official Annual Report
+  // "Test" sheet. Per user direction (2026-08-27) our numbers are authoritative:
+  // where the annual report disagreed with our 2024 records (36,596 vs 36,461),
+  // the annual figure is adjusted DOWN to ours — no delta is shown anymore.
+  // This is an annual figure — not sub-filtered by chart filters.
+  const OUR_TESTS_DONE = { 2024: 36461 };        // real, our per-test data
+  const OFFICIAL_TESTS_2025_TOTAL = 46309;       // official Annual Report (only 2025 test-level source)
   const _tYears = state.years.size ? Array.from(state.years) : [2024, 2025];
-  let _tOur = 0, _tOff = 0, _tFromOfficial = false;
+  let _tTotal = 0, _tFromOfficial = false;
   for (const y of _tYears) {
-    _tOff += OFFICIAL_TESTS[y] || 0;
-    if (OUR_TESTS_DONE[y] != null) _tOur += OUR_TESTS_DONE[y];
-    else { _tOur += OFFICIAL_TESTS[y] || 0; _tFromOfficial = true; }  // 2025 → official
+    if (OUR_TESTS_DONE[y] != null) _tTotal += OUR_TESTS_DONE[y];
+    else if (y === 2025) { _tTotal += OFFICIAL_TESTS_2025_TOTAL; _tFromOfficial = true; }
   }
-  const _tDelta = _tOur - _tOff;
   const testsCard = {
     label: 'Total tests done',
-    value: fmtNum(_tOur),
+    value: fmtNum(_tTotal),
     sub: _tFromOfficial
-      ? 'annual · 2024 our data, 2025 official report (no per-test source in raw)'
-      : 'our data · official ' + fmtNum(_tOff) + ' (' + (_tDelta >= 0 ? '+' : '') + _tDelta + ')',
+      ? (_tYears.length === 1
+          ? 'official annual report (no per-test source in the raw 2025 data)'
+          : 'annual · 2024 our per-test data, 2025 official report (no per-test source in raw)')
+      : 'our per-test data',
     cls: '' };
 
   // ── Most-contaminated sample (single top pick, filter- & year-aware) ──────
@@ -1036,11 +1039,14 @@ function renderTopMicrobes(rows) {
     return;
   }
   const ordered = items.slice().reverse();   // #1 on top
-  // Show the official 2025 test-level record as a reference only when the view
-  // is exactly 2025 (the official numbers are 2025-only and test-level).
-  const _yrs = Array.from(state.years);
-  const only2025 = _yrs.length === 1 && Number(_yrs[0]) === 2025;
-  const offOf = it => (only2025 ? OFFICIAL_TESTS_2025[it.org] : null);
+  // Test-level reference overlay, shown when the view is a single year that has
+  // per-test stats: 2024 = our own test-level records (authoritative),
+  // 2025 = the official Annual Report (no per-test source in the raw data).
+  const _yrs = Array.from(state.years).map(Number);
+  const _onlyYear = _yrs.length === 1 ? _yrs[0] : null;
+  const _stats = _onlyYear ? testStatsFor(_onlyYear) : null;
+  const offOf = it => (_stats ? _stats.tests[it.org] : null);
+  const _refLabel = _stats && _stats.official ? 'official ' : 'tests: ';
   reactChart('top-microbes', [{
     type: 'bar', orientation: 'h',
     x: ordered.map(it => it.n),
@@ -1048,14 +1054,14 @@ function renderTopMicrobes(rows) {
     marker: { color: ordered.map(it => MICROBE_COLORS[it.org] || (it.path ? '#dc2626' : '#0891b2')) },
     text: ordered.map(it => {
       const o = offOf(it);
-      return o ? it.n.toLocaleString() + '  · official ' + o.nc.toLocaleString() + '/'
-                 + o.total.toLocaleString() + ' tests NC'
+      return o ? it.n.toLocaleString() + '  · ' + _refLabel + o.nc.toLocaleString() + '/'
+                 + o.total.toLocaleString() + ' NC'
                : it.n.toLocaleString() + (it.path ? '  · pathogen' : '  · indicator');
     }),
     textposition: 'outside', cliponaxis: false,
     customdata: ordered.map(it => {
       const o = offOf(it);
-      return [o ? 'Official 2025 (test-level): ' + o.total.toLocaleString() + ' total · '
+      return [o ? _stats.src + ' (test-level): ' + o.total.toLocaleString() + ' total · '
                   + (o.total - o.nc).toLocaleString() + ' compliant · '
                   + o.nc.toLocaleString() + ' non-compliant (' + (100 * o.nc / o.total).toFixed(1) + '% NC)'
                 : (it.path ? 'pathogen' : 'indicator')];
@@ -1064,7 +1070,7 @@ function renderTopMicrobes(rows) {
   }], {
     paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)',
     font: { color: '#1c2742', size: 12, family: 'Segoe UI, Tahoma, sans-serif' },
-    margin: { l: 190, r: only2025 ? 170 : 110, t: 6, b: 30 },
+    margin: { l: 190, r: _stats ? 170 : 110, t: 6, b: 30 },
     height: 70 + ordered.length * 34,
     xaxis: { gridcolor: '#e5e7eb', rangemode: 'tozero' },
     yaxis: { automargin: true },
@@ -1074,42 +1080,55 @@ function renderTopMicrobes(rows) {
   _tmNode.on('plotly_click', e => crossFilter('f_microbe', 'microbe', e.points[0].y));
 }
 
-// Official 2025 Annual-Report test-level breakdown — every organism (incl. the
-// zero-non-compliant ones that never appear as failing-sample bars above), with
-// Total / Compliant / Non-compliant / %NC. Shown only in a 2025-only view; the
-// numbers are the official test-level record (not filter-reactive), so a clear
-// note flags that. Compliant = Total − Non-compliant.
+// Per-test breakdown — Total / Compliant / Non-compliant / %NC per organism,
+// including the zero-non-compliant tests that never appear as failing-sample
+// bars above (greyed). Year-aware (2026-08-27): the 2024 block is OUR
+// test-level record (authoritative — the annual report's 2024 figures are
+// adjusted down to ours where they disagreed, per user direction); the 2025
+// block is the official Annual Report (the raw 2025 data has no per-test
+// source). These are annual figures: they follow the year filter but not the
+// other filters. Compliant = Total − Non-compliant.
 function renderOfficialTestTable() {
   const node = document.getElementById('official-test-table');
   if (!node) return;
-  // Always shown: this is the official 2025 Annual-Report record (Total /
-  // Compliant / Non-compliant per organism), the figures our per-sample data
-  // can't provide. It's a fixed reference, so it does not react to the filters.
-  const entries = Object.values(OFFICIAL_TESTS_2025).slice().sort((a, b) => b.total - a.total);
-  let tot = 0, comp = 0, nc = 0;
-  for (const e of entries) { tot += e.total; comp += (e.total - e.nc); nc += e.nc; }
-  const body = entries.map(e => {
-    const c = e.total - e.nc;
-    const rate = e.total ? (100 * e.nc / e.total).toFixed(1) : '0.0';
-    const zero = e.nc === 0 ? ' style="color:var(--muted)"' : '';
-    return '<tr' + zero + '><td style="text-align:left">' + escapeHtml(e.en) + '</td>'
-         + '<td style="text-align:right">' + e.total.toLocaleString() + '</td>'
-         + '<td style="text-align:right">' + c.toLocaleString() + '</td>'
-         + '<td style="text-align:right">' + e.nc.toLocaleString() + '</td>'
-         + '<td style="text-align:right">' + rate + '%</td></tr>';
+  const sel = Array.from(state.years).map(Number);
+  const years = (sel.length ? sel : [2024, 2025])
+    .map(y => ({ y, s: testStatsFor(y) }))
+    .filter(x => x.s);
+  if (!years.length) { node.innerHTML = ''; return; }
+  node.innerHTML = years.map(({ y, s }) => {
+    const entries = Object.values(s.tests).slice().sort((a, b) => b.total - a.total);
+    let tot = 0, comp = 0, nc = 0;
+    for (const e of entries) { tot += e.total; comp += (e.total - e.nc); nc += e.nc; }
+    const body = entries.map(e => {
+      const c = e.total - e.nc;
+      const rate = e.total ? (100 * e.nc / e.total).toFixed(1) : '0.0';
+      const zero = e.nc === 0 ? ' style="color:var(--muted)"' : '';
+      return '<tr' + zero + '><td style="text-align:left">' + escapeHtml(e.en) + '</td>'
+           + '<td style="text-align:right">' + e.total.toLocaleString() + '</td>'
+           + '<td style="text-align:right">' + c.toLocaleString() + '</td>'
+           + '<td style="text-align:right">' + e.nc.toLocaleString() + '</td>'
+           + '<td style="text-align:right">' + rate + '%</td></tr>';
+    }).join('');
+    const note = s.official
+      ? 'Official 2025 Annual-Report <b>test</b>-level totals — the raw 2025 data has no per-test records, so these official figures are the reference. Compliant = Total − Non-compliant.'
+      : 'Our ' + y + ' <b>test</b>-level records — every test result in the cleaned long data. Compliant = Total − Non-compliant.'
+        + (s.noVerdict ? ' ' + s.noVerdict.toLocaleString()
+          + ' records without a clean verdict (comparison-prefix / outside-GSO-method flags) are excluded.' : '');
+    return '<div class="card-sub" style="margin:10px 0 6px"><b>' + y + '</b> — ' + note + '</div>'
+      + '<table style="width:100%; border-collapse:collapse; font-size:12px">'
+      + '<thead><tr><th style="text-align:left">Test</th><th style="text-align:right">Total</th>'
+      + '<th style="text-align:right">Compliant</th><th style="text-align:right">Non-compliant</th>'
+      + '<th style="text-align:right">% NC</th></tr></thead>'
+      + '<tbody>' + body + '</tbody>'
+      + '<tfoot><tr style="font-weight:600">'
+      + '<td style="text-align:left">Total</td>'
+      + '<td style="text-align:right">' + tot.toLocaleString() + '</td>'
+      + '<td style="text-align:right">' + comp.toLocaleString() + '</td>'
+      + '<td style="text-align:right">' + nc.toLocaleString() + '</td>'
+      + '<td style="text-align:right">' + (tot ? (100 * nc / tot).toFixed(1) : '0.0') + '%</td></tr></tfoot>'
+      + '</table>';
   }).join('');
-  node.innerHTML =
-    '<div class="card-sub" style="margin-bottom:6px">Official 2025 Annual-Report <b>test</b>-level totals — all 15 organisms, including those with zero non-compliant results (greyed, never shown as bars). Compliant = Total − Non-compliant. Reference figures — not affected by the filters above.</div>'
-    + '<table style="width:100%; border-collapse:collapse; font-size:12px">'
-    + '<thead><tr><th style="text-align:left">Test</th><th style="text-align:right">Total</th><th style="text-align:right">Compliant</th><th style="text-align:right">Non-compliant</th><th style="text-align:right">% NC</th></tr></thead>'
-    + '<tbody>' + body + '</tbody>'
-    + '<tfoot><tr style="font-weight:600">'
-    + '<td style="text-align:left">Total</td>'
-    + '<td style="text-align:right">' + tot.toLocaleString() + '</td>'
-    + '<td style="text-align:right">' + comp.toLocaleString() + '</td>'
-    + '<td style="text-align:right">' + nc.toLocaleString() + '</td>'
-    + '<td style="text-align:right">' + (100 * nc / tot).toFixed(1) + '%</td></tr></tfoot>'
-    + '</table>';
 }
 
 // Distinct colour per microbe — picked to stay readable on the light theme
@@ -1154,6 +1173,29 @@ const OFFICIAL_TESTS_2025 = {
   'فيبريو':                { en: 'Vibrio parahaemolyticus',    total: 150,  nc: 0 },
   'كلوستريديوم بوتولينوم': { en: 'Clostridium botulinum',      total: 44,   nc: 0 },
 };
+
+// Unified year-aware per-test statistics (2026-08-27). 2024 comes from OUR
+// test-level records (payload.test_stats, computed at build time from
+// data2024_long.parquet) — authoritative per user direction: where the annual
+// report disagreed with our 2024 records, the annual figure is adjusted down
+// to ours. 2025 is the official Annual-Report record (the raw 2025 data has
+// no per-test source). English labels are shared from OFFICIAL_TESTS_2025;
+// tests outside the 15 GSO organisms (e.g. Aeromonas) fall back to their
+// Arabic name as the label.
+function testStatsFor(year) {
+  if (year === 2025) {
+    return { src: 'Official 2025 Annual Report', tests: OFFICIAL_TESTS_2025,
+             official: true, noVerdict: 0 };
+  }
+  const ts = (PAYLOAD.test_stats || {})[String(year)];
+  if (!ts) return null;
+  const tests = {};
+  for (const [k, v] of Object.entries(ts.tests)) {
+    tests[k] = { en: (OFFICIAL_TESTS_2025[k] || {}).en || k, total: v.total, nc: v.nc };
+  }
+  return { src: 'Our ' + year + ' test-level records', tests,
+           official: false, noVerdict: ts.no_verdict_records || 0 };
+}
 
 function renderTrend(rows) {
   const byMonth = groupBy(rows, r => r[COLS.year_month]);
@@ -2165,7 +2207,7 @@ function renderAll(rows) {
   renderRepeatTable(rows);
   renderTopSubtypes(rows);
   renderTopMicrobes(rows);
-  renderOfficialTestTable();         // 2025-only official test-level breakdown
+  renderOfficialTestTable();         // year-aware per-test breakdown (2024 ours · 2025 official)
   renderSeverityMonth(rowsActive);   // intrinsically severity-event
   renderHeatmap(rowsActive);         // intrinsically severity-event
   renderTests(rows);

@@ -698,9 +698,41 @@ def main() -> None:
             _res_counts[_c] = _res_counts.get(_c, 0) + 1
     facets["gso_categories"] = sorted(
         facets["gso_categories"], key=lambda c: (-_res_counts.get(c, 0), c))
+    # Per-test 2024 statistics from OUR test-level long data (2026-08-27).
+    # User directive: our computed numbers are authoritative — where the annual
+    # report disagrees, the annual figure is adjusted down to ours. 2025 has no
+    # per-test source, so its official Annual-Report numbers stay reference-only
+    # (OFFICIAL_TESTS_2025 in app.js). `total` counts only records with a known
+    # verdict (compliant + non-compliant); records without a clean verdict
+    # (comparison-prefix / outside-GSO-method flags) are tallied separately.
+    test_stats: dict[str, dict] = {}
+    long_2024 = cleaned_dir / "data2024_long.parquet"
+    if long_2024.exists():
+        dfl = pd.read_parquet(long_2024, columns=["test_canonical", "validity"])
+        dfl["test_norm"] = dfl["test_canonical"].map(normalize_organism)
+        dfl = dfl[dfl["test_norm"].notna()]
+        per_test: dict[str, dict] = {}
+        n_no_verdict = 0
+        for tname, grp in dfl.groupby("test_norm"):
+            known = grp[grp["validity"].notna()]
+            per_test[str(tname)] = {
+                "total": int(len(known)),
+                "nc": int((known["validity"] == False).sum()),  # noqa: E712 — pd.NA-safe comparison
+            }
+            n_no_verdict += int(grp["validity"].isna().sum())
+        test_stats["2024"] = {
+            "src": "our test-level records (data2024_long.parquet)",
+            "tests": per_test,
+            "no_verdict_records": n_no_verdict,
+        }
+        print(f"  2024 test stats: {sum(t['total'] for t in per_test.values())} "
+              f"verdict-known records across {len(per_test)} tests "
+              f"({n_no_verdict} records without a clean verdict)")
+
     payload = {
         "data": data,
         "facets": facets,
+        "test_stats": test_stats,
     }
     payload["generated_at"] = datetime.now().strftime("%d %b %Y · %H:%M")
     payload_json = json.dumps(payload, ensure_ascii=False, default=str)

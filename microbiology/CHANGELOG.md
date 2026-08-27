@@ -1,5 +1,40 @@
 # Microbiology Changelog
 
+## 2026-08-27 — Per-test statistics: 2024 from our test-level records (authoritative), 2025 official
+
+Implemented in the `app/` sources (report re-assembled from them).
+
+- **Terminology settled**: the per-test table uses **Compliant / Non-compliant**
+  for both years (the 2024 manual sheet's "Valid/Invalid" wording was dropped
+  per user direction).
+- **Our numbers are authoritative** (user directive): where the official
+  annual report disagrees with our computed per-test counts, our counts win
+  and the annual figure is treated as adjusted down to ours.
+- **2024 per-test stats computed from `cleaned/data2024_long.parquet`**
+  (`scripts/build_dashboard_combined.py`): 36,461 test-level records →
+  `normalize_organism` name mapping → 36,180 verdict-known records across
+  18 test names (15 GSO tests + Aeromonas 3 + Faecal Coliforms 1 + one `<NA>`
+  row). 281 records without a clean verdict (e.g. `result_numeric_comparison_prefix:>`,
+  `iso_method_outside_gso1016` flags) are excluded from totals and reported
+  in the build log. Result: 32,259 compliant / 3,921 non-compliant (10.8%).
+  Emitted as `payload.test_stats["2024"]` (`{total, nc}` per test plus
+  `no_verdict_records`).
+- **2025 keeps the official sheet** (`OFFICIAL_TESTS_2025`, 46,309 / 42,098 /
+  4,211 = 9.1%) — the raw 2025 data has no per-test verdict source.
+- **`app.js`**: new `testStatsFor(year)` (2025 → official dict flagged
+  `official:true`; other years → `payload.test_stats`, English labels borrowed
+  from `OFFICIAL_TESTS_2025` with Arabic-name fallback). The per-test table
+  (`renderOfficialTestTable`) is now year-aware: one block per selected year,
+  or both blocks stacked when no year filter is set, each with its own source
+  note and Total footer. The Top-10-failed-tests chart overlay works in any
+  single-year view with stats (label "official NC/total NC" for 2025,
+  "tests: NC/total NC" for 2024). The "Total tests done" KPI is year-aware
+  (`OUR_TESTS_DONE = {2024: 36461}`, `OFFICIAL_TESTS_2025_TOTAL = 46309`) with
+  a source-attributing sub-line.
+- Verified headless: default view shows both blocks (18 + 15 rows, correct
+  footers); 2024-only and 2025-only views each show one block, the matching
+  KPI, and the matching chart overlay.
+
 ## 2026-08-27 — Live chip counts on every filter + collapsible sidebar
 
 Implemented in the `app/` sources (report re-assembled from them).
