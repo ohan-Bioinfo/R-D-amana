@@ -366,17 +366,17 @@ TEMPLATE = r"""<!DOCTYPE html>
 :root {
   /* Heritage palette */
   --green-900:#01331f;     /* deep Najdi / logo seal */
-  --green-700:#026947;     /* primary brand */
-  --green-500:#2e9e74;     /* hover / chart series */
+  --green-700:#0f6a47;     /* primary brand */
+  --green-500:#649489;     /* hover / chart series */
   --green-100:#dcefe6;     /* compliant pill bg */
 
-  --gold-700:#b96a34;      /* burnished gold ink */
-  --gold-500:#dc8359;      /* primary accent */
-  --gold-200:#f7e2d2;      /* accent wash */
+  --gold-700:#431a44;      /* burnished gold ink */
+  --gold-500:#5a275e;      /* primary accent */
+  --gold-200:#efe3f2;      /* accent wash */
 
-  --clay-700:#7a2616;      /* deep clay (non-comp ink) */
-  --clay-500:#a8331a;      /* clay red — replaces generic red */
-  --clay-100:#f7d9d0;      /* non-comp pill bg */
+  --clay-700:#431a44;      /* deep clay (non-comp ink) */
+  --clay-500:#431a44;      /* clay red — replaces generic red */
+  --clay-100:#efe3f2;      /* non-comp pill bg */
 
   --sand-50: #f7f9f7;      /* page background — warm paper */
   --sand-100:#eef2ef;      /* card hover / chip rest */
@@ -400,8 +400,8 @@ TEMPLATE = r"""<!DOCTYPE html>
   --bad: var(--clay-500);
   --crit: var(--clay-700);
 
-  --shadow: 0 1px 0 rgba(185,106,52,0.04), 0 4px 12px -4px rgba(10,61,36,0.08);
-  --shadow-warm: 0 1px 0 rgba(185,106,52,0.05), 0 8px 24px -8px rgba(122,38,22,0.12);
+  --shadow: 0 1px 0 rgba(67,26,68,0.04), 0 4px 12px -4px rgba(10,61,36,0.08);
+  --shadow-warm: 0 1px 0 rgba(67,26,68,0.05), 0 8px 24px -8px rgba(67,26,68,0.12);
 
   --logo: url("__LOGO_DATA_URI__");
   --najdi-pattern: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60' opacity='0.06'><path d='M30 0 L60 30 L30 60 L0 30 Z M30 12 L48 30 L30 48 L12 30 Z' fill='%23faf6ee'/></svg>");
@@ -442,7 +442,7 @@ html, body { background: var(--sand-50); color: var(--ink-900); margin: 0;
   font-size: 14px; font-feature-settings: 'kern', 'liga', 'tnum' }
 body { padding: 0 0 60px;
   background-image:
-    radial-gradient(ellipse 1200px 600px at 50% -200px, rgba(2,105,71,0.06), transparent 60%),
+    radial-gradient(ellipse 1200px 600px at 50% -200px, rgba(15,106,71,0.06), transparent 60%),
     var(--najdi-pattern);
 }
 
@@ -470,11 +470,11 @@ body { padding: 0 0 60px;
 .masthead .subtitle-block { font-family: 'Cormorant Garamond', 'Tajawal', serif;
   font-style: italic; font-size: 16px; color: var(--gold-500);
   margin-top: 10px; letter-spacing: 0.3px;
-  border-top: 1px solid rgba(220,131,89,0.3); padding-top: 8px; }
+  border-top: 1px solid rgba(90,39,94,0.3); padding-top: 8px; }
 .masthead .meta-strip { font-family: 'DM Mono', monospace;
   font-size: 11px; color: var(--gold-200); text-align: right;
   letter-spacing: 1px; opacity: 0.75; flex-shrink: 0;
-  border-left: 1px solid rgba(220,131,89,0.3); padding-left: 20px; }
+  border-left: 1px solid rgba(90,39,94,0.3); padding-left: 20px; }
 .masthead .meta-strip .label { display: block; font-size: 9px;
   text-transform: uppercase; letter-spacing: 2px; opacity: 0.7; margin-bottom: 2px; }
 .masthead .meta-strip .val { font-size: 14px; font-weight: 500; color: #ffffff; }
@@ -508,7 +508,7 @@ h2::before { content: "۞"; color: var(--gold-500); margin-right: 8px;
    color: var(--ink-700); transition: all 0.12s ease }
 .chip:hover { border-color: var(--green-700); background: #ffffff; color: var(--green-900) }
 .chip.active { background: var(--green-700); border-color: var(--green-700);
-   color: #f7f9f7; font-weight: 600; box-shadow: 0 2px 4px rgba(2,105,71,0.25) }
+   color: #f7f9f7; font-weight: 600; box-shadow: 0 2px 4px rgba(15,106,71,0.25) }
 .sec-chip { padding: 10px 18px; background: var(--bg-2); border: 1px solid var(--sand-200);
    border-radius: 4px; cursor: pointer; font-size: 13px; user-select: none;
    white-space: nowrap; color: var(--ink-700); font-family: 'Tajawal', sans-serif;
@@ -520,7 +520,7 @@ h2::before { content: "۞"; color: var(--gold-500); margin-right: 8px;
    border: 1px solid var(--sand-200); border-radius: 4px; color: var(--ink-900);
    font-size: 13px; font-family: 'IBM Plex Sans Arabic', sans-serif; transition: 0.2s }
 .search:focus { outline: none; border-color: var(--green-700);
-   box-shadow: 0 0 0 3px rgba(2,105,71,0.12) }
+   box-shadow: 0 0 0 3px rgba(15,106,71,0.12) }
 
 .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
    gap: 18px; margin-bottom: 22px }
@@ -582,7 +582,7 @@ td { font-variant-numeric: tabular-nums }
 .badge.unknown { background: var(--sand-100); color: var(--ink-500) }
 .section-desc { color: var(--muted); font-size: 12px; margin: -4px 0 14px }
 .error-banner { padding: 12px 16px; background: #fee2e2;
-   border: 1px solid var(--crit); border-radius: 12px; color: #991b1b;
+   border: 1px solid var(--crit); border-radius: 12px; color: #431a44;
    margin-bottom: 14px; display: none }
 .global-banner { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
    gap: 22px; padding: 26px 30px; background: var(--bg-2);
@@ -651,7 +651,7 @@ footer::before { content: "۞"; color: var(--gold-500); margin-right: 8px;
   .masthead .title-ar { font-size: 18px; }
   .masthead .title-en { font-size: 11px; white-space: normal; line-height: 1.4; }
   .masthead .subtitle-block { font-size: 14px; }
-  .masthead .meta-strip { text-align: left; border-left: none; padding-left: 0; padding-top: 10px; border-top: 1px solid rgba(220,131,89,0.3); margin-top: 4px; width: 100%; }
+  .masthead .meta-strip { text-align: left; border-left: none; padding-left: 0; padding-top: 10px; border-top: 1px solid rgba(90,39,94,0.3); margin-top: 4px; width: 100%; }
   
   .wrap, .container { padding: 8px; width: 100%; box-sizing: border-box; }
   .grid, .filter-grid, .kpis, .global-banner, .portals, .labs, .yoy { 
@@ -1267,12 +1267,12 @@ try {
       return `${monthAbbr[parseInt(m,10)-1]} ${y}`;
     });
     Plotly.newPlot('chart-monthly', [
-      {x: labels, y: months.map(m => monthly[m].v),  name: 'Compliant',     type: 'bar', marker:{color:'#45b19a', line:{color:'#2e8a72',width:0.5}},
+      {x: labels, y: months.map(m => monthly[m].v),  name: 'Compliant',     type: 'bar', marker:{color:'#649489', line:{color:'#649489',width:0.5}},
         hovertemplate: '<b>%{x}</b><br>Compliant: %{y:,}<extra></extra>'},
-      {x: labels, y: months.map(m => monthly[m].i),  name: 'Non-compliant', type: 'bar', marker:{color:'#dc2626', line:{color:'#991b1b',width:0.5}},
+      {x: labels, y: months.map(m => monthly[m].i),  name: 'Non-compliant', type: 'bar', marker:{color:'#431a44', line:{color:'#431a44',width:0.5}},
         hovertemplate: '<b>%{x}</b><br>Non-compliant: %{y:,}<extra></extra>'},
     ], {barmode:'stack', paper_bgcolor:'transparent', plot_bgcolor:'transparent',
-        font:{color:'#1b1c58', family:'Inter, system-ui, sans-serif'},
+        font:{color:'#23315f', family:'Inter, system-ui, sans-serif'},
         margin:{t:10,r:10,b:70,l:55}, height:320,
         xaxis: {tickangle: -45, tickfont:{size:11}, gridcolor:'#e5e7eb', showline:true, linecolor:'#cbd5e1'},
         yaxis: {gridcolor:'#e5e7eb', title:{text:'Samples', font:{size:12}}, zeroline:true, zerolinecolor:'#cbd5e1'},
@@ -1301,9 +1301,9 @@ try {
     Plotly.newPlot('chart-validity', [{
       labels: Object.keys(c), values: Object.values(c),
       type: 'pie', hole: 0.55,
-      marker: {colors: ['#45b19a', '#dc2626']},
+      marker: {colors: ['#649489', '#431a44']},
       textinfo: 'label+percent', textposition: 'outside',
-    }], {paper_bgcolor:'transparent', font:{color:'#1b1c58'},
+    }], {paper_bgcolor:'transparent', font:{color:'#23315f'},
         margin:{t:10,r:10,b:10,l:10}, height:300, showlegend:false}, PLOTLY_CONFIG);
     // Click-to-filter: tapping a slice toggles that compliance filter.
     const _vaN = document.getElementById('chart-validity');
@@ -1458,7 +1458,7 @@ try {
     const top = entries[0][1];
     const colors = entries.map((_, i) => {
       const t = i / Math.max(1, entries.length - 1);
-      // interpolate from #b91c1c (dark red) → #f59e0b (amber)
+      // interpolate from #431a44 (dark red) → #5a275e (amber)
       const lerp = (a, b) => Math.round(a + (b - a) * t);
       return `rgb(${lerp(0xb9, 0xf5)},${lerp(0x1c, 0x9e)},${lerp(0x1c, 0x0b)})`;
     });
@@ -1469,12 +1469,12 @@ try {
       marker: {color: colors, line: {color: '#fff', width: 1}},
       text: entries.map(e => `${e[1]}  ·  ${(e[1]*100/grandTotal).toFixed(1)}%`),
       textposition: 'outside',
-      textfont: {size: 11, color: '#1b1c58'},
+      textfont: {size: 11, color: '#23315f'},
       hovertemplate: '<b>%{y}</b><br>Non-compliant: %{x:,}<br>%{customdata:.1f}% of non-compliant tests<extra></extra>',
       customdata: entries.map(e => e[1]*100/grandTotal),
       cliponaxis: false,
     }], {paper_bgcolor:'transparent', plot_bgcolor:'transparent',
-        font:{color:'#1b1c58', family:'Inter, system-ui, sans-serif'},
+        font:{color:'#23315f', family:'Inter, system-ui, sans-serif'},
         margin:{t:10, r:80, b:35, l:280},
         height: Math.max(240, entries.length * 26 + 70),
         xaxis: {gridcolor:'#e5e7eb', title: {text:'Non-compliance count', font:{size:12}}, range:[0, top*1.18]},
@@ -1544,7 +1544,7 @@ try {
       return;
     }
     const years = Array.from(new Set(items.flatMap(i => Object.keys(i.byYear).map(Number)))).sort();
-    const YEAR_COLOR = { 2024: '#6b9ccd', 2025: '#026947' };
+    const YEAR_COLOR = { 2024: '#70a5d9', 2025: '#0f6a47' };
     const labels = items.map(i => i.cat);
     const traces = years.map(yr => ({
       type: 'bar', x: labels,
@@ -1557,7 +1557,7 @@ try {
       type: 'scatter', mode: 'lines+markers',
       x: labels, y: items.map(i => i.rate),
       name: 'Non-compliance %', yaxis: 'y2',
-      line: { color: '#a8331a', width: 3, shape: 'spline' },
+      line: { color: '#431a44', width: 3, shape: 'spline' },
       marker: { size: 9, line: { color: '#ffffff', width: 1.5 } },
       hovertemplate: '<b>%{x}</b><br>Non-compliance: %{y:.1f}%<extra></extra>',
     });
@@ -1615,7 +1615,7 @@ try {
     const maxInv = Math.max(1, top[0].inv);
     const tr = top.map((it, i) => {
       const barW = Math.max(20, 200 * it.inv / maxInv);
-      const cls = it.rate >= 50 ? '#a8331a' : it.rate >= 30 ? '#dc8359' : '#7a8aa7';
+      const cls = it.rate >= 50 ? '#431a44' : it.rate >= 30 ? '#5a275e' : '#7a8aa7';
       return '<tr>'
         + '<td style="text-align:right; color:#6c6f7e; width:30px">' + (i+1) + '</td>'
         + '<td class="ar" style="font-weight:600">' + escapeHtml(it.name) + '</td>'
@@ -1627,7 +1627,7 @@ try {
         +   '<div style="height:100%; width:' + barW + 'px; background:' + cls + '"></div></div></td>'
         + '</tr>';
     }).join('');
-    node.innerHTML = '<table style="width:100%; font-size:13px"><thead><tr style="color:#b96a34; font-size:11px; text-transform:uppercase; letter-spacing:0.8px">'
+    node.innerHTML = '<table style="width:100%; font-size:13px"><thead><tr style="color:#431a44; font-size:11px; text-transform:uppercase; letter-spacing:0.8px">'
       + '<th></th><th>Subtype</th><th>GSO category</th><th style="text-align:right">Non-comp</th><th style="text-align:right">Total</th><th style="text-align:right">Rate</th><th></th></tr></thead>'
       + '<tbody>' + tr + '</tbody></table>';
   }
@@ -1672,7 +1672,7 @@ try {
       mode: 'markers+text',
       marker: {
         size: sizes, sizemode: 'diameter',
-        color: rates, colorscale: [[0, '#026947'], [0.5, '#dc8359'], [1, '#a8331a']],
+        color: rates, colorscale: [[0, '#0f6a47'], [0.5, '#5a275e'], [1, '#431a44']],
         cmin: 0, cmax: Math.max(10, ...rates), opacity: 0.85,
         showscale: true,
         colorbar: { title: { text: '% non-comp', side: 'right' }, thickness: 12, len: 0.6, x: 1 },
@@ -1848,17 +1848,17 @@ try {
     const totalLabels = arr.map((e, i) => `${e[1].total.toLocaleString()}  ·  ${failPcts[i].toFixed(1)}%`);
     Plotly.newPlot('chart-municipalities', [
       {x: names, y: comp, name: 'Compliant',     type: 'bar',
-        marker:{color:'#45b19a', line:{color:'#2e8a72',width:0.5}},
+        marker:{color:'#649489', line:{color:'#649489',width:0.5}},
         hovertemplate: '<b>%{x}</b><br>Compliant: %{y:,}<extra></extra>'},
       {x: names, y: inv,  name: 'Non-compliant', type: 'bar',
-        marker:{color:'#dc2626', line:{color:'#991b1b',width:0.5}},
+        marker:{color:'#431a44', line:{color:'#431a44',width:0.5}},
         hovertemplate: '<b>%{x}</b><br>Non-compliant: %{y:,}<extra></extra>'},
       // Invisible trace to anchor outside-bar text on top of the stack
       {x: names, y: arr.map(e => 0), type: 'bar', showlegend: false, opacity: 0,
-        text: totalLabels, textposition: 'outside', textfont:{size:11, color:'#1b1c58'},
+        text: totalLabels, textposition: 'outside', textfont:{size:11, color:'#23315f'},
         hoverinfo: 'skip', cliponaxis: false},
     ], {barmode:'stack', paper_bgcolor:'transparent', plot_bgcolor:'transparent',
-        font:{color:'#1b1c58', family:'Inter, system-ui, sans-serif'},
+        font:{color:'#23315f', family:'Inter, system-ui, sans-serif'},
         margin:{t:30, r:20, b:60, l:55},
         height: 360,
         xaxis: {tickangle: -25, tickfont:{size:12}, showline:true, linecolor:'#cbd5e1'},

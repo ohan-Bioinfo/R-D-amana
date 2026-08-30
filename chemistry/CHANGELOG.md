@@ -5,6 +5,27 @@ the convention in `microbiology/CHANGELOG.md`.
 
 ---
 
+## 2026-08-30 — Kit-sampled palette rolled out across all pages
+
+Same rollout as microbiology: `scripts/build_dashboard.py` and
+`reports/chemistry_comprehensive_report.html` remapped to the kit-sampled
+tokens (green `#0f6a47`, sage `#649489`, light blue `#70a5d9`, navy
+`#23315f`, purples `#431a44`/`#5a275e`); clay/red fail accents moved to the
+purple ladder, gold tints to pale purple `#efe3f2`. Dashboard rebuilt;
+landings regenerated via `build_landing.py`.
+
+---
+
+## 2026-08-30 — Palette re-sampled from the recovered brand kit pages
+
+Same as microbiology (see its CHANGELOG): the kit pages were recovered from
+the truncated `Bran-name.pdf` and pixel-sampled. Severity ramp is now green
+`#0f6a47` → sage `#649489` → light blue `#70a5d9` → navy `#23315f` → purple
+`#431a44` (all kit stops); non-compliance accent bright purple `#5a275e`
+(orange/gold dropped — not brand colours).
+
+---
+
 ## 2026-08-30 — Sunburst labels: off in overview, on inside the focused subtree
 
 Same as microbiology: wedge labels no longer render in the full overview (they

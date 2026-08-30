@@ -160,16 +160,18 @@ __FONTS__
 __LIB__
 <style>
 :root{
-  /* Riyadh Region Municipality brand kit (Bran-name.pdf, sampled 2026-08-27):
-     green #026947 · teal #45b19a · light blue #6b9ccd · navy #1b1c58 ·
-     orange #dc8359 · purple #37223e */
-  --green:#026947; --green-2:#014d34; --green-tint:#e2efea; --green-line:#b5d2c6;
-  --peri:#6b9ccd; --peri-2:#3e6d9e; --navy:#1b1c58; --purple:#37223e;
+  /* Riyadh Region Municipality brand kit (Bran-name.pdf, re-sampled from the
+     carved pages 2026-08-30): green #0f6a47 · sage #649489 · light blue
+     #70a5d9 · navy #23315f · purple #431a44. The kit is a cool palette —
+     no orange/gold exists in any brand graphic. */
+  --green:#0f6a47; --green-2:#014d34; --green-tint:#e2efea; --green-line:#b5d2c6;
+  --peri:#70a5d9; --peri-2:#3e6d9e; --navy:#23315f; --purple:#431a44;
   --white:#f7f8f5; --field:#e7e8e0; --panel:#fbfcfa; --panel-2:#f4f6f1;
-  --ink:#1b2320; --muted:#6a736d; --hair:#d5dbd2; --gold:#dc8359;
-  /* severity ramp (data) — brand-only: green → teal → light blue → navy.
-     --c2 (orange) is the non-compliance accent for text/bars, not a ramp stop */
-  --c0:#026947; --c1:#45b19a; --c2:#dc8359; --c3:#6b9ccd; --c4:#1b1c58;
+  --ink:#1b2320; --muted:#6a736d; --hair:#d5dbd2; --accent:#5a275e;
+  /* severity ramp (data) — every stop kit-sampled: green → sage → light blue
+     → navy → purple. --c2 (bright purple) is the non-compliance accent for
+     text/bars; the ramp's dark purple is the "most severe" end */
+  --c0:#0f6a47; --c1:#649489; --c2:#5a275e; --c3:#70a5d9; --c4:#23315f;
 }
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--field);color:var(--ink);
@@ -177,7 +179,7 @@ html,body{margin:0;background:var(--field);color:var(--ink);
 body{min-height:100vh;background-image:radial-gradient(120% 80% at 50% -10%,#eef1ea,var(--field) 58%)}
 .wrap{max-width:1320px;margin:0 auto;padding:0 26px 48px}
 header.mast{display:flex;align-items:center;gap:18px;padding:20px 2px 16px;border-bottom:2px solid var(--green);position:relative}
-header.mast::after{content:"";position:absolute;left:0;bottom:-2px;width:130px;height:2px;background:linear-gradient(90deg,var(--gold),transparent)}
+header.mast::after{content:"";position:absolute;left:0;bottom:-2px;width:130px;height:2px;background:linear-gradient(90deg,var(--accent),transparent)}
 .mast .emblem{width:66px;height:66px;border-radius:50%;flex:0 0 auto;background:#fff center/90% no-repeat;box-shadow:0 3px 10px -4px rgba(0,60,40,.4),inset 0 0 0 1px var(--green-line)}
 .mast .tblock{display:flex;flex-direction:column;gap:2px;min-width:0}
 .mast .ar{font-family:'Tajawal','IBM Plex Sans Arabic',sans-serif;font-weight:700;font-size:20px;color:var(--green);direction:rtl;line-height:1.15}
@@ -287,7 +289,7 @@ footer a{color:var(--peri-2)}
   <span class="rl"><span class="num" style="background:var(--green-2)">1</span>Year <span class="ar">السنة</span></span><span class="arrow">›</span>
   <span class="rl"><span class="num" style="background:var(--green)">2</span>Sector <span class="ar">القطاع</span></span><span class="arrow">›</span>
   <span class="rl"><span class="num" style="background:var(--peri-2)">3</span>Category <span class="ar">الفئة</span></span><span class="arrow">›</span>
-  <span class="rl"><span class="num" style="background:var(--gold)">4</span>Organism <span class="ar">الكائن</span></span>
+  <span class="rl"><span class="num" style="background:var(--accent)">4</span>Organism <span class="ar">الكائن</span></span>
 </div>
 
 <div class="stage">
@@ -338,20 +340,20 @@ footer a{color:var(--peri-2)}
 const DATA=__DATA__, MONTHS=__MONTHS__, VOLMAX=__VOLMAX__;
 const fmt=n=>Number(n).toLocaleString();
 let metric='nc', focus=null;
-// Brand-kit severity ramp (2026-08-30): green → teal → light blue → navy.
-// All stops sampled from Bran-name.pdf; interpolating teal↔orange used to
-// produce muddy khaki/brown wedges, so orange (#dc8359) now stays the
-// non-compliance accent (numbers, bars) and is out of the data ramp.
-// VOL = volume scale (paper → brand light blue → brand navy).
-const CULT=[[0,[2,105,71]],[0.33,[69,177,154]],[0.67,[107,156,205]],[1,[27,28,88]]];
-const VOL=[[0,[242,244,249]],[0.5,[107,156,205]],[1,[27,28,88]]];
-const CULT_CSS='linear-gradient(90deg,#026947,#45b19a,#6b9ccd,#1b1c58)';
-const VOL_CSS='linear-gradient(90deg,#f2f4f9,#6b9ccd,#1b1c58)';
+// Brand-kit severity ramp (2026-08-30): every stop sampled from the carved
+// Bran-name.pdf pages — green → sage → light blue → navy → purple. The kit
+// is a cool palette (no orange/gold in any brand graphic); bright purple
+// #5a275e is the non-compliance accent in the UI, dark purple #431a44 the
+// "most severe" ramp end. VOL = volume scale (paper → kit light blue → navy).
+const CULT=[[0,[15,106,71]],[0.25,[100,148,137]],[0.5,[112,165,217]],[0.75,[35,49,95]],[1,[67,26,68]]];
+const VOL=[[0,[242,244,249]],[0.5,[112,165,217]],[1,[35,49,95]]];
+const CULT_CSS='linear-gradient(90deg,#0f6a47,#649489,#70a5d9,#23315f,#431a44)';
+const VOL_CSS='linear-gradient(90deg,#f2f4f9,#70a5d9,#23315f)';
 function interp(stops,t){t=Math.max(0,Math.min(1,t));
   for(let i=0;i<stops.length-1;i++){const [t0,c0]=stops[i],[t1,c1]=stops[i+1];
     if(t>=t0&&t<=t1){const f=(t-t0)/(t1-t0);
       return `rgb(${Math.round(c0[0]+(c1[0]-c0[0])*f)},${Math.round(c0[1]+(c1[1]-c0[1])*f)},${Math.round(c0[2]+(c1[2]-c0[2])*f)})`;}}
-  return 'rgb(27,28,88)';}
+  return 'rgb(67,26,68)';}
 function mconf(){
   if(metric==='path') return {cmax:30,lab:'% pathogen',grad:CULT_CSS,ticks:['0%','6%','12%','18%','24%','30%']};
   if(metric==='vol')  return {cmax:VOLMAX,lab:'samples (volume)',grad:VOL_CSS,
@@ -370,8 +372,8 @@ function sparkline(vals){const w=300,h=38,max=Math.max(1,...vals),n=vals.length;
   const pts=vals.map((v,i)=>[6+i*(w-12)/(n-1),h-4-(h-8)*v/max]);
   const d=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
   return `<svg width="100%" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" style="display:block">
-    <path d="${d} L ${(w-6).toFixed(1)} ${h-4} L 6 ${h-4} Z" fill="rgba(2,105,71,.12)"/>
-    <path d="${d}" fill="none" stroke="#026947" stroke-width="1.6"/></svg>`;}
+    <path d="${d} L ${(w-6).toFixed(1)} ${h-4} L 6 ${h-4} Z" fill="rgba(15,106,71,.12)"/>
+    <path d="${d}" fill="none" stroke="#0f6a47" stroke-width="1.6"/></svg>`;}
 function showStats(d){d=d||DATA;
   document.getElementById('s_title').textContent=d.name;
   const n=d.n,nc=d.nc,nu=d.nu||0,ok=n-nc-nu,known=Math.max(n-nu,1);
@@ -443,7 +445,7 @@ const chart=new Sunburst(el)
   .tooltipTitle(d=>(d.data||d).name)
   .tooltipContent(d=>{d=d.data||d;const n=d.n||1,nc=d.nc||0,nu=d.nu||0,ok=n-nc-nu,known=Math.max(n-nu,1);
     return `<b>${fmt(n)}</b> samples<br>`
-      + `<span style="color:#f0b98a">${fmt(nc)} non-compliant (${(100*nc/known).toFixed(1)}%)</span><br>`
+      + `<span style="color:#d9aede">${fmt(nc)} non-compliant (${(100*nc/known).toFixed(1)}%)</span><br>`
       + `<span style="color:#a8d5b9">${fmt(ok)} compliant</span>`
       + (nu?`<br><span style="color:#c3c9d4">${fmt(nu)} unknown validity</span>`:'');})
   .onHover(node=>showStats(node||focus||DATA))

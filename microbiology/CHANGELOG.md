@@ -1,5 +1,41 @@
 # Microbiology Changelog
 
+## 2026-08-30 — Kit-sampled palette rolled out across all pages
+
+The re-sampled brand palette (see the sunburst entry below) now covers the
+whole site, not just the sunbursts:
+
+- **`app/styles.css` + `app/app.js`** (and the regenerated
+  `reports/microbiology_dashboard.html` assembled from them): tokens remapped
+  (green `#0f6a47`, sage `#649489`, light blue `#70a5d9`, navy `#23315f`,
+  purples `#431a44`/`#5a275e`); the old gold/orange sidenav and filter
+  accents are now purple. Semantic chart colours follow the brand ladder:
+  mild = kit light blue, single pathogen = bright purple, multi-pathogen =
+  dark purple; per-organism colours use brand-purple shades for pathogens and
+  kit greens/blues for indicators; the category palette and heatmap
+  colorscales are brand-family only. Year chips: 2024 `#70a5d9`, 2025
+  `#0f6a47`.
+- **Landings** regenerated via `build_landing.py` with the same tokens
+  (orange accent → purple).
+- **`reports/microbiology_comprehensive_report.html`**: the last page still
+  on the pre-brand Najdi heritage theme — remapped in place (sand surfaces →
+  cool brand neutrals, green `#0f6a47`/`#014d34`, gold/amber/clay → purple
+  ladder, blues → kit light blue/navy). Every public page now shares the
+  kit-sampled palette.
+
+## 2026-08-30 — Palette re-sampled from the recovered brand kit pages
+
+`Bran-name.pdf` turned out to be truncated (broken xref); 36 embedded pages
+were carved from the raw stream and pixel-sampled. Findings vs. the palette
+in use: green/light-blue/navy/purple were already close, but our teal
+`#45b19a` was far brighter than any kit midtone and orange `#dc8359` /
+gold do not exist in any brand graphic (the kit is a cool palette).
+Sunburst tokens updated to the sampled values: severity ramp green `#0f6a47`
+→ sage `#649489` → light blue `#70a5d9` → navy `#23315f` → purple `#431a44`;
+the non-compliance accent is now bright purple `#5a275e` (was orange);
+masthead rule, ring-legend chip, sparkline and tooltip NC tint follow.
+Volume ramp re-anchored to the same light blue/navy.
+
 ## 2026-08-30 — Sunburst labels: off in overview, on inside the focused subtree
 
 Wedge labels at root scale overlapped into clutter. The `label` accessor is now

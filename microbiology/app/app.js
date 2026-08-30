@@ -13,16 +13,16 @@ if (_bs && PAYLOAD.generated_at) _bs.textContent = PAYLOAD.generated_at;
 // separation: bright yellow → orange → deep red, so each tier is obvious
 // even in stacked bars at small sizes.
 const SEVERITY_COLOR = {
-  indicator_only: '#facc15',   // bright yellow — lowest severity
-  pathogen:       '#f97316',   // orange — single pathogen
-  multi_pathogen: '#b91c1c'    // deep red — most serious
+  indicator_only: '#70a5d9',   // kit light blue — lowest severity
+  pathogen:       '#5a275e',   // kit bright purple — single pathogen
+  multi_pathogen: '#431a44'    // kit dark purple — most serious
 };
 const SEVERITY_ORDER = ['indicator_only', 'pathogen', 'multi_pathogen'];
 // Per-year accent colours (brand kit 2026-08-27: light blue / brand green).
 // Any year not listed here falls back to the darker brand blue — covers
 // future years without code changes. Keep keys as numeric type so
 // state.years (which stores numbers) can index this dict.
-const YEAR_COLOR = { 2024: '#6b9ccd', 2025: '#026947' };
+const YEAR_COLOR = { 2024: '#70a5d9', 2025: '#0f6a47' };
 const YEAR_COLOR_DEFAULT = '#3e6d9e';
 const yearColor = y => YEAR_COLOR[y] || YEAR_COLOR_DEFAULT;
 const yearBadgeClass = y => 'y' + String(y).slice(2);   // 2023 → 'y23', 2024 → 'y24', 2025 → 'y25'
@@ -348,15 +348,15 @@ function refreshMicrobeChipCounts(rowsScope) {
       parent.appendChild(el);
     });
   }
-  addChipGroup('Pathogens', FACETS.pathogen_chips, '#dc2626');
-  addChipGroup('Indicators (each individually clickable)', FACETS.indicator_chips || [], '#0891b2');
+  addChipGroup('Pathogens', FACETS.pathogen_chips, '#431a44');
+  addChipGroup('Indicators (each individually clickable)', FACETS.indicator_chips || [], '#3e6d9e');
   // 'Indicator (any)' meta-chip — OR across all indicators
   const indSection = document.createElement('div');
   indSection.style.width = '100%';
   indSection.style.fontSize = '10px';
   indSection.style.textTransform = 'uppercase';
   indSection.style.letterSpacing = '0.5px';
-  indSection.style.color = '#0891b2';
+  indSection.style.color = '#3e6d9e';
   indSection.style.fontWeight = '600';
   indSection.style.marginTop = '6px';
   indSection.textContent = 'Class meta-chip';
@@ -1044,7 +1044,7 @@ function renderTopSubtypes(rows) {
     return;
   }
   const ordered = top.slice().reverse();   // Plotly draws the first entry at the bottom → reverse so #1 is on top
-  const barColor = it => it.rate >= 50 ? '#dc2626' : it.rate >= 30 ? '#f97316' : '#facc15';
+  const barColor = it => it.rate >= 50 ? '#431a44' : it.rate >= 30 ? '#5a275e' : '#70a5d9';
   const orgStr = it => it.organisms.length
     ? it.organisms.map(([o, cnt]) => o + ' · ' + cnt).join('<br>') : '—';
   // Environmental swabs are surfaces (fridge, cutting table, hands) — not food
@@ -1112,7 +1112,7 @@ function renderTopMicrobes(rows) {
     type: 'bar', orientation: 'h',
     x: ordered.map(it => it.n),
     y: ordered.map(it => it.org),
-    marker: { color: ordered.map(it => MICROBE_COLORS[it.org] || (it.path ? '#dc2626' : '#0891b2')) },
+    marker: { color: ordered.map(it => MICROBE_COLORS[it.org] || (it.path ? '#431a44' : '#3e6d9e')) },
     text: ordered.map(it => {
       const o = offOf(it);
       return o ? it.n.toLocaleString() + '  · ' + _refLabel + o.nc.toLocaleString() + '/'
@@ -1193,18 +1193,18 @@ function renderOfficialTestTable() {
 }
 
 // Distinct colour per microbe — picked to stay readable on the light theme
-// and clearly different from each other. Pathogens use warmer reds/oranges;
-// indicators use cooler greens/blues so the eye can group them visually.
+// and clearly different from each other. Pathogens use brand-purple shades;
+// indicators use the kit's cooler greens/blues so the eye can group them.
 const MICROBE_COLORS = {
-  'استافيلوكوكس اورياس':    '#dc2626',  // Staph aureus — pathogen, red
-  'السالمونيلا':            '#b91c1c',  // Salmonella — pathogen, dark red
-  'ايشيريشيا كولاي':        '#ea580c',  // E. coli — pathogen, orange
-  'باسيلس سيريس':           '#f59e0b',  // Bacillus cereus — pathogen, amber
-  'العدد الكلي للبكتيريا':   '#0891b2',  // Total bacterial count — indicator, cyan
-  'انتيروباكتريسي':         '#0284c7',  // Enterobacteriaceae — indicator, blue
-  'كوليفورم':               '#7c3aed',  // Coliform — indicator, purple
-  'الخمائر والاعفان':       '#059669',  // Yeasts & moulds — indicator, green
-  'سيدوموناس':              '#65a30d',  // Pseudomonas — indicator, lime
+  'استافيلوكوكس اورياس':    '#431a44',  // Staph aureus — pathogen, dark purple
+  'السالمونيلا':            '#5a275e',  // Salmonella — pathogen, bright purple
+  'ايشيريشيا كولاي':        '#4a2350',  // E. coli — pathogen, mid purple
+  'باسيلس سيريس':           '#6b3572',  // Bacillus cereus — pathogen, light purple
+  'العدد الكلي للبكتيريا':   '#3e6d9e',  // Total bacterial count — indicator, dark blue
+  'انتيروباكتريسي':         '#70a5d9',  // Enterobacteriaceae — indicator, kit light blue
+  'كوليفورم':               '#23315f',  // Coliform — indicator, kit navy
+  'الخمائر والاعفان':       '#649489',  // Yeasts & moulds — indicator, kit sage
+  'سيدوموناس':              '#0f6a47',  // Pseudomonas — indicator, kit green
 };
 
 // Official 2025 per-test record (Annual Report "Test" sheet), keyed by our
@@ -1407,12 +1407,12 @@ function renderHeatmap(rows) {
   // → light yellow → orange → deep red for the most-severe hotspots.
   const colorscale = [
     [0,    '#f8fafc'],   // empty cell — almost white
-    [0.001,'#fef3c7'],   // 1+ sample — pale yellow
-    [0.25, '#fde68a'],
-    [0.45, '#fbbf24'],
-    [0.65, '#f97316'],
-    [0.85, '#dc2626'],
-    [1.0,  '#7f1d1d'],
+    [0.001,'#efe3f2'],   // 1+ sample — pale purple tint
+    [0.25, '#c9daef'],   // kit pale blue
+    [0.45, '#70a5d9'],   // kit light blue
+    [0.65, '#5a275e'],   // kit bright purple
+    [0.85, '#431a44'],   // kit dark purple
+    [1.0,  '#230e24'],   // deepest purple (from the kit's app slides)
   ];
   // Pre-compute year span string so the title strip below the chart
   // honestly reports which years are in the matrix.
@@ -1495,14 +1495,14 @@ function renderChains(rows) {
     { type: 'bar', orientation: 'h',
       y: yLabels,
       x: top.map(s => s.indicatorOnly), name: 'Indicator-only',
-      marker: { color: '#d97706' },
+      marker: { color: '#5a275e' },
       customdata: top.map(s => [s.total, s.rate.toFixed(1)]),
       hovertemplate: '<b>%{y}</b><br>%{x} indicator-only (of %{customdata[0]} samples · %{customdata[1]}% non-compliance)<extra></extra>',
     },
     { type: 'bar', orientation: 'h',
       y: yLabels,
       x: top.map(s => s.path), name: 'Pathogen',
-      marker: { color: '#dc2626' },
+      marker: { color: '#431a44' },
       hovertemplate: '<b>%{y}</b><br>%{x} pathogen<extra></extra>',
     },
   ], {
@@ -1630,12 +1630,12 @@ function renderTestsDrilldown(organism) {
     ddLayout(36, 24), PLOTLY_CONFIG);
   const fac = topFac.slice().reverse();
   reactChart('dd_fac', [{ type: 'bar', orientation: 'h', x: fac.map(e => e[1]), y: fac.map(e => e[0]),
-    marker: { color: '#ea580c' }, text: fac.map(e => e[1].toLocaleString()),
+    marker: { color: '#5a275e' }, text: fac.map(e => e[1].toLocaleString()),
     textposition: 'outside', cliponaxis: false, hovertemplate: '<b>%{y}</b>: %{x} failures<extra></extra>' }],
     ddLayout(150, 24), PLOTLY_CONFIG);
   const cat = topCat.slice().reverse();
   reactChart('dd_cat', [{ type: 'bar', orientation: 'h', x: cat.map(e => e[1]), y: cat.map(e => e[0]),
-    marker: { color: '#3b82f6' }, text: cat.map(e => e[1].toLocaleString()),
+    marker: { color: '#70a5d9' }, text: cat.map(e => e[1].toLocaleString()),
     textposition: 'outside', cliponaxis: false, hovertemplate: '<b>%{y}</b>: %{x} failures<extra></extra>' }],
     ddLayout(150, 24), PLOTLY_CONFIG);
 }
@@ -1744,8 +1744,8 @@ function renderMap(rows) {
         sizemode: 'diameter',
         color: colorVals,
         colorscale: mapMetric === 'volume'
-          ? [[0, '#1f2a4a'], [0.5, '#3b82f6'], [1, '#059669']]
-          : [[0, '#059669'], [0.4, '#d97706'], [0.7, '#ea580c'], [1, '#dc2626']],
+          ? [[0, '#1f2a4a'], [0.5, '#70a5d9'], [1, '#649489']]
+          : [[0, '#649489'], [0.4, '#70a5d9'], [0.7, '#5a275e'], [1, '#431a44']],
         cmin: 0,
         cmax: mapMetric === 'volume' ? maxTotal : (mapMetric === 'pathogen_rate' ? 30 : 60),
         showscale: true,
@@ -1821,7 +1821,7 @@ function _renderVolumeVsRate(domId, items, labelKey, opts) {
     type: 'scatter', mode: 'lines+markers',
     x: labels, y: items.map(i => i.rate),
     name: 'Non-compliance %', yaxis: 'y2',
-    line: { color: '#c0392b', width: 3, shape: 'spline' },
+    line: { color: '#5a275e', width: 3, shape: 'spline' },
     marker: { size: 9, line: { color: '#fff', width: 1.5 } },
     hovertemplate: '<b>%{x}</b><br>Non-compliance: %{y:.1f}%<extra></extra>',
   });
@@ -1833,8 +1833,8 @@ function _renderVolumeVsRate(domId, items, labelKey, opts) {
     xaxis: { tickangle: opts.tickangle || -30, gridcolor: '#e5e7eb', automargin: true },
     yaxis: { gridcolor: '#e5e7eb', title: { text: 'Samples', font: { size: 11 } }, zeroline: true, zerolinecolor: '#cbd5e1' },
     yaxis2: { overlaying: 'y', side: 'right',
-              title: { text: '% non-compliance', font: { size: 11, color: '#c0392b' } },
-              showgrid: false, range: [0, 100], tickfont: { color: '#c0392b' } },
+              title: { text: '% non-compliance', font: { size: 11, color: '#5a275e' } },
+              showgrid: false, range: [0, 100], tickfont: { color: '#5a275e' } },
     legend: { orientation: 'h', y: -0.30, font: { size: 11 } },
     hovermode: 'x unified',
     bargap: 0.20,
@@ -1948,7 +1948,7 @@ function renderDow(rows) {
   reactChart('chart_dow', [
     { type: 'bar', x: DOW_LABELS, y: totals, name: 'Total', marker: { color: '#1f2a4a' },
       hovertemplate: '<b>%{x}</b>: %{y} samples<extra></extra>' },
-    { type: 'bar', x: DOW_LABELS, y: inv, name: 'Non-compliant', marker: { color: '#ea580c' },
+    { type: 'bar', x: DOW_LABELS, y: inv, name: 'Non-compliant', marker: { color: '#5a275e' },
       hovertemplate: '<b>%{x}</b>: %{y} non-compliant<extra></extra>' },
   ], {
     paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)',
@@ -1980,7 +1980,7 @@ function renderRepeatTable(rows) {
     return;
   }
   const top = stats.slice(0, 15).reverse();   // reverse so the worst chain is on top
-  const color = s => s.peak >= 10 ? '#dc2626' : s.peak >= 5 ? '#f97316' : '#3b82f6';
+  const color = s => s.peak >= 10 ? '#431a44' : s.peak >= 5 ? '#5a275e' : '#70a5d9';
   reactChart('repeat_table', [{
     type: 'bar', orientation: 'h',
     x: top.map(s => s.peak), y: top.map(s => s.chain),
@@ -2184,7 +2184,7 @@ function renderSampleTypeDistribution(rows) {
   for (const [t, ymap] of byTypeYear) typeTotals.set(t, Object.values(ymap).reduce((a, b) => a + b, 0));
   const types = Array.from(byTypeYear.keys()).sort((a, b) => typeTotals.get(b) - typeTotals.get(a));
   const labels = types.map(t => SAMPLE_TYPE_LABEL[t] || t);
-  const palette = ['#3b82f6','#f59e0b','#10b981','#ef4444','#8b5cf6','#ec4899','#06b6d4','#84cc16','#f97316','#6366f1'];
+  const palette = ['#70a5d9','#0f6a47','#5a275e','#649489','#23315f','#431a44','#3e6d9e','#93a89f','#c9daef','#014d34'];  // brand-kit family only
   const traces = yearArr.map((y, i) => ({
     type: 'bar',
     name: String(y),
@@ -2490,6 +2490,6 @@ if (window.__EMBEDDED_PAYLOAD__) {
     return r.json();
   }).then(startDashboard).catch(err => {
     document.body.insertAdjacentHTML('afterbegin',
-      '<div style="margin:20px;padding:16px 20px;background:#fee2e2;border:1px solid #991b1b;border-radius:10px;font:14px sans-serif">Failed to load <code>dashboard_data.json</code> (' + err.message + '). Serve this folder over HTTP (e.g. <code>python server.py</code> from the repo root) — opening via file:// blocks fetch(). The single-file report <code>../reports/microbiology_dashboard.html</code> works anywhere.</div>');
+      '<div style="margin:20px;padding:16px 20px;background:#fee2e2;border:1px solid #431a44;border-radius:10px;font:14px sans-serif">Failed to load <code>dashboard_data.json</code> (' + err.message + '). Serve this folder over HTTP (e.g. <code>python server.py</code> from the repo root) — opening via file:// blocks fetch(). The single-file report <code>../reports/microbiology_dashboard.html</code> works anywhere.</div>');
   });
 }

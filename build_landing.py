@@ -80,12 +80,12 @@ TEMPLATE = r"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 __FONTS__
 <style>
 :root{
-  --green:#026947; --green-2:#014d34; --green-3:#45b19a;
-  --peri:#3e6d9e; --peri-2:#6b9ccd;
-  --gold:#dc8359; --gold-light:#f0b98a;
+  --green:#0f6a47; --green-2:#014d34; --green-3:#649489;
+  --peri:#3e6d9e; --peri-2:#70a5d9;
+  --gold:#5a275e; --gold-light:#d9aede;
   --field:#032018; --panel:rgba(8, 44, 33, 0.85); --panel-2:rgba(4, 26, 19, 0.9);
-  --ink:#f0f7f4; --muted:#a0c2b2; --hair:rgba(220,131,89, 0.28);
-  --accent:#dc8359; --accent-line:rgba(220,131,89, 0.4); --tint:rgba(220,131,89, 0.12);
+  --ink:#f0f7f4; --muted:#a0c2b2; --hair:rgba(90,39,94, 0.28);
+  --accent:#5a275e; --accent-line:rgba(90,39,94, 0.4); --tint:rgba(90,39,94, 0.12);
 }
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--field);color:var(--ink);
@@ -94,7 +94,7 @@ html,body{margin:0;background:var(--field);color:var(--ink);
 body{min-height:100vh;display:flex;flex-direction:column;
   background-image:
     radial-gradient(140% 100% at 50% -20%, #02503a 0%, var(--field) 70%),
-    radial-gradient(50% 50% at 100% 0%, rgba(220,131,89,.12), transparent 60%);}
+    radial-gradient(50% 50% at 100% 0%, rgba(90,39,94,.12), transparent 60%);}
 .wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 28px 40px;flex:1}
 a{color:inherit;text-decoration:none}
 
@@ -103,14 +103,14 @@ header.hero{padding:44px 4px 26px;position:relative}
 .brandline{display:flex;align-items:center;gap:16px}
 .emblem{width:64px;height:64px;border-radius:50%;flex:0 0 auto;
   background:#fff center/92% no-repeat;
-  box-shadow:0 0 20px rgba(220,131,89,0.35), 0 3px 12px -4px rgba(0,60,40,.6), inset 0 0 0 2px var(--gold)}
+  box-shadow:0 0 20px rgba(90,39,94,0.35), 0 3px 12px -4px rgba(0,60,40,.6), inset 0 0 0 2px var(--gold)}
 .brandline .ar{font-family:'Tajawal',sans-serif;font-weight:700;font-size:17px;
   color:var(--gold);direction:rtl;line-height:1.3}
 .brandline .ar small{display:block;font-weight:500;color:var(--muted);font-size:13px}
 .wordmark{margin:22px 0 0;display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap}
 .wordmark h1{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:76px;
   letter-spacing:-2px;margin:0;line-height:.9;
-  background:linear-gradient(180deg,#ffffff,#dc8359);-webkit-background-clip:text;
+  background:linear-gradient(180deg,#ffffff,#5a275e);-webkit-background-clip:text;
   background-clip:text;-webkit-text-fill-color:transparent}
 .wordmark .amp{color:var(--gold)}
 .wordmark .sub{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:12.5px;
@@ -148,19 +148,19 @@ header.hero{padding:44px 4px 26px;position:relative}
   background:linear-gradient(90deg,var(--accent),transparent 70%)}
 .lab:hover{transform:translateY(-4px);box-shadow:0 24px 50px -20px rgba(0,0,0,.7);
   border-color:var(--accent-line)}
-.lab.micro{--accent:var(--gold);--accent2:var(--green-3);--accent-line:rgba(220,131,89,0.5);
-  --tint:rgba(220,131,89,.12)}
-.lab.chem{--accent:var(--peri-2);--accent2:var(--peri);--accent-line:rgba(107,156,205,0.5);
+.lab.micro{--accent:var(--gold);--accent2:var(--green-3);--accent-line:rgba(90,39,94,0.5);
+  --tint:rgba(90,39,94,.12)}
+.lab.chem{--accent:var(--peri-2);--accent2:var(--peri);--accent-line:rgba(112,165,217,0.5);
   --tint:rgba(62,109,158,.15)}
-.lab.genome{--accent:var(--gold-light);--accent2:var(--gold);--accent-line:rgba(240,185,138,0.5);
-  --tint:rgba(220,131,89,.15)}
+.lab.genome{--accent:var(--gold-light);--accent2:var(--gold);--accent-line:rgba(217,174,222,0.5);
+  --tint:rgba(90,39,94,.15)}
 
 .lab-top{display:flex;align-items:center;gap:18px}
 .emblem-shield{width:76px;height:76px;border-radius:20px;flex:0 0 auto;position:relative;
-  background:linear-gradient(135deg, rgba(2,105,71,0.4), rgba(220,131,89,0.25));
+  background:linear-gradient(135deg, rgba(15,106,71,0.4), rgba(90,39,94,0.25));
   border:1px solid var(--hair);display:grid;place-items:center;
   box-shadow:0 8px 24px -6px rgba(0,0,0,0.4);transition:transform .3s, box-shadow .3s}
-.lab:hover .emblem-shield{transform:scale(1.05);box-shadow:0 12px 30px -4px rgba(220,131,89,0.3)}
+.lab:hover .emblem-shield{transform:scale(1.05);box-shadow:0 12px 30px -4px rgba(90,39,94,0.3)}
 .emblem-shield .emblem-img{width:46px;height:46px;border-radius:50%;background:#fff center/90% no-repeat;
   box-shadow:0 0 10px rgba(0,0,0,0.3);border:1px solid var(--gold)}
 .emblem-shield .badge-ico{position:absolute;bottom:-4px;right:-4px;font-size:16px;background:var(--field);
@@ -222,9 +222,9 @@ footer{border-top:1px solid var(--hair);background:rgba(0,0,0,0.2)}
 .lab:focus-visible{outline:none;box-shadow:0 0 0 3px var(--accent-line)}
 
 /* ══ per-lab landing page ══ */
-body.labpage{--accent:var(--gold);--accent2:var(--green-3);--accent-line:rgba(220,131,89,0.5);--tint:rgba(220,131,89,.12)}
-body.labpage.chem{--accent:var(--peri-2);--accent2:var(--peri);--accent-line:rgba(107,156,205,0.5);--tint:rgba(62,109,158,.15)}
-body.labpage.genome{--accent:var(--gold-light);--accent2:var(--gold);--accent-line:rgba(240,185,138,0.5);--tint:rgba(220,131,89,.15)}
+body.labpage{--accent:var(--gold);--accent2:var(--green-3);--accent-line:rgba(90,39,94,0.5);--tint:rgba(90,39,94,.12)}
+body.labpage.chem{--accent:var(--peri-2);--accent2:var(--peri);--accent-line:rgba(112,165,217,0.5);--tint:rgba(62,109,158,.15)}
+body.labpage.genome{--accent:var(--gold-light);--accent2:var(--gold);--accent-line:rgba(217,174,222,0.5);--tint:rgba(90,39,94,.15)}
 .crumb{display:flex;align-items:center;gap:9px;margin:30px 2px 0;
   font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted)}
 .crumb a{color:var(--accent);font-weight:600}
@@ -498,14 +498,14 @@ GENOME_BODY = r"""<body class="labpage genome">
   place-items: center;
   font-size: 28px;
   color: var(--accent);
-  box-shadow: 0 12px 24px -8px rgba(220,131,89,0.3);
+  box-shadow: 0 12px 24px -8px rgba(90,39,94,0.3);
   position: relative;
   z-index: 2;
   transition: transform 0.2s, box-shadow 0.2s;
 }
 .pipe-node:hover .icon-wrap {
   transform: translateY(-4px) scale(1.05);
-  box-shadow: 0 16px 32px -8px rgba(220,131,89,0.4);
+  box-shadow: 0 16px 32px -8px rgba(90,39,94,0.4);
   border-color: var(--accent);
 }
 .pipe-node .label {
@@ -543,9 +543,9 @@ GENOME_BODY = r"""<body class="labpage genome">
   position: absolute;
   top: 14px;
   right: 14px;
-  background: rgba(220,131,89,0.1);
+  background: rgba(90,39,94,0.1);
   color: var(--accent);
-  border: 1px solid rgba(220,131,89,0.25);
+  border: 1px solid rgba(90,39,94,0.25);
   padding: 4px 10px;
   border-radius: 999px;
   font-family: 'IBM Plex Mono', monospace;
@@ -566,9 +566,9 @@ GENOME_BODY = r"""<body class="labpage genome">
   animation: pulse 2s infinite;
 }
 @keyframes pulse {
-  0% { box-shadow: 0 0 0 0 rgba(220,131,89,0.6); }
-  70% { box-shadow: 0 0 0 6px rgba(220,131,89,0); }
-  100% { box-shadow: 0 0 0 0 rgba(220,131,89,0); }
+  0% { box-shadow: 0 0 0 0 rgba(90,39,94,0.6); }
+  70% { box-shadow: 0 0 0 6px rgba(90,39,94,0); }
+  100% { box-shadow: 0 0 0 0 rgba(90,39,94,0); }
 }
 .portal.uc .p-ico {
   background: transparent;

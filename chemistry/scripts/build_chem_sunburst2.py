@@ -43,12 +43,12 @@ _RULES = [
     (("acidity", "حموضة"), "Acidity"), (("sucrose", "سكروز"), "Sucrose"),
     (("glucose", "fructose"), "Glucose+Fructose"), (("sensory", "حسي"), "Sensory"), (("ph",), "pH"),
 ]
-# Severity ramp (2026-08-30): brand-only combination — green → teal →
-# light blue → navy (all sampled from Bran-name.pdf). Interpolating
-# teal↔orange produced muddy khaki/brown wedges, so orange (#dc8359) stays
-# the non-compliance accent (numbers, bars) and is out of the data ramp.
-CULT = [(0.0, (2, 105, 71)), (0.33, (69, 177, 154)), (0.67, (107, 156, 205)),
-        (1.0, (27, 28, 88))]
+# Severity ramp (2026-08-30): every stop sampled from the Amana brand kit
+# (Bran-name.pdf) — green → sage → light blue → navy → purple. The kit is a
+# cool palette (no orange/gold in any brand graphic), so purple is the
+# "most severe" end and also the non-compliance accent in the UI.
+CULT = [(0.0, (15, 106, 71)), (0.25, (100, 148, 137)), (0.5, (112, 165, 217)),
+        (0.75, (35, 49, 95)), (1.0, (67, 26, 68))]
 
 
 def cult_hex(rate: float) -> str:
@@ -61,7 +61,7 @@ def cult_hex(rate: float) -> str:
             return "#%02x%02x%02x" % (int(round(c0[0] + (c1[0]-c0[0])*f)),
                                       int(round(c0[1] + (c1[1]-c0[1])*f)),
                                       int(round(c0[2] + (c1[2]-c0[2])*f)))
-    return "#1b1c58"
+    return "#431a44"
 
 
 def normalize_analyte(raw) -> str:
@@ -219,12 +219,13 @@ __LIB__
 :root{
   /* Riyadh Region Municipality brand kit (Bran-name.pdf, sampled 2026-08-27) —
      same palette as the microbiology pages */
-  --green:#026947; --green-2:#014d34; --green-tint:#e2efea; --green-line:#b5d2c6;
-  --peri:#6b9ccd; --peri-2:#3e6d9e; --white:#f7f8f5; --field:#e7e8e0; --panel:#fbfcfa;
-  --ink:#1b2320; --muted:#6a736d; --hair:#d5dbd2; --gold:#dc8359;
-  /* data (severity) ramp — brand-only: green → teal → light blue → navy.
-     --c2 (orange) is the non-compliance accent for text/bars, not a ramp stop */
-  --c0:#026947; --c1:#45b19a; --c2:#dc8359; --c3:#6b9ccd; --c4:#1b1c58;
+  --green:#0f6a47; --green-2:#014d34; --green-tint:#e2efea; --green-line:#b5d2c6;
+  --peri:#70a5d9; --peri-2:#3e6d9e; --white:#f7f8f5; --field:#e7e8e0; --panel:#fbfcfa;
+  --ink:#1b2320; --muted:#6a736d; --hair:#d5dbd2; --purple:#5a275e;
+  /* data (severity) ramp — every stop kit-sampled: green → sage → light blue
+     → navy → purple. --c2 (purple) is the non-compliance accent for text/bars
+     and the ramp's "most severe" end; the kit has no orange/gold */
+  --c0:#0f6a47; --c1:#649489; --c2:#5a275e; --c3:#70a5d9; --c4:#23315f; --c5:#431a44;
 }
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--field);color:var(--ink);
@@ -232,7 +233,7 @@ html,body{margin:0;background:var(--field);color:var(--ink);
 body{min-height:100vh;background-image:radial-gradient(120% 80% at 50% -10%,#eef1ea,var(--field) 58%)}
 .wrap{max-width:1320px;margin:0 auto;padding:0 26px 48px}
 header.mast{display:flex;align-items:center;gap:18px;padding:20px 2px 16px;border-bottom:2px solid var(--green);position:relative}
-header.mast::after{content:"";position:absolute;left:0;bottom:-2px;width:130px;height:2px;background:linear-gradient(90deg,var(--gold),transparent)}
+header.mast::after{content:"";position:absolute;left:0;bottom:-2px;width:130px;height:2px;background:linear-gradient(90deg,var(--purple),transparent)}
 .mast .emblem{width:66px;height:66px;border-radius:50%;flex:0 0 auto;background:#fff center/90% no-repeat;box-shadow:0 3px 10px -4px rgba(0,60,40,.4),inset 0 0 0 1px var(--green-line)}
 .mast .tblock{display:flex;flex-direction:column;gap:2px;min-width:0}
 .mast .ar{font-family:'Tajawal','IBM Plex Sans Arabic',sans-serif;font-weight:700;font-size:20px;color:var(--green);direction:rtl;line-height:1.15}
@@ -252,7 +253,7 @@ header.mast::after{content:"";position:absolute;left:0;bottom:-2px;width:130px;h
 .hint{text-align:center;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted);padding:6px 6px 2px}
 .cbar{display:flex;align-items:center;gap:10px;margin:8px 8px 2px}
 .cbar .lab{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted);min-width:110px}
-.cbar .grad{flex:1;height:10px;border-radius:6px;border:1px solid var(--hair);background:linear-gradient(90deg,var(--c0),var(--c1),var(--c3),var(--c4))}
+.cbar .grad{flex:1;height:10px;border-radius:6px;border:1px solid var(--hair);background:linear-gradient(90deg,var(--c0),var(--c1),var(--c3),var(--c4),var(--c5))}
 .cbar .ends{font-family:'IBM Plex Mono',monospace;font-size:9.5px;color:var(--muted)}
 .slip{background:var(--panel);border:1px solid var(--hair);border-radius:14px;overflow:hidden;position:sticky;top:16px}
 .slip .head{padding:14px 16px 12px;border-bottom:1px dashed var(--hair);background:linear-gradient(180deg,var(--green-tint),var(--panel))}
@@ -339,8 +340,8 @@ function sparkline(vals){
   const pts=vals.map((v,i)=>[6+i*(w-12)/(n-1),h-4-(h-8)*v/max]);
   const d=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
   return `<svg width="100%" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" style="display:block">
-    <path d="${d} L ${(w-6).toFixed(1)} ${h-4} L 6 ${h-4} Z" fill="rgba(2,105,71,.12)"/>
-    <path d="${d}" fill="none" stroke="#026947" stroke-width="1.6"/></svg>`;
+    <path d="${d} L ${(w-6).toFixed(1)} ${h-4} L 6 ${h-4} Z" fill="rgba(15,106,71,.12)"/>
+    <path d="${d}" fill="none" stroke="#0f6a47" stroke-width="1.6"/></svg>`;
 }
 function showStats(d){
   d=d||DATA;
@@ -395,7 +396,7 @@ const chart=new Sunburst(el)
   .tooltipTitle((d)=>d.name)
   .tooltipContent((d)=>{const n=d.n||1,nc=d.nc||0,ne=d.ne||0,ok=n-nc-ne;
     return `<b>${fmt(n)}</b> samples<br>`
-      + `<span style="color:#f0b98a">${fmt(nc)} non-compliant (${(d.rate||0)}%)</span><br>`
+      + `<span style="color:#d9aede">${fmt(nc)} non-compliant (${(d.rate||0)}%)</span><br>`
       + `<span style="color:#a8d5b9">${fmt(ok)} compliant</span>`
       + (ne?`<br><span style="color:#c3c9d4">${fmt(ne)} not evaluated</span>`:'');})
   .onHover((node)=>showStats(node||focus||DATA))
