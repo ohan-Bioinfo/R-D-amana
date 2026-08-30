@@ -5,6 +5,14 @@ the convention in `microbiology/CHANGELOG.md`.
 
 ---
 
+## 2026-08-30 — Sunburst labels: off in overview, on inside the focused subtree
+
+Same as microbiology: wedge labels no longer render in the full overview (they
+overlapped at root scale); they appear only for the focused wedge and its
+descendants after click-zoom, and disappear on climb-out.
+
+---
+
 ## 2026-08-30 — Sunburst fix: reading panel responds again + clean brand ramp
 
 Same fix as microbiology (see its CHANGELOG for details): the `sunburst-chart`

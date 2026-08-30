@@ -1,5 +1,14 @@
 # Microbiology Changelog
 
+## 2026-08-30 — Sunburst labels: off in overview, on inside the focused subtree
+
+Wedge labels at root scale overlapped into clutter. The `label` accessor is now
+focus-aware: it returns an empty string in the full overview, and the wedge
+name only for the focused node and its descendants after a click-zoom (climb
+back out and they disappear again). Ellipsis truncation + the post-zoom label
+re-fit are unchanged. Verified headless: 0 labels at root; labels appear only
+inside the zoomed subtree; breadcrumb/cards/nucleus unaffected.
+
 ## 2026-08-30 — Sunburst fix: reading panel responds again + clean brand ramp
 
 - **Cards were stuck on "All samples"**: `sunburst-chart` callbacks

@@ -374,7 +374,14 @@ function focusTo(d){d=d||DATA;focus=d;chart.focusOnNode(d);showStats(d);
   setTimeout(()=>{chart.data(DATA);if(focus)chart.focusOnNode(focus);},820);}
 const chart=new Sunburst(el)
   .data(DATA).width(side).height(side)
-  .label('name').size('value').color('color')
+  // Labels stay OFF in the full overview — at root scale they overlapped and
+  // read as clutter. They switch on only inside the focused subtree after a
+  // click-zoom, and switch off again when you climb back out (2026-08-30).
+  .label(d=>{
+    if(!focus||focus===DATA)return '';
+    for(let l=d.__dataNode;l;l=l.parent)if(l.data===focus)return d.name;
+    return '';})
+  .size('value').color('color')
   .radiusScaleExponent(1).minSliceAngle(0.4).transitionDuration(750)
   // Angular labels follow the arc — more characters fit per wedge (same
   // readability treatment as the microbiology sunburst, 2026-08-27).
