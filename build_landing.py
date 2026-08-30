@@ -83,8 +83,8 @@ __FONTS__
   --green:#0f6a47; --green-2:#014d34; --green-3:#649489;
   --peri:#3e6d9e; --peri-2:#70a5d9;
   --gold:#5a275e; --gold-light:#d9aede;
-  --field:#032018; --panel:rgba(8, 44, 33, 0.85); --panel-2:rgba(4, 26, 19, 0.9);
-  --ink:#f0f7f4; --muted:#a0c2b2; --hair:rgba(90,39,94, 0.28);
+  --field:#e7e8e0; --panel:#fbfcfa; --panel-2:#f4f6f1;
+  --ink:#1b2320; --muted:#6a736d; --hair:#d5dbd2;
   --accent:#5a275e; --accent-line:rgba(90,39,94, 0.4); --tint:rgba(90,39,94, 0.12);
 }
 *{box-sizing:border-box}
@@ -93,8 +93,8 @@ html,body{margin:0;background:var(--field);color:var(--ink);
   -webkit-font-smoothing:antialiased}
 body{min-height:100vh;display:flex;flex-direction:column;
   background-image:
-    radial-gradient(140% 100% at 50% -20%, #02503a 0%, var(--field) 70%),
-    radial-gradient(50% 50% at 100% 0%, rgba(90,39,94,.12), transparent 60%);}
+    radial-gradient(120% 80% at 50% -10%, #eef1ea 0%, var(--field) 58%),
+    radial-gradient(50% 50% at 100% 0%, rgba(90,39,94,.06), transparent 60%);}
 .wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 28px 40px;flex:1}
 a{color:inherit;text-decoration:none}
 
@@ -103,14 +103,14 @@ header.hero{padding:44px 4px 26px;position:relative}
 .brandline{display:flex;align-items:center;gap:16px}
 .emblem{width:64px;height:64px;border-radius:50%;flex:0 0 auto;
   background:#fff center/92% no-repeat;
-  box-shadow:0 0 20px rgba(90,39,94,0.35), 0 3px 12px -4px rgba(0,60,40,.6), inset 0 0 0 2px var(--gold)}
+  box-shadow:0 0 14px rgba(90,39,94,0.15), 0 3px 10px -4px rgba(0,60,40,.35), inset 0 0 0 1px var(--hair)}
 .brandline .ar{font-family:'Tajawal',sans-serif;font-weight:700;font-size:17px;
   color:var(--gold);direction:rtl;line-height:1.3}
 .brandline .ar small{display:block;font-weight:500;color:var(--muted);font-size:13px}
 .wordmark{margin:22px 0 0;display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap}
 .wordmark h1{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:76px;
   letter-spacing:-2px;margin:0;line-height:.9;
-  background:linear-gradient(180deg,#ffffff,#5a275e);-webkit-background-clip:text;
+  background:linear-gradient(180deg,#014d34,#5a275e);-webkit-background-clip:text;
   background-clip:text;-webkit-text-fill-color:transparent}
 .wordmark .amp{color:var(--gold)}
 .wordmark .sub{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:12.5px;
@@ -128,7 +128,7 @@ header.hero{padding:44px 4px 26px;position:relative}
     .hero { display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
     .hero-content { flex: 1 1 400px; }
     .hero-image { flex: 1 1 400px; text-align: center; }
-    .hero-image img { width: 100%; max-width: 500px; border-radius: 24px; box-shadow: 0 16px 50px -12px rgba(0,0,0,0.5); border:1px solid var(--hair); }
+    .hero-image img { width: 100%; max-width: 500px; border-radius: 24px; box-shadow: 0 16px 50px -12px rgba(27,35,32,0.25); border:1px solid var(--hair); }
     @media(max-width:760px){.labs{grid-template-columns:1fr}
       .wordmark h1{font-size:58px}
       .hero { flex-direction: column; text-align: center; gap: 24px; }
@@ -146,30 +146,30 @@ header.hero{padding:44px 4px 26px;position:relative}
   will-change:transform}
 .lab::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;
   background:linear-gradient(90deg,var(--accent),transparent 70%)}
-.lab:hover{transform:translateY(-4px);box-shadow:0 24px 50px -20px rgba(0,0,0,.7);
+.lab:hover{transform:translateY(-4px);box-shadow:0 24px 50px -20px rgba(27,35,32,.28);
   border-color:var(--accent-line)}
 .lab.micro{--accent:var(--gold);--accent2:var(--green-3);--accent-line:rgba(90,39,94,0.5);
   --tint:rgba(90,39,94,.12)}
 .lab.chem{--accent:var(--peri-2);--accent2:var(--peri);--accent-line:rgba(112,165,217,0.5);
   --tint:rgba(62,109,158,.15)}
-.lab.genome{--accent:var(--gold-light);--accent2:var(--gold);--accent-line:rgba(217,174,222,0.5);
+.lab.genome{--accent:var(--gold);--accent2:var(--gold-light);--accent-line:rgba(90,39,94,0.5);
   --tint:rgba(90,39,94,.15)}
 
 .lab-top{display:flex;align-items:center;gap:18px}
 .emblem-shield{width:76px;height:76px;border-radius:20px;flex:0 0 auto;position:relative;
   background:linear-gradient(135deg, rgba(15,106,71,0.4), rgba(90,39,94,0.25));
   border:1px solid var(--hair);display:grid;place-items:center;
-  box-shadow:0 8px 24px -6px rgba(0,0,0,0.4);transition:transform .3s, box-shadow .3s}
+  box-shadow:0 8px 24px -6px rgba(27,35,32,0.18);transition:transform .3s, box-shadow .3s}
 .lab:hover .emblem-shield{transform:scale(1.05);box-shadow:0 12px 30px -4px rgba(90,39,94,0.3)}
 .emblem-shield .emblem-img{width:46px;height:46px;border-radius:50%;background:#fff center/90% no-repeat;
-  box-shadow:0 0 10px rgba(0,0,0,0.3);border:1px solid var(--gold)}
+  box-shadow:0 0 10px rgba(27,35,32,0.15);border:1px solid var(--gold)}
 .emblem-shield .badge-ico{position:absolute;bottom:-4px;right:-4px;font-size:16px;background:var(--field);
   border:1px solid var(--hair);border-radius:50%;padding:2px 4px}
 
 .names .kicker{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:2px;
   text-transform:uppercase;color:var(--accent);font-weight:600}
 .names h2{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:23px;
-  margin:3px 0 1px;letter-spacing:-.4px;color:#fff}
+  margin:3px 0 1px;letter-spacing:-.4px;color:var(--ink)}
 .names .ar{font-family:'Tajawal',sans-serif;font-weight:700;font-size:15px;
   color:var(--muted);direction:rtl}
 
@@ -189,20 +189,20 @@ header.hero{padding:44px 4px 26px;position:relative}
 .entry .ico{width:34px;height:34px;border-radius:9px;flex:0 0 auto;display:grid;place-items:center;
   background:var(--panel-2);border:1px solid var(--hair);color:var(--accent)}
 .entry .txt{flex:1;min-width:0}
-.entry .lb{display:block;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:14.5px;color:#fff}
+.entry .lb{display:block;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:14.5px;color:var(--ink)}
 .entry .sub{display:block;margin-top:2px;font-size:11.5px;color:var(--muted);
   font-family:'IBM Plex Mono',monospace;letter-spacing:.2px}
 .entry .arrow{color:var(--accent);font-size:16px;transition:transform .18s;opacity:.55}
 .entry:hover .arrow{transform:translateX(4px);opacity:1}
 
-footer{border-top:1px solid var(--hair);background:rgba(0,0,0,0.2)}
+footer{border-top:1px solid var(--hair)}
 .foot-in{max-width:1080px;margin:0 auto;padding:16px 28px;display:flex;gap:16px;
   align-items:center;flex-wrap:wrap;color:var(--muted);
   font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.4px}
 .foot-in .ar{font-family:'Tajawal',sans-serif;direction:rtl;color:var(--gold)}
 .foot-in .sp{margin-inline-start:auto}
 .foot-in .signout{color:var(--gold);transition:color .15s}
-.foot-in .signout:hover,.foot-in .signout:focus-visible{color:#fff;outline:none;text-decoration:underline}
+.foot-in .signout:hover,.foot-in .signout:focus-visible{color:var(--ink);outline:none;text-decoration:underline}
 
 /* motion */
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
@@ -224,7 +224,7 @@ footer{border-top:1px solid var(--hair);background:rgba(0,0,0,0.2)}
 /* ══ per-lab landing page ══ */
 body.labpage{--accent:var(--gold);--accent2:var(--green-3);--accent-line:rgba(90,39,94,0.5);--tint:rgba(90,39,94,.12)}
 body.labpage.chem{--accent:var(--peri-2);--accent2:var(--peri);--accent-line:rgba(112,165,217,0.5);--tint:rgba(62,109,158,.15)}
-body.labpage.genome{--accent:var(--gold-light);--accent2:var(--gold);--accent-line:rgba(217,174,222,0.5);--tint:rgba(90,39,94,.15)}
+body.labpage.genome{--accent:var(--gold);--accent2:var(--gold-light);--accent-line:rgba(90,39,94,0.5);--tint:rgba(90,39,94,.15)}
 .crumb{display:flex;align-items:center;gap:9px;margin:30px 2px 0;
   font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted)}
 .crumb a{color:var(--accent);font-weight:600}
@@ -235,7 +235,7 @@ body.labpage.genome{--accent:var(--gold-light);--accent2:var(--gold);--accent-li
 .lab-hero .kicker{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:2px;
   text-transform:uppercase;color:var(--accent);font-weight:600}
 .lab-hero h1{font-family:'Space Grotesk',sans-serif;font-weight:700;
-  font-size:clamp(30px,7vw,46px);letter-spacing:-1.5px;margin:3px 0 2px;line-height:.95;color:#fff}
+  font-size:clamp(30px,7vw,46px);letter-spacing:-1.5px;margin:3px 0 2px;line-height:.95;color:var(--ink)}
 .lab-hero .ar{font-family:'Tajawal',sans-serif;font-weight:700;font-size:16px;
   color:var(--muted);direction:rtl}
 .lab-hero .h-stat{margin-left:auto;text-align:right}
@@ -254,10 +254,10 @@ body.labpage.genome{--accent:var(--gold-light);--accent2:var(--gold);--accent-li
 .portal::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;
   background:linear-gradient(90deg,var(--accent),transparent 70%)}
 .portal:hover,.portal:focus-visible{transform:translateY(-4px);
-  box-shadow:0 22px 46px -20px rgba(0,0,0,.7);border-color:var(--accent-line);outline:none}
+  box-shadow:0 22px 46px -20px rgba(27,35,32,.28);border-color:var(--accent-line);outline:none}
 .portal .p-ico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:22px;
   background:var(--panel-2);border:1px solid var(--hair);color:var(--accent)}
-.portal .p-lb{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:19px;letter-spacing:-.3px;color:#fff}
+.portal .p-lb{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:19px;letter-spacing:-.3px;color:var(--ink)}
 .portal .p-sub{font-size:12.5px;color:var(--muted);line-height:1.45;flex:1}
 .portal .p-go{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--accent);
   letter-spacing:.5px;display:flex;align-items:center;gap:6px}
@@ -276,7 +276,7 @@ body.labpage.genome{--accent:var(--gold-light);--accent2:var(--gold);--accent-li
 .viz .v-ico{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;flex:0 0 auto;
   background:var(--panel-2);border:1px solid var(--hair);color:var(--accent)}
 .viz .v-txt{min-width:0}
-.viz .v-lb{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:13.5px;color:#fff}
+.viz .v-lb{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:13.5px;color:var(--ink)}
 .viz .v-sub{font-size:11px;color:var(--muted);font-family:'IBM Plex Mono',monospace;margin-top:2px}
 body.labpage .portal,body.labpage .viz{animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
 body.labpage .portals>.portal:nth-child(2){animation-delay:.06s}

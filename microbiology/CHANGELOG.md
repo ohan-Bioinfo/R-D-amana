@@ -1,5 +1,14 @@
 # Microbiology Changelog
 
+## 2026-08-30 — Landings flipped to the light brand theme
+
+The hub + lab landing pages were the last pages on the old dark-green theme
+(`--field:#032018`). `build_landing.py` tokens now match the rest of the
+platform (light paper field `#e7e8e0`, panels, ink, hairlines), the wordmark
+gradient runs dark green → purple (white → purple was invisible on light),
+shadows softened, and the genome accent moved from pale purple `#d9aede` to
+bright purple `#5a275e`. All four landings regenerated.
+
 ## 2026-08-30 — Kit-sampled palette rolled out across all pages
 
 The re-sampled brand palette (see the sunburst entry below) now covers the
