@@ -43,8 +43,12 @@ _RULES = [
     (("acidity", "حموضة"), "Acidity"), (("sucrose", "سكروز"), "Sucrose"),
     (("glucose", "fructose"), "Glucose+Fructose"), (("sensory", "حسي"), "Sensory"), (("ph",), "pH"),
 ]
-CULT = [(0.0, (2, 105, 71)), (0.2, (69, 177, 154)), (0.4, (224, 208, 138)),
-        (0.6, (220, 131, 89)), (0.8, (168, 60, 42)), (1.0, (110, 26, 18))]
+# Severity ramp (2026-08-30): brand-only combination — green → teal →
+# light blue → navy (all sampled from Bran-name.pdf). Interpolating
+# teal↔orange produced muddy khaki/brown wedges, so orange (#dc8359) stays
+# the non-compliance accent (numbers, bars) and is out of the data ramp.
+CULT = [(0.0, (2, 105, 71)), (0.33, (69, 177, 154)), (0.67, (107, 156, 205)),
+        (1.0, (27, 28, 88))]
 
 
 def cult_hex(rate: float) -> str:
@@ -57,7 +61,7 @@ def cult_hex(rate: float) -> str:
             return "#%02x%02x%02x" % (int(round(c0[0] + (c1[0]-c0[0])*f)),
                                       int(round(c0[1] + (c1[1]-c0[1])*f)),
                                       int(round(c0[2] + (c1[2]-c0[2])*f)))
-    return "#6e1a12"
+    return "#1b1c58"
 
 
 def normalize_analyte(raw) -> str:
@@ -218,8 +222,9 @@ __LIB__
   --green:#026947; --green-2:#014d34; --green-tint:#e2efea; --green-line:#b5d2c6;
   --peri:#6b9ccd; --peri-2:#3e6d9e; --white:#f7f8f5; --field:#e7e8e0; --panel:#fbfcfa;
   --ink:#1b2320; --muted:#6a736d; --hair:#d5dbd2; --gold:#dc8359;
-  /* data (contamination) scale anchors — brand-aligned */
-  --c0:#026947; --c1:#45b19a; --c2:#e0d08a; --c3:#dc8359; --c4:#a83c2a; --c5:#6e1a12;
+  /* data (severity) ramp — brand-only: green → teal → light blue → navy.
+     --c2 (orange) is the non-compliance accent for text/bars, not a ramp stop */
+  --c0:#026947; --c1:#45b19a; --c2:#dc8359; --c3:#6b9ccd; --c4:#1b1c58;
 }
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--field);color:var(--ink);
@@ -236,7 +241,7 @@ header.mast::after{content:"";position:absolute;left:0;bottom:-2px;width:130px;h
 .pkg{display:inline-flex;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--hair);border-radius:999px;padding:3px 10px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--peri-2)}
 .pkg b{color:var(--ink)}
 .lede{font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:500;line-height:1.35;max-width:62ch;margin:20px 2px 4px;letter-spacing:-.2px}
-.lede b{color:var(--green)} .lede .r{color:var(--c4)}
+.lede b{color:var(--green)} .lede .r{color:var(--c2)}
 .sub{color:var(--muted);font-size:12.5px;margin:0 2px 14px;max-width:64ch}
 .sub .ar{font-family:'Tajawal',sans-serif;direction:rtl;unicode-bidi:isolate}
 .stage{display:grid;grid-template-columns:1fr 344px;gap:22px;align-items:start}
@@ -247,7 +252,7 @@ header.mast::after{content:"";position:absolute;left:0;bottom:-2px;width:130px;h
 .hint{text-align:center;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted);padding:6px 6px 2px}
 .cbar{display:flex;align-items:center;gap:10px;margin:8px 8px 2px}
 .cbar .lab{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted);min-width:110px}
-.cbar .grad{flex:1;height:10px;border-radius:6px;border:1px solid var(--hair);background:linear-gradient(90deg,var(--c0),var(--c1),var(--c2),var(--c3),var(--c4),var(--c5))}
+.cbar .grad{flex:1;height:10px;border-radius:6px;border:1px solid var(--hair);background:linear-gradient(90deg,var(--c0),var(--c1),var(--c3),var(--c4))}
 .cbar .ends{font-family:'IBM Plex Mono',monospace;font-size:9.5px;color:var(--muted)}
 .slip{background:var(--panel);border:1px solid var(--hair);border-radius:14px;overflow:hidden;position:sticky;top:16px}
 .slip .head{padding:14px 16px 12px;border-bottom:1px dashed var(--hair);background:linear-gradient(180deg,var(--green-tint),var(--panel))}
@@ -263,12 +268,12 @@ header.mast::after{content:"";position:absolute;left:0;bottom:-2px;width:130px;h
 .cell .k{font-size:10px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
 .cell .k .ar{font-family:'Tajawal',sans-serif;text-transform:none}
 .cell .v{font-family:'IBM Plex Mono',monospace;font-size:17px;margin-top:2px}
-.cell.ok .v{color:var(--green-2)} .cell.hot .v{color:var(--c4)}
+.cell.ok .v{color:var(--green-2)} .cell.hot .v{color:var(--c2)}
 .orgs{margin:2px 0 12px}
 .orgs .lab{font-size:10px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin-bottom:6px}
 .orgs .lab .ar{font-family:'Tajawal',sans-serif;text-transform:none}
 .org{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:12.5px;unicode-bidi:plaintext}
-.org .bar{height:7px;border-radius:4px;background:var(--c4);opacity:.85;flex:0 0 auto}
+.org .bar{height:7px;border-radius:4px;background:var(--c2);opacity:.85;flex:0 0 auto}
 .org .cnt{font-family:'IBM Plex Mono',monospace;color:var(--muted);margin-inline-start:auto;font-size:11px}
 .spark{margin-top:6px}
 .spark .lab{font-size:10px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin-bottom:4px}
@@ -277,7 +282,9 @@ footer{margin-top:24px;display:flex;gap:16px;align-items:center;color:var(--mute
 footer a{color:var(--peri-2)}
 .footer-note .ar{font-family:'Tajawal',sans-serif;direction:rtl}
 .sunburst-tooltip{font-family:'IBM Plex Sans Arabic',sans-serif!important;font-size:12.5px!important;background:rgba(27,35,32,.94)!important;border-radius:8px!important;padding:8px 11px!important;max-width:280px!important;line-height:1.55!important}
-#plate svg text{fill:#182420;font-weight:600;paint-order:stroke;stroke:rgba(251,253,250,.9);stroke-width:3px;stroke-linejoin:round}
+/* Wedge labels: light ink with a dark halo — readable across the whole
+   green→navy severity ramp (2026-08-28). */
+#plate svg text{fill:#fbfcfd;font-weight:600;paint-order:stroke;stroke:rgba(20,26,24,.85);stroke-width:3px;stroke-linejoin:round}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head>
 <body><div class="wrap">
@@ -290,8 +297,8 @@ footer a{color:var(--peri-2)}
   <span class="tag"><span class="pkg">rendered with <b>sunburst-chart</b> · D3</span><br>RIYADH MUNICIPALITY · R&amp;D</span>
 </header>
 
-<div class="lede">Every chemistry sample, assayed — <b>__TOTAL__</b> readings, an alternate rendering blooming outward through year, section, category, and the analyte that <span class="r">failed</span>.</div>
-<div class="sub">A second design built on the D3 <b>sunburst-chart</b> package (vasturiano) to compare against the Plotly view. Click a wedge to zoom in; click the centre to climb back out; hover for the specimen reading. <span class="ar">تصميم بديل بمكتبة D3 — انقر للتكبير، والمركز للرجوع.</span></div>
+<div class="lede">Every chemistry sample, assayed — <b>__TOTAL__</b> readings, blooming outward through year, section, category, and the analyte that <span class="r">failed</span>.</div>
+<div class="sub">Interactive D3 sunburst (the <b>sunburst-chart</b> package by vasturiano) — the dashboard's deep-dive view. Click a wedge to zoom in and the reading panel follows; click the centre to climb back out; hover for a quick specimen reading. <span class="ar">عرض تفاعلي بمكتبة D3 — انقر للتكبير، والمركز للرجوع.</span></div>
 
 <div class="stage">
   <div class="plate-card">
@@ -353,6 +360,18 @@ function showStats(d){
 }
 const el=document.getElementById('plate');
 const side=Math.min(760, Math.max(520, el.clientWidth||720));
+let focus=null;
+// sunburst-chart callbacks (onClick/onHover/tooltip) and focusOnNode all work
+// with the *data* object; the d3 layout node (parent/x0…) lives on
+// dataObj.__dataNode. Treating the callback arg as a layout node used to leave
+// the reading panel stuck on the root (showStats(undefined)) — fixed 2026-08-30.
+function parentData(d){const l=d&&d.__dataNode;return l&&l.parent?l.parent.data:null;}
+function focusTo(d){d=d||DATA;focus=d;chart.focusOnNode(d);showStats(d);
+  // After the zoom transition settles, re-fit labels against the stretched
+  // wedge geometry (otherwise labels sized for the old arcs stay hidden).
+  // data() re-parses and refreshes __dataNode on the same data objects, so
+  // re-focusing the data object is safe.
+  setTimeout(()=>{chart.data(DATA);if(focus)chart.focusOnNode(focus);},820);}
 const chart=new Sunburst(el)
   .data(DATA).width(side).height(side)
   .label('name').size('value').color('color')
@@ -360,9 +379,21 @@ const chart=new Sunburst(el)
   // Angular labels follow the arc — more characters fit per wedge (same
   // readability treatment as the microbiology sunburst, 2026-08-27).
   .labelOrientation('angular')
+  // Labels that don't fit get truncated with an ellipsis instead of
+  // disappearing — they reappear (fuller) as wedges stretch in on zoom.
+  .handleNonFittingLabel((label,px)=>{
+    const ch=Math.floor(px/6.5);
+    if(ch>=4)return label.length>ch?label.slice(0,ch-1)+'…':label;
+    return '';})
   .tooltipTitle((d)=>d.name)
-  .tooltipContent((d)=>`${fmt(d.n)} samples &middot; ${(d.rate||0)}% non-compliant`)
-  .onHover((node)=>showStats(node?node.data:DATA));
+  .tooltipContent((d)=>{const n=d.n||1,nc=d.nc||0,ne=d.ne||0,ok=n-nc-ne;
+    return `<b>${fmt(n)}</b> samples<br>`
+      + `<span style="color:#f0b98a">${fmt(nc)} non-compliant (${(d.rate||0)}%)</span><br>`
+      + `<span style="color:#a8d5b9">${fmt(ok)} compliant</span>`
+      + (ne?`<br><span style="color:#c3c9d4">${fmt(ne)} not evaluated</span>`:'');})
+  .onHover((node)=>showStats(node||focus||DATA))
+  .onClick((node)=>{if(!node){const p=focus&&parentData(focus);if(p)focusTo(p);return;}
+    focusTo(node===focus?(parentData(node)||node):node);});
 showStats(DATA);
 </script>
 </body></html>"""

@@ -18,10 +18,10 @@ heavy_metals, honey, hormones_antibiotics, jam, pesticides, water_analysis).
   no chemistry-local venv).
 - Deliverables in `reports/`:
   - **`chemistry_dashboard.html`** — interactive decision dashboard (year/section filters, Riyadh map).
-  - **`chemistry_sunburst.html`** — the "Assay Plate" zoomable sunburst
-    (Year → Section → Category → failing analyte), Riyadh-emblem branded, bilingual,
-    with a shareable deep-link. Counts **unique samples** (pesticides collapsed from
-    per-pesticide rows → 15,297 samples; overall 5.8% non-compliant).
+  - **`chemistry_sunburst2.html`** — the "Assay Plate" D3 zoomable sunburst
+    (Year → Section → Category → failing analyte), Riyadh-emblem branded, bilingual.
+    Counts **unique samples** (pesticides collapsed from per-pesticide rows →
+    15,297 samples; overall 5.8% non-compliant).
 
 ### Per-section row counts
 
@@ -67,7 +67,7 @@ chemistry/
 ├── assets/riyadh_emblem.jpg   logo (dashboard + sunburst)
 ├── vendor/               offline-inlined Plotly + fonts (for the sunburst)
 ├── scripts/              5 active: _common, categories, sectors (libs) +
-│                         clean_chemistry, build_dashboard, build_chem_sunburst
+│                         clean_chemistry, build_dashboard, build_chem_sunburst2
 │                         + category_corrections.csv (input) + tests/
 ├── cleaned/              chem_<section>_<year>.parquet × 14
 ├── reports/              2 deliverables + chem_<section>_<year>.md audit summaries
@@ -85,7 +85,7 @@ $PY scripts/clean_chemistry.py --section all
 $PY scripts/clean_chemistry.py --section heavy_metals
 # Rebuild the two deliverables
 $PY scripts/build_dashboard.py         # → reports/chemistry_dashboard.html
-$PY scripts/build_chem_sunburst.py     # → reports/chemistry_sunburst.html
+$PY scripts/build_chem_sunburst2.py    # → reports/chemistry_sunburst2.html
 ```
 
 The venv is shared with the microbiology workstream at `../microbiology/.venv/`.

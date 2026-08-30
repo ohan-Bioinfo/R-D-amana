@@ -64,7 +64,7 @@ rebuilds `microbiology_dashboard.html`. The demo is a separate command.
 | `build_dashboard_combined.py` | Writes `app/dashboard_data.json` and assembles `microbiology_dashboard.html` from `app/` + all `cleaned/data<YEAR>.parquet`. |
 
 **Demo**
-| `build_micro_sunburst.py` | Builds the sunburst view (`microbiology_sunburst.html`). |
+| `build_micro_sunburst2.py` | Builds the D3 sunburst view (`microbiology_sunburst2.html`). |
 | `demo_assets.py` | Inlines vendored Plotly + fonts into demos (offline). |
 | `vendor_assets.py` | Populates `vendor/` with Plotly + fonts (run once). |
 

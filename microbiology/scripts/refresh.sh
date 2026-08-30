@@ -11,12 +11,6 @@ echo "▶ 3/5 clean 2025";    "$PY" scripts/clean_2025.py 2025-original/'Data 20
 echo "▶ 4/5 enrich GSO";    "$PY" scripts/enrich_gso.py
 echo "▶ 5/5 build dashboard & interactive deliverables"
 "$PY" scripts/build_dashboard_combined.py
-"$PY" scripts/build_micro_sunburst.py
 "$PY" scripts/build_micro_sunburst2.py
-"$PY" scripts/build_micro_sankey.py
-"$PY" scripts/build_micro_treemap.py
-"$PY" scripts/build_micro_heatmap_matrix.py
-"$PY" scripts/build_micro_network.py
-"$PY" scripts/build_micro_streamgraph.py
 "$PY" ../build_landing.py
 echo "✔ all microbiology deliverables refreshed"

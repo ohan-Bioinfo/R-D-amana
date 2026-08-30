@@ -1,5 +1,60 @@
 # Microbiology Changelog
 
+## 2026-08-30 — Sunburst fix: reading panel responds again + clean brand ramp
+
+- **Cards were stuck on "All samples"**: `sunburst-chart` callbacks
+  (`onClick`/`onHover`) and `focusOnNode` pass/expect the *data* object, but the
+  page treated the argument as a d3 layout node (`node.data`, `node.parent`,
+  `node.ancestors()`). Hover therefore called `showStats(undefined)` → root
+  stats forever, clicks threw inside the handler, and `focusOnNode(layoutNode)`
+  threw `undefined.y0` on load. The interaction layer now consistently uses
+  data objects, reaching the layout node via `dataObj.__dataNode`
+  (`layoutOf`/`parentData` helpers); root focus uses `focusOnNode(null)` since
+  the root is excluded from the layout. Verified headless: hover, click-zoom,
+  and background-click climb-out all update the specimen-reading cards; no
+  console errors.
+- **Severity ramp is now clean brand-only**: green `#026947` → teal `#45b19a`
+  → light blue `#6b9ccd` → navy `#1b1c58`. The previous teal↔orange
+  interpolation rendered muddy khaki/brown wedges; orange `#dc8359` stays as
+  the non-compliance accent (NC numbers, top-organism bars) but is out of the
+  data ramp. Volume ramp unchanged (paper → light blue → navy).
+
+## 2026-08-28 — Sunburst polish: brand severity ramp, stretch-in labels, click-synced cards
+
+- **New colour ramp** (both sunbursts): brand-only combination green `#026947`
+  → teal `#45b19a` → orange `#dc8359` → purple `#37223e` → navy `#1b1c58`;
+  the sand/brick stops are gone. "Hot" UI accents (NC cells, top-organism bars)
+  moved to brand orange. Wedge labels switched to light ink with a dark halo —
+  readable across the whole ramp including the dark purple/navy end.
+- **Labels on stretch-in**: `handleNonFittingLabel` truncates tight labels with
+  an ellipsis instead of dropping them, and after each zoom transition the
+  chart re-fits labels against the stretched wedge geometry (`chart.data(DATA)`
+  + re-focus at +820 ms) — labels now appear/fill out as wedges grow.
+- **Cards follow the zoom (chemistry)**: the chemistry sunburst gained the
+  click-to-focus handler (side reading panel updates on click, hover falls back
+  to the focused wedge, centre click climbs out) — previously cards only
+  reacted to hover. Micro already had this via `focusTo`.
+- **Numbers audited**: rebuilt trees verified — micro root 20,881 samples /
+  5,852 NC / 83 unknown (28.1% known-validity); chem root 15,297 / 882 NC /
+  98 not-evaluated (5.8%). Every node's children sum exactly to its parent
+  for n/nc/ne/nu in both trees.
+- Chem page copy updated (no longer references the deleted Plotly comparison view).
+
+## 2026-08-28 — D3 sunburst only: discarded modules deleted
+
+The earlier decision to keep only the D3 sunburst is now carried through —
+the discarded visualisation modules are removed (recoverable from git history):
+
+- Deleted reports: `microbiology_{sankey,heatmap_matrix,treemap,sunburst,network,streamgraph}.html`.
+- Deleted builders: `build_micro_{sankey,heatmap_matrix,treemap,sunburst,network,streamgraph}.py`.
+- `scripts/refresh.sh` now rebuilds only the dashboard (`build_dashboard_combined.py`)
+  and the D3 sunburst (`build_micro_sunburst2.py`).
+- Landing pages (`microbiology/index.html`, Lab Hub `index.html`) are generated
+  by `build_landing.py` — the D3-only viz list and brand palette were ported
+  into the generator so regeneration no longer reverts them; all four landings
+  regenerated and verified headless.
+- README scripts table updated (`build_micro_sunburst.py` → `build_micro_sunburst2.py`).
+
 ## 2026-08-27 — One dashboard only: `app/` demoted to build source
 
 There were never two dashboards — `reports/microbiology_dashboard.html` is

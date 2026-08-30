@@ -167,9 +167,9 @@ __LIB__
   --peri:#6b9ccd; --peri-2:#3e6d9e; --navy:#1b1c58; --purple:#37223e;
   --white:#f7f8f5; --field:#e7e8e0; --panel:#fbfcfa; --panel-2:#f4f6f1;
   --ink:#1b2320; --muted:#6a736d; --hair:#d5dbd2; --gold:#dc8359;
-  /* contamination scale anchors — brand-aligned: green → teal → sand →
-     orange → deep brick (semantic danger end) */
-  --c0:#026947; --c1:#45b19a; --c2:#e0d08a; --c3:#dc8359; --c4:#a83c2a; --c5:#6e1a12;
+  /* severity ramp (data) — brand-only: green → teal → light blue → navy.
+     --c2 (orange) is the non-compliance accent for text/bars, not a ramp stop */
+  --c0:#026947; --c1:#45b19a; --c2:#dc8359; --c3:#6b9ccd; --c4:#1b1c58;
 }
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--field);color:var(--ink);
@@ -186,7 +186,7 @@ header.mast::after{content:"";position:absolute;left:0;bottom:-2px;width:130px;h
 .pkg{display:inline-flex;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--hair);border-radius:999px;padding:3px 10px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--peri-2)}
 .pkg b{color:var(--ink)}
 .lede{font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:500;line-height:1.35;max-width:62ch;margin:20px 2px 4px;letter-spacing:-.2px}
-.lede b{color:var(--green)} .lede .r{color:var(--c4)}
+.lede b{color:var(--green)} .lede .r{color:var(--c2)}
 .sub{color:var(--muted);font-size:12.5px;margin:0 2px 6px;max-width:64ch}
 .sub .ar{font-family:'Tajawal',sans-serif;direction:rtl;unicode-bidi:isolate}
 
@@ -195,7 +195,7 @@ header.mast::after{content:"";position:absolute;left:0;bottom:-2px;width:130px;h
   padding:9px 14px;background:var(--panel);border:1px solid var(--hair);border-radius:12px;
   font-size:12.5px;color:var(--muted)}
 .statline .st b{color:var(--green-2);font-family:'IBM Plex Mono',monospace;font-weight:600}
-.statline .st.hot b{color:var(--c4)}
+.statline .st.hot b{color:var(--c2)}
 .statline .st.ar{font-family:'Tajawal',sans-serif;direction:rtl;margin-inline-start:auto}
 .rings{display:flex;gap:8px;flex-wrap:wrap;margin:12px 2px 16px;align-items:center}
 .rings .rl{display:inline-flex;align-items:center;gap:7px;background:var(--panel);border:1px solid var(--hair);border-radius:999px;padding:4px 11px 4px 5px;font-size:11.5px}
@@ -244,12 +244,12 @@ header.mast::after{content:"";position:absolute;left:0;bottom:-2px;width:130px;h
 .cell .k{font-size:10.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
 .cell .k .ar{font-family:'Tajawal',sans-serif;text-transform:none}
 .cell .v{font-family:'IBM Plex Mono',monospace;font-size:18px;margin-top:2px}
-.cell.ok .v{color:var(--green-2)} .cell.hot .v{color:var(--c4)} .cell.unknown .v{color:#64748b}
+.cell.ok .v{color:var(--green-2)} .cell.hot .v{color:var(--c2)} .cell.unknown .v{color:#64748b}
 .orgs{margin:2px 0 12px}
 .orgs .lab{font-size:10.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin-bottom:6px}
 .orgs .lab .ar{font-family:'Tajawal',sans-serif;text-transform:none}
 .org{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:13px;unicode-bidi:plaintext}
-.org .bar{height:7px;border-radius:4px;background:var(--c4);opacity:.85;flex:0 0 auto}
+.org .bar{height:7px;border-radius:4px;background:var(--c2);opacity:.85;flex:0 0 auto}
 .org .cnt{font-family:'IBM Plex Mono',monospace;color:var(--muted);margin-inline-start:auto;font-size:11px}
 .spark{margin-top:6px}
 .spark .lab{font-size:10px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin-bottom:4px}
@@ -258,10 +258,9 @@ footer{margin-top:24px;display:flex;gap:16px;align-items:center;color:var(--mute
 footer a{color:var(--peri-2)}
 .footer-note .ar{font-family:'Tajawal',sans-serif;direction:rtl}
 .sunburst-tooltip{font-family:'IBM Plex Sans Arabic',sans-serif!important;font-size:12.5px!important;background:rgba(27,35,32,.94)!important;border-radius:8px!important;padding:8px 11px!important;max-width:280px!important;line-height:1.55!important}
-/* Wedge labels (2026-08-27): dark ink with a light halo — readable on every
-   wedge colour from the refined scale; the library's default flat #222 on
-   dark-red wedges was illegible. */
-#plate svg text{fill:#182420;font-weight:600;paint-order:stroke;stroke:rgba(251,253,250,.9);stroke-width:3px;stroke-linejoin:round}
+/* Wedge labels: light ink with a dark halo — readable across the whole
+   green→navy severity ramp (2026-08-28). */
+#plate svg text{fill:#fbfcfd;font-weight:600;paint-order:stroke;stroke:rgba(20,26,24,.85);stroke-width:3px;stroke-linejoin:round}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head>
 <body><div class="wrap">
@@ -339,18 +338,20 @@ footer a{color:var(--peri-2)}
 const DATA=__DATA__, MONTHS=__MONTHS__, VOLMAX=__VOLMAX__;
 const fmt=n=>Number(n).toLocaleString();
 let metric='nc', focus=null;
-// Brand-kit aligned (see :root note): CULT = contamination/pathogen scale
-// (brand green → teal → sand → brand orange → deep brick); VOL = volume
-// scale (paper → brand light blue → brand navy).
-const CULT=[[0,[2,105,71]],[0.2,[69,177,154]],[0.4,[224,208,138]],[0.6,[220,131,89]],[0.8,[168,60,42]],[1,[110,26,18]]];
+// Brand-kit severity ramp (2026-08-30): green → teal → light blue → navy.
+// All stops sampled from Bran-name.pdf; interpolating teal↔orange used to
+// produce muddy khaki/brown wedges, so orange (#dc8359) now stays the
+// non-compliance accent (numbers, bars) and is out of the data ramp.
+// VOL = volume scale (paper → brand light blue → brand navy).
+const CULT=[[0,[2,105,71]],[0.33,[69,177,154]],[0.67,[107,156,205]],[1,[27,28,88]]];
 const VOL=[[0,[242,244,249]],[0.5,[107,156,205]],[1,[27,28,88]]];
-const CULT_CSS='linear-gradient(90deg,#026947,#45b19a,#e0d08a,#dc8359,#a83c2a,#6e1a12)';
+const CULT_CSS='linear-gradient(90deg,#026947,#45b19a,#6b9ccd,#1b1c58)';
 const VOL_CSS='linear-gradient(90deg,#f2f4f9,#6b9ccd,#1b1c58)';
 function interp(stops,t){t=Math.max(0,Math.min(1,t));
   for(let i=0;i<stops.length-1;i++){const [t0,c0]=stops[i],[t1,c1]=stops[i+1];
     if(t>=t0&&t<=t1){const f=(t-t0)/(t1-t0);
       return `rgb(${Math.round(c0[0]+(c1[0]-c0[0])*f)},${Math.round(c0[1]+(c1[1]-c0[1])*f)},${Math.round(c0[2]+(c1[2]-c0[2])*f)})`;}}
-  return 'rgb(110,26,18)';}
+  return 'rgb(27,28,88)';}
 function mconf(){
   if(metric==='path') return {cmax:30,lab:'% pathogen',grad:CULT_CSS,ticks:['0%','6%','12%','18%','24%','30%']};
   if(metric==='vol')  return {cmax:VOLMAX,lab:'samples (volume)',grad:VOL_CSS,
@@ -392,14 +393,27 @@ function nucleus(o){o=o||DATA;const n=o.n||1,nu=o.nu||0,known=Math.max(n-nu,1);l
   else {v=(100*(o.nc||0)/known).toFixed(1)+'%';l='contaminated';}
   document.getElementById('c_val').textContent=v;
   document.getElementById('c_lab').textContent=(o.id==='ALL'?'all · ':'')+l;}
-function crumb(node){const chain=node.ancestors().reverse();
+// sunburst-chart callbacks (onClick/onHover/tooltip) and focusOnNode all work
+// with the *data* object; the d3 layout node (parent/ancestors/x0…) lives on
+// dataObj.__dataNode. Passing layout nodes around used to break the reading
+// panel (showStats(undefined) → root) and throw on focusOnNode (2026-08-30).
+function layoutOf(d){return d&&d.__dataNode;}
+function parentData(d){const l=layoutOf(d);return l&&l.parent?l.parent.data:null;}
+function crumb(d){const l=layoutOf(d);
+  const chain=(l?l.ancestors():[{data:d}]).reverse().map(x=>x.data);
   window.__chain=chain;const el=document.getElementById('crumb');el.innerHTML='';
   chain.forEach((a,i)=>{if(i)el.insertAdjacentHTML('beforeend','<span class="sep">›</span>');
     const s=document.createElement('span');s.className='seg'+(i===chain.length-1?' here':'');
-    s.textContent=a.data.name.replace(/^[✓⃠]\s*/,'');s.dataset.i=i;el.appendChild(s);});}
+    s.textContent=a.name.replace(/^[✓⃠]\s*/,'');s.dataset.i=i;el.appendChild(s);});}
 function writeHash(id){history.replaceState(null,'',id==='ALL'?location.pathname+location.search:'#f='+encodeURIComponent(id));}
-function focusTo(node){focus=node;chart.focusOnNode(node);
-  showStats(node.data);nucleus(node.data);crumb(node);writeHash(node.data.id);}
+function focusTo(d){d=d||DATA;focus=d;
+  chart.focusOnNode(d===DATA?null:d);  // root is excluded from the layout — null resets the zoom
+  showStats(d);nucleus(d);crumb(d);writeHash(d.id);
+  // After the zoom transition settles, re-fit labels against the stretched
+  // wedge geometry (otherwise labels sized for the old arcs stay hidden).
+  // data() re-parses and refreshes __dataNode on the same data objects, so
+  // re-focusing the data object is safe.
+  setTimeout(()=>{chart.data(DATA);if(focus&&focus!==DATA)chart.focusOnNode(focus);},820);}
 
 const el=document.getElementById('plate');
 const side=Math.min(880, Math.max(560, el.clientWidth||760));
@@ -410,35 +424,40 @@ const chart=new Sunburst(el)
   // Angular labels follow the arc — more characters fit per wedge than the
   // default radial orientation, so far fewer labels get dropped.
   .labelOrientation('angular')
+  // Labels that don't fit get truncated with an ellipsis instead of
+  // disappearing — they reappear (fuller) as wedges stretch in on zoom.
+  .handleNonFittingLabel((label,px)=>{
+    const ch=Math.floor(px/6.5);
+    if(ch>=4)return label.length>ch?label.slice(0,ch-1)+'…':label;
+    return '';})
   // Don't draw the root wedge: the nucleus readout occupies the centre, and
   // the "All samples" label under it was visual noise.
   .excludeRoot(true)
   .tooltipTitle(d=>(d.data||d).name)
   .tooltipContent(d=>{d=d.data||d;const n=d.n||1,nc=d.nc||0,nu=d.nu||0,ok=n-nc-nu,known=Math.max(n-nu,1);
     return `<b>${fmt(n)}</b> samples<br>`
-      + `<span style="color:#f2b1a0">${fmt(nc)} non-compliant (${(100*nc/known).toFixed(1)}%)</span><br>`
+      + `<span style="color:#f0b98a">${fmt(nc)} non-compliant (${(100*nc/known).toFixed(1)}%)</span><br>`
       + `<span style="color:#a8d5b9">${fmt(ok)} compliant</span>`
       + (nu?`<br><span style="color:#c3c9d4">${fmt(nu)} unknown validity</span>`:'');})
-  .onHover(node=>showStats(node?node.data:(focus?focus.data:DATA)))
-  .onClick(node=>{if(!node){if(focus&&focus.parent)focusTo(focus.parent);return;}
-    focusTo(node===focus&&node.parent?node.parent:node);});
+  .onHover(node=>showStats(node||focus||DATA))
+  .onClick(node=>{if(!node){const p=focus&&parentData(focus);if(p)focusTo(p);return;}
+    focusTo(node===focus?(parentData(node)||node):node);});
 
-drawCbar(); showStats(DATA); nucleus(DATA);
+drawCbar(); showStats(DATA); nucleus(DATA); crumb(DATA);
 document.querySelectorAll('.metric').forEach(m=>m.addEventListener('click',()=>{
   document.querySelectorAll('.metric').forEach(x=>x.classList.remove('on'));
   m.classList.add('on');metric=m.dataset.m;
   chart.color(nodeColor);drawCbar();
-  nucleus(focus?focus.data:DATA);
-  if(focus&&focus.data.id!=='ALL')chart.focusOnNode(focus);}));
+  nucleus(focus||DATA);
+  if(focus&&focus!==DATA)chart.focusOnNode(focus);}));
 document.getElementById('crumb').addEventListener('click',e=>{
   const seg=e.target.closest('.seg');if(seg&&window.__chain)focusTo(window.__chain[+seg.dataset.i]);});
 // initial focus + deep-link restore once paths exist
-setTimeout(()=>{const p=el.querySelector('path');if(!p)return;
-  const root=p.__data__.ancestors().pop();
+setTimeout(()=>{if(!el.querySelector('path'))return;
   const m=/(?:^|[#&])f=([^&]+)/.exec(location.hash);const id=m?decodeURIComponent(m[1]):'ALL';
-  const all=[...el.querySelectorAll('path')].map(x=>x.__data__);
-  const target=id!=='ALL'?all.find(d=>d.data.id===id):root;
-  focusTo(target||root);}, 500);
+  if(id==='ALL'){focusTo(DATA);return;}
+  const target=[...el.querySelectorAll('path')].map(x=>x.__data__.data).find(d=>d.id===id);
+  focusTo(target||DATA);}, 500);
 </script>
 </body></html>"""
 
