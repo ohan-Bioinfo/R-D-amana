@@ -1,5 +1,26 @@
 # Microbiology Changelog
 
+## 2026-08-30 — Dynamic radial sunburst labels (overlap-proof)
+
+Sunburst wedge labels are now radial (run along each wedge's radius, flipped
+by the library past 90° so they never render upside down) and fitted by a
+post-render pass (`refitLabels()` in `scripts/build_micro_sunburst2.py`):
+font size scales continuously with the wedge's angular width at mid-radius
+(measured off the wedge outline itself — perimeter minus radial edges), text
+is truncated with … to fit the radial thickness at true DOM measurements, and
+anything that still can't render ≥7px is hidden (the hover tooltip covers
+those fragments). Labels stay off in the full overview and switch on only
+inside the focused subtree.
+
+Key subtlety: sunburst-chart re-applies label text/visibility through its own
+d3 transitions (textTween/styleTween), whose final write can land *after* a
+fixed post-click timeout — silently undoing the refit. Refits are therefore
+driven by a MutationObserver on the chart: every render produces a mutation
+storm, and one trailing refit runs 90ms after the storm settles (observer
+disconnects during its own writes). Verified headless with transitions
+disabled (deterministic settled state): zero labels overflow their wedge,
+out-of-focus labels hidden, overview label-free, no console errors.
+
 ## 2026-08-30 — Landings flipped to the light brand theme
 
 The hub + lab landing pages were the last pages on the old dark-green theme

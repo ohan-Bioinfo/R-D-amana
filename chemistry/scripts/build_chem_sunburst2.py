@@ -367,12 +367,66 @@ let focus=null;
 // dataObj.__dataNode. Treating the callback arg as a layout node used to leave
 // the reading panel stuck on the root (showStats(undefined)) — fixed 2026-08-30.
 function parentData(d){const l=d&&d.__dataNode;return l&&l.parent?l.parent.data:null;}
+// Dynamic radial labels (2026-08-30): the library only fits text at a fixed
+// 12px, so after every render this pass takes over fitting — font size scales
+// continuously with the wedge (glyph height bounded by the wedge's angular
+// width at mid-radius), text is centred along the radial thickness and
+// truncated with …, and anything that still doesn't fit ≥7px is hidden (the
+// hover tooltip covers those fragments instead). Never overflows, never
+// overlaps: every label stays inside its own wedge.
+function refitLabels(){
+  el.querySelectorAll('g.slice').forEach(g=>{
+    const lbl=g.querySelector('g.radial-label');
+    if(!lbl)return;
+    try{
+      // labels live only inside the focused subtree
+      if(!focus||focus===DATA){lbl.style.display='none';return;}
+      let inScope=false;for(let l=g.__data__;l;l=l.parent)if(l.data===focus){inScope=true;break;}
+      if(!inScope){lbl.style.display='none';return;}
+      const main=g.querySelector('path.main-arc');
+      const dattr=main&&main.getAttribute('d');
+      if(!main||!dattr){lbl.style.display='none';return;}
+      const radii=[...dattr.matchAll(/A([\d.]+),\1/g)].map(m=>+m[1]);
+      if(radii.length<2){lbl.style.display='none';return;}
+      const thick=Math.max(...radii)-Math.min(...radii);
+      // mid-radius arc length, derived from the wedge outline itself:
+      // perimeter = 2*thickness + outer arc + inner arc  →  midArc = (perim-2*thick)/2
+      // (the hidden-arc path is only drawn in angular mode, so don't use it)
+      let perim=0;try{perim=main.getTotalLength();}catch(e){}
+      const arcLen=Math.max(0,(perim-2*thick)/2);
+      const fs=Math.min(12,arcLen*0.7);
+      if(fs<7){lbl.style.display='none';return;}
+      const full=((g.__data__&&g.__data__.data&&g.__data__.data.name)||'').replace(/^[✓⃠]\s*/,'');
+      if(full.length<3){lbl.style.display='none';return;}
+      lbl.style.display='';  // must be visible to measure
+      const texts=[...lbl.querySelectorAll('text')];
+      texts.forEach(t=>{t.style.fontSize=fs+'px';});
+      const contour=texts.find(t=>t.classList.contains('text-contour'));
+      if(contour)contour.style.strokeWidth=Math.max(1.5,fs*0.28)+'px';
+      const meas=texts[texts.length-1],avail=thick*0.9;
+      let txt=full;meas.textContent=txt;
+      while(txt.length>4&&meas.getComputedTextLength()>avail){txt=txt.slice(0,-2)+'…';meas.textContent=txt;}
+      if(meas.getComputedTextLength()>avail){lbl.style.display='none';return;}
+      texts.forEach(t=>{t.textContent=txt;});
+    }catch(e){lbl.style.display='none';}
+  });
+}
+// The library re-applies label text/visibility through its own d3 transitions
+// (textTween/styleTween), and that final write can land AFTER a fixed post-click
+// timeout — silently undoing the refit (2026-08-30). So refits are driven by
+// the DOM itself: every render produces a mutation storm, and one trailing
+// refit runs once the storm has settled (90ms after the last mutation).
+let __rfT=null;
+const __rfObs=new MutationObserver(()=>{clearTimeout(__rfT);__rfT=setTimeout(runRefit,90);});
+function runRefit(){
+  __rfObs.disconnect();  // don't react to our own writes
+  refitLabels();
+  __rfObs.observe(el,{subtree:true,childList:true,characterData:true,attributes:true});
+}
+function scheduleRefit(){clearTimeout(__rfT);__rfT=setTimeout(runRefit,850);}
 function focusTo(d){d=d||DATA;focus=d;chart.focusOnNode(d);showStats(d);
-  // After the zoom transition settles, re-fit labels against the stretched
-  // wedge geometry (otherwise labels sized for the old arcs stay hidden).
-  // data() re-parses and refreshes __dataNode on the same data objects, so
-  // re-focusing the data object is safe.
-  setTimeout(()=>{chart.data(DATA);if(focus)chart.focusOnNode(focus);},820);}
+  // refit once the zoom transition (750ms) has settled
+  scheduleRefit();}
 const chart=new Sunburst(el)
   .data(DATA).width(side).height(side)
   // Labels stay OFF in the full overview — at root scale they overlapped and
@@ -384,15 +438,14 @@ const chart=new Sunburst(el)
     return '';})
   .size('value').color('color')
   .radiusScaleExponent(1).minSliceAngle(0.4).transitionDuration(750)
-  // Angular labels follow the arc — more characters fit per wedge (same
-  // readability treatment as the microbiology sunburst, 2026-08-27).
-  .labelOrientation('angular')
-  // Labels that don't fit get truncated with an ellipsis instead of
-  // disappearing — they reappear (fuller) as wedges stretch in on zoom.
-  .handleNonFittingLabel((label,px)=>{
-    const ch=Math.floor(px/6.5);
-    if(ch>=4)return label.length>ch?label.slice(0,ch-1)+'…':label;
-    return '';})
+  // Radial labels run along each wedge's radius; the library flips them past
+  // 90°, so they never render upside down (2026-08-30).
+  .labelOrientation('radial')
+  // Coarse pre-filter only (keeps full-size overflow from flashing during
+  // the zoom transition): drop labels on wedges thinner than ~28px radially.
+  // Precise fitting (shrink / truncate / hide) is owned by refitLabels()
+  // after the render, at true DOM measurements.
+  .handleNonFittingLabel((label,px)=>px>=28?label:'')
   .tooltipTitle((d)=>d.name)
   .tooltipContent((d)=>{const n=d.n||1,nc=d.nc||0,ne=d.ne||0,ok=n-nc-ne;
     return `<b>${fmt(n)}</b> samples<br>`
@@ -403,6 +456,11 @@ const chart=new Sunburst(el)
   .onClick((node)=>{if(!node){const p=focus&&parentData(focus);if(p)focusTo(p);return;}
     focusTo(node===focus?(parentData(node)||node):node);});
 showStats(DATA);
+scheduleRefit();
+// responsive: re-size the chart to the container and re-fit labels
+let __rz;window.addEventListener('resize',()=>{clearTimeout(__rz);__rz=setTimeout(()=>{
+  const s2=Math.min(760,Math.max(520,el.clientWidth||720));
+  chart.width(s2).height(s2);scheduleRefit();},200);});
 </script>
 </body></html>"""
 

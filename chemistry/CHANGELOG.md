@@ -5,6 +5,18 @@ the convention in `microbiology/CHANGELOG.md`.
 
 ---
 
+## 2026-08-30 — Dynamic radial sunburst labels (overlap-proof)
+
+Same label rework as microbiology (see its CHANGELOG for the full story):
+`scripts/build_chem_sunburst2.py` labels are radial, continuously sized to
+each wedge, truncated with … to fit the radial thickness, hidden below 7px
+(tooltip covers small fragments), gated to the focused subtree, and re-fit by
+a MutationObserver trailing pass because the library's own d3 transitions can
+re-write labels after a fixed timeout. Verified headless: no overflow, no
+overlap, no console errors.
+
+---
+
 ## 2026-08-30 — Kit-sampled palette rolled out across all pages
 
 Same rollout as microbiology: `scripts/build_dashboard.py` and
