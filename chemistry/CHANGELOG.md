@@ -5,6 +5,14 @@ the convention in `microbiology/CHANGELOG.md`.
 
 ---
 
+## 2026-08-31 — Main domains (years) labelled in the overview
+
+Same as microbiology: first-ring domains (2024, 2025) now stay labelled in
+the full overview; deeper rings still light up only inside the focused
+subtree.
+
+---
+
 ## 2026-08-30 — Dynamic radial sunburst labels (overlap-proof)
 
 Same label rework as microbiology (see its CHANGELOG for the full story):

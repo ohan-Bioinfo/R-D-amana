@@ -673,6 +673,7 @@ LABS = [
         report="reports/microbiology_comprehensive_report.html",
         viz=[
             ("◐", "Sunburst · D3", "reports/microbiology_sunburst2.html", "D3 · sunburst-chart"),
+            ("◍", "Positive Web · ECharts", "reports/microbiology_network.html", "ECharts · graph"),
         ],
     ),
     dict(

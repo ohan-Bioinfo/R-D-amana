@@ -2,10 +2,12 @@
 simple branded sign-in. Standard library only (no dependencies), so it runs
 anywhere, including Railway with `web: python server.py`.
 
-Credentials default to demo / demo; override on Railway with the AUTH_USER and
-AUTH_PASS environment variables. The server binds the PORT env var (Railway sets
-it) or 8000 locally. Only the landing page and the four deliverable HTMLs are
-served; every other path 404s even once signed in.
+Credentials default to the two team accounts (alhanof, amjad — see USERS
+below); extra or replacement accounts can be injected on Railway with the
+AUTH_USERS env var ("user:pass,user:pass") or the legacy AUTH_USER/AUTH_PASS
+pair. The server binds the PORT env var (Railway sets it) or 8000 locally.
+Only the landing page and the four deliverable HTMLs are served; every other
+path 404s even once signed in.
 """
 from __future__ import annotations
 import base64
@@ -15,10 +17,15 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-USER = os.environ.get("AUTH_USER", "demo")
-PASS = os.environ.get("AUTH_PASS", "demo")
+USERS = {"alhanof": "alhanouf112", "amjad": "amjad112"}
+# env overrides: AUTH_USERS="u1:p1,u2:p2" replaces the defaults entirely;
+# AUTH_USER/AUTH_PASS (legacy) adds one more account
+if os.environ.get("AUTH_USERS"):
+    USERS = dict(pair.split(":", 1) for pair in os.environ["AUTH_USERS"].split(",") if ":" in pair)
+if os.environ.get("AUTH_USER"):
+    USERS[os.environ["AUTH_USER"]] = os.environ.get("AUTH_PASS", "")
 COOKIE = "rnd_auth"
-TOKEN = "ok"  # demo gate — the credential (demo/demo) is the only secret
+TOKEN = "ok"  # demo gate — the credentials above are the only secret
 
 ALLOW_PREFIX = ("microbiology/reports/", "chemistry/reports/", "genome/reports/",
                 "Gemini-reports/", "microbiology/app/",
@@ -134,7 +141,7 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/login":
             n = int(self.headers.get("Content-Length", "0") or 0)
             form = urllib.parse.parse_qs(self.rfile.read(n).decode("utf-8"))
-            if form.get("u", [""])[0] == USER and form.get("p", [""])[0] == PASS:
+            if USERS.get(form.get("u", [""])[0], None) == form.get("p", [""])[0] != "":
                 return self._send(302, b"", headers={
                     "Location": "/",
                     "Set-Cookie": f"{COOKIE}={TOKEN}; Path=/; HttpOnly; SameSite=Lax"})
@@ -203,7 +210,7 @@ button:hover{background:var(--green-2)}button:active{transform:translateY(1px)}
   <label for="p">Password</label>
   <input id="p" name="p" type="password" autocomplete="current-password" required>
   <button type="submit">Sign in</button>
-  <div class="hint">Demo access — username <b>demo</b> · password <b>demo</b></div>
+  <div class="hint">Authorised accounts only — ask the R&amp;D team for access.</div>
 </form>
 </body></html>"""
 
@@ -211,7 +218,7 @@ button:hover{background:var(--green-2)}button:active{transform:translateY(1px)}
 def main():
     port = int(os.environ.get("PORT", "8000"))
     httpd = ThreadingHTTPServer(("0.0.0.0", port), Handler)
-    print(f"R&D hub serving on 0.0.0.0:{port}  (sign-in: {USER} / ****)")
+    print(f"R&D hub serving on 0.0.0.0:{port}  (accounts: {', '.join(USERS)})")
     httpd.serve_forever()
 
 

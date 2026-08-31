@@ -1,5 +1,27 @@
 # Microbiology Changelog
 
+## 2026-08-31 — Positive Web: category ↔ pathogen circular network (ECharts)
+
+New report `reports/microbiology_network.html`, built by
+`scripts/build_micro_network.py`: a bipartite circular network (Apache
+ECharts graph series, vendored as `vendor/echarts-5.5.1.min.js`) of the
+**2,037 pathogen-positive samples** only (`has_pathogen_failure`, same
+definition as the sunburst). Green nodes = food categories, purple nodes =
+pathogens; node size scales with √positive-samples, edge width/opacity with
+√shared-detections (37 edges, 13 categories, 5 pathogens; strongest link
+Fruit and Vegetables × استافيلوكوكس اورياس, 515). Roam/zoom, adjacency
+highlight on hover, truncated display labels (full names in tooltips), brand
+kit palette and page shell matching the sunburst pages. Linked from the
+microbiology portal (`build_landing.py` → `index.html`, landings
+regenerated). Verified headless: layout inside the card, no console errors.
+
+## 2026-08-31 — Main domains (years) labelled in the overview
+
+The first-ring domains (2024, 2025) now keep their labels even in the full
+overview — previously every label was hidden until a click-zoom. Deeper rings
+still light up only inside the focused subtree. Same gate change in both
+`.label()` and `refitLabels()` (depth===1 passes the focus gate).
+
 ## 2026-08-30 — Dynamic radial sunburst labels (overlap-proof)
 
 Sunburst wedge labels are now radial (run along each wedge's radius, flipped

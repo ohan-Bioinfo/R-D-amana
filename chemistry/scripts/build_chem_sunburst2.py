@@ -379,10 +379,14 @@ function refitLabels(){
     const lbl=g.querySelector('g.radial-label');
     if(!lbl)return;
     try{
-      // labels live only inside the focused subtree
-      if(!focus||focus===DATA){lbl.style.display='none';return;}
-      let inScope=false;for(let l=g.__data__;l;l=l.parent)if(l.data===focus){inScope=true;break;}
-      if(!inScope){lbl.style.display='none';return;}
+      // labels live on the main domains (depth 1, always) and inside the
+      // focused subtree (when zoomed in)
+      if(!focus||focus===DATA){
+        if(!g.__data__||g.__data__.depth!==1){lbl.style.display='none';return;}
+      }else{
+        let inScope=false;for(let l=g.__data__;l;l=l.parent)if(l.data===focus){inScope=true;break;}
+        if(!inScope){lbl.style.display='none';return;}
+      }
       const main=g.querySelector('path.main-arc');
       const dattr=main&&main.getAttribute('d');
       if(!main||!dattr){lbl.style.display='none';return;}
@@ -429,11 +433,11 @@ function focusTo(d){d=d||DATA;focus=d;chart.focusOnNode(d);showStats(d);
   scheduleRefit();}
 const chart=new Sunburst(el)
   .data(DATA).width(side).height(side)
-  // Labels stay OFF in the full overview — at root scale they overlapped and
-  // read as clutter. They switch on only inside the focused subtree after a
-  // click-zoom, and switch off again when you climb back out (2026-08-30).
+  // The main domains (first ring — the years) stay labelled even in the full
+  // overview; deeper labels switch on only inside the focused subtree after a
+  // click-zoom, and switch off again when you climb back out (2026-08-31).
   .label(d=>{
-    if(!focus||focus===DATA)return '';
+    if(!focus||focus===DATA)return d.__dataNode&&d.__dataNode.depth===1?d.name:'';
     for(let l=d.__dataNode;l;l=l.parent)if(l.data===focus)return d.name;
     return '';})
   .size('value').color('color')
