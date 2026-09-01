@@ -357,6 +357,7 @@ TEMPLATE = r"""<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=DM+Mono:wght@400;500&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
 <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
+__ECHARTS_INLINE__
 <style>
 /* ═══════════════════════════════════════════════════════════════════
    Riyadh Municipal Editorial — theme system
@@ -848,6 +849,28 @@ try {
     displaylogo: false, doubleClick: 'reset',
     modeBarButtonsToRemove: ['lasso2d', 'select2d', 'autoScale2d', 'toggleSpikelines'] };
 
+  // ── ECharts instance registry ─────────────────────────────────────
+  // One echarts instance per DOM id, created lazily and reused across
+  // re-renders (setOption(option, true) replaces the previous option).
+  const EC = {};
+  function ecGet(id) {
+    const el = document.getElementById(id);
+    if (!EC[id]) {
+      el.innerHTML = '';          // clear any "No data." placeholder
+      EC[id] = echarts.init(el);
+    }
+    return EC[id];
+  }
+  // Empty-state: dispose any existing chart and show the muted message
+  // (mirrors the old Plotly.purge + innerHTML behaviour).
+  function ecEmpty(id, msgHtml) {
+    if (EC[id]) { EC[id].dispose(); delete EC[id]; }
+    document.getElementById(id).innerHTML = msgHtml;
+  }
+  window.addEventListener('resize', () => {
+    Object.values(EC).forEach(inst => { try { inst.resize(); } catch (e) {} });
+  });
+
   let currentSection = "__all__";
   let currentYear = "all";
   let searchTerm = "";
@@ -1248,8 +1271,7 @@ try {
       if (yr) yearsSeen.add(yr);
     });
     if (!Object.keys(monthly).length) {
-      Plotly.purge('chart-monthly');
-      document.getElementById('chart-monthly').innerHTML = '<p class="muted">No data.</p>';
+      ecEmpty('chart-monthly', '<p class="muted">No data.</p>');
       return;
     }
     const months = [];
@@ -1266,20 +1288,30 @@ try {
       const [y, m] = ym.split('-');
       return `${monthAbbr[parseInt(m,10)-1]} ${y}`;
     });
-    Plotly.newPlot('chart-monthly', [
-      {x: labels, y: months.map(m => monthly[m].v),  name: 'Compliant',     type: 'bar', marker:{color:'#649489', line:{color:'#649489',width:0.5}},
-        hovertemplate: '<b>%{x}</b><br>Compliant: %{y:,}<extra></extra>'},
-      {x: labels, y: months.map(m => monthly[m].i),  name: 'Non-compliant', type: 'bar', marker:{color:'#431a44', line:{color:'#431a44',width:0.5}},
-        hovertemplate: '<b>%{x}</b><br>Non-compliant: %{y:,}<extra></extra>'},
-    ], {barmode:'stack', paper_bgcolor:'transparent', plot_bgcolor:'transparent',
-        font:{color:'#23315f', family:'Inter, system-ui, sans-serif'},
-        margin:{t:10,r:10,b:70,l:55}, height:320,
-        xaxis: {tickangle: -45, tickfont:{size:11}, gridcolor:'#e5e7eb', showline:true, linecolor:'#cbd5e1'},
-        yaxis: {gridcolor:'#e5e7eb', title:{text:'Samples', font:{size:12}}, zeroline:true, zerolinecolor:'#cbd5e1'},
-        legend: {orientation: 'h', y: -0.28, font:{size:11}},
-        bargap: 0.18,
-        hovermode: 'x unified',
-       }, PLOTLY_CONFIG);
+    const _mEl = document.getElementById('chart-monthly');
+    _mEl.style.height = '320px';
+    ecGet('chart-monthly').setOption({
+      textStyle: { color: '#23315f', fontFamily: 'Inter, system-ui, sans-serif' },
+      tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' },
+        valueFormatter: v => (v == null ? '0' : Number(v).toLocaleString()) },
+      legend: { bottom: 0, textStyle: { fontSize: 11 } },
+      grid: { top: 10, right: 10, bottom: 78, left: 55 },
+      xAxis: { type: 'category', data: labels,
+        axisLabel: { rotate: -45, fontSize: 11 },
+        axisLine: { show: true, lineStyle: { color: '#cbd5e1' } },
+        splitLine: { show: true, lineStyle: { color: '#e5e7eb' } } },
+      yAxis: { type: 'value', name: 'Samples', nameTextStyle: { fontSize: 12 },
+        splitLine: { lineStyle: { color: '#e5e7eb' } },
+        axisLine: { show: true, lineStyle: { color: '#cbd5e1' } } },
+      series: [
+        { name: 'Compliant',     type: 'bar', stack: 'total', barCategoryGap: '18%',
+          itemStyle: { color: '#649489', borderColor: '#649489', borderWidth: 0.5 },
+          data: months.map(m => monthly[m].v) },
+        { name: 'Non-compliant', type: 'bar', stack: 'total',
+          itemStyle: { color: '#431a44', borderColor: '#431a44', borderWidth: 0.5 },
+          data: months.map(m => monthly[m].i) },
+      ],
+    }, true);
   }
 
   function renderValidity() {
@@ -1294,22 +1326,30 @@ try {
     });
     const total = c.Compliant + c['Non-compliant'];
     if (!total) {
-      Plotly.purge('chart-validity');
-      document.getElementById('chart-validity').innerHTML = '<p class="muted">No data.</p>';
+      ecEmpty('chart-validity', '<p class="muted">No data.</p>');
       return;
     }
-    Plotly.newPlot('chart-validity', [{
-      labels: Object.keys(c), values: Object.values(c),
-      type: 'pie', hole: 0.55,
-      marker: {colors: ['#649489', '#431a44']},
-      textinfo: 'label+percent', textposition: 'outside',
-    }], {paper_bgcolor:'transparent', font:{color:'#23315f'},
-        margin:{t:10,r:10,b:10,l:10}, height:300, showlegend:false}, PLOTLY_CONFIG);
+    const _vEl = document.getElementById('chart-validity');
+    _vEl.style.height = '300px';
+    const _vChart = ecGet('chart-validity');
+    _vChart.setOption({
+      textStyle: { color: '#23315f' },
+      tooltip: { trigger: 'item',
+        valueFormatter: v => Number(v).toLocaleString() },
+      series: [{
+        type: 'pie', radius: ['55%', '82%'], center: ['50%', '50%'],
+        data: [
+          { name: 'Compliant',     value: c.Compliant,        itemStyle: { color: '#649489' } },
+          { name: 'Non-compliant', value: c['Non-compliant'], itemStyle: { color: '#431a44' } },
+        ],
+        label: { show: true, position: 'outside', formatter: '{b}: {d}%' },
+        labelLine: { show: true },
+      }],
+    }, true);
     // Click-to-filter: tapping a slice toggles that compliance filter.
-    const _vaN = document.getElementById('chart-validity');
-    _vaN.removeAllListeners && _vaN.removeAllListeners('plotly_click');
-    _vaN.on('plotly_click', e => {
-      const lbl = e.points[0].label;
+    _vChart.off('click');
+    _vChart.on('click', p => {
+      const lbl = p.name;
       if (lbl !== 'Compliant' && lbl !== 'Non-compliant') return;
       if (activeCompliance.has(lbl)) activeCompliance.delete(lbl); else activeCompliance.add(lbl);
       renderAll();
@@ -1448,8 +1488,7 @@ try {
     });
     const entries = Object.entries(counts).sort((a,b) => b[1] - a[1]).slice(0, 25);
     if (!entries.length) {
-      Plotly.purge('chart-fail');
-      document.getElementById('chart-fail').innerHTML = '<p class="muted">No non-compliant-test data for this filter.</p>';
+      ecEmpty('chart-fail', '<p class="muted">No non-compliant-test data for this filter.</p>');
       return;
     }
     // Gradient: top failures darker red, rest amber → orange so the eye lands
@@ -1462,25 +1501,27 @@ try {
       const lerp = (a, b) => Math.round(a + (b - a) * t);
       return `rgb(${lerp(0xb9, 0xf5)},${lerp(0x1c, 0x9e)},${lerp(0x1c, 0x0b)})`;
     });
-    Plotly.newPlot('chart-fail', [{
-      x: entries.map(e => e[1]),
-      y: entries.map(e => e[0]),
-      type: 'bar', orientation: 'h',
-      marker: {color: colors, line: {color: '#fff', width: 1}},
-      text: entries.map(e => `${e[1]}  ·  ${(e[1]*100/grandTotal).toFixed(1)}%`),
-      textposition: 'outside',
-      textfont: {size: 11, color: '#23315f'},
-      hovertemplate: '<b>%{y}</b><br>Non-compliant: %{x:,}<br>%{customdata:.1f}% of non-compliant tests<extra></extra>',
-      customdata: entries.map(e => e[1]*100/grandTotal),
-      cliponaxis: false,
-    }], {paper_bgcolor:'transparent', plot_bgcolor:'transparent',
-        font:{color:'#23315f', family:'Inter, system-ui, sans-serif'},
-        margin:{t:10, r:80, b:35, l:280},
-        height: Math.max(240, entries.length * 26 + 70),
-        xaxis: {gridcolor:'#e5e7eb', title: {text:'Non-compliance count', font:{size:12}}, range:[0, top*1.18]},
-        yaxis: {automargin: true, autorange: 'reversed', tickfont:{size:12}},
-        bargap: 0.25,
-       }, PLOTLY_CONFIG);
+    const _fEl = document.getElementById('chart-fail');
+    _fEl.style.height = Math.max(240, entries.length * 26 + 70) + 'px';
+    ecGet('chart-fail').setOption({
+      textStyle: { color: '#23315f', fontFamily: 'Inter, system-ui, sans-serif' },
+      tooltip: { trigger: 'item',
+        formatter: p => `<b>${escapeHtml(p.name)}</b><br>Non-compliant: ${Number(p.value).toLocaleString()}` +
+          `<br>${(p.value * 100 / grandTotal).toFixed(1)}% of non-compliant tests` },
+      grid: { top: 10, right: 80, bottom: 35, left: 10, containLabel: true },
+      xAxis: { type: 'value', min: 0, max: top * 1.18,
+        name: 'Non-compliance count', nameTextStyle: { fontSize: 12 },
+        splitLine: { lineStyle: { color: '#e5e7eb' } } },
+      yAxis: { type: 'category', data: entries.map(e => e[0]), inverse: true,
+        axisLabel: { fontSize: 12 } },
+      series: [{
+        type: 'bar', barCategoryGap: '25%',
+        data: entries.map((e, i) => ({ value: e[1], itemStyle: { color: colors[i] } })),
+        itemStyle: { borderColor: '#fff', borderWidth: 1 },
+        label: { show: true, position: 'right', fontSize: 11, color: '#23315f',
+          formatter: p => `${p.value}  ·  ${(p.value * 100 / grandTotal).toFixed(1)}%` },
+      }],
+    }, true);
   }
 
   // Sortable GSO 1016 categories table (GSO & Quality tab).
@@ -1539,43 +1580,54 @@ try {
                             rate: s.total ? 100*s.inv/s.total : 0 }))
       .sort((a,b) => b.total - a.total).slice(0, 12);
     if (!items.length) {
-      Plotly.purge('chart-gso');
-      document.getElementById('chart-gso').innerHTML = '<p class="muted">No GSO-categorised samples in current filter.</p>';
+      ecEmpty('chart-gso', '<p class="muted">No GSO-categorised samples in current filter.</p>');
       return;
     }
     const years = Array.from(new Set(items.flatMap(i => Object.keys(i.byYear).map(Number)))).sort();
     const YEAR_COLOR = { 2024: '#70a5d9', 2025: '#0f6a47' };
     const labels = items.map(i => i.cat);
-    const traces = years.map(yr => ({
-      type: 'bar', x: labels,
-      y: items.map(i => i.byYear[yr] || 0),
-      name: String(yr),
-      marker: { color: YEAR_COLOR[yr] || '#7a8aa7' },
-      hovertemplate: '<b>%{x}</b><br>' + yr + ': %{y:,} samples<extra></extra>',
-    }));
-    traces.push({
-      type: 'scatter', mode: 'lines+markers',
-      x: labels, y: items.map(i => i.rate),
-      name: 'Non-compliance %', yaxis: 'y2',
-      line: { color: '#431a44', width: 3, shape: 'spline' },
-      marker: { size: 9, line: { color: '#ffffff', width: 1.5 } },
-      hovertemplate: '<b>%{x}</b><br>Non-compliance: %{y:.1f}%<extra></extra>',
-    });
-    Plotly.newPlot('chart-gso', traces, {
-      paper_bgcolor: 'transparent', plot_bgcolor: 'transparent',
-      font: { color: '#1b1c3f', family: 'IBM Plex Sans Arabic, sans-serif' },
-      barmode: 'stack', bargap: 0.22,
-      margin: { l: 50, r: 60, t: 18, b: 110 },
-      xaxis: { tickangle: -25, automargin: true, gridcolor: '#dde5e0' },
-      yaxis: { title: 'Samples', gridcolor: '#dde5e0' },
-      yaxis2: { overlaying: 'y', side: 'right', title: '% non-compliance', range: [0, 100], showgrid: false },
-      legend: { orientation: 'h', y: -0.35 },
-      hovermode: 'x unified',
-    }, PLOTLY_CONFIG);
-    const _gcN = document.getElementById('chart-gso');
-    _gcN.removeAllListeners && _gcN.removeAllListeners('plotly_click');
-    _gcN.on('plotly_click', e => {
-      const g = e.points[0].x;
+    const _gEl = document.getElementById('chart-gso');
+    _gEl.style.height = '450px';
+    const _gChart = ecGet('chart-gso');
+    _gChart.setOption({
+      textStyle: { color: '#1b1c3f', fontFamily: 'IBM Plex Sans Arabic, sans-serif' },
+      tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' },
+        formatter: params => {
+          const lines = [`<b>${escapeHtml(params[0].axisValue)}</b>`];
+          params.forEach(p => {
+            const val = p.seriesName === 'Non-compliance %'
+              ? `${Number(p.value).toFixed(1)}%`
+              : `${Number(p.value).toLocaleString()} samples`;
+            lines.push(`${p.marker} ${p.seriesName}: ${val}`);
+          });
+          return lines.join('<br>');
+        } },
+      legend: { bottom: 0, type: 'scroll' },
+      grid: { top: 18, right: 60, bottom: 120, left: 50 },
+      xAxis: { type: 'category', data: labels,
+        axisLabel: { rotate: -25, interval: 0 },
+        splitLine: { show: true, lineStyle: { color: '#dde5e0' } } },
+      yAxis: [
+        { type: 'value', name: 'Samples', splitLine: { lineStyle: { color: '#dde5e0' } } },
+        { type: 'value', name: '% non-compliance', min: 0, max: 100,
+          splitLine: { show: false } },
+      ],
+      series: years.map(yr => ({
+        type: 'bar', stack: 'vol', name: String(yr), barCategoryGap: '22%',
+        itemStyle: { color: YEAR_COLOR[yr] || '#7a8aa7' },
+        data: items.map(i => i.byYear[yr] || 0),
+      })).concat([{
+        type: 'line', name: 'Non-compliance %', yAxisIndex: 1,
+        smooth: true,
+        lineStyle: { color: '#431a44', width: 3 },
+        itemStyle: { color: '#431a44', borderColor: '#ffffff', borderWidth: 1.5 },
+        symbolSize: 9,
+        data: items.map(i => i.rate),
+      }]),
+    }, true);
+    _gChart.off('click');
+    _gChart.on('click', p => {
+      const g = p.name;
       if (!g) return;
       if (activeGso.has(g)) activeGso.delete(g); else activeGso.add(g);
       renderAll();
@@ -1835,8 +1887,7 @@ try {
     });
     const arr = Object.entries(mun).sort((a, b) => b[1].total - a[1].total);
     if (!arr.length) {
-      Plotly.purge('chart-municipalities');
-      document.getElementById('chart-municipalities').innerHTML = '<p class="muted">No sector data for this filter.</p>';
+      ecEmpty('chart-municipalities', '<p class="muted">No sector data for this filter.</p>');
       return;
     }
     const names = arr.map(e => e[0]);
@@ -1844,33 +1895,38 @@ try {
     const inv   = arr.map(e => e[1].invalid);
     const unk   = arr.map(e => e[1].unknown);
     const failPcts = arr.map(e => e[1].total > 0 ? (e[1].invalid * 100 / e[1].total) : 0);
-    // Outside-bar labels: total · fail %
+    // Outside-bar labels: total · fail % (anchored on top of the stack —
+    // replaces the old invisible Plotly anchor trace).
     const totalLabels = arr.map((e, i) => `${e[1].total.toLocaleString()}  ·  ${failPcts[i].toFixed(1)}%`);
-    Plotly.newPlot('chart-municipalities', [
-      {x: names, y: comp, name: 'Compliant',     type: 'bar',
-        marker:{color:'#649489', line:{color:'#649489',width:0.5}},
-        hovertemplate: '<b>%{x}</b><br>Compliant: %{y:,}<extra></extra>'},
-      {x: names, y: inv,  name: 'Non-compliant', type: 'bar',
-        marker:{color:'#431a44', line:{color:'#431a44',width:0.5}},
-        hovertemplate: '<b>%{x}</b><br>Non-compliant: %{y:,}<extra></extra>'},
-      // Invisible trace to anchor outside-bar text on top of the stack
-      {x: names, y: arr.map(e => 0), type: 'bar', showlegend: false, opacity: 0,
-        text: totalLabels, textposition: 'outside', textfont:{size:11, color:'#23315f'},
-        hoverinfo: 'skip', cliponaxis: false},
-    ], {barmode:'stack', paper_bgcolor:'transparent', plot_bgcolor:'transparent',
-        font:{color:'#23315f', family:'Inter, system-ui, sans-serif'},
-        margin:{t:30, r:20, b:60, l:55},
-        height: 360,
-        xaxis: {tickangle: -25, tickfont:{size:12}, showline:true, linecolor:'#cbd5e1'},
-        yaxis: {gridcolor:'#e5e7eb', title:{text:'Samples', font:{size:12}}, zeroline:true, zerolinecolor:'#cbd5e1'},
-        legend: {orientation: 'h', y: -0.18, font:{size:11}},
-        bargap: 0.30,
-        hovermode: 'x unified',
-       }, PLOTLY_CONFIG);
-    const _muN = document.getElementById('chart-municipalities');
-    _muN.removeAllListeners && _muN.removeAllListeners('plotly_click');
-    _muN.on('plotly_click', e => {
-      const s = e.points[0].x;
+    const _muEl = document.getElementById('chart-municipalities');
+    _muEl.style.height = '360px';
+    const _muChart = ecGet('chart-municipalities');
+    _muChart.setOption({
+      textStyle: { color: '#23315f', fontFamily: 'Inter, system-ui, sans-serif' },
+      tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' },
+        valueFormatter: v => (v == null ? '0' : Number(v).toLocaleString()) },
+      legend: { bottom: 0, textStyle: { fontSize: 11 } },
+      grid: { top: 30, right: 20, bottom: 80, left: 55 },
+      xAxis: { type: 'category', data: names,
+        axisLabel: { rotate: -25, fontSize: 12 },
+        axisLine: { show: true, lineStyle: { color: '#cbd5e1' } } },
+      yAxis: { type: 'value', name: 'Samples', nameTextStyle: { fontSize: 12 },
+        splitLine: { lineStyle: { color: '#e5e7eb' } },
+        axisLine: { show: true, lineStyle: { color: '#cbd5e1' } } },
+      series: [
+        { name: 'Compliant',     type: 'bar', stack: 'total', barCategoryGap: '30%',
+          itemStyle: { color: '#649489', borderColor: '#649489', borderWidth: 0.5 },
+          data: comp },
+        { name: 'Non-compliant', type: 'bar', stack: 'total',
+          itemStyle: { color: '#431a44', borderColor: '#431a44', borderWidth: 0.5 },
+          label: { show: true, position: 'top', fontSize: 11, color: '#23315f',
+            formatter: p => totalLabels[p.dataIndex] },
+          data: inv },
+      ],
+    }, true);
+    _muChart.off('click');
+    _muChart.on('click', p => {
+      const s = p.name;
       if (activeSectors.has(s)) activeSectors.delete(s); else activeSectors.add(s);
       renderAll();
     });
@@ -1994,6 +2050,11 @@ try {
       const on = p.dataset.tab === name;
       p.hidden = !on;
       if (on) p.querySelectorAll('.js-plotly-plot').forEach(g => { try { Plotly.Plots.resize(g); } catch (e) {} });
+      // Resize any ECharts instances living inside the now-visible panel
+      // (they were initialised while the tab was hidden → zero size).
+      if (on) Object.values(EC).forEach(inst => {
+        try { if (p.contains(inst.getDom())) inst.resize(); } catch (e) {}
+      });
     });
   }
   document.getElementById('tabnav').addEventListener('click', e => {
@@ -2136,6 +2197,11 @@ def main():
     payload = build_payload()
     html = TEMPLATE.replace("__DATA_JSON__", json.dumps(payload, ensure_ascii=False))
     html = html.replace("__LOGO_DATA_URI__", _logo_data_uri())
+    # Inline the vendored ECharts build (same pattern as the sunburst builders);
+    # escape </script> so the minified source can't close the host tag early.
+    echarts_js = (ROOT / "vendor" / "echarts-6.1.0.min.js") \
+        .read_text(encoding="utf-8").replace("</script>", "<\\/script>")
+    html = html.replace("__ECHARTS_INLINE__", f"<script>{echarts_js}</script>")
     # Stamp the build date + time into the masthead's meta strip
     stamp = datetime.now().strftime("%d %b %Y · %H:%M")
     html = html.replace(

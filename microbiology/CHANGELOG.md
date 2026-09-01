@@ -1,5 +1,37 @@
 # Microbiology Changelog
 
+## 2026-09-01 — Dashboard charts moved from Plotly to ECharts 6.1.0
+
+All 13 non-map charts in `reports/microbiology_dashboard.html` now render with
+Apache ECharts 6.1.0 (vendored from the downloaded source tree at
+`~/storage/echarts/dist`, inlined as `vendor/echarts-6.1.0.min.js` by
+`build_dashboard_combined.py`). Converted: trend combo (dual axis, legend
+default-hidden microbe lines, click-month date filter, inside scroll-zoom),
+top-microbes, sector stacked+% line, severity×GSO heatmap (the exact 7-stop
+Plotly colorscale is sampled into the continuous visualMap), repeat-offender
+bars, GSO-category stacked bars (outside total labels via a zero-size scatter
+anchor), sample-type, top-subtypes, chains, tests + 3 drilldown minis,
+severity-month (click → series-name severity filter), YoY, day-of-week.
+Every click-to-crossfilter, legend toggle, hover payload, dynamic height and
+empty-state message preserved; `showTab` resizes ECharts instances on reveal.
+The Riyadh bubble map stays on Plotly (ECharts has no offline map tiles);
+Plotly CDN remains for it only. Verified headless: zero console errors, all
+tabs render, scripted clicks confirm every cross-filter still fires.
+
+## 2026-08-31 — Positive Constellation: sector ↔ category ↔ pathogen (ECharts 6)
+
+Second network report, `reports/microbiology_network2.html` built by
+`scripts/build_micro_network2.py` — the npm-dependency-graph style: fixed
+precomputed coordinates (`layout:'none'`), thin curved edges, adjacency
+highlight, global roam, and a thumbnail minimap (which is why this page
+vendors `vendor/echarts-6.0.0.min.js` — the `thumbnail` component doesn't
+exist in v5). Same 2,037 pathogen-positive samples as the Positive Web, but
+three rings: pathogens at the core (purple), food categories in the middle
+(green), sectors on the outer ring (navy); 98 weighted edges. Labels sit on
+the outward side of each node (via labelLayout) and truncate at 26 chars.
+Portal card added, landings regenerated. Verified headless: rings render,
+thumbnail works, no console errors.
+
 ## 2026-08-31 — Positive Web: category ↔ pathogen circular network (ECharts)
 
 New report `reports/microbiology_network.html`, built by

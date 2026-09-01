@@ -683,6 +683,106 @@ function reactChart(id, traces, layout, config) {
   Plotly.react(id, traces, layout, config || PLOTLY_CONFIG);
 }
 
+// ─── Apache ECharts layer (2026-09-01) ──────────────────────────────────────
+// Every chart EXCEPT the map (chart_map stays Plotly scattermapbox — ECharts
+// has no offline tiles) renders through reactChartE. One echarts instance per
+// DOM id, created lazily; setOption(option, true) fully replaces the previous
+// option (parity with Plotly.react rebuilds). Empty states call purgeChartE,
+// which disposes the instance so a stale canvas can't sit under the
+// "No … data" message — the mirror of the old Plotly.purge pattern.
+const EC_REGISTRY = {};
+// Shared chrome, mirroring what reactChart used to centralise for Plotly:
+// Arabic-capable font, dark ink text, white tooltip card.
+const EC_FONT = { fontFamily: CHART_FONT, color: '#1c2742' };
+const EC_TOOLTIP = {
+  backgroundColor: '#ffffff', borderColor: '#dde5e0', borderWidth: 1,
+  textStyle: { fontFamily: CHART_FONT, fontSize: 12, color: '#1c2742' },
+  confine: true,
+};
+const EC_LEGEND = { textStyle: { fontFamily: CHART_FONT, fontSize: 11, color: '#1c2742' } };
+function ecValueAxis(extra) {
+  return Object.assign({
+    type: 'value',
+    axisLabel: { color: '#1c2742', fontFamily: CHART_FONT },
+    nameTextStyle: { color: '#1c2742', fontFamily: CHART_FONT },
+    splitLine: { lineStyle: { color: '#e5e7eb' } },
+    axisLine: { show: false }, axisTick: { show: false },
+  }, extra || {});
+}
+function ecCatAxis(data, extra) {
+  return Object.assign({
+    type: 'category', data: data,
+    axisLabel: { color: '#1c2742', fontFamily: CHART_FONT },
+    splitLine: { show: false },
+    axisLine: { lineStyle: { color: '#cbd5e1' } }, axisTick: { show: false },
+  }, extra || {});
+}
+function reactChartE(id, option, opts) {
+  opts = opts || {};
+  const el = document.getElementById(id);
+  if (!el) return null;
+  // Dynamic heights: the container must carry the pixel height BEFORE
+  // init/setOption, since echarts measures the box (a hidden tab measures 0
+  // and is repaired by the showTab resize pass).
+  if (opts.height) el.style.height = opts.height + 'px';
+  let chart = EC_REGISTRY[id];
+  // The drilldown rebuilds its host via innerHTML, orphaning the old instance's
+  // canvas — detect a detached dom and start over.
+  if (chart && (chart.isDisposed() || chart.getDom() !== el)) {
+    try { chart.dispose(); } catch (e) {}
+    delete EC_REGISTRY[id];
+    chart = null;
+  }
+  if (!chart) {
+    el.innerHTML = '';   // clear any empty-state message left in the mount
+    chart = echarts.init(el);
+    EC_REGISTRY[id] = chart;
+  }
+  chart.setOption(option, true);
+  chart.off('click');
+  if (opts.onClick) chart.on('click', p => {
+    if (p.componentType === 'series') opts.onClick(p);
+  });
+  return chart;
+}
+function purgeChartE(id) {
+  const c = EC_REGISTRY[id];
+  if (c && !c.isDisposed()) c.dispose();
+  delete EC_REGISTRY[id];
+  const el = document.getElementById(id);
+  if (el) el.innerHTML = '';
+}
+function resizeAllECharts() {
+  Object.keys(EC_REGISTRY).forEach(k => {
+    const c = EC_REGISTRY[k];
+    try { if (c && !c.isDisposed()) c.resize(); } catch (e) {}
+  });
+}
+// Plotly's responsive:true used to track window size; echarts needs an
+// explicit nudge. Also covers the sidebar-collapse transition, which
+// dispatches a window resize event after its 0.25s margin animation.
+window.addEventListener('resize', resizeAllECharts);
+// Sample a Plotly-style [[pos, color], ...] piecewise-linear colorscale into
+// n evenly-spaced colors — lets a continuous visualMap reproduce the exact
+// stop positions Plotly used (echarts spaces its inRange colors evenly).
+function ecMixHex(a, b, f) {
+  const pa = [1, 3, 5].map(i => parseInt(a.substr(i, 2), 16));
+  const pb = [1, 3, 5].map(i => parseInt(b.substr(i, 2), 16));
+  const m = pa.map((v, i) => Math.round(v + (pb[i] - v) * f));
+  return 'rgb(' + m.join(',') + ')';
+}
+function ecSampleColorscale(stops, n) {
+  const out = [];
+  for (let i = 0; i < n; i++) {
+    const t = i / (n - 1);
+    let j = 0;
+    while (j < stops.length - 2 && t > stops[j + 1][0]) j++;
+    const t0 = stops[j][0], t1 = stops[j + 1][0];
+    out.push(ecMixHex(stops[j][1], stops[j + 1][1], t1 > t0 ? (t - t0) / (t1 - t0) : 0));
+  }
+  return out;
+}
+
 function renderKpis(rowsBase) {
   // Single filter tier (2026-07-16): `rowsBase` is the one filtered set. Sample-
   // level KPIs use it directly; when a filter restricts to non-compliant samples
@@ -1039,34 +1139,34 @@ function renderTopSubtypes(rows) {
   const top = items.slice(0, 10);
   const node = document.getElementById('top-subtypes');
   if (!top.length) {
-    Plotly.purge('top-subtypes');
+    purgeChartE('top-subtypes');
     node.innerHTML = '<div class="muted" style="padding:20px">No subtypes with ≥' + MIN_SAMPLES + ' samples in current view.</div>';
     return;
   }
-  const ordered = top.slice().reverse();   // Plotly draws the first entry at the bottom → reverse so #1 is on top
+  const ordered = top.slice().reverse();   // first entry draws at the bottom → reverse so #1 is on top
   const barColor = it => it.rate >= 50 ? '#431a44' : it.rate >= 30 ? '#5a275e' : '#70a5d9';
   const orgStr = it => it.organisms.length
     ? it.organisms.map(([o, cnt]) => o + ' · ' + cnt).join('<br>') : '—';
   // Environmental swabs are surfaces (fridge, cutting table, hands) — not food
   // products. Tag them 🧫 so they read as surfaces where they sit next to foods.
   const isSwab = it => it.gso === 'Environmental Swabs';
-  reactChart('top-subtypes', [{
-    type: 'bar', orientation: 'h',
-    x: ordered.map(it => it.rate),
-    y: ordered.map(it => (isSwab(it) ? '🧫 ' : '') + it.name),
-    marker: { color: ordered.map(barColor) },
-    text: ordered.map(it => it.rate.toFixed(1) + '%  (' + it.nc + '/' + it.total + ')'),
-    textposition: 'outside', cliponaxis: false,
-    customdata: ordered.map(it => [isSwab(it) ? 'Environmental surface swab (not a food product)' : it.gso, orgStr(it)]),
-    hovertemplate: '<b>%{y}</b><br>%{customdata[0]}<br>%{x:.1f}% non-compliant<br>Organisms:<br>%{customdata[1]}<extra></extra>',
-  }], {
-    paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)',
-    font: { color: '#1c2742', size: 12, family: 'Segoe UI, Tahoma, sans-serif' },
-    margin: { l: 190, r: 90, t: 6, b: 30 },
-    height: 70 + ordered.length * 34,
-    xaxis: { gridcolor: '#e5e7eb', ticksuffix: '%', rangemode: 'tozero' },
-    yaxis: { automargin: true },
-  }, PLOTLY_CONFIG);
+  const yLabels = ordered.map(it => (isSwab(it) ? '🧫 ' : '') + it.name);
+  const cd0 = ordered.map(it => isSwab(it) ? 'Environmental surface swab (not a food product)' : it.gso);
+  reactChartE('top-subtypes', {
+    textStyle: EC_FONT,
+    tooltip: Object.assign({}, EC_TOOLTIP, { trigger: 'item', formatter: p =>
+      '<b>' + escapeHtml(yLabels[p.dataIndex]) + '</b><br>' + escapeHtml(cd0[p.dataIndex])
+      + '<br>' + Number(p.value).toFixed(1) + '% non-compliant<br>Organisms:<br>' + orgStr(ordered[p.dataIndex]) }),
+    grid: { left: 6, right: 95, top: 6, bottom: 30, containLabel: true },
+    xAxis: ecValueAxis({ min: 0, axisLabel: { color: '#1c2742', fontFamily: CHART_FONT, formatter: '{value}%' } }),
+    yAxis: ecCatAxis(yLabels),
+    series: [{
+      type: 'bar', barMaxWidth: 22,
+      data: ordered.map(it => ({ value: +it.rate.toFixed(2), itemStyle: { color: barColor(it) } })),
+      label: { show: true, position: 'right', color: '#1c2742', fontSize: 12, fontFamily: CHART_FONT,
+               formatter: p => { const it = ordered[p.dataIndex]; return it.rate.toFixed(1) + '%  (' + it.nc + '/' + it.total + ')'; } },
+    }],
+  }, { height: 70 + ordered.length * 34 });
 }
 
 // Top failed tests as microbes — the test-level companion to the subtype list.
@@ -1095,7 +1195,7 @@ function renderTopMicrobes(rows) {
     .sort((a, b) => b.n - a.n).slice(0, 10);
   const node = document.getElementById('top-microbes');
   if (!items.length) {
-    Plotly.purge('top-microbes');
+    purgeChartE('top-microbes');
     node.innerHTML = '<div class="muted" style="padding:20px">No failed tests in current view.</div>';
     return;
   }
@@ -1108,37 +1208,35 @@ function renderTopMicrobes(rows) {
   const _stats = _onlyYear ? testStatsFor(_onlyYear) : null;
   const offOf = it => (_stats ? _stats.tests[it.org] : null);
   const _refLabel = _stats && _stats.official ? 'official ' : 'tests: ';
-  reactChart('top-microbes', [{
-    type: 'bar', orientation: 'h',
-    x: ordered.map(it => it.n),
-    y: ordered.map(it => it.org),
-    marker: { color: ordered.map(it => MICROBE_COLORS[it.org] || (it.path ? '#431a44' : '#3e6d9e')) },
-    text: ordered.map(it => {
-      const o = offOf(it);
-      return o ? it.n.toLocaleString() + '  · ' + _refLabel + o.nc.toLocaleString() + '/'
-                 + o.total.toLocaleString() + ' NC'
-               : it.n.toLocaleString() + (it.path ? '  · pathogen' : '  · indicator');
-    }),
-    textposition: 'outside', cliponaxis: false,
-    customdata: ordered.map(it => {
-      const o = offOf(it);
-      return [o ? _stats.src + ' (test-level): ' + o.total.toLocaleString() + ' total · '
-                  + (o.total - o.nc).toLocaleString() + ' compliant · '
-                  + o.nc.toLocaleString() + ' non-compliant (' + (100 * o.nc / o.total).toFixed(1) + '% NC)'
-                : (it.path ? 'pathogen' : 'indicator')];
-    }),
-    hovertemplate: '<b>%{y}</b><br>%{x:,} failing samples<br>%{customdata[0]}<extra></extra>',
-  }], {
-    paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)',
-    font: { color: '#1c2742', size: 12, family: 'Segoe UI, Tahoma, sans-serif' },
-    margin: { l: 190, r: _stats ? 170 : 110, t: 6, b: 30 },
-    height: 70 + ordered.length * 34,
-    xaxis: { gridcolor: '#e5e7eb', rangemode: 'tozero' },
-    yaxis: { automargin: true },
-  }, PLOTLY_CONFIG);
-  const _tmNode = document.getElementById('top-microbes');
-  _tmNode.removeAllListeners && _tmNode.removeAllListeners('plotly_click');
-  _tmNode.on('plotly_click', e => crossFilter('f_microbe', 'microbe', e.points[0].y));
+  const barText = ordered.map(it => {
+    const o = offOf(it);
+    return o ? it.n.toLocaleString() + '  · ' + _refLabel + o.nc.toLocaleString() + '/'
+               + o.total.toLocaleString() + ' NC'
+             : it.n.toLocaleString() + (it.path ? '  · pathogen' : '  · indicator');
+  });
+  const hoverRef = ordered.map(it => {
+    const o = offOf(it);
+    return o ? _stats.src + ' (test-level): ' + o.total.toLocaleString() + ' total · '
+                + (o.total - o.nc).toLocaleString() + ' compliant · '
+                + o.nc.toLocaleString() + ' non-compliant (' + (100 * o.nc / o.total).toFixed(1) + '% NC)'
+              : (it.path ? 'pathogen' : 'indicator');
+  });
+  reactChartE('top-microbes', {
+    textStyle: EC_FONT,
+    tooltip: Object.assign({}, EC_TOOLTIP, { trigger: 'item', formatter: p =>
+      '<b>' + escapeHtml(ordered[p.dataIndex].org) + '</b><br>'
+      + Number(p.value).toLocaleString() + ' failing samples<br>' + escapeHtml(hoverRef[p.dataIndex]) }),
+    grid: { left: 6, right: _stats ? 175 : 115, top: 6, bottom: 30, containLabel: true },
+    xAxis: ecValueAxis({ min: 0 }),
+    yAxis: ecCatAxis(ordered.map(it => it.org)),
+    series: [{
+      type: 'bar', barMaxWidth: 22,
+      data: ordered.map(it => ({ value: it.n, itemStyle: { color: MICROBE_COLORS[it.org] || (it.path ? '#431a44' : '#3e6d9e') } })),
+      label: { show: true, position: 'right', color: '#1c2742', fontSize: 12, fontFamily: CHART_FONT,
+               formatter: p => barText[p.dataIndex] },
+    }],
+  }, { height: 70 + ordered.length * 34,
+       onClick: p => crossFilter('f_microbe', 'microbe', p.name) });
 }
 
 // Per-test breakdown — Total / Compliant / Non-compliant / %NC per organism,
@@ -1287,44 +1385,72 @@ function renderTrend(rows) {
       const n = list.filter(r => (r[COLS.failed_tests] || []).includes(microbe)).length;
       return pct(n, list.length);
     });
+    const col = MICROBE_COLORS[microbe] || '#64748b';
     return {
-      type: 'scatter', mode: 'lines+markers',
-      x: months, y: yvals,
-      name: microbe,
-      line: { color: MICROBE_COLORS[microbe] || '#64748b', width: 2 },
-      marker: { size: 5 },
-      hovertemplate: '%{x} · ' + microbe + ': %{y:.1f}%<extra></extra>',
-      // All microbe lines hidden by default in the legend ('legendonly') so
-      // the chart isn't a spaghetti on first load — user clicks legend
-      // entries to bring organisms into view.
-      visible: 'legendonly',
+      type: 'line', name: microbe,
+      data: yvals.map(v => +v.toFixed(2)),
+      lineStyle: { color: col, width: 2 }, itemStyle: { color: col },
+      symbolSize: 5,
+      // All microbe lines hidden by default in the legend so the chart isn't a
+      // spaghetti on first load — user clicks legend entries to bring organisms
+      // into view (was Plotly visible:'legendonly'; now legend.selected below).
     };
   });
 
-  reactChart('chart_trend', [
-    { type: 'bar', x: months, y: volume, name: 'Total samples', yaxis: 'y2',
-      marker: { color: colors }, opacity: 0.55,
-      hovertemplate: '%{x} · %{y} samples<extra></extra>' },
-    { type: 'scatter', mode: 'lines+markers', x: months, y: failureRate, name: 'Non-compliance %',
-      line: { color: '#1c2742', width: 3 }, marker: { size: 7 },
-      hovertemplate: '%{x} · %{y:.1f}% non-compliant<extra></extra>' },
-    ...microbeTraces,
-  ], {
-    paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)',
-    font: { color: '#1c2742', family: 'Segoe UI, Tahoma, sans-serif', size: 12 },
-    margin: { l: 50, r: 60, t: 10, b: 80 },
-    xaxis: { gridcolor: '#e5e7eb' },
+  const legendSelected = { 'Total samples': true, 'Non-compliance %': true };
+  microbesActive.forEach(m => { legendSelected[m] = false; });
+  // Plotly.react parity: keep the user's legend toggles across re-renders
+  // instead of snapping the microbe lines back to hidden on every filter change.
+  const _prevChart = EC_REGISTRY['chart_trend'];
+  const _prevSel = _prevChart && !_prevChart.isDisposed()
+    && _prevChart.getOption() && _prevChart.getOption().legend
+    && _prevChart.getOption().legend[0] && _prevChart.getOption().legend[0].selected;
+  if (_prevSel) Object.keys(legendSelected).forEach(k => {
+    if (k in _prevSel) legendSelected[k] = _prevSel[k];
+  });
+
+  reactChartE('chart_trend', {
+    textStyle: EC_FONT,
+    // hovermode 'x unified' → axis-trigger tooltip listing every visible series.
+    tooltip: Object.assign({}, EC_TOOLTIP, {
+      trigger: 'axis',
+      axisPointer: { type: 'line' },
+      formatter: ps => {
+        if (!ps || !ps.length) return '';
+        const lines = [String(ps[0].axisValue)];
+        ps.forEach(p => {
+          const isPct = p.seriesName !== 'Total samples';
+          lines.push(p.marker + ' ' + escapeHtml(p.seriesName) + ': '
+            + (isPct ? Number(p.value).toFixed(1) + '%' : Number(p.value).toLocaleString() + ' samples'));
+        });
+        return lines.join('<br>');
+      },
+    }),
+    legend: Object.assign({}, EC_LEGEND, { type: 'scroll', bottom: 0, selected: legendSelected }),
+    grid: { left: 50, right: 60, top: 30, bottom: 80 },
+    xAxis: ecCatAxis(months, { boundaryGap: true }),
     // Hard-cap left y-axis at 100% so users can't misread auto-scaled
     // gridlines (110, 120, 150…) as if the chart exceeded 100%.
-    yaxis: { gridcolor: '#e5e7eb', title: '% of samples', range: [0, 100], fixedrange: true },
-    yaxis2: { overlaying: 'y', side: 'right', title: 'Total samples', showgrid: false, rangemode: 'tozero' },
-    legend: { orientation: 'h', y: -0.18, font: { size: 11 } }, hovermode: 'x unified',
-  }, PLOTLY_CONFIG);
-  // Click-to-filter: tap a month to scope the date range to it (re-click clears).
-  const _trNode = document.getElementById('chart_trend');
-  _trNode.removeAllListeners && _trNode.removeAllListeners('plotly_click');
-  _trNode.on('plotly_click', e => {
-    const m = e.points && e.points[0] && e.points[0].x;
+    yAxis: [
+      ecValueAxis({ name: '% of samples', min: 0, max: 100 }),
+      ecValueAxis({ name: 'Total samples', min: 0, position: 'right', splitLine: { show: false } }),
+    ],
+    // scrollZoom parity: wheel/drag zooms the month axis (double-click reset
+    // had no echarts equivalent; a re-render restores the full range).
+    dataZoom: [{ type: 'inside', xAxisIndex: 0, filterMode: 'none' }],
+    series: [
+      { type: 'bar', name: 'Total samples', yAxisIndex: 1, barMaxWidth: 26,
+        itemStyle: { opacity: 0.55 },
+        data: months.map((m, i) => ({ value: volume[i], itemStyle: { color: colors[i] } })) },
+      { type: 'line', name: 'Non-compliance %', z: 3,
+        data: failureRate.map(v => +v.toFixed(2)),
+        lineStyle: { color: '#1c2742', width: 3 }, itemStyle: { color: '#1c2742' },
+        symbolSize: 7 },
+      ...microbeTraces,
+    ],
+  }, { height: 460, onClick: p => {
+    // Click-to-filter: tap a month to scope the date range to it (re-click clears).
+    const m = p.name;
     if (!/^\d{4}-\d{2}$/.test(m)) return;
     const from = m + '-01', to = m + '-31';
     if (state.date_from === from && state.date_to === to) {
@@ -1334,7 +1460,7 @@ function renderTrend(rows) {
     }
     syncAllChips();
     applyFilters();
-  });
+  } });
 }
 
 function renderYoY(rows) {
@@ -1348,19 +1474,20 @@ function renderYoY(rows) {
   }
   const traces = FACETS.years.filter(y => Object.keys(counts[y] || {}).length).map(y => ({
     type: 'bar', name: String(y),
-    x: SEVERITY_ORDER.map(s => SEVERITY_LABEL[s] || s),
-    y: SEVERITY_ORDER.map(s => counts[y][s] || 0),
-    marker: { color: yearColor(y) },
-    hovertemplate: y + ' · %{x}: %{y}<extra></extra>',
+    data: SEVERITY_ORDER.map(s => counts[y][s] || 0),
+    itemStyle: { color: yearColor(y) },
   }));
-  reactChart('chart_yoy', traces, {
-    paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)',
-    font: { color: '#1c2742', size: 12 },
-    barmode: 'group',
-    margin: { l: 50, r: 18, t: 10, b: 50 },
-    xaxis: { gridcolor: '#e5e7eb', tickvals: SEVERITY_ORDER.map(s => SEVERITY_LABEL[s] || s) }, yaxis: { gridcolor: '#e5e7eb' },
-    legend: { orientation: 'h', y: 1.15 },
-  }, PLOTLY_CONFIG);
+  const xLabels = SEVERITY_ORDER.map(s => SEVERITY_LABEL[s] || s);
+  reactChartE('chart_yoy', {
+    textStyle: EC_FONT,
+    tooltip: Object.assign({}, EC_TOOLTIP, { trigger: 'item', formatter: p =>
+      p.seriesName + ' · ' + escapeHtml(p.name) + ': ' + Number(p.value).toLocaleString() }),
+    legend: Object.assign({}, EC_LEGEND, { top: 0 }),
+    grid: { left: 50, right: 18, top: 36, bottom: 10, containLabel: true },
+    xAxis: ecCatAxis(xLabels),
+    yAxis: ecValueAxis({ min: 0 }),
+    series: traces,
+  }, { height: 450 });
 }
 
 function renderHeatmap(rows) {
@@ -1370,7 +1497,7 @@ function renderHeatmap(rows) {
   // actually have rows (avoids a wide all-zero "animal_feed" column when
   // its data was severity=none and got filtered out).
   if (rows.length === 0) {
-    Plotly.purge('chart_heatmap');
+    purgeChartE('chart_heatmap');
     document.getElementById('chart_heatmap').innerHTML =
       '<div class="muted" style="padding:30px">No samples in current view.</div>';
     return;
@@ -1418,54 +1545,63 @@ function renderHeatmap(rows) {
   // honestly reports which years are in the matrix.
   const years = Array.from(new Set(rows.map(r => r[COLS.year]))).sort();
   const yearStr = years.length ? years.join(' + ') : '—';
-  // customdata carries the full GSO name so hover stays informative even
-  // when the visible label is truncated.
-  const customMatrix = SEVERITY_ORDER.map(() => xHover);
-  reactChart('chart_heatmap', [{
-    type: 'heatmap', x: xLabels, y: yLabels, z: z,
-    customdata: customMatrix,
-    colorscale: colorscale, zmin: 0, showscale: true,
-    text: z, texttemplate: '%{text:,}',
-    textfont: { size: 12, color: '#1c2742', family: 'Segoe UI, Tahoma, sans-serif' },
-    xgap: 2, ygap: 2,
-    hovertemplate: '<b>%{customdata}</b><br>%{y}: %{z:,} samples<extra></extra>',
-    colorbar: { title: { text: 'Samples', side: 'right' },
-                thickness: 12, len: 0.8, outlinewidth: 0, tickfont: { size: 11 } },
-  }], {
-    paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)',
-    font: { color: '#1c2742', size: 12, family: 'Segoe UI, Tahoma, sans-serif' },
+  // ECharts heatmap data is [xIndex, yIndex, value]; the click handler
+  // resolves xIndex back to the full GSO category via `types` (parity with
+  // the old _xFull short-label → full-name remap).
+  const hmData = [];
+  SEVERITY_ORDER.forEach((sev, yi) => types.forEach((t, xi) => hmData.push([xi, yi, z[yi][xi]])));
+  const zmax = Math.max(1, ...hmData.map(d => d[2]));
+  reactChartE('chart_heatmap', {
+    textStyle: EC_FONT,
     title: { text: 'Years in view: ' + yearStr + ' · vocabulary: GSO 1016',
-             font: { size: 11, color: '#64748b' }, x: 0.0, y: 0.99, xanchor: 'left' },
-    margin: { l: 140, r: 18, t: 32, b: 130 },
-    xaxis: { tickangle: -35, automargin: true, tickfont: { size: 11 } },
-    yaxis: { automargin: true, autorange: 'reversed', tickvals: yLabels },  // worst severity on top
-  }, PLOTLY_CONFIG);
-  const _hmN = document.getElementById('chart_heatmap');
-  _hmN.removeAllListeners && _hmN.removeAllListeners('plotly_click');
-  _hmN.on('plotly_click', e => { const full = _xFull[e.points[0].x]; if (full) crossFilter('f_gso_category', 'gso_category', full); });
+             left: 0, top: 0, textStyle: { fontSize: 11, color: '#64748b', fontWeight: 'normal', fontFamily: CHART_FONT } },
+    tooltip: Object.assign({}, EC_TOOLTIP, { trigger: 'item', formatter: p =>
+      '<b>' + escapeHtml(types[p.value[0]]) + '</b><br>' + yLabels[p.value[1]]
+      + ': ' + Number(p.value[2]).toLocaleString() + ' samples' }),
+    grid: { left: 6, right: 80, top: 34, bottom: 6, containLabel: true },
+    xAxis: ecCatAxis(xLabels, { axisLabel: { color: '#1c2742', fontFamily: CHART_FONT, fontSize: 11, rotate: 35, interval: 0 } }),
+    // First category on top, matching the old autorange:'reversed'.
+    yAxis: ecCatAxis(yLabels, { inverse: true }),
+    // Continuous visualMap reproduces the 7-stop Plotly colorscale (exact stop
+    // positions via ecSampleColorscale) and doubles as the colorbar legend.
+    visualMap: {
+      type: 'continuous', min: 0, max: zmax, dimension: 2, calculable: false,
+      orient: 'vertical', right: 4, top: 'middle', itemHeight: 140,
+      text: ['Samples', ''], textStyle: { fontSize: 11, color: '#1c2742', fontFamily: CHART_FONT },
+      inRange: { color: ecSampleColorscale(colorscale, 60) },
+      formatter: v => Math.round(v).toLocaleString(),
+    },
+    series: [{
+      type: 'heatmap', data: hmData,
+      label: { show: true, fontSize: 12, color: '#1c2742', fontFamily: CHART_FONT,
+               formatter: p => Number(p.value[2]).toLocaleString() },
+      // xgap/ygap: 2 → white cell borders
+      itemStyle: { borderColor: '#ffffff', borderWidth: 2 },
+    }],
+  }, { height: 480, onClick: p => {
+    const full = types[p.value[0]];
+    if (full) crossFilter('f_gso_category', 'gso_category', full);
+  } });
 }
 
 function renderSeverityMonth(rows) {
   const byMonth = groupBy(rows, r => r[COLS.year_month]);
   const months = Array.from(byMonth.keys()).sort();
   const traces = SEVERITY_ORDER.map(sev => ({
-    type: 'bar', name: SEVERITY_LABEL[sev] || sev,
-    x: months,
-    y: months.map(m => byMonth.get(m).filter(r => r[COLS.severity] === sev).length),
-    marker: { color: SEVERITY_COLOR[sev] },
-    hovertemplate: '%{x} · ' + (SEVERITY_LABEL[sev] || sev) + ': %{y}<extra></extra>',
+    type: 'bar', name: SEVERITY_LABEL[sev] || sev, stack: 'sev',
+    data: months.map(m => byMonth.get(m).filter(r => r[COLS.severity] === sev).length),
+    itemStyle: { color: SEVERITY_COLOR[sev] },
   }));
-  reactChart('chart_severity_month', traces, {
-    paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)',
-    font: { color: '#1c2742', size: 12 },
-    barmode: 'stack',
-    legend: { orientation: 'h', y: 1.15 },
-    margin: { l: 50, r: 18, t: 10, b: 50 },
-    xaxis: { gridcolor: '#e5e7eb' }, yaxis: { gridcolor: '#e5e7eb' },
-  }, PLOTLY_CONFIG);
-  const _smNode = document.getElementById('chart_severity_month');
-  _smNode.removeAllListeners && _smNode.removeAllListeners('plotly_click');
-  _smNode.on('plotly_click', e => crossFilter('f_severity', 'severity', e.points[0].data.name));
+  reactChartE('chart_severity_month', {
+    textStyle: EC_FONT,
+    tooltip: Object.assign({}, EC_TOOLTIP, { trigger: 'item', formatter: p =>
+      escapeHtml(p.name) + ' · ' + escapeHtml(p.seriesName) + ': ' + Number(p.value).toLocaleString() }),
+    legend: Object.assign({}, EC_LEGEND, { top: 0 }),
+    grid: { left: 50, right: 18, top: 36, bottom: 10, containLabel: true },
+    xAxis: ecCatAxis(months),
+    yAxis: ecValueAxis({ min: 0 }),
+    series: traces,
+  }, { height: 450, onClick: p => crossFilter('f_severity', 'severity', p.seriesName) });
 }
 
 function renderChains(rows) {
@@ -1482,7 +1618,7 @@ function renderChains(rows) {
   stats.sort((a, b) => b.inv - a.inv);
   const top = stats.slice(0, 15).reverse();
   if (top.length === 0) {
-    Plotly.purge('chart_chains');
+    purgeChartE('chart_chains');
     document.getElementById('chart_chains').innerHTML = '<div class="muted" style="padding:30px">No chain data in current view (2024 has no facility data).</div>';
     return;
   }
@@ -1491,28 +1627,27 @@ function renderChains(rows) {
     return s.chain.length > 35 ? s.chain.slice(0, 33) + '…' : s.chain;
   };
   const yLabels = top.map((s, idx) => getChainName(s, idx));
-  reactChart('chart_chains', [
-    { type: 'bar', orientation: 'h',
-      y: yLabels,
-      x: top.map(s => s.indicatorOnly), name: 'Indicator-only',
-      marker: { color: '#5a275e' },
-      customdata: top.map(s => [s.total, s.rate.toFixed(1)]),
-      hovertemplate: '<b>%{y}</b><br>%{x} indicator-only (of %{customdata[0]} samples · %{customdata[1]}% non-compliance)<extra></extra>',
-    },
-    { type: 'bar', orientation: 'h',
-      y: yLabels,
-      x: top.map(s => s.path), name: 'Pathogen',
-      marker: { color: '#431a44' },
-      hovertemplate: '<b>%{y}</b><br>%{x} pathogen<extra></extra>',
-    },
-  ], {
-    paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)',
-    font: { color: '#1c2742', size: 12 },
-    barmode: 'stack',
-    margin: { l: 240, r: 18, t: 10, b: 40 },
-    xaxis: { gridcolor: '#e5e7eb' }, yaxis: { automargin: true, gridcolor: '#e5e7eb' },
-    legend: { orientation: 'h', y: 1.08 },
-  }, PLOTLY_CONFIG);
+  const ttName = p => '<b>' + escapeHtml(yLabels[p.dataIndex]) + '</b><br>';
+  reactChartE('chart_chains', {
+    textStyle: EC_FONT,
+    tooltip: Object.assign({}, EC_TOOLTIP, { trigger: 'item', formatter: p => {
+      const s = top[p.dataIndex];
+      return p.seriesName === 'Indicator-only'
+        ? ttName(p) + Number(p.value).toLocaleString() + ' indicator-only (of ' + s.total.toLocaleString()
+            + ' samples · ' + s.rate.toFixed(1) + '% non-compliance)'
+        : ttName(p) + Number(p.value).toLocaleString() + ' pathogen';
+    } }),
+    legend: Object.assign({}, EC_LEGEND, { top: 0 }),
+    grid: { left: 6, right: 30, top: 32, bottom: 10, containLabel: true },
+    xAxis: ecValueAxis({ min: 0 }),
+    yAxis: ecCatAxis(yLabels),
+    series: [
+      { type: 'bar', name: 'Indicator-only', stack: 'chains', barMaxWidth: 20,
+        data: top.map(s => s.indicatorOnly), itemStyle: { color: '#5a275e' } },
+      { type: 'bar', name: 'Pathogen', stack: 'chains', barMaxWidth: 20,
+        data: top.map(s => s.path), itemStyle: { color: '#431a44' } },
+    ],
+  }, { height: Math.max(430, 90 + top.length * 30) });
 }
 
 // Cache of the last per-organism rows index so the drilldown click handler
@@ -1549,39 +1684,32 @@ function renderTests(rows) {
       }))
       .sort((a, b) => a.total - b.total);  // ascending → biggest at top via reverse axis
     if (!items.length) {
-      Plotly.purge(domId);
+      purgeChartE(domId);
       document.getElementById(domId).innerHTML = '<div class="muted" style="padding:14px">No ' + kind + ' failures in current view.</div>';
       return;
     }
-    // One trace per year so the bars stack by year — gives the year breakdown
+    // One series per year so the bars stack by year — gives the year breakdown
     // inside each organism bar, like a year-over-year comparison.
     const traces = allYears.map(yr => ({
-      type: 'bar', orientation: 'h',
-      x: items.map(i => i.byYr[yr] || 0),
-      y: items.map(i => i.test),
+      type: 'bar', stack: 'tests', barMaxWidth: 20,
+      data: items.map(i => i.byYr[yr] || 0),
       name: String(yr),
-      marker: { color: YEAR_COLOR[yr] || YEAR_COLOR_DEFAULT, line: { width: 0 } },
-      hovertemplate: '<b>%{y}</b><br>' + yr + ': %{x:,} failures<extra></extra>',
-      customdata: items.map(i => i.test),
+      itemStyle: { color: YEAR_COLOR[yr] || YEAR_COLOR_DEFAULT },
     }));
-    reactChart(domId, traces, {
-      paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)',
-      font: { color: '#1c2742', size: 12 },
-      barmode: 'stack',
-      margin: { l: 200, r: 18, t: 10, b: 40 },
-      xaxis: { gridcolor: '#e5e7eb', title: 'Failures' },
-      yaxis: { automargin: true, gridcolor: '#e5e7eb' },
-      legend: { orientation: 'h', y: 1.12 },
-    }, PLOTLY_CONFIG);
-    // Click handler: drill down to a list of facilities + categories for the
-    // clicked organism. Plotly's click event passes points with `customdata`.
-    const node = document.getElementById(domId);
-    node.removeAllListeners && node.removeAllListeners('plotly_click');
-    node.on('plotly_click', e => {
-      if (!e.points || !e.points[0]) return;
-      const organism = e.points[0].customdata;
-      renderTestsDrilldown(organism);
-    });
+    reactChartE(domId, {
+      textStyle: EC_FONT,
+      tooltip: Object.assign({}, EC_TOOLTIP, { trigger: 'item', formatter: p =>
+        '<b>' + escapeHtml(items[p.dataIndex].test) + '</b><br>' + p.seriesName
+        + ': ' + Number(p.value).toLocaleString() + ' failures' }),
+      legend: Object.assign({}, EC_LEGEND, { top: 0 }),
+      grid: { left: 6, right: 30, top: 32, bottom: 10, containLabel: true },
+      xAxis: ecValueAxis({ name: 'Failures', min: 0 }),
+      yAxis: ecCatAxis(items.map(i => i.test)),
+      series: traces,
+    }, { height: Math.max(430, 100 + items.length * 30),
+      // Click handler: drill down to a list of facilities + categories for the
+      // clicked organism. The y category name IS the organism (was customdata).
+      onClick: p => { if (p.name) renderTestsDrilldown(p.name); } });
   }
 
   buildPanel('chart_tests', _testsKind);
@@ -1618,26 +1746,49 @@ function renderTestsDrilldown(organism) {
         <div style="flex:1; min-width:280px"><div class="section-note" style="margin-bottom:4px">Top GSO categories</div><div id="dd_cat" style="height:260px"></div></div>
       </div>
     </div>`;
-  const ddLayout = (l, b) => ({
-    paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)',
-    font: { color: '#1c2742', size: 10, family: 'Segoe UI, Tahoma, sans-serif' },
-    margin: { l: l, r: 34, t: 6, b: b }, showlegend: false,
-    xaxis: { gridcolor: '#e5e7eb', rangemode: 'tozero' }, yaxis: { automargin: true, gridcolor: '#e5e7eb' },
+  const ddText = { fontFamily: CHART_FONT, color: '#1c2742', fontSize: 10 };
+  const ddGrid = { left: 6, right: 40, top: 6, bottom: 4, containLabel: true };
+  reactChartE('dd_year', {
+    textStyle: ddText,
+    tooltip: Object.assign({}, EC_TOOLTIP, { trigger: 'item', formatter: p =>
+      escapeHtml(p.name) + ': ' + Number(p.value).toLocaleString() + ' failures' }),
+    grid: ddGrid,
+    xAxis: ecCatAxis(yrList.map(e => String(e[0])), { axisLabel: ddText }),
+    yAxis: ecValueAxis({ min: 0, axisLabel: ddText }),
+    series: [{ type: 'bar', barMaxWidth: 40,
+      data: yrList.map(e => ({ value: e[1], itemStyle: { color: yearColor(e[0]) } })),
+      label: { show: true, position: 'top', color: '#1c2742', fontSize: 10, fontFamily: CHART_FONT,
+               formatter: p => Number(p.value).toLocaleString() },
+    }],
   });
-  reactChart('dd_year', [{ type: 'bar', x: yrList.map(e => String(e[0])), y: yrList.map(e => e[1]),
-    marker: { color: yrList.map(e => yearColor(e[0])) }, text: yrList.map(e => e[1].toLocaleString()),
-    textposition: 'outside', cliponaxis: false, hovertemplate: '%{x}: %{y} failures<extra></extra>' }],
-    ddLayout(36, 24), PLOTLY_CONFIG);
   const fac = topFac.slice().reverse();
-  reactChart('dd_fac', [{ type: 'bar', orientation: 'h', x: fac.map(e => e[1]), y: fac.map(e => e[0]),
-    marker: { color: '#5a275e' }, text: fac.map(e => e[1].toLocaleString()),
-    textposition: 'outside', cliponaxis: false, hovertemplate: '<b>%{y}</b>: %{x} failures<extra></extra>' }],
-    ddLayout(150, 24), PLOTLY_CONFIG);
+  reactChartE('dd_fac', {
+    textStyle: ddText,
+    tooltip: Object.assign({}, EC_TOOLTIP, { trigger: 'item', formatter: p =>
+      '<b>' + escapeHtml(p.name) + '</b>: ' + Number(p.value).toLocaleString() + ' failures' }),
+    grid: ddGrid,
+    xAxis: ecValueAxis({ min: 0, axisLabel: ddText }),
+    yAxis: ecCatAxis(fac.map(e => e[0]), { axisLabel: ddText }),
+    series: [{ type: 'bar', barMaxWidth: 16,
+      data: fac.map(e => e[1]), itemStyle: { color: '#5a275e' },
+      label: { show: true, position: 'right', color: '#1c2742', fontSize: 10, fontFamily: CHART_FONT,
+               formatter: p => Number(p.value).toLocaleString() },
+    }],
+  });
   const cat = topCat.slice().reverse();
-  reactChart('dd_cat', [{ type: 'bar', orientation: 'h', x: cat.map(e => e[1]), y: cat.map(e => e[0]),
-    marker: { color: '#70a5d9' }, text: cat.map(e => e[1].toLocaleString()),
-    textposition: 'outside', cliponaxis: false, hovertemplate: '<b>%{y}</b>: %{x} failures<extra></extra>' }],
-    ddLayout(150, 24), PLOTLY_CONFIG);
+  reactChartE('dd_cat', {
+    textStyle: ddText,
+    tooltip: Object.assign({}, EC_TOOLTIP, { trigger: 'item', formatter: p =>
+      '<b>' + escapeHtml(p.name) + '</b>: ' + Number(p.value).toLocaleString() + ' failures' }),
+    grid: ddGrid,
+    xAxis: ecValueAxis({ min: 0, axisLabel: ddText }),
+    yAxis: ecCatAxis(cat.map(e => e[0]), { axisLabel: ddText }),
+    series: [{ type: 'bar', barMaxWidth: 16,
+      data: cat.map(e => e[1]), itemStyle: { color: '#70a5d9' },
+      label: { show: true, position: 'right', color: '#1c2742', fontSize: 10, fontFamily: CHART_FONT,
+               formatter: p => Number(p.value).toLocaleString() },
+    }],
+  });
 }
 
 // renderMunicipality removed 2026-07-16 — the sub-municipality chart is
@@ -1806,44 +1957,50 @@ function _renderVolumeVsRate(domId, items, labelKey, opts) {
   // items: [{key, byYear: {year: count}, inv, total, rate}, ...]
   const labels = items.map(i => i[labelKey]);
   const years = Array.from(new Set(items.flatMap(i => Object.keys(i.byYear).map(Number)))).sort();
-  const traces = years.map(yr => ({
-    type: 'bar',
-    x: labels,
-    y: items.map(i => i.byYear[yr] || 0),
+  const series = years.map(yr => ({
+    type: 'bar', stack: 'vol', barMaxWidth: 46,
+    data: items.map(i => i.byYear[yr] || 0),
     name: String(yr),
-    marker: { color: YEAR_COLOR[yr] || YEAR_COLOR_DEFAULT, line: { width: 0 } },
-    hovertemplate: '<b>%{x}</b><br>' + yr + ': %{y:,} samples<extra></extra>',
+    itemStyle: { color: YEAR_COLOR[yr] || YEAR_COLOR_DEFAULT },
   }));
-  // Non-compliance rate as a single orange line on the right axis. These charts
+  // Non-compliance rate as a single purple spline on the right axis. These charts
   // are fed rowsScope (the microbe filter is a SLICE, not a scope constraint),
   // so the rate is always over the full scope and stays meaningful. (2026-07-09)
-  traces.push({
-    type: 'scatter', mode: 'lines+markers',
-    x: labels, y: items.map(i => i.rate),
-    name: 'Non-compliance %', yaxis: 'y2',
-    line: { color: '#5a275e', width: 3, shape: 'spline' },
-    marker: { size: 9, line: { color: '#fff', width: 1.5 } },
-    hovertemplate: '<b>%{x}</b><br>Non-compliance: %{y:.1f}%<extra></extra>',
+  series.push({
+    type: 'line', smooth: true, z: 3,
+    data: items.map(i => +i.rate.toFixed(2)),
+    name: 'Non-compliance %', yAxisIndex: 1,
+    lineStyle: { color: '#5a275e', width: 3 },
+    itemStyle: { color: '#5a275e', borderColor: '#fff', borderWidth: 1.5 },
+    symbolSize: 9,
   });
-  reactChart(domId, traces, {
-    paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)',
-    font: { color: '#1c2742', size: 11, family: 'Segoe UI, Tahoma, sans-serif' },
-    barmode: 'stack',
-    margin: opts.margin || { l: 50, r: 60, t: 10, b: 110 },
-    xaxis: { tickangle: opts.tickangle || -30, gridcolor: '#e5e7eb', automargin: true },
-    yaxis: { gridcolor: '#e5e7eb', title: { text: 'Samples', font: { size: 11 } }, zeroline: true, zerolinecolor: '#cbd5e1' },
-    yaxis2: { overlaying: 'y', side: 'right',
-              title: { text: '% non-compliance', font: { size: 11, color: '#5a275e' } },
-              showgrid: false, range: [0, 100], tickfont: { color: '#5a275e' } },
-    legend: { orientation: 'h', y: -0.30, font: { size: 11 } },
-    hovermode: 'x unified',
-    bargap: 0.20,
-  }, PLOTLY_CONFIG);
-  if (labelKey === 'sector') {
-    const _svNode = document.getElementById(domId);
-    _svNode.removeAllListeners && _svNode.removeAllListeners('plotly_click');
-    _svNode.on('plotly_click', e => crossFilter('f_sector', 'sector', e.points[0].x));
-  }
+  reactChartE(domId, {
+    textStyle: Object.assign({}, EC_FONT, { fontSize: 11 }),
+    // hovermode 'x unified' → axis-trigger tooltip.
+    tooltip: Object.assign({}, EC_TOOLTIP, {
+      trigger: 'axis', axisPointer: { type: 'shadow' },
+      formatter: ps => {
+        if (!ps || !ps.length) return '';
+        const lines = ['<b>' + escapeHtml(String(ps[0].axisValue)) + '</b>'];
+        ps.forEach(p => lines.push(p.marker + ' ' + (p.seriesName === 'Non-compliance %'
+          ? 'Non-compliance: ' + Number(p.value).toFixed(1) + '%'
+          : escapeHtml(p.seriesName) + ': ' + Number(p.value).toLocaleString() + ' samples')));
+        return lines.join('<br>');
+      },
+    }),
+    legend: Object.assign({}, EC_LEGEND, { bottom: 0 }),
+    grid: { left: 50, right: 60, top: 20, bottom: 46, containLabel: true },
+    xAxis: ecCatAxis(labels, { axisLabel: { color: '#1c2742', fontFamily: CHART_FONT, rotate: Math.abs(opts.tickangle || -30), interval: 0 } }),
+    yAxis: [
+      ecValueAxis({ name: 'Samples', min: 0, nameTextStyle: { color: '#1c2742', fontFamily: CHART_FONT, fontSize: 11 } }),
+      ecValueAxis({ name: '% non-compliance', min: 0, max: 100, position: 'right',
+                    splitLine: { show: false },
+                    nameTextStyle: { color: '#5a275e', fontFamily: CHART_FONT, fontSize: 11 },
+                    axisLabel: { color: '#5a275e', fontFamily: CHART_FONT } }),
+    ],
+    series: series,
+  }, { height: 460, onClick: labelKey === 'sector'
+        ? (p => crossFilter('f_sector', 'sector', p.name)) : null });
 }
 
 function renderGsoCategory(rows) {
@@ -1862,64 +2019,57 @@ function renderGsoCategory(rows) {
     }
     return { cat: k, total: list.length, inv, byYear, rate: pct(inv, list.length) };
   });
-  // Ascending so the biggest bar lands at the TOP of the chart (Plotly draws
-  // higher Y values higher; we'll set autorange:'reversed' to flip).
+  // Ascending so the biggest bar lands at the TOP of the chart (the category
+  // axis draws index 0 at the bottom).
   items.sort((a, b) => a.total - b.total);
   // Cap to top 15 so labels stay readable; show the largest ones.
   const top = items.slice(-15);
   if (!top.length) {
-    Plotly.purge('chart_gso_cat');
+    purgeChartE('chart_gso_cat');
     document.getElementById('chart_gso_cat').innerHTML =
       '<div class="muted" style="padding:30px">No GSO-categorised samples in current view.</div>';
     return;
   }
   const years = Array.from(new Set(rows.map(r => r[COLS.year]))).sort();
   const labels = top.map(i => i.cat);
-  // One trace per year so segments stack across the bar.
+  // One series per year so segments stack across the bar.
   const traces = years.map(yr => ({
-    type: 'bar', orientation: 'h',
-    y: labels,
-    x: top.map(i => i.byYear[yr] || 0),
+    type: 'bar', stack: 'gso', barMaxWidth: 20,
+    data: top.map(i => i.byYear[yr] || 0),
     name: String(yr),
-    marker: { color: YEAR_COLOR[yr] || YEAR_COLOR_DEFAULT, line: { width: 0 } },
-    hovertemplate: '<b>%{y}</b><br>' + yr + ': %{x:,} samples<extra></extra>',
+    itemStyle: { color: YEAR_COLOR[yr] || YEAR_COLOR_DEFAULT },
   }));
-  // Invisible trace anchored at total → carries the rate text label
-  // beyond the bar end. cliponaxis:false lets it spill into the right margin.
+  // Rate text beyond each bar end — replaces the old invisible anchored trace.
+  // A silent scatter at (total, category) carries the label into the right
+  // margin; the x-axis max leaves room for it (was range:[0, max*1.30]).
   const maxTotal = Math.max(1, ...top.map(i => i.total));
   traces.push({
-    type: 'bar', orientation: 'h',
-    y: labels,
-    x: top.map(() => 0),
-    showlegend: false,
-    opacity: 0,
-    text: top.map(i => i.total.toLocaleString() + '  ·  ' + i.rate.toFixed(1) + '% non-compliant'),
-    textposition: 'outside',
-    textfont: { size: 11, color: '#1c2742' },
-    hoverinfo: 'skip',
-    cliponaxis: false,
-    base: top.map(i => i.total),  // anchor label position at end of stacked bar
+    type: 'scatter', silent: true, symbolSize: 0,
+    data: top.map(i => [i.total, i.cat]),
+    tooltip: { show: false },
+    label: { show: true, position: 'right', distance: 6, fontSize: 11, color: '#1c2742', fontFamily: CHART_FONT,
+             formatter: p => { const it = top[p.dataIndex]; return it.total.toLocaleString() + '  ·  ' + it.rate.toFixed(1) + '% non-compliant'; } },
   });
-  reactChart('chart_gso_cat', traces, {
-    paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)',
-    font: { color: '#1c2742', size: 11, family: 'Segoe UI, Tahoma, sans-serif' },
-    barmode: 'stack',
-    margin: { l: 250, r: 130, t: 20, b: 40 },
-    xaxis: { gridcolor: '#e5e7eb', title: { text: 'Samples', font: { size: 11 } },
-             range: [0, maxTotal * 1.30] },
-    yaxis: { automargin: true, tickfont: { size: 11 } },
-    legend: { orientation: 'h', y: -0.10, font: { size: 11 } },
-    bargap: 0.30,
-  }, PLOTLY_CONFIG);
-  const _gcNode = document.getElementById('chart_gso_cat');
-  _gcNode.removeAllListeners && _gcNode.removeAllListeners('plotly_click');
-  _gcNode.on('plotly_click', e => crossFilter('f_gso_category', 'gso_category', e.points[0].y));
+  reactChartE('chart_gso_cat', {
+    textStyle: Object.assign({}, EC_FONT, { fontSize: 11 }),
+    tooltip: Object.assign({}, EC_TOOLTIP, { trigger: 'item', formatter: p =>
+      '<b>' + escapeHtml(p.name) + '</b><br>' + p.seriesName + ': ' + Number(p.value).toLocaleString() + ' samples' }),
+    // Only the year series appear in the legend (the label scatter is excluded).
+    legend: Object.assign({}, EC_LEGEND, { bottom: 0, data: years.map(String) }),
+    grid: { left: 6, right: 135, top: 20, bottom: 40, containLabel: true },
+    xAxis: ecValueAxis({ name: 'Samples', min: 0, max: Math.ceil(maxTotal * 1.30),
+                         nameTextStyle: { color: '#1c2742', fontFamily: CHART_FONT, fontSize: 11 } }),
+    yAxis: ecCatAxis(labels, { axisLabel: { color: '#1c2742', fontFamily: CHART_FONT, fontSize: 11 } }),
+    series: traces,
+  }, { height: 480, onClick: p => {
+    if (p.seriesType === 'bar') crossFilter('f_gso_category', 'gso_category', p.name);
+  } });
 }
 
 function renderSector(rows) {
   const SECTORS = FACETS.sectors;
   if (!SECTORS.length) {
-    Plotly.purge('chart_sector');
+    purgeChartE('chart_sector');
     document.getElementById('chart_sector').innerHTML = '<div class="muted" style="padding:30px">No sector data in current view.</div>';
     return;
   }
@@ -1945,19 +2095,20 @@ function renderDow(rows) {
     totals[r[COLS.dow]]++;
     if (r[COLS.failure] === 1) inv[r[COLS.dow]]++;
   }
-  reactChart('chart_dow', [
-    { type: 'bar', x: DOW_LABELS, y: totals, name: 'Total', marker: { color: '#1f2a4a' },
-      hovertemplate: '<b>%{x}</b>: %{y} samples<extra></extra>' },
-    { type: 'bar', x: DOW_LABELS, y: inv, name: 'Non-compliant', marker: { color: '#5a275e' },
-      hovertemplate: '<b>%{x}</b>: %{y} non-compliant<extra></extra>' },
-  ], {
-    paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)',
-    font: { color: '#1c2742', size: 12 },
-    barmode: 'group',
-    margin: { l: 50, r: 18, t: 10, b: 40 },
-    xaxis: { gridcolor: '#e5e7eb' }, yaxis: { gridcolor: '#e5e7eb' },
-    legend: { orientation: 'h', y: 1.12 },
-  }, PLOTLY_CONFIG);
+  reactChartE('chart_dow', {
+    textStyle: EC_FONT,
+    tooltip: Object.assign({}, EC_TOOLTIP, { trigger: 'item', formatter: p =>
+      '<b>' + escapeHtml(p.name) + '</b>: ' + Number(p.value).toLocaleString()
+      + (p.seriesName === 'Total' ? ' samples' : ' non-compliant') }),
+    legend: Object.assign({}, EC_LEGEND, { top: 0 }),
+    grid: { left: 50, right: 18, top: 36, bottom: 10, containLabel: true },
+    xAxis: ecCatAxis(DOW_LABELS),
+    yAxis: ecValueAxis({ min: 0 }),
+    series: [
+      { type: 'bar', name: 'Total', data: totals, itemStyle: { color: '#1f2a4a' } },
+      { type: 'bar', name: 'Non-compliant', data: inv, itemStyle: { color: '#5a275e' } },
+    ],
+  }, { height: 450 });
 }
 
 function renderRepeatTable(rows) {
@@ -1975,27 +2126,31 @@ function renderRepeatTable(rows) {
   stats.sort((a, b) => b.peak - a.peak);
   const node = document.getElementById('repeat_table');
   if (!stats.length) {
-    Plotly.purge('repeat_table');
+    purgeChartE('repeat_table');
     node.innerHTML = '<div class="muted" style="padding:20px">No repeat-offender chains in current view.</div>';
     return;
   }
   const top = stats.slice(0, 15).reverse();   // reverse so the worst chain is on top
   const color = s => s.peak >= 10 ? '#431a44' : s.peak >= 5 ? '#5a275e' : '#70a5d9';
-  reactChart('repeat_table', [{
-    type: 'bar', orientation: 'h',
-    x: top.map(s => s.peak), y: top.map(s => s.chain),
-    marker: { color: top.map(color) },
-    text: top.map(s => String(s.peak)), textposition: 'outside', cliponaxis: false,
-    customdata: top.map(s => [s.total, s.inv, s.rate, s.path]),
-    hovertemplate: '<b>%{y}</b><br>Max 90-day non-compliance streak: %{x}<br>%{customdata[1]}/%{customdata[0]} non-compliant (%{customdata[2]:.1f}%)<br>Pathogen failures: %{customdata[3]}<extra></extra>',
-  }], {
-    paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)',
-    font: { color: '#1c2742', size: 11, family: 'Segoe UI, Tahoma, sans-serif' },
-    margin: { l: 230, r: 50, t: 6, b: 34 },
-    height: 70 + top.length * 26,
-    xaxis: { gridcolor: '#e5e7eb', title: { text: 'Max non-compliance streak (90d)', font: { size: 10 } }, rangemode: 'tozero', dtick: 1 },
-    yaxis: { automargin: true },
-  }, PLOTLY_CONFIG);
+  reactChartE('repeat_table', {
+    textStyle: Object.assign({}, EC_FONT, { fontSize: 11 }),
+    tooltip: Object.assign({}, EC_TOOLTIP, { trigger: 'item', formatter: p => {
+      const s = top[p.dataIndex];
+      return '<b>' + escapeHtml(s.chain) + '</b><br>Max 90-day non-compliance streak: ' + s.peak
+        + '<br>' + s.inv.toLocaleString() + '/' + s.total.toLocaleString()
+        + ' non-compliant (' + s.rate.toFixed(1) + '%)<br>Pathogen failures: ' + s.path;
+    } }),
+    grid: { left: 6, right: 55, top: 6, bottom: 34, containLabel: true },
+    xAxis: ecValueAxis({ name: 'Max non-compliance streak (90d)', min: 0, minInterval: 1,
+                         nameTextStyle: { color: '#1c2742', fontFamily: CHART_FONT, fontSize: 10 } }),
+    yAxis: ecCatAxis(top.map(s => s.chain)),
+    series: [{
+      type: 'bar', barMaxWidth: 18,
+      data: top.map(s => ({ value: s.peak, itemStyle: { color: color(s) } })),
+      label: { show: true, position: 'right', color: '#1c2742', fontSize: 11, fontFamily: CHART_FONT,
+               formatter: p => String(p.value) },
+    }],
+  }, { height: 70 + top.length * 26 });
 }
 
 function escapeHtml(s) {
@@ -2188,20 +2343,19 @@ function renderSampleTypeDistribution(rows) {
   const traces = yearArr.map((y, i) => ({
     type: 'bar',
     name: String(y),
-    x: labels,
-    y: types.map(t => byTypeYear.get(t)[y] || 0),
-    marker: { color: palette[i % palette.length] },
+    data: types.map(t => byTypeYear.get(t)[y] || 0),
+    itemStyle: { color: palette[i % palette.length] },
   }));
-  reactChart('chart_sample_type', traces, {
-    paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)',
-    font: { color: '#1c2742', size: 11, family: CHART_FONT },
-    margin: { l: 50, r: 18, t: 24, b: 100 },
-    xaxis: { tickangle: -35, automargin: true },
-    yaxis: { title: { text: 'Samples' }, automargin: true },
-    barmode: 'group',
-    bargap: 0.25,
-    legend: { orientation: 'h', y: 1.12, font: { size: 11 } },
-  }, PLOTLY_CONFIG);
+  reactChartE('chart_sample_type', {
+    textStyle: Object.assign({}, EC_FONT, { fontSize: 11 }),
+    tooltip: Object.assign({}, EC_TOOLTIP, { trigger: 'item', formatter: p =>
+      '<b>' + escapeHtml(p.name) + '</b><br>' + p.seriesName + ': ' + Number(p.value).toLocaleString() + ' samples' }),
+    legend: Object.assign({}, EC_LEGEND, { top: 0 }),
+    grid: { left: 50, right: 18, top: 36, bottom: 6, containLabel: true },
+    xAxis: ecCatAxis(labels, { axisLabel: { color: '#1c2742', fontFamily: CHART_FONT, rotate: 35, interval: 0 } }),
+    yAxis: ecValueAxis({ name: 'Samples', min: 0 }),
+    series: traces,
+  }, { height: 470 });
 }
 
 function showTab(name) {
@@ -2214,13 +2368,15 @@ function showTab(name) {
     const on = p.dataset.tab === name;
     p.hidden = !on;
     if (on) {
-      // Defer the resize past layout: Plotly sized these graphs while the
-      // panel was hidden (zero width), so a synchronous resize here still
-      // measures the pre-layout box and leaves the plot pinned to the left.
-      // Double rAF runs after the browser has laid out the now-visible panel.
+      // Defer the resize past layout: charts sized while the panel was hidden
+      // (zero width), so a synchronous resize here still measures the
+      // pre-layout box. Double rAF runs after the browser has laid out the
+      // now-visible panel. Plotly keeps the map; echarts owns everything else.
       const graphs = p.querySelectorAll('.js-plotly-plot');
-      requestAnimationFrame(() => requestAnimationFrame(() =>
-        graphs.forEach(g => { try { Plotly.Plots.resize(g); } catch (e) {} })));
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        graphs.forEach(g => { try { Plotly.Plots.resize(g); } catch (e) {} });
+        resizeAllECharts();
+      }));
     }
   });
 }

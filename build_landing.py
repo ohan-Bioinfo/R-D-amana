@@ -674,6 +674,7 @@ LABS = [
         viz=[
             ("◐", "Sunburst · D3", "reports/microbiology_sunburst2.html", "D3 · sunburst-chart"),
             ("◍", "Positive Web · ECharts", "reports/microbiology_network.html", "ECharts · graph"),
+            ("◈", "Constellation · ECharts 6", "reports/microbiology_network2.html", "ECharts 6 · graph"),
         ],
     ),
     dict(

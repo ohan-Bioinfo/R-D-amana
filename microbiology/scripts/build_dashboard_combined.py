@@ -750,6 +750,7 @@ def main() -> None:
     index_html = (app_dir / "index.html").read_text(encoding="utf-8")
     css = (app_dir / "styles.css").read_text(encoding="utf-8")
     app_js = (app_dir / "app.js").read_text(encoding="utf-8")
+    echarts_js = (ROOT / "vendor" / "echarts-6.1.0.min.js").read_text(encoding="utf-8")
 
     # Embed the Riyadh Municipality (Amana) logo as a base64 data URI.
     # In-tree asset first; fall back to the legacy absolute path if present.
@@ -762,11 +763,15 @@ def main() -> None:
 
     link_tag = '<link rel="stylesheet" href="styles.css">'
     script_tag = '<script src="app.js" charset="utf-8"></script>'
+    echarts_tag = '<script src="../vendor/echarts-6.1.0.min.js" charset="utf-8"></script>'
     assert index_html.count(link_tag) == 1, \
         "app/index.html: expected exactly one styles.css <link> tag"
     assert index_html.count(script_tag) == 1, \
         "app/index.html: expected exactly one app.js <script> tag"
+    assert index_html.count(echarts_tag) == 1, \
+        "app/index.html: expected exactly one echarts vendor <script> tag"
     html = index_html.replace(link_tag, "<style>\n" + css + "\n</style>")
+    html = html.replace(echarts_tag, "<script>\n" + echarts_js + "\n</script>")
     html = html.replace(script_tag,
                         "<script>window.__EMBEDDED_PAYLOAD__ = " + payload_json + ";</script>\n"
                         "<script>\n" + app_js + "\n</script>")

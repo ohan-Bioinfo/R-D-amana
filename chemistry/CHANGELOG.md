@@ -25,6 +25,21 @@ overlap, no console errors.
 
 ---
 
+## 2026-09-01 — Dashboard charts moved from Plotly to ECharts 6.1.0
+
+Same conversion as microbiology: `scripts/build_dashboard.py` now inlines
+`vendor/echarts-6.1.0.min.js` (from the downloaded `~/storage/echarts` tree)
+via a `__ECHARTS_INLINE__` placeholder, and all non-map charts render with
+ECharts — monthly stacked bars, validity donut (click → compliance filter),
+municipality stacked bars (outside `total · fail%` labels, click → sector),
+GSO dual-axis bars + spline (click → GSO filter), top-25 failing analytes
+(per-bar red→amber gradient preserved). The Riyadh bubble map stays on
+Plotly (no offline tiles in ECharts). Verified headless: zero console
+errors, click-to-filter confirmed for validity/sector/GSO, hover tooltips
+carry the same numbers.
+
+---
+
 ## 2026-08-30 — Kit-sampled palette rolled out across all pages
 
 Same rollout as microbiology: `scripts/build_dashboard.py` and
