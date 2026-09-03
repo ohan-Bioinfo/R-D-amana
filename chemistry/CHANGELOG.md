@@ -5,6 +5,17 @@ the convention in `microbiology/CHANGELOG.md`.
 
 ---
 
+## 2026-09-01 — Map tiles fixed: CARTO watermark replaced with keyless Esri basemap
+
+The sector bubble map's `carto-positron` tiles started serving an "API KEY
+REQUIRED" watermark (CARTO basemaps are no longer keyless). The `scattermapbox`
+in `scripts/build_dashboard.py` now uses a custom Mapbox GL raster style on
+Esri's keyless World Light Gray Canvas (closest free match to positron), with
+attribution. Verified headless: real tiles render, no watermark, bubbles and
+click-to-filter unchanged.
+
+---
+
 ## 2026-08-31 — Main domains (years) labelled in the overview
 
 Same as microbiology: first-ring domains (2024, 2025) now stay labelled in

@@ -1,5 +1,15 @@
 # Microbiology Changelog
 
+## 2026-09-01 — Map tiles fixed: CARTO watermark replaced with keyless Esri basemap
+
+The Riyadh bubble map's `carto-positron` tiles started serving an "API KEY
+REQUIRED" watermark (CARTO basemaps are no longer keyless). `_tileStyle()` in
+`app/app.js` now returns a custom Mapbox GL raster style pointing at Esri's
+keyless World Light Gray Canvas — visually the closest free match to positron
+— with proper attribution in the corner. The 'streets' option keeps Plotly's
+built-in keyless `open-street-map`. Verified headless: real road tiles render,
+no watermark, bubbles/colorbar/click-to-filter unchanged.
+
 ## 2026-09-01 — Dashboard charts moved from Plotly to ECharts 6.1.0
 
 All 13 non-map charts in `reports/microbiology_dashboard.html` now render with

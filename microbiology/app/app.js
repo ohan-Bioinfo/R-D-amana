@@ -1817,10 +1817,22 @@ document.querySelectorAll('[data-tiles]').forEach(t => {
   });
 });
 
+// CARTO basemaps started requiring an API key (their unauthenticated tiles
+// now serve an "API KEY REQUIRED" watermark), so the light style moved to
+// Esri's keyless World Light Gray canvas — the closest free match to the old
+// carto-positron look. 'streets' stays on Plotly's built-in keyless OSM style.
+const ESRI_GRAY_TILES = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}';
+const ESRI_GRAY_ATTR = 'Esri, Maxar, Earthstar Geographics, and the GIS User Community';
+function _rasterStyle(tiles, attribution) {
+  return {
+    version: 8,
+    sources: { basemap: { type: 'raster', tiles: [tiles], tileSize: 256, attribution: attribution } },
+    layers: [{ id: 'basemap', type: 'raster', source: 'basemap', minzoom: 0, maxzoom: 19 }],
+  };
+}
 function _tileStyle() {
-  if (mapTiles === 'dark')   return 'carto-positron';
   if (mapTiles === 'streets') return 'open-street-map';
-  return 'carto-positron';  // 'light' — clean, minimal, easy to read
+  return _rasterStyle(ESRI_GRAY_TILES, ESRI_GRAY_ATTR);  // 'light' and 'dark'
 }
 function _labelColor() {
   return mapTiles === 'dark' ? '#1c2742' : '#0b1220';

@@ -389,7 +389,7 @@ footer::before { content: "۞"; color: var(--gold-500); margin-right: 8px;
     </div>
     <div class="meta-strip">
       <span class="label">Last build</span>
-      <span class="val" id="build-stamp">01 Sep 2026 · 00:32</span>
+      <span class="val" id="build-stamp">01 Sep 2026 · 15:14</span>
     </div>
   </div>
 </header>
@@ -1433,7 +1433,18 @@ try {
     }], {
       paper_bgcolor: 'transparent', plot_bgcolor: 'transparent',
       margin: { t: 0, r: 0, b: 0, l: 0 },
-      mapbox: { style: 'carto-positron', center: { lat: 24.7136, lon: 46.6753 }, zoom: 9.3 },
+      mapbox: {
+        // CARTO basemaps now require an API key (unauthenticated tiles serve an
+        // "API KEY REQUIRED" watermark) — use Esri's keyless light-gray canvas.
+        style: {
+          version: 8,
+          sources: { basemap: { type: 'raster', tileSize: 256,
+            tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}'],
+            attribution: 'Esri, Maxar, Earthstar Geographics, and the GIS User Community' } },
+          layers: [{ id: 'basemap', type: 'raster', source: 'basemap', minzoom: 0, maxzoom: 19 }],
+        },
+        center: { lat: 24.7136, lon: 46.6753 }, zoom: 9.3,
+      },
     }, PLOTLY_CONFIG);
     // Click-to-filter: tapping a sector bubble toggles that sector (same
     // vocabulary as the municipality bars — both filter on r[municipality]).
