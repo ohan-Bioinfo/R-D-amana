@@ -1,0 +1,22 @@
+from pathlib import Path
+import sys
+import pandas as pd
+
+REPO = Path(__file__).resolve().parents[2]            # .../Data-Analysis-Muhannad
+RECOV = REPO / "Lims-data-retrived"
+RAW = RECOV / "_raw_parquet"
+CLEANED = RECOV / "cleaned_recovery"
+VALID = RECOV / "_validation"
+WORKBOOK = RECOV / "LIMS_Recovery_Master.xlsx"
+
+DELIVER_YEARS = [2018, 2019, 2020, 2021, 2023]
+VALIDATE_YEARS = [2024, 2025]
+
+def add_repo_scripts():
+    for p in (REPO / "microbiology" / "scripts", REPO / "chemistry" / "scripts"):
+        s = str(p)
+        if s not in sys.path:
+            sys.path.insert(0, s)
+
+def raw(sheet: str) -> pd.DataFrame:
+    return pd.read_parquet(RAW / f"{sheet}.parquet")
