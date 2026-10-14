@@ -43,6 +43,12 @@ import _common  # noqa: E402  (chemistry/scripts)
 
 SOURCE_FILE = "LIMS_Recovery_Master.xlsx"
 
+# The DB Verdict column has four values (in-range / above-max / below-min /
+# not-evaluated). below-min is deliberately NOT a failure here: the monthly
+# export sheets' per-sample status was a human decision that treated below-min
+# inconsistently (e.g. TDS 75 vs min 100 -> "مطابقة" for Ubot-0585 but
+# "Invalid" for Ubot-0899 at TDS 12). Recovery keeps below-min visible in
+# validity_raw instead of guessing (see RECONCILIATION.md "Known differences").
 VERDICT_TO_VALIDITY = {"in-range": True, "above-max": False, "not-evaluated": None}
 
 PREFIX = [
