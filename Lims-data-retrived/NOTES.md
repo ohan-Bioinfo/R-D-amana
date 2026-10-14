@@ -165,3 +165,41 @@ had human-entered status, and DB-vs-sheet verdict contradictions (e.g.
 Re-running `10_clean_micro.py` and `20_clean_chem.py` produces byte-identical
 parquets (verified by md5 before/after, Task 8 reproducibility check). All
 outputs are sorted by SampleID; no wall-clock or random values are used.
+
+## Post-implementation validation review (2026-10-14, Muhannad + Claude)
+
+Independent validation confirmed the **deliverables (2018–2023) are trustworthy**:
+all 6 tests pass, schema parity is exact (every delivered file = existing columns +
+`review_state`), micro regenerates byte-identical, the curated split totals
+reconcile (227,599 rows, none dropped), and micro `is_valid` agreement is a genuine
+~98%. Three findings were reviewed with the user; decisions recorded here:
+
+### VR1 — Reconciliation coverage check has a join-key bug (DOCUMENTED, not fixed)
+`90_reconcile.py` normalizes sample IDs by strip+lowercase but **does not strip the
+`-R01` result suffix**. Existing chem data stores IDs like `al-0065`; the DB stores
+`al-0065-r01`. So the coverage check reports many such samples as "missing" when they
+are present. Verified: `al-0065-r01 … al-0072-r01` ARE in the DB `Samples` table.
+Suffix-stripped, aflatoxins-2024 coverage rises **70.4% → 86.1%**.
+**Consequence:** the `RECONCILIATION.md` coverage numbers are **understated**, and the
+**KD6 claim that "all 212 missing aflatoxins-2024 IDs are absent from `Samples`" is
+incorrect** — most are present under the `-r01` form. The delivered parquets are
+unaffected (reconcile does not produce them). User decision: leave the reconcile
+script as-is for now; this note is the correction of record. If reconcile is ever
+re-run, add `-r0?1$` stripping to the ID normalizer first.
+
+### VR2 — `is_valid = null` on no-verdict chem rows (DEFERRED to Phase 2)
+Pesticides/food-chemistry samples where the DB carries `Verdict = not-evaluated` and
+no Min/Max (≈55% of pesticide results) get `is_valid = null`. This is honest (the DB
+has no verdict to derive from) and in one spot-check (`OO-or-0097-R01`) recovery is
+*more* correct than the old monthly sheet. User decision: **keep null for now**;
+revisit whether a "screened, no limit exceeded → compliant" rule should apply when
+wiring dashboards in Phase 2. This is why chem validity "agreement" reads low in the
+gate — it is genuine source divergence, not a transformer defect.
+
+### VR3 — GSO codes on delivered years (ACCEPTED as spec limitation)
+Delivered-year GSO codes use the Tier-1 learned map + name rules only (~20% coverage);
+where both sources code a sample they agree 48% (2024), the differences being
+name-rules (`cooked_to_P`, `sauce_to_G`) firing where production's Tier-2 map assigned
+different codes (`C-9→P-4`, `G-3→Q-2`, …). User decision: **accept as-is** — this is
+the documented "partial GSO coverage" limitation (spec §7); GSO enrichment is revisited
+in Phase 2.
