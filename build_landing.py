@@ -7,6 +7,8 @@ Out:  index.html   (open in a browser; links are relative to the repo root)
 """
 from __future__ import annotations
 import base64
+import json
+import math
 from datetime import datetime
 from pathlib import Path
 
@@ -14,6 +16,140 @@ ROOT = Path(__file__).resolve().parent
 FONTS = ROOT / "microbiology" / "vendor" / "fonts_inline.css"
 LOGO = ROOT / "microbiology" / "assets" / "riyadh_emblem.jpg"
 OUT = ROOT / "index.html"
+GENOME_DATA = ROOT / "genome" / "data" / "genome_run1.json"
+
+# Per-genus colours drawn from the dashboard palette, used in the donut,
+# legend, AMR bars and isolate ledger so a species reads the same everywhere.
+GENUS_COLOR = {
+    "ecoli": "#0f6a47", "pseudo": "#3e6d9e", "salmonella": "#5a275e",
+    "cronobacter": "#649489", "other": "#b0862e",
+}
+
+
+def _load_genome_data() -> dict:
+    """Read the committed WGS Run-1 snapshot (built by
+    genome/scripts/build_genome_data.py). Falls back to an empty shape so the
+    landing build never fails on a machine without the snapshot."""
+    try:
+        return json.loads(GENOME_DATA.read_text(encoding="utf-8"))
+    except Exception:
+        return {"run_label": "Run 1", "status": "pending", "n_samples": 0,
+                "n_species": 0, "n_st_assigned": 0, "n_amr_total": 0,
+                "median_n50": None, "species": [], "samples": [],
+                "stages": [], "databases": []}
+
+
+def _fmt_bp(n) -> str:
+    if not n:
+        return "—"
+    if n >= 1_000_000:
+        return f"{n / 1_000_000:.2f} Mb"
+    if n >= 1_000:
+        return f"{n / 1_000:.0f} kb"
+    return str(n)
+
+
+def _g_tiles(d: dict) -> str:
+    tiles = [
+        ("Isolates sequenced", str(d["n_samples"]), "paired-end · Run 1"),
+        ("Species identified", str(d["n_species"]), "MLST + Kraken2"),
+        ("MLST STs assigned", f'{d["n_st_assigned"]}/{d["n_samples"]}', "PubMLST schemes"),
+        ("AMR genes flagged", str(d["n_amr_total"]), "AMRFinderPlus"),
+        ("Median assembly N50", _fmt_bp(d["median_n50"]), "QUAST"),
+    ]
+    return "\n".join(
+        f'<div class="tile"><span class="t-n">{v}</span>'
+        f'<span class="t-l">{lb}</span><span class="t-s">{s}</span></div>'
+        for lb, v, s in tiles)
+
+
+def _g_donut(d: dict, size: int = 176, stroke: int = 28) -> str:
+    species = d["species"]
+    total = sum(s["count"] for s in species) or 1
+    r = (size - stroke) / 2
+    cx = cy = size / 2
+    circ = 2 * math.pi * r
+    segs, off = [], 0.0
+    for s in species:
+        seg = (s["count"] / total) * circ
+        col = GENUS_COLOR.get(s["genus"], GENUS_COLOR["other"])
+        segs.append(
+            f'<circle cx="{cx}" cy="{cy}" r="{r:.2f}" fill="none" stroke="{col}" '
+            f'stroke-width="{stroke}" stroke-dasharray="{seg:.2f} {circ - seg:.2f}" '
+            f'stroke-dashoffset="{-off:.2f}" transform="rotate(-90 {cx} {cy})"/>')
+        off += seg
+    inner = (f'<text x="{cx}" y="{cy - 3}" text-anchor="middle" class="d-num">{d["n_samples"]}</text>'
+             f'<text x="{cx}" y="{cy + 16}" text-anchor="middle" class="d-lab">isolates</text>')
+    return (f'<svg viewBox="0 0 {size} {size}" width="{size}" height="{size}" class="donut" '
+            f'role="img" aria-label="Species composition">'
+            f'<circle cx="{cx}" cy="{cy}" r="{r:.2f}" fill="none" stroke="var(--panel-2)" '
+            f'stroke-width="{stroke}"/>{"".join(segs)}{inner}</svg>')
+
+
+def _g_legend(d: dict) -> str:
+    total = sum(s["count"] for s in d["species"]) or 1
+    out = []
+    for s in d["species"]:
+        col = GENUS_COLOR.get(s["genus"], GENUS_COLOR["other"])
+        pct = round(100 * s["count"] / total)
+        out.append(
+            f'<div class="leg"><span class="dot" style="background:{col}"></span>'
+            f'<span class="l-name"><i>{s["short"]}</i></span>'
+            f'<span class="l-n">{s["count"]} · {pct}%</span></div>')
+    return "\n".join(out)
+
+
+def _g_amrbars(d: dict) -> str:
+    samples = sorted(d["samples"], key=lambda s: -s["amr"])
+    mx = max((s["amr"] for s in samples), default=1) or 1
+    out = []
+    for s in samples:
+        col = GENUS_COLOR.get(s["genus"], GENUS_COLOR["other"])
+        w = round(100 * s["amr"] / mx)
+        out.append(
+            f'<div class="bar-row"><span class="b-lab">{s["isolate"]} '
+            f'<i>{s["short"]}</i></span><span class="b-track">'
+            f'<span class="b-fill" style="width:{w}%;background:{col}"></span></span>'
+            f'<span class="b-val">{s["amr"]}</span></div>')
+    return "\n".join(out)
+
+
+def _g_pipe(d: dict) -> str:
+    out = []
+    for i, st in enumerate(d["stages"]):
+        out.append(
+            f'<div class="pipe-node"><div class="icon-wrap">{st["icon"]}'
+            f'<span class="done">✓</span></div>'
+            f'<div class="label">{st["label"]}</div></div>')
+        if i < len(d["stages"]) - 1:
+            out.append('<div class="pipe-edge"></div>')
+    return "".join(out)
+
+
+def _g_dbrows(d: dict) -> str:
+    return "\n".join(
+        f'<div class="db"><span class="db-n">{db["name"]}</span>'
+        f'<span class="db-d">{db["detail"]}</span>'
+        f'<span class="db-r">{db["role"]}</span></div>'
+        for db in d["databases"])
+
+
+def _g_isorows(d: dict) -> str:
+    out = []
+    for s in d["samples"]:
+        col = GENUS_COLOR.get(s["genus"], GENUS_COLOR["other"])
+        st = s["st"] if s["st_assigned"] else "novel / —"
+        gc = f'{s["gc"]}' if s["gc"] is not None else "—"
+        out.append(
+            f'<tr><td class="c-iso">{s["isolate"]}</td>'
+            f'<td><span class="sp-dot" style="background:{col}"></span><i>{s["short"]}</i></td>'
+            f'<td class="c-mono">{st}</td>'
+            f'<td class="c-mono">{_fmt_bp(s["total_len"])}</td>'
+            f'<td class="c-mono">{_fmt_bp(s["n50"])}</td>'
+            f'<td class="c-mono">{s["contigs"] or "—"}</td>'
+            f'<td class="c-mono">{gc}</td>'
+            f'<td class="c-amr">{s["amr"]}</td></tr>')
+    return "\n".join(out)
 
 
 def _inject(html: str, fonts: str, logo: str, vision: str) -> str:
@@ -29,19 +165,22 @@ def build():
     logo = ("data:image/jpeg;base64," +
             base64.b64encode(LOGO.read_bytes()).decode("ascii")) if LOGO.exists() else ""
             
-    vision_file = ROOT / "vision2030.png"
+    vision_file = ROOT / "assets" / "vision2030.png"
     vision = ("data:image/png;base64," +
               base64.b64encode(vision_file.read_bytes()).decode("ascii")) if vision_file.exists() else ""
 
-    rnd_file = ROOT / "rnd_header.jpg"
+    rnd_file = ROOT / "assets" / "rnd_header.jpg"
     rnd_img = ("data:image/jpeg;base64," +
                base64.b64encode(rnd_file.read_bytes()).decode("ascii")) if rnd_file.exists() else ""
 
     pipeline_img = ("data:image/jpeg;base64," +
                     base64.b64encode((ROOT / "genome/pipeline_3d.jpg").read_bytes()).decode("ascii")) if (ROOT / "genome/pipeline_3d.jpg").exists() else ""
 
+    gdata = _load_genome_data()
+
     # 1) Root hub (index.html) — the two lab gateways.
-    root_html = TEMPLATE.replace("__RND_HEADER_IMG__", rnd_img)
+    root_html = (TEMPLATE.replace("__RND_HEADER_IMG__", rnd_img)
+                 .replace("__G_SAMPLES__", str(gdata["n_samples"])))
     OUT.write_text(_inject(root_html, fonts, logo, vision), encoding="utf-8")
     print(f"wrote {OUT}  ({OUT.stat().st_size/1024:.0f} KB; logo={'yes' if logo else 'MISSING'})")
 
@@ -49,7 +188,20 @@ def build():
     head = TEMPLATE.split("</head>", 1)[0] + "</head>"
     for lab in LABS:
         if lab["name"] == "Genome":
-            body = GENOME_BODY.replace("__LOGO__", logo).replace("__PIPELINE_IMG__", pipeline_img)
+            body = (GENOME_BODY
+                    .replace("__LOGO__", logo)
+                    .replace("__N_SAMPLES__", str(gdata["n_samples"]))
+                    .replace("__N_SPECIES__", str(gdata["n_species"]))
+                    .replace("__N_ST__", f'{gdata["n_st_assigned"]}/{gdata["n_samples"]}')
+                    .replace("__N_AMR__", str(gdata["n_amr_total"]))
+                    .replace("__MED_N50__", _fmt_bp(gdata["median_n50"]))
+                    .replace("__TILES__", _g_tiles(gdata))
+                    .replace("__DONUT__", _g_donut(gdata))
+                    .replace("__LEGEND__", _g_legend(gdata))
+                    .replace("__AMRBARS__", _g_amrbars(gdata))
+                    .replace("__PIPE__", _g_pipe(gdata))
+                    .replace("__DBROWS__", _g_dbrows(gdata))
+                    .replace("__ISOROWS__", _g_isorows(gdata)))
             out = ROOT / lab["out"]
             out.parent.mkdir(exist_ok=True)
             out.write_text(_inject(head + body, fonts, logo, vision), encoding="utf-8")
@@ -368,18 +520,18 @@ body.labpage .portals>.portal:nth-child(3){animation-delay:.12s}
         <div class="names">
           <div class="kicker">مختبرات أمانة منطقة الرياض</div>
           <h2>Genome</h2>
-          <div class="ar">الجينوم (Amplicon)</div>
+          <div class="ar">الجينوم</div>
         </div>
       </div>
-      <div class="stat"><span class="n">Amplicon</span><span class="u">16S rRNA &amp; ITS Pipeline</span></div>
-      <div class="desc">Amplicon-based sequencing pipeline (16S &amp; ITS profiling) for bacterial and fungal community analysis. (Metagenomics planned for future expansion).</div>
+      <div class="stat"><span class="n">__G_SAMPLES__</span><span class="u">isolates · WGS Run 1 · 2025</span></div>
+      <div class="desc">Bacterial whole-genome surveillance — assembly, taxonomy, AMR &amp; plasmids, MLST typing and phylogeny. Targeted metagenomics planned next.</div>
       <div class="entries">
         <div class="card-dests">
-          <span class="dest">🧬 Amplicon Reads</span>
-          <span class="dest">✂️ Primer Removal</span>
-          <span class="dest">🧩 ASV Denoising</span>
-          <span class="dest">🏷️ Taxonomy</span>
-          <span class="dest">🔬 Metagenomics (Future)</span>
+          <span class="dest">🧬 WGS Run 1</span>
+          <span class="dest">🛡️ AMR &amp; Plasmids</span>
+          <span class="dest">🔖 MLST Typing</span>
+          <span class="dest">📄 Surveillance Report</span>
+          <span class="dest">🔬 Metagenomics (Soon)</span>
         </div>
         <div class="enter">Enter lab <span class="arrow">→</span></div>
       </div>
@@ -468,114 +620,116 @@ __VIZ__
 
 GENOME_BODY = r"""<body class="labpage genome">
 <style>
-/* Modern Pipeline & Under Construction */
-.pipeline {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  padding: 16px 8px;
-  overflow-x: auto;
-  gap: 8px;
-}
-.pipe-node {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
-  position: relative;
-  flex: 1;
-  text-align: center;
-  min-width: 100px;
-}
-.pipe-node .icon-wrap {
-  width: 64px;
-  height: 64px;
-  border-radius: 20px;
-  background: linear-gradient(135deg, var(--panel), var(--panel-2));
-  border: 1px solid var(--accent-line);
-  display: grid;
-  place-items: center;
-  font-size: 28px;
-  color: var(--accent);
-  box-shadow: 0 12px 24px -8px rgba(90,39,94,0.3);
-  position: relative;
-  z-index: 2;
-  transition: transform 0.2s, box-shadow 0.2s;
-}
-.pipe-node:hover .icon-wrap {
-  transform: translateY(-4px) scale(1.05);
-  box-shadow: 0 16px 32px -8px rgba(90,39,94,0.4);
-  border-color: var(--accent);
-}
-.pipe-node .label {
-  font-family: 'Space Grotesk', sans-serif;
-  font-weight: 700;
-  font-size: 14.5px;
-  color: var(--ink);
-  letter-spacing: -0.2px;
-}
-.pipe-edge {
-  flex: 0 0 auto;
-  width: clamp(20px, 4vw, 50px);
-  height: 3px;
-  background: linear-gradient(90deg, var(--accent-line), var(--accent));
-  border-radius: 2px;
-  position: relative;
-  opacity: 0.8;
-  margin-top: -34px;
-}
-.pipe-edge::after {
-  content: "";
-  position: absolute;
-  right: -2px;
-  top: -3px;
-  border-top: 4px solid transparent;
-  border-bottom: 4px solid transparent;
-  border-left: 6px solid var(--accent);
-}
+/* ── analysis-program cards ─────────────────────────────── */
+.prog-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
+@media(max-width:720px){.prog-grid{grid-template-columns:1fr}}
+.prog{position:relative;background:var(--panel);border:1px solid var(--hair);border-radius:20px;
+  padding:24px 24px 20px;overflow:hidden;transition:transform .22s cubic-bezier(.2,.7,.2,1),box-shadow .22s,border-color .22s}
+.prog::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;
+  background:linear-gradient(90deg,var(--accent),transparent 70%)}
+.prog:hover{transform:translateY(-4px);box-shadow:0 24px 50px -22px rgba(27,35,32,.3);border-color:var(--accent-line)}
+.prog.soon{border-style:dashed;background:linear-gradient(180deg,var(--panel),var(--panel-2))}
+.prog.soon::before{background:linear-gradient(90deg,var(--muted),transparent 70%);opacity:.5}
+.prog-top{display:flex;align-items:center;gap:13px}
+.prog .p-ico{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;font-size:25px;flex:0 0 auto;
+  background:var(--panel-2);border:1px solid var(--hair);color:var(--accent)}
+.prog h4{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:19px;letter-spacing:-.4px;margin:0;color:var(--ink)}
+.prog .p-ar{font-family:'Tajawal',sans-serif;font-weight:700;font-size:13px;color:var(--muted);direction:rtl}
+.tag{position:absolute;top:18px;right:18px;padding:4px 11px;border-radius:999px;
+  font-family:'IBM Plex Mono',monospace;font-size:9.5px;font-weight:600;letter-spacing:1.3px;text-transform:uppercase;
+  display:flex;align-items:center;gap:6px}
+.tag.live{background:rgba(15,106,71,.1);color:var(--green);border:1px solid rgba(15,106,71,.25)}
+.tag.wait{background:rgba(106,115,109,.12);color:var(--muted);border:1px solid rgba(106,115,109,.3)}
+.tag.live::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(15,106,71,.55)}70%{box-shadow:0 0 0 6px rgba(15,106,71,0)}100%{box-shadow:0 0 0 0 rgba(15,106,71,0)}}
+.prog .p-sub{color:var(--muted);font-size:13px;line-height:1.5;margin:14px 0 0}
+.mini{display:flex;gap:18px;margin:16px 0 2px;flex-wrap:wrap}
+.mini .m{display:flex;flex-direction:column}
+.mini .m-n{font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:22px;letter-spacing:-1px;color:var(--accent)}
+.mini .m-l{font-size:10.5px;color:var(--muted);letter-spacing:.3px}
+.prog .links{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.plink{display:inline-flex;align-items:center;gap:7px;padding:9px 13px;border-radius:11px;
+  font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:12.5px;color:#fff;background:var(--green-2);
+  transition:transform .15s,background .15s}
+.plink.alt{background:var(--accent)}
+.plink:hover{transform:translateY(-2px)}
+.prog.soon .mini .m-n{color:var(--muted)}
 
-.portal.uc {
-  position: relative;
-  border-style: dashed;
-}
-.uc-badge {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  background: rgba(90,39,94,0.1);
-  color: var(--accent);
-  border: 1px solid rgba(90,39,94,0.25);
-  padding: 4px 10px;
-  border-radius: 999px;
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 10px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 1.5px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.uc-badge::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent);
-  animation: pulse 2s infinite;
-}
-@keyframes pulse {
-  0% { box-shadow: 0 0 0 0 rgba(90,39,94,0.6); }
-  70% { box-shadow: 0 0 0 6px rgba(90,39,94,0); }
-  100% { box-shadow: 0 0 0 0 rgba(90,39,94,0); }
-}
-.portal.uc .p-ico {
-  background: transparent;
-  border-color: transparent;
-  font-size: 32px;
-  margin-bottom: -4px;
-}
+/* ── stat tiles ─────────────────────────────────────────── */
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:16px}
+@media(max-width:860px){.tiles{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:420px){.tiles{grid-template-columns:1fr}}
+.tile{background:var(--panel);border:1px solid var(--hair);border-radius:15px;padding:16px 16px 14px;
+  display:flex;flex-direction:column;gap:3px;position:relative;overflow:hidden}
+.tile::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--accent);opacity:.7}
+.tile .t-n{font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:27px;letter-spacing:-1px;color:var(--ink)}
+.tile .t-l{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:12.5px;color:var(--ink);margin-top:3px}
+.tile .t-s{font-size:10.5px;color:var(--muted);font-family:'IBM Plex Mono',monospace}
+
+/* ── charts row ─────────────────────────────────────────── */
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+@media(max-width:780px){.charts{grid-template-columns:1fr}}
+.chart-card{background:var(--panel);border:1px solid var(--hair);border-radius:18px;padding:20px 22px}
+.chart-card .cc-h{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:13px;letter-spacing:.4px;
+  color:var(--ink);margin:0 0 4px}
+.chart-card .cc-s{font-size:11px;color:var(--muted);font-family:'IBM Plex Mono',monospace;margin-bottom:14px}
+.donut-wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.donut{flex:0 0 auto}
+.donut .d-num{font-family:'IBM Plex Mono',monospace;font-size:30px;font-weight:500;fill:var(--ink);letter-spacing:-1px}
+.donut .d-lab{font-family:'Space Grotesk',sans-serif;font-size:11px;fill:var(--muted);letter-spacing:.5px}
+.legend{flex:1;min-width:150px;display:flex;flex-direction:column;gap:9px}
+.leg{display:flex;align-items:center;gap:9px;font-size:13px}
+.leg .dot{width:11px;height:11px;border-radius:3px;flex:0 0 auto}
+.leg .l-name{flex:1}.leg .l-name i{font-style:italic}
+.leg .l-n{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted)}
+.bars{display:flex;flex-direction:column;gap:9px}
+.bar-row{display:flex;align-items:center;gap:10px;font-size:12px}
+.bar-row .b-lab{flex:0 0 112px;color:var(--ink);font-family:'IBM Plex Mono',monospace;font-size:11px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar-row .b-lab i{font-style:italic;color:var(--muted)}
+.bar-row .b-track{flex:1;height:10px;border-radius:6px;background:var(--panel-2);overflow:hidden}
+.bar-row .b-fill{display:block;height:100%;border-radius:6px}
+.bar-row .b-val{flex:0 0 auto;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink);width:22px;text-align:right}
+
+/* ── pipeline strip ─────────────────────────────────────── */
+.pipeline{display:flex;align-items:flex-start;justify-content:space-between;width:100%;
+  padding:18px 6px 6px;overflow-x:auto;gap:4px}
+.pipe-node{display:flex;flex-direction:column;align-items:center;gap:11px;position:relative;flex:1;text-align:center;min-width:92px}
+.pipe-node .icon-wrap{width:58px;height:58px;border-radius:18px;background:linear-gradient(135deg,var(--panel),var(--panel-2));
+  border:1px solid var(--accent-line);display:grid;place-items:center;font-size:25px;color:var(--accent);
+  box-shadow:0 10px 22px -10px rgba(90,39,94,.3);position:relative;z-index:2;transition:transform .2s,box-shadow .2s}
+.pipe-node .icon-wrap .done{position:absolute;bottom:-5px;right:-5px;width:19px;height:19px;border-radius:50%;
+  background:var(--green);color:#fff;font-size:11px;display:grid;place-items:center;border:2px solid var(--field)}
+.pipe-node:hover .icon-wrap{transform:translateY(-4px) scale(1.05);box-shadow:0 16px 30px -8px rgba(90,39,94,.4);border-color:var(--accent)}
+.pipe-node .label{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:12.5px;color:var(--ink);letter-spacing:-.2px}
+.pipe-edge{flex:0 0 auto;width:clamp(14px,3vw,38px);height:3px;border-radius:2px;margin-top:28px;position:relative;
+  background:linear-gradient(90deg,var(--accent-line),var(--accent));opacity:.8}
+.pipe-edge::after{content:"";position:absolute;right:-2px;top:-3px;border-top:4px solid transparent;
+  border-bottom:4px solid transparent;border-left:6px solid var(--accent)}
+
+/* ── databases ──────────────────────────────────────────── */
+.dblist{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.db{background:var(--panel);border:1px solid var(--hair);border-radius:14px;padding:15px 16px;display:flex;flex-direction:column;gap:3px}
+.db .db-n{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;color:var(--accent)}
+.db .db-d{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--ink)}
+.db .db-r{font-size:11.5px;color:var(--muted);line-height:1.4}
+
+/* ── isolate ledger ─────────────────────────────────────── */
+.iso-wrap{margin-top:16px;border:1px solid var(--hair);border-radius:16px;overflow:hidden;background:var(--panel)}
+.iso-scroll{overflow-x:auto}
+.iso-table{width:100%;border-collapse:collapse;font-size:13px;min-width:620px}
+.iso-table thead th{text-align:left;padding:12px 14px;background:var(--panel-2);color:var(--muted);
+  font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.8px;text-transform:uppercase;font-weight:600;
+  border-bottom:1px solid var(--hair);white-space:nowrap}
+.iso-table tbody td{padding:11px 14px;border-bottom:1px solid var(--panel-2)}
+.iso-table tbody tr:last-child td{border-bottom:none}
+.iso-table tbody tr:hover{background:var(--tint)}
+.iso-table td i{font-style:italic}
+.iso-table .c-iso{font-family:'IBM Plex Mono',monospace;font-weight:600;color:var(--accent)}
+.iso-table .c-mono{font-family:'IBM Plex Mono',monospace;color:var(--ink)}
+.iso-table .c-amr{font-family:'IBM Plex Mono',monospace;font-weight:600;color:var(--ink);text-align:center}
+.iso-table .sp-dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:7px;vertical-align:middle}
+.g-sec{margin-top:40px}
 </style>
 <div class="wrap">
   <header class="hero" style="padding-bottom:6px">
@@ -586,60 +740,129 @@ GENOME_BODY = r"""<body class="labpage genome">
   </header>
   <nav class="crumb"><a href="../index.html">← R&amp;D</a><span class="sep">/</span><span>Genome</span></nav>
   <section class="lab-hero">
-    <div class="plate">
-      <div class="ring genome"></div>
-      <span class="glyph">۞</span>
+    <div class="emblem-shield genome" style="width:84px;height:84px">
+      <div class="emblem-img" style="width:52px;height:52px;background-image:url('__LOGO__')"></div>
+      <span class="badge-ico" style="font-size:18px">🧬</span>
     </div>
     <div class="h-txt">
       <div class="kicker">Laboratory · مختبر</div>
       <h1>Genome</h1>
       <div class="ar">الجينوم</div>
     </div>
-    <div class="h-stat"><span class="n" style="font-size:24px">Building Pipeline</span></div>
+    <div class="h-stat"><span class="n">__N_SAMPLES__</span><span class="u">isolates · WGS Run 1 complete</span></div>
   </section>
-  <p class="lab-desc">Targeted metagenomics (amplicon) pipeline — 16S rRNA &amp; ITS marker-gene profiling of bacterial and fungal communities, from raw reads to diversity.</p>
+  <p class="lab-desc">Surveillance genomics for Riyadh Municipality food-safety isolates. Run 1 delivered
+    whole-genome sequencing of <b>__N_SAMPLES__ bacterial isolates</b> end-to-end — assembly, taxonomy,
+    antimicrobial-resistance &amp; plasmid profiling, MLST typing, phylogeny and pangenome. Targeted
+    metagenomics (16S / ITS) is the next program.</p>
 
-  <div class="section-head">
-    <h3>Pipeline Construction Flow</h3>
-    <span class="sh-sub">Amplicon analysis stages · 16S / ITS</span>
-  </div>
-  
-  <div class="viz-grid" style="margin-top:16px; margin-bottom:32px;">
-      <div class="viz" style="grid-column: 1 / -1; display:flex; justify-content:center; align-items:center; padding: 24px; overflow: hidden; background: var(--panel); border-radius: 20px; box-shadow: 0 8px 30px -12px rgba(0,0,0,0.06); border-color: transparent;">
-         <img src="__PIPELINE_IMG__" alt="Genome Pipeline 3D Graphic" style="width:100%; max-width:800px; height:auto; border-radius: 12px;" />
+  <!-- the two analysis programs -->
+  <div class="section-head"><h3>Analysis Programs</h3><span class="sh-sub">two sequencing modalities</span></div>
+  <div class="prog-grid">
+    <div class="prog">
+      <span class="tag live">Run 1 · Active</span>
+      <div class="prog-top">
+        <div class="p-ico">🧬</div>
+        <div><h4>Whole-Genome Sequencing</h4><div class="p-ar">تسلسل الجينوم الكامل</div></div>
       </div>
+      <p class="p-sub">Shotgun WGS of bacterial isolates — de-novo assembly, species ID, AMR/plasmid/virulence,
+        MLST &amp; phylogenetic surveillance.</p>
+      <div class="mini">
+        <div class="m"><span class="m-n">__N_SAMPLES__</span><span class="m-l">isolates</span></div>
+        <div class="m"><span class="m-n">__N_SPECIES__</span><span class="m-l">species</span></div>
+        <div class="m"><span class="m-n">__N_AMR__</span><span class="m-l">AMR genes</span></div>
+      </div>
+      <div class="links">
+        <a class="plink" href="reports/wgs_surveillance_report.html">📄 Surveillance Report</a>
+        <a class="plink alt" href="reports/qc/index.html">🔬 QC Explore</a>
+      </div>
+    </div>
+    <div class="prog soon">
+      <span class="tag wait">Upcoming</span>
+      <div class="prog-top">
+        <div class="p-ico">🧫</div>
+        <div><h4>Targeted Metagenomics</h4><div class="p-ar">الميتاجينوم المستهدف</div></div>
+      </div>
+      <p class="p-sub">Amplicon marker-gene profiling — 16S rRNA &amp; ITS community analysis from reads to
+        ASVs, taxonomy and alpha/beta diversity.</p>
+      <div class="mini">
+        <div class="m"><span class="m-n">—</span><span class="m-l">samples</span></div>
+        <div class="m"><span class="m-n">16S · ITS</span><span class="m-l">markers</span></div>
+        <div class="m"><span class="m-n">DADA2</span><span class="m-l">pipeline</span></div>
+      </div>
+      <div class="links"><span class="plink" style="background:var(--muted);cursor:default">Pipeline in preparation</span></div>
+    </div>
   </div>
 
-  <div class="portals" style="grid-template-columns:repeat(auto-fit, minmax(260px, 1fr))">
-    <div class="portal uc">
-      <div class="uc-badge">Building</div>
-      <div class="p-ico">🧬</div>
-      <div class="p-lb">Amplicon Reads</div>
-      <div class="p-sub">Demultiplexed 16S rRNA &amp; ITS marker-gene reads; FASTQC quality assessment and per-run QC.</div>
+  <!-- WGS Run 1 status -->
+  <div class="section-head g-sec"><h3>Run 1 · Whole-Genome Sequencing</h3><span class="sh-sub">bacterial isolate surveillance · 2025</span></div>
+  <div class="tiles">
+__TILES__
+  </div>
+
+  <div class="charts">
+    <div class="chart-card">
+      <div class="cc-h">Species composition</div>
+      <div class="cc-s">by MLST scheme · Kraken2 confirmed</div>
+      <div class="donut-wrap">
+        __DONUT__
+        <div class="legend">
+__LEGEND__
+        </div>
+      </div>
     </div>
-    <div class="portal uc">
-      <div class="uc-badge">Building</div>
-      <div class="p-ico">✂️</div>
-      <div class="p-lb">Primer Removal &amp; QC</div>
-      <div class="p-sub">Cutadapt primer/adapter trimming and DADA2 quality filtering, truncation, and error-rate learning.</div>
+    <div class="chart-card">
+      <div class="cc-h">AMR genes per isolate</div>
+      <div class="cc-s">AMRFinderPlus · element type = AMR</div>
+      <div class="bars">
+__AMRBARS__
+      </div>
     </div>
-    <div class="portal uc">
-      <div class="uc-badge">Building</div>
-      <div class="p-ico">🧮</div>
-      <div class="p-lb">Denoising → ASVs</div>
-      <div class="p-sub">DADA2 error-model denoising into exact amplicon sequence variants (ASVs), read merging, and chimera removal.</div>
-    </div>
-    <div class="portal uc">
-      <div class="uc-badge">Building</div>
-      <div class="p-ico">🏷️</div>
-      <div class="p-lb">Taxonomic Classification</div>
-      <div class="p-sub">ASV taxonomy against curated references — SILVA / GTDB for 16S bacteria, UNITE for ITS fungi.</div>
-    </div>
-    <div class="portal uc">
-      <div class="uc-badge">Building</div>
-      <div class="p-ico">📊</div>
-      <div class="p-lb">Community &amp; Diversity</div>
-      <div class="p-sub">Alpha/beta diversity, community composition, and differential-abundance analysis across samples.</div>
+  </div>
+
+  <!-- pipeline strip -->
+  <div class="section-head g-sec"><h3>Pipeline</h3><span class="sh-sub">all stages complete for Run 1</span></div>
+  <div class="pipeline">
+__PIPE__
+  </div>
+
+  <!-- databases -->
+  <div class="section-head g-sec"><h3>Reference &amp; Diversity Databases</h3><span class="sh-sub">taxonomic assignment &amp; typing</span></div>
+  <div class="dblist">
+__DBROWS__
+  </div>
+
+  <!-- isolate ledger -->
+  <div class="section-head g-sec"><h3>Isolate Ledger</h3><span class="sh-sub">__N_SAMPLES__ isolates · assembly &amp; typing</span></div>
+  <div class="iso-wrap"><div class="iso-scroll">
+    <table class="iso-table">
+      <thead><tr><th>Isolate</th><th>Species</th><th>MLST ST</th><th>Genome</th><th>N50</th><th>Contigs</th><th>GC %</th><th>AMR</th></tr></thead>
+      <tbody>
+__ISOROWS__
+      </tbody>
+    </table>
+  </div></div>
+
+  <!-- reports & explore -->
+  <div class="section-head g-sec"><h3>Reports &amp; Explore</h3><span class="sh-sub">deep-dive deliverables</span></div>
+  <div class="portals" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:16px">
+    <a class="portal" href="reports/wgs_surveillance_report.html">
+      <div class="p-ico">📄</div>
+      <div class="p-lb">WGS Surveillance Report</div>
+      <div class="p-sub">Full bacterial WGS surveillance report — per-isolate assembly, taxonomy, AMR, plasmids, virulence &amp; typing.</div>
+      <div class="p-go">Open <span class="arrow">→</span></div>
+    </a>
+    <a class="portal" href="reports/qc/index.html">
+      <div class="p-ico">🔬</div>
+      <div class="p-lb">QC Explore · MultiQC</div>
+      <div class="p-sub">Interactive MultiQC quality reports, one per isolate — read quality, adapters, duplication and per-base stats.</div>
+      <div class="p-go">Open <span class="arrow">→</span></div>
+    </a>
+    <div class="portal uc" style="border-style:dashed">
+      <div class="p-ico">🌿</div>
+      <div class="p-lb">Phylogeny &amp; Pangenome</div>
+      <div class="p-sub">ParSNP SNP trees &amp; core-genome pangenome (E. coli, Pseudomonas) — interactive views coming soon.</div>
+      <div class="p-go" style="color:var(--muted)">In preparation</div>
     </div>
   </div>
 </div>

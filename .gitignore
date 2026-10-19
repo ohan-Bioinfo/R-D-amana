@@ -30,3 +30,14 @@ ENV/
 *.log
 *.tmp
 /tmp/
+
+# Genomics deliverables — large, regenerated from the pipeline by
+# genome/scripts/build_genome_data.py (the committed snapshot JSON stays tracked)
+genome/reports/
+
+# AI tooling notes & settings (kept locally, never published)
+.kimi/
+.gemini-reports/
+.claude/
+.remember/
+.superpowers/

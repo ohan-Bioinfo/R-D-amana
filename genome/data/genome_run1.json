@@ -1,0 +1,248 @@
+{
+  "run_label": "Run 1",
+  "status": "complete",
+  "n_samples": 10,
+  "n_species": 4,
+  "n_st_assigned": 7,
+  "n_amr_total": 76,
+  "median_n50": 190387,
+  "species": [
+    {
+      "short": "E. coli",
+      "species": "Escherichia coli",
+      "genus": "ecoli",
+      "count": 5
+    },
+    {
+      "short": "P. aeruginosa",
+      "species": "Pseudomonas aeruginosa",
+      "genus": "pseudo",
+      "count": 3
+    },
+    {
+      "short": "Cronobacter",
+      "species": "Cronobacter spp.",
+      "genus": "cronobacter",
+      "count": 1
+    },
+    {
+      "short": "Salmonella",
+      "species": "Salmonella enterica",
+      "genus": "salmonella",
+      "count": 1
+    }
+  ],
+  "samples": [
+    {
+      "sample": "M-FFV-26-09-432_S2_L001",
+      "isolate": "432",
+      "species": "Escherichia coli",
+      "short": "E. coli",
+      "genus": "ecoli",
+      "scheme": "ecoli_achtman_4",
+      "st": "1494",
+      "st_assigned": true,
+      "n50": 46265,
+      "total_len": 4364091,
+      "contigs": 233,
+      "gc": 50.99,
+      "amr": 7
+    },
+    {
+      "sample": "M-FFV-26-09-321_S10_L001",
+      "isolate": "321",
+      "species": "Pseudomonas aeruginosa",
+      "short": "P. aeruginosa",
+      "genus": "pseudo",
+      "scheme": "paeruginosa",
+      "st": "1621",
+      "st_assigned": true,
+      "n50": 219019,
+      "total_len": 7107879,
+      "contigs": 158,
+      "gc": 65.91,
+      "amr": 10
+    },
+    {
+      "sample": "M-FFV-26-09-433_S8_L001",
+      "isolate": "433",
+      "species": "Pseudomonas aeruginosa",
+      "short": "P. aeruginosa",
+      "genus": "pseudo",
+      "scheme": "paeruginosa",
+      "st": "1020",
+      "st_assigned": true,
+      "n50": 555837,
+      "total_len": 6448392,
+      "contigs": 38,
+      "gc": 66.3,
+      "amr": 9
+    },
+    {
+      "sample": "M-FFV-26-09-457_S1_L001",
+      "isolate": "457",
+      "species": "Escherichia coli",
+      "short": "E. coli",
+      "genus": "ecoli",
+      "scheme": "ecoli_achtman_4",
+      "st": "-",
+      "st_assigned": false,
+      "n50": 190387,
+      "total_len": 5098225,
+      "contigs": 106,
+      "gc": 50.77,
+      "amr": 5
+    },
+    {
+      "sample": "M-FFV-26-09-474_S9_L001",
+      "isolate": "474",
+      "species": "Pseudomonas aeruginosa",
+      "short": "P. aeruginosa",
+      "genus": "pseudo",
+      "scheme": "paeruginosa",
+      "st": "527",
+      "st_assigned": true,
+      "n50": 423812,
+      "total_len": 6437087,
+      "contigs": 293,
+      "gc": 66.34,
+      "amr": 10
+    },
+    {
+      "sample": "M-FFV-26-09-531_S4_L001",
+      "isolate": "531",
+      "species": "Salmonella enterica",
+      "short": "Salmonella",
+      "genus": "salmonella",
+      "scheme": "salmonella",
+      "st": "-",
+      "st_assigned": false,
+      "n50": 373607,
+      "total_len": 4660497,
+      "contigs": 69,
+      "gc": 51.22,
+      "amr": 1
+    },
+    {
+      "sample": "M-FFV-26-09-569_S3_L001",
+      "isolate": "569",
+      "species": "Escherichia coli",
+      "short": "E. coli",
+      "genus": "ecoli",
+      "scheme": "ecoli_achtman_4",
+      "st": "1316",
+      "st_assigned": true,
+      "n50": 82742,
+      "total_len": 5085008,
+      "contigs": 386,
+      "gc": 50.34,
+      "amr": 4
+    },
+    {
+      "sample": "M-FFV-26-09-617_S6_L001",
+      "isolate": "617",
+      "species": "Escherichia coli",
+      "short": "E. coli",
+      "genus": "ecoli",
+      "scheme": "ecoli_achtman_4",
+      "st": "155",
+      "st_assigned": true,
+      "n50": 182965,
+      "total_len": 4848783,
+      "contigs": 93,
+      "gc": 50.71,
+      "amr": 6
+    },
+    {
+      "sample": "M-FFV-26-09-615_S5_L001",
+      "isolate": "615",
+      "species": "Cronobacter spp.",
+      "short": "Cronobacter",
+      "genus": "cronobacter",
+      "scheme": "cronobacter",
+      "st": "4",
+      "st_assigned": true,
+      "n50": 23354,
+      "total_len": 11883140,
+      "contigs": 2034,
+      "gc": 52.35,
+      "amr": 10
+    },
+    {
+      "sample": "M-FFV-26-09-823_S7_L001",
+      "isolate": "823",
+      "species": "Escherichia coli",
+      "short": "E. coli",
+      "genus": "ecoli",
+      "scheme": "ecoli_achtman_4",
+      "st": "-",
+      "st_assigned": false,
+      "n50": 8395,
+      "total_len": 11563338,
+      "contigs": 5335,
+      "gc": 54.29,
+      "amr": 14
+    }
+  ],
+  "stages": [
+    {
+      "label": "Read QC",
+      "icon": "🧫"
+    },
+    {
+      "label": "Assembly",
+      "icon": "🧩"
+    },
+    {
+      "label": "Annotation",
+      "icon": "🏷️"
+    },
+    {
+      "label": "Taxonomy",
+      "icon": "🧬"
+    },
+    {
+      "label": "AMR · Plasmid",
+      "icon": "🛡️"
+    },
+    {
+      "label": "Typing · MLST",
+      "icon": "🔖"
+    },
+    {
+      "label": "Phylogeny",
+      "icon": "🌿"
+    },
+    {
+      "label": "Pangenome",
+      "icon": "🧮"
+    }
+  ],
+  "databases": [
+    {
+      "name": "Kraken2",
+      "detail": "standard_16gb · 2023-06-05",
+      "role": "k-mer taxonomic classification"
+    },
+    {
+      "name": "Bracken",
+      "detail": "species re-estimation",
+      "role": "abundance from Kraken2"
+    },
+    {
+      "name": "GTDB-Tk",
+      "detail": "r220 reference",
+      "role": "genome-based taxonomy"
+    },
+    {
+      "name": "Mash",
+      "detail": "RefSeq sketches",
+      "role": "containment screen"
+    },
+    {
+      "name": "PubMLST",
+      "detail": "per-species schemes",
+      "role": "sequence typing"
+    }
+  ]
+}

@@ -37,7 +37,7 @@ ALLOW_PREFIX = ("microbiology/reports/", "chemistry/reports/", "genome/reports/"
 # server injects a floating Hub/Sign-out control so viewers are never stranded.
 # The lab hub + lab index pages have their own nav, so they are excluded.
 DELIVERABLE_PREFIX = ("microbiology/reports/", "chemistry/reports/",
-                      "microbiology/app/")
+                      "genome/reports/", "microbiology/app/")
 MIME = {".html": "text/html; charset=utf-8", ".css": "text/css",
         ".js": "application/javascript", ".jpg": "image/jpeg",
         ".jpeg": "image/jpeg", ".png": "image/png", ".svg": "image/svg+xml",
