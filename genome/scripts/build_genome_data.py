@@ -22,6 +22,7 @@ from pathlib import Path
 
 # Pipeline results live outside the repo on the lab server.
 ANALYSIS_DIR = Path("/home/lab/storage/analysis")
+WETLAB_XLSX = ANALYSIS_DIR / "wetLab" / "DNA-QC_Isolates.xlsx"
 REPO = Path(__file__).resolve().parents[2]          # …/Data-Analysis-Muhannad
 GENOME = REPO / "genome"
 DATA_OUT = GENOME / "data" / "genome_run1.json"
@@ -51,6 +52,80 @@ DATABASES = [
     ("Mash", "RefSeq sketches", "containment screen"),
     ("PubMLST", "per-species schemes", "sequence typing"),
 ]
+
+
+# Bench "Microorganism" (Arabic) → (English label, genus key) for the
+# bench-vs-WGS concordance check. Matched by substring to tolerate spelling.
+BENCH_ORGANISM = [
+    ("كولاي", "E. coli", "ecoli"),
+    ("سالمونيلا", "Salmonella", "salmonella"),
+    ("سودوموناس", "Pseudomonas", "pseudo"),
+    ("كرونوباكتر", "Cronobacter", "cronobacter"),
+]
+# Nanodrop purity ideals (used only for the dashboard's green/amber dots).
+PURITY_IDEAL = {"r260_280": (1.8, 2.0), "r260_230": (2.0, 2.2)}
+
+
+def _bench_organism(arabic: str):
+    s = str(arabic or "")
+    for needle, label, genus in BENCH_ORGANISM:
+        if needle in s:
+            return label, genus
+    return None, None
+
+
+def _isolate_key(sample_id: str):
+    """Last 3-digit group of an ID — the stable join key across the bench
+    sheet's source prefixes (M-FFV / M-RM / B-UBOT …) and the pipeline."""
+    import re
+    m = re.search(r"(\d{3})\b", str(sample_id))
+    return m.group(1) if m else None
+
+
+def parse_wetlab(xlsx: Path = WETLAB_XLSX) -> dict:
+    """Parse DNA-QC_Isolates.xlsx (two stacked tables) into {isolate#: fields}.
+    Needs openpyxl (present in the micro venv); returns {} and warns if absent."""
+    if not xlsx.exists():
+        print(f"  wet-lab: {xlsx} not found — skipping")
+        return {}
+    try:
+        from openpyxl import load_workbook
+    except ImportError:
+        print("  wet-lab: openpyxl unavailable — run with the micro venv to include DNA QC")
+        return {}
+
+    def _num(v):
+        try:
+            return round(float(v), 3)
+        except (TypeError, ValueError):
+            return None
+
+    wb = load_workbook(xlsx, data_only=True, read_only=True)
+    ws = wb[wb.sheetnames[0]]
+    out: dict[str, dict] = {}
+    for row in ws.iter_rows(values_only=True):
+        if len(row) < 6:
+            continue
+        sid = row[1]
+        if not isinstance(sid, str):
+            continue
+        key = _isolate_key(sid)
+        # bench reference controls ("11 → ATCC …") have no A-Z start → skip.
+        if not key or not sid[:1].isalpha():
+            continue
+        label, genus = _bench_organism(row[2])
+        rec = out.setdefault(key, {"bench_id": sid.strip(),
+                                   "bench_organism": label, "bench_genus": genus})
+        if "dna_conc" not in rec:          # first table = Nanodrop
+            rec["dna_conc"] = _num(row[3])
+            rec["r260_280"] = _num(row[4])
+            rec["r260_230"] = _num(row[5])
+        else:                               # second table = library prep
+            rec["lib_conc"] = _num(row[3])
+            rec["lib_size"] = _num(row[4])
+    wb.close()
+    print(f"  wet-lab: parsed {len(out)} isolates from DNA QC sheet")
+    return out
 
 
 def _quast_stats(sample_dir: Path) -> dict:
@@ -123,6 +198,7 @@ def collect_data(analysis_dir: Path = ANALYSIS_DIR) -> dict:
     """Parse the pipeline outputs into the compact snapshot dict."""
     tax = _parse_taxonomy(analysis_dir)
     results = analysis_dir / "results"
+    wet = parse_wetlab()
     samples = []
     for t in tax:
         sdir = results / t["sample"]
@@ -130,14 +206,26 @@ def collect_data(analysis_dir: Path = ANALYSIS_DIR) -> dict:
         st_assigned = t["st"] not in ("", "-", "ND", "NA")
         # short isolate id, e.g. M-FFV-26-09-321_S10_L001 -> 321
         iso = t["sample"].split("_")[0].split("-")[-1]
-        samples.append({
+        row = {
             "sample": t["sample"], "isolate": iso,
             "species": t["species"], "short": t["short"], "genus": t["genus"],
             "scheme": t["scheme"], "st": t["st"], "st_assigned": st_assigned,
             "n50": q["n50"], "total_len": q["total_len"],
             "contigs": q["contigs"], "gc": q["gc"],
             "amr": _amr_count(sdir),
-        })
+            # wet-lab DNA QC (null until merged in)
+            "bench_id": None, "bench_organism": None, "bench_genus": None,
+            "dna_conc": None, "r260_280": None, "r260_230": None,
+            "lib_conc": None, "lib_size": None, "bench_wgs_match": None,
+        }
+        w = wet.get(iso)
+        if w:
+            row.update({k: w.get(k) for k in (
+                "bench_id", "bench_organism", "bench_genus",
+                "dna_conc", "r260_280", "r260_230", "lib_conc", "lib_size")})
+            if w.get("bench_genus"):
+                row["bench_wgs_match"] = (w["bench_genus"] == t["genus"])
+        samples.append(row)
 
     species_counts: dict[str, dict] = {}
     for s in samples:
@@ -149,6 +237,23 @@ def collect_data(analysis_dir: Path = ANALYSIS_DIR) -> dict:
 
     n50s = sorted(s["n50"] for s in samples if s["n50"])
     median_n50 = n50s[len(n50s) // 2] if n50s else None
+
+    def _median(vals):
+        v = sorted(x for x in vals if x is not None)
+        return v[len(v) // 2] if v else None
+
+    wl = [s for s in samples if s["dna_conc"] is not None]
+    wetlab = {
+        "present": bool(wl),
+        "n_dna_qc": len(wl),
+        "n_libraries": sum(1 for s in samples if s["lib_conc"] is not None),
+        "median_260_280": _median(s["r260_280"] for s in samples),
+        "median_lib_size": _median(s["lib_size"] for s in samples),
+        "n_mismatch": sum(1 for s in samples if s["bench_wgs_match"] is False),
+        "mismatches": [
+            {"isolate": s["isolate"], "bench": s["bench_organism"], "wgs": s["short"]}
+            for s in samples if s["bench_wgs_match"] is False],
+    }
 
     return {
         "run_label": "Run 1",
@@ -162,6 +267,7 @@ def collect_data(analysis_dir: Path = ANALYSIS_DIR) -> dict:
         "samples": samples,
         "stages": [{"label": l, "icon": i} for l, i in STAGES],
         "databases": [{"name": n, "detail": d, "role": r} for n, d, r in DATABASES],
+        "wetlab": wetlab,
     }
 
 

@@ -152,6 +152,82 @@ def _g_isorows(d: dict) -> str:
     return "\n".join(out)
 
 
+# ── wet-lab DNA QC ───────────────────────────────────────────────────────────
+PURITY_IDEAL = {"r260_280": (1.8, 2.0), "r260_230": (2.0, 2.2)}
+
+
+def _wl_cell(val, key: str) -> str:
+    """Value + green/amber purity dot against the Nanodrop ideal window."""
+    if val is None:
+        return "—"
+    lo, hi = PURITY_IDEAL[key]
+    cls = "ok" if lo <= val <= hi else "warn"
+    return f'<span class="pd {cls}"></span>{val}'
+
+
+def _g_wl_tiles(d: dict) -> str:
+    wl = d.get("wetlab", {})
+    n = d["n_samples"]
+    tiles = [
+        ("DNA extracted", f'{wl.get("n_dna_qc", 0)}/{n}', "Nanodrop QC"),
+        ("Libraries prepped", f'{wl.get("n_libraries", 0)}/{n}', "sequencing-ready"),
+        ("Median 260/280", str(wl.get("median_260_280", "—")), "protein purity"),
+        ("Median library size", f'{int(wl["median_lib_size"])} bp' if wl.get("median_lib_size") else "—", "Q-sep"),
+        ("Bench ↔ WGS", f'{n - wl.get("n_mismatch", 0)}/{n}', "species concordant"),
+    ]
+    return "\n".join(
+        f'<div class="tile"><span class="t-n">{v}</span>'
+        f'<span class="t-l">{lb}</span><span class="t-s">{s}</span></div>'
+        for lb, v, s in tiles)
+
+
+def _g_wl_rows(d: dict) -> str:
+    out = []
+    for s in d["samples"]:
+        if s.get("dna_conc") is None:
+            continue
+        col = GENUS_COLOR.get(s["genus"], GENUS_COLOR["other"])
+        if s["bench_wgs_match"] is False:
+            badge = '<span class="conc bad">⚠ mismatch</span>'
+        elif s["bench_wgs_match"] is True:
+            badge = '<span class="conc ok">✓ concordant</span>'
+        else:
+            badge = '<span class="conc na">—</span>'
+        out.append(
+            f'<tr><td class="c-iso">{s["isolate"]}</td>'
+            f'<td><span class="sp-dot" style="background:{col}"></span>{s["bench_organism"] or "—"}</td>'
+            f'<td class="c-mono">{s["dna_conc"]}</td>'
+            f'<td class="c-mono">{_wl_cell(s["r260_280"], "r260_280")}</td>'
+            f'<td class="c-mono">{_wl_cell(s["r260_230"], "r260_230")}</td>'
+            f'<td class="c-mono">{s["lib_conc"] if s["lib_conc"] is not None else "—"}</td>'
+            f'<td class="c-mono">{int(s["lib_size"]) if s["lib_size"] is not None else "—"}</td>'
+            f'<td>{badge}</td></tr>')
+    return "\n".join(out)
+
+
+def _g_wl_alert(d: dict) -> str:
+    wl = d.get("wetlab", {})
+    ms = wl.get("mismatches") or []
+    if not ms:
+        return ""
+    items = "; ".join(
+        f'isolate <b>{m["isolate"]}</b> — bench <i>{m["bench"]}</i> vs WGS <i>{m["wgs"]}</i>'
+        for m in ms)
+    return (f'<div class="wl-alert"><span class="wl-ico">⚠</span><div>'
+            f'<b>Bench vs WGS species discrepancy</b> — {items}. '
+            f'Paired with an oversized assembly, this points to a mixed / contaminated '
+            f'culture; recommend re-streaking to a single colony and re-extracting.</div></div>')
+
+
+def _g_wetlab_section(d: dict) -> str:
+    """The whole 'Wet-lab DNA QC' section, or '' if no bench data merged."""
+    if not d.get("wetlab", {}).get("present"):
+        return ""
+    return WETLAB_SECTION.replace("__WL_TILES__", _g_wl_tiles(d)) \
+                         .replace("__WL_ALERT__", _g_wl_alert(d)) \
+                         .replace("__WL_ROWS__", _g_wl_rows(d))
+
+
 def _inject(html: str, fonts: str, logo: str, vision: str) -> str:
     return (html
             .replace("__FONTS__", f"<style>{fonts}</style>")
@@ -201,7 +277,8 @@ def build():
                     .replace("__AMRBARS__", _g_amrbars(gdata))
                     .replace("__PIPE__", _g_pipe(gdata))
                     .replace("__DBROWS__", _g_dbrows(gdata))
-                    .replace("__ISOROWS__", _g_isorows(gdata)))
+                    .replace("__ISOROWS__", _g_isorows(gdata))
+                    .replace("__WETLAB_SECTION__", _g_wetlab_section(gdata)))
             out = ROOT / lab["out"]
             out.parent.mkdir(exist_ok=True)
             out.write_text(_inject(head + body, fonts, logo, vision), encoding="utf-8")
@@ -729,6 +806,22 @@ GENOME_BODY = r"""<body class="labpage genome">
 .iso-table .c-mono{font-family:'IBM Plex Mono',monospace;color:var(--ink)}
 .iso-table .c-amr{font-family:'IBM Plex Mono',monospace;font-weight:600;color:var(--ink);text-align:center}
 .iso-table .sp-dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:7px;vertical-align:middle}
+
+/* ── wet-lab DNA QC ─────────────────────────────────────── */
+.pd{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.pd.ok{background:var(--green)}
+.pd.warn{background:#c98a1a}
+.conc{font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;letter-spacing:.3px;
+  padding:3px 9px;border-radius:999px;white-space:nowrap}
+.conc.ok{background:rgba(15,106,71,.1);color:var(--green);border:1px solid rgba(15,106,71,.25)}
+.conc.bad{background:rgba(154,47,28,.1);color:#9a2f1c;border:1px solid rgba(154,47,28,.3)}
+.conc.na{color:var(--muted)}
+.wl-alert{display:flex;gap:12px;align-items:flex-start;margin-top:16px;padding:15px 17px;border-radius:14px;
+  background:rgba(154,47,28,.07);border:1px solid rgba(154,47,28,.28);color:var(--ink);font-size:13px;line-height:1.5}
+.wl-alert .wl-ico{font-size:19px;line-height:1.2;flex:0 0 auto}
+.wl-alert i{font-style:italic}
+.pd-key{font-size:12px;color:var(--muted);margin-top:10px}
+.pd-key i{font-style:italic}
 .g-sec{margin-top:40px}
 </style>
 <div class="wrap">
@@ -842,7 +935,7 @@ __ISOROWS__
       </tbody>
     </table>
   </div></div>
-
+__WETLAB_SECTION__
   <!-- reports & explore -->
   <div class="section-head g-sec"><h3>Reports &amp; Explore</h3><span class="sh-sub">deep-dive deliverables</span></div>
   <div class="portals" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:16px">
@@ -876,6 +969,24 @@ __ISOROWS__
   </div>
 </footer>
 </body></html>"""
+
+
+WETLAB_SECTION = r"""
+  <div class="section-head g-sec"><h3>Wet-lab DNA QC</h3><span class="sh-sub">bench extraction, purity &amp; library prep</span></div>
+  <div class="tiles">
+__WL_TILES__
+  </div>
+  __WL_ALERT__
+  <div class="iso-wrap" style="margin-top:16px"><div class="iso-scroll">
+    <table class="iso-table">
+      <thead><tr><th>Isolate</th><th>Organism · bench</th><th>DNA ng/µL</th><th>260/280</th><th>260/230</th><th>Lib ng/µL</th><th>Lib size</th><th>Bench ↔ WGS</th></tr></thead>
+      <tbody>
+__WL_ROWS__
+      </tbody>
+    </table>
+  </div></div>
+  <p class="pd-key">Purity dots — <span class="pd ok"></span> within ideal (260/280 ≈ 1.8–2.0, 260/230 ≈ 2.0–2.2) &nbsp;·&nbsp; <span class="pd warn"></span> outside. Source: <i>DNA-QC_Isolates.xlsx</i>.</p>
+"""
 
 
 LABS = [

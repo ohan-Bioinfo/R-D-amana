@@ -46,7 +46,16 @@
       "total_len": 4364091,
       "contigs": 233,
       "gc": 50.99,
-      "amr": 7
+      "amr": 7,
+      "bench_id": "M-RM-26-09-432",
+      "bench_organism": "E. coli",
+      "bench_genus": "ecoli",
+      "dna_conc": 27.8,
+      "r260_280": 2.02,
+      "r260_230": 1.72,
+      "lib_conc": 6.33,
+      "lib_size": 569.0,
+      "bench_wgs_match": true
     },
     {
       "sample": "M-FFV-26-09-321_S10_L001",
@@ -61,7 +70,16 @@
       "total_len": 7107879,
       "contigs": 158,
       "gc": 65.91,
-      "amr": 10
+      "amr": 10,
+      "bench_id": "B-UBOT-26-09-321",
+      "bench_organism": "Pseudomonas",
+      "bench_genus": "pseudo",
+      "dna_conc": 10.3,
+      "r260_280": 1.83,
+      "r260_230": 1.49,
+      "lib_conc": 7.58,
+      "lib_size": 544.0,
+      "bench_wgs_match": true
     },
     {
       "sample": "M-FFV-26-09-433_S8_L001",
@@ -76,7 +94,16 @@
       "total_len": 6448392,
       "contigs": 38,
       "gc": 66.3,
-      "amr": 9
+      "amr": 9,
+      "bench_id": "B-UBOT-26-09-433",
+      "bench_organism": "Pseudomonas",
+      "bench_genus": "pseudo",
+      "dna_conc": 52.4,
+      "r260_280": 1.91,
+      "r260_230": 1.64,
+      "lib_conc": 5.7,
+      "lib_size": 585.0,
+      "bench_wgs_match": true
     },
     {
       "sample": "M-FFV-26-09-457_S1_L001",
@@ -91,7 +118,16 @@
       "total_len": 5098225,
       "contigs": 106,
       "gc": 50.77,
-      "amr": 5
+      "amr": 5,
+      "bench_id": "M-FFV-26-09-457",
+      "bench_organism": "E. coli",
+      "bench_genus": "ecoli",
+      "dna_conc": 46.2,
+      "r260_280": 2.0,
+      "r260_230": 1.66,
+      "lib_conc": 8.41,
+      "lib_size": 515.0,
+      "bench_wgs_match": true
     },
     {
       "sample": "M-FFV-26-09-474_S9_L001",
@@ -106,7 +142,16 @@
       "total_len": 6437087,
       "contigs": 293,
       "gc": 66.34,
-      "amr": 10
+      "amr": 10,
+      "bench_id": "B-UBOT-26-09-474",
+      "bench_organism": "Pseudomonas",
+      "bench_genus": "pseudo",
+      "dna_conc": 9.68,
+      "r260_280": 1.69,
+      "r260_230": 0.82,
+      "lib_conc": 7.1,
+      "lib_size": 492.0,
+      "bench_wgs_match": true
     },
     {
       "sample": "M-FFV-26-09-531_S4_L001",
@@ -121,7 +166,16 @@
       "total_len": 4660497,
       "contigs": 69,
       "gc": 51.22,
-      "amr": 1
+      "amr": 1,
+      "bench_id": "M-FFV-26-09-531",
+      "bench_organism": "Salmonella",
+      "bench_genus": "salmonella",
+      "dna_conc": 8.32,
+      "r260_280": 1.67,
+      "r260_230": 1.29,
+      "lib_conc": 8.69,
+      "lib_size": 588.0,
+      "bench_wgs_match": true
     },
     {
       "sample": "M-FFV-26-09-569_S3_L001",
@@ -136,7 +190,16 @@
       "total_len": 5085008,
       "contigs": 386,
       "gc": 50.34,
-      "amr": 4
+      "amr": 4,
+      "bench_id": "M-SSP-26-09-569",
+      "bench_organism": "E. coli",
+      "bench_genus": "ecoli",
+      "dna_conc": 11.7,
+      "r260_280": 1.98,
+      "r260_230": 1.75,
+      "lib_conc": 5.77,
+      "lib_size": 500.0,
+      "bench_wgs_match": true
     },
     {
       "sample": "M-FFV-26-09-617_S6_L001",
@@ -151,7 +214,16 @@
       "total_len": 4848783,
       "contigs": 93,
       "gc": 50.71,
-      "amr": 6
+      "amr": 6,
+      "bench_id": "M-SW-26-09-617",
+      "bench_organism": "E. coli",
+      "bench_genus": "ecoli",
+      "dna_conc": 7.12,
+      "r260_280": 1.7,
+      "r260_230": 1.22,
+      "lib_conc": 7.02,
+      "lib_size": 521.0,
+      "bench_wgs_match": true
     },
     {
       "sample": "M-FFV-26-09-615_S5_L001",
@@ -166,7 +238,16 @@
       "total_len": 11883140,
       "contigs": 2034,
       "gc": 52.35,
-      "amr": 10
+      "amr": 10,
+      "bench_id": "M-RM-26-09-615",
+      "bench_organism": "E. coli",
+      "bench_genus": "ecoli",
+      "dna_conc": 38.8,
+      "r260_280": 1.8,
+      "r260_230": 1.73,
+      "lib_conc": 9.16,
+      "lib_size": 502.0,
+      "bench_wgs_match": false
     },
     {
       "sample": "M-FFV-26-09-823_S7_L001",
@@ -181,7 +262,16 @@
       "total_len": 11563338,
       "contigs": 5335,
       "gc": 54.29,
-      "amr": 14
+      "amr": 14,
+      "bench_id": "M-RM-26-09-823",
+      "bench_organism": "E. coli",
+      "bench_genus": "ecoli",
+      "dna_conc": 38.8,
+      "r260_280": 1.92,
+      "r260_230": 1.07,
+      "lib_conc": 4.62,
+      "lib_size": 582.0,
+      "bench_wgs_match": true
     }
   ],
   "stages": [
@@ -244,5 +334,20 @@
       "detail": "per-species schemes",
       "role": "sequence typing"
     }
-  ]
+  ],
+  "wetlab": {
+    "present": true,
+    "n_dna_qc": 10,
+    "n_libraries": 10,
+    "median_260_280": 1.91,
+    "median_lib_size": 544.0,
+    "n_mismatch": 1,
+    "mismatches": [
+      {
+        "isolate": "615",
+        "bench": "E. coli",
+        "wgs": "Cronobacter"
+      }
+    ]
+  }
 }
