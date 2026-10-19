@@ -1,0 +1,17 @@
+[Unit]
+Description=R&D LAN dashboard (serves landing + lab deliverables on :8080)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=lab
+Group=lab
+WorkingDirectory=/home/lab/storage/Data-Analysis-Muhannad
+Environment=PORT=8080
+ExecStart=/usr/bin/python3 /home/lab/storage/Data-Analysis-Muhannad/server.py
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

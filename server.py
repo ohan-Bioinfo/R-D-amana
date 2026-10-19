@@ -24,16 +24,19 @@ if os.environ.get("AUTH_USERS"):
     USERS = dict(pair.split(":", 1) for pair in os.environ["AUTH_USERS"].split(",") if ":" in pair)
 if os.environ.get("AUTH_USER"):
     USERS[os.environ["AUTH_USER"]] = os.environ.get("AUTH_PASS", "")
+# username AND password are matched case-insensitively + space-trimmed, so phone
+# keyboards that auto-capitalise either field still sign in (LAN lab gate).
+USERS = {u.strip().lower(): p.strip().lower() for u, p in USERS.items()}
 COOKIE = "rnd_auth"
 TOKEN = "ok"  # demo gate — the credentials above are the only secret
 
 ALLOW_PREFIX = ("microbiology/reports/", "chemistry/reports/", "genome/reports/",
-                "Gemini-reports/", "microbiology/app/",
+                "microbiology/app/",
                 "microbiology/index.html", "chemistry/index.html", "genome/index.html")
 # Deliverable HTML (dashboards, sunbursts, reports) has no built-in nav — the
 # server injects a floating Hub/Sign-out control so viewers are never stranded.
 # The lab hub + lab index pages have their own nav, so they are excluded.
-DELIVERABLE_PREFIX = ("microbiology/reports/", "chemistry/reports/", "Gemini-reports/",
+DELIVERABLE_PREFIX = ("microbiology/reports/", "chemistry/reports/",
                       "microbiology/app/")
 MIME = {".html": "text/html; charset=utf-8", ".css": "text/css",
         ".js": "application/javascript", ".jpg": "image/jpeg",
@@ -62,7 +65,6 @@ NAV_HTML = """
 </style>
 <nav id="rnd-nav" aria-label="R&amp;D navigation">
   <a class="hub" href="/" title="Back to the R&amp;D hub">⌂ Hub</a>
-  <a class="out" href="/logout" title="Sign out">Sign out</a>
 </nav>
 """
 NAV_BYTES = NAV_HTML.encode("utf-8")
@@ -111,16 +113,12 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path = urllib.parse.urlparse(self.path).path
-        if path == "/login":
-            return self._send(200, login_page())
-        if path == "/logout":
-            return self._send(302, b"", headers={
-                "Location": "/login",
-                "Set-Cookie": f"{COOKIE}=; Path=/; Max-Age=0"})
+        # Open LAN dashboard — no sign-in. Old /login and /logout links just
+        # bounce to the hub so any bookmarked auth URLs still land somewhere.
+        if path in ("/login", "/logout"):
+            return self._send(302, b"", headers={"Location": "/"})
         if path in ("/healthz", "/health"):
             return self._send(200, b"ok", "text/plain")
-        if not self._authed():
-            return self._send(302, b"", headers={"Location": "/login"})
 
         rel = "index.html" if path == "/" else urllib.parse.unquote(path.lstrip("/"))
         if rel != "index.html" and not rel.startswith(ALLOW_PREFIX):
@@ -141,7 +139,13 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/login":
             n = int(self.headers.get("Content-Length", "0") or 0)
             form = urllib.parse.parse_qs(self.rfile.read(n).decode("utf-8"))
-            if USERS.get(form.get("u", [""])[0], None) == form.get("p", [""])[0] != "":
+            # Username is case-insensitive and both fields are trimmed, so phone
+            # keyboards that auto-capitalise or add a trailing space still work.
+            u = form.get("u", [""])[0].strip().lower()
+            p = form.get("p", [""])[0].strip().lower()
+            ok = p != "" and USERS.get(u) == p
+            print(f"LOGIN attempt u={u!r} p={p!r} ok={ok}", flush=True)
+            if ok:
                 return self._send(302, b"", headers={
                     "Location": "/",
                     "Set-Cookie": f"{COOKIE}={TOKEN}; Path=/; HttpOnly; SameSite=Lax"})
@@ -206,9 +210,9 @@ button:hover{background:var(--green-2)}button:active{transform:translateY(1px)}
   <div class="sub">Sign in to open the food-safety lab analytics.</div>
   __ERROR__
   <label for="u">Username</label>
-  <input id="u" name="u" autocomplete="username" autofocus required>
+  <input id="u" name="u" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" autofocus required>
   <label for="p">Password</label>
-  <input id="p" name="p" type="password" autocomplete="current-password" required>
+  <input id="p" name="p" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required>
   <button type="submit">Sign in</button>
   <div class="hint">Authorised accounts only — ask the R&amp;D team for access.</div>
 </form>
