@@ -103,6 +103,39 @@ def build_tests_micro(dirs, r: Resolvers, export_date, years) -> list[dict]:
     return out
 
 
+def build_tests_pesticides(dirs, r: Resolvers, export_date, years) -> list[dict]:
+    lab, sec = r.resolve_chem_section("pesticides")
+    out = []
+    for y in years:
+        p = dirs["chem"] / f"chem_pesticides_{y}.parquet"
+        if not p.exists():
+            continue
+        df = pd.read_parquet(p)
+        for t in df.itertuples(index=False):
+            code = _code(getattr(t, "sample_id", None))
+            name = _s(getattr(t, "pesticide_name", None))
+            if not code or not name:
+                continue
+            pid, mrl = r.resolve_pesticide(name)
+            limit = getattr(t, "limit_ppm", None)
+            maxv = _num(limit)
+            if maxv == "":
+                maxv = _num(mrl)
+            exceeds = getattr(t, "exceeds_limit", None)
+            row = _tblank()
+            row.update({"Sample Code": code,
+                "Test": pid or "", "Min": 0, "Max": maxv,
+                "Concentration": _num(getattr(t, "concentration_ppm", None)),
+                "Result": ("not matching" if exceeds is True else
+                           "matching" if exceeds is False else ""),
+                "Laboratory": lab, "Section": sec,
+                "Specification": r.resolve_spec(_s(getattr(t, "specification", None))) or "",
+                "Insturment": r.resolve_instrument(_s(getattr(t, "analyzer", None))) or "",
+                "Notes": sig(getattr(t, "testing_notes", None), export_date)})
+            out.append(row)
+    return out
+
+
 def build_samples(dirs, r: Resolvers, export_date, years) -> list[dict]:
     seen: dict[str, dict] = {}
     # micro (wide)

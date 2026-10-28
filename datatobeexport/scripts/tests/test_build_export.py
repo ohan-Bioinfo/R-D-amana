@@ -54,6 +54,15 @@ def test_micro_tests_rows():
     assert row["Notes"].endswith("2026-10-28")
 
 
+def test_pesticide_tests_rows():
+    rows = B.build_tests_pesticides(B.cleaned_dirs(REPO), _res(), D, years=[2024, 2025, 2026])
+    assert rows, "expected pesticide rows"
+    lab_sec = {(x["Laboratory"], x["Section"]) for x in rows}
+    assert (3, 11) in lab_sec                       # Pesticide section
+    assert any(x["Result"] == "not matching" for x in rows)   # some exceed limit
+    assert all(set(x) == set(B.TESTS_COLUMNS) for x in rows)
+
+
 if __name__ == "__main__":
     for n, fn in sorted(globals().items()):
         if n.startswith("test_") and callable(fn):
