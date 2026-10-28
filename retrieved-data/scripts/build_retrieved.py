@@ -141,3 +141,35 @@ def conflicts_micro():
         summ2[(y, c)] = summ2.get((y, c), 0) + v
     keys2 = {(y, k) for (s, y, k) in keyset}
     return df, summ2, keys2
+
+
+def _tag(df, year, source):
+    df = df.copy()
+    df["year"] = year
+    df["source"] = source
+    return df
+
+
+def unify_micro(conflict_keys: set) -> dict:
+    raw = {}
+    for y in MICRO_RECOV_YEARS:
+        p = RECOV / "micro" / f"micro_wide_{y}.parquet"
+        if p.exists():
+            raw[y] = _tag(pd.read_parquet(p), y, "recovered")
+    for y in MICRO_LIVE_YEARS:
+        p = MICRO_LIVE / f"data{y}.parquet"
+        if p.exists():
+            raw[y] = _tag(pd.read_parquet(p), y, "live")
+    # global union column order across all years
+    big = union_concat(list(raw.values()))
+    cols = list(big.columns)
+    out = {}
+    for y, df in raw.items():
+        f = df.reindex(columns=cols)
+        hc = []
+        for t in f.itertuples(index=False):
+            d = {"barcode": getattr(t, "barcode", None), "sample_id": getattr(t, "sample_id", None)}
+            hc.append((y, micro_key(d)) in conflict_keys)
+        f["has_conflict"] = hc
+        out[y] = f
+    return out

@@ -58,6 +58,19 @@ def test_conflicts_micro_runs():
     assert agree > vc
 
 
+def test_unify_micro_schema_and_tags():
+    _, _, mkeys = B.conflicts_micro()
+    frames = B.unify_micro(mkeys)
+    assert set(frames) == {2018, 2019, 2020, 2023, 2024, 2025, 2026}
+    colsets = {tuple(f.columns) for f in frames.values()}
+    assert len(colsets) == 1, "all micro year frames must share one column set"
+    assert set(frames[2018]["source"]) == {"recovered"}
+    assert set(frames[2024]["source"]) == {"live"}
+    assert "has_conflict" in frames[2024].columns
+    # has_conflict only ever True on 2024/2025
+    assert not frames[2018]["has_conflict"].any()
+
+
 if __name__ == "__main__":
     for n, fn in sorted(globals().items()):
         if n.startswith("test_") and callable(fn):
