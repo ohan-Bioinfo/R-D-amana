@@ -73,6 +73,27 @@ def test_panel_tests_unpivot_water():
     assert any(not x["Notes"].startswith("R&D export") for x in rows)
 
 
+def test_end_to_end_workbook():
+    import openpyxl, json, tempfile
+    r = _res()
+    years = [2024, 2025, 2026]
+    dirs = B.cleaned_dirs(REPO)
+    samples = B.build_samples(dirs, r, D, years)
+    tests = (B.build_tests_micro(dirs, r, D, years)
+             + B.build_tests_pesticides(dirs, r, D, years)
+             + B.build_tests_panels(dirs, r, D, years))
+    d = Path(tempfile.mkdtemp())
+    xlsx, js = d / "out.xlsx", d / "m.json"
+    B.write_workbook(samples, tests, xlsx)
+    B.write_manifest(samples, tests, r, js, D)
+    wb = openpyxl.load_workbook(xlsx)
+    assert wb.sheetnames == ["Samples", "Sample Tests"]
+    assert [c.value for c in wb["Samples"][1]] == B.SAMPLES_COLUMNS
+    man = json.loads(js.read_text())
+    assert man["counts"]["samples"] == len(samples)
+    assert "unmatched" in man and "signature" in man
+
+
 if __name__ == "__main__":
     for n, fn in sorted(globals().items()):
         if n.startswith("test_") and callable(fn):

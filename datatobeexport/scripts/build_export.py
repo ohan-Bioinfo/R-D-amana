@@ -3,7 +3,10 @@ cleaned parquets. See docs/superpowers/specs/2026-10-28-lims-export-design.md.""
 from __future__ import annotations
 import datetime as dt
 from pathlib import Path
+import json
+import os
 import pandas as pd
+from openpyxl import Workbook
 from lookups import load_resolvers, Resolvers
 from chem_panels import PANELS
 
@@ -214,3 +217,52 @@ def build_samples(dirs, r: Resolvers, export_date, years) -> list[dict]:
                     "Notes": sig(getattr(t, "sample_notes", None), export_date)})
                 seen[code] = row
     return list(seen.values())
+
+
+def write_workbook(samples, tests, out_xlsx) -> None:
+    wb = Workbook()
+    ws = wb.active
+    ws.title = "Samples"
+    ws.append(SAMPLES_COLUMNS)
+    for row in samples:
+        ws.append([row.get(c, "") for c in SAMPLES_COLUMNS])
+    wt = wb.create_sheet("Sample Tests")
+    wt.append(TESTS_COLUMNS)
+    for row in tests:
+        wt.append([row.get(c, "") for c in TESTS_COLUMNS])
+    Path(out_xlsx).parent.mkdir(parents=True, exist_ok=True)
+    wb.save(out_xlsx)
+
+
+def write_manifest(samples, tests, r: Resolvers, out_json, export_date) -> None:
+    man = {"signature": f"R&D export · {export_date.isoformat()}",
+           "export_date": export_date.isoformat(),
+           "scope_years": [2024, 2025, 2026],
+           "counts": {"samples": len(samples), "sample_tests": len(tests)},
+           "unmatched": {k: dict(v.most_common(25)) for k, v in r.unmatched.items()},
+           "unmatched_totals": {k: sum(v.values()) for k, v in r.unmatched.items()}}
+    Path(out_json).parent.mkdir(parents=True, exist_ok=True)
+    Path(out_json).write_text(json.dumps(man, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def main(export_date: dt.date | None = None) -> int:
+    export_date = export_date or dt.date.fromisoformat(os.environ.get("EXPORT_DATE", "2026-10-28"))
+    repo = Path(__file__).resolve().parents[2]
+    out = repo / "datatobeexport" / "output"
+    r = load_resolvers(repo / "datatobeexport" / "reference")
+    dirs = cleaned_dirs(repo)
+    years = [2024, 2025, 2026]
+    samples = build_samples(dirs, r, export_date, years)
+    tests = (build_tests_micro(dirs, r, export_date, years)
+             + build_tests_pesticides(dirs, r, export_date, years)
+             + build_tests_panels(dirs, r, export_date, years))
+    stamp = export_date.isoformat()
+    write_workbook(samples, tests, out / f"LIMS_Import_{stamp}.xlsx")
+    write_manifest(samples, tests, r, out / f"manifest_{stamp}.json", export_date)
+    print(f"samples={len(samples)} sample_tests={len(tests)} "
+          f"unmatched={ {k: sum(v.values()) for k, v in r.unmatched.items()} }")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
