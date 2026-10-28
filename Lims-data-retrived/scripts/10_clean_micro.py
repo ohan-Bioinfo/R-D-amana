@@ -574,9 +574,17 @@ def _write(df: pd.DataFrame, path) -> None:
     df.to_parquet(path, compression="zstd", index=False)
 
 
+def _micro_outdir(year: int):
+    if year in P.DELIVER_YEARS:
+        return P.CLEANED / "micro"
+    if year in P.EXTRACT_YEARS:
+        return P.EXTRACT / "micro"
+    return P.VALID
+
+
 def main() -> int:
-    for year in P.DELIVER_YEARS + P.VALIDATE_YEARS:
-        outdir = P.CLEANED / "micro" if year in P.DELIVER_YEARS else P.VALID
+    for year in P.DELIVER_YEARS + P.VALIDATE_YEARS + P.EXTRACT_YEARS:
+        outdir = _micro_outdir(year)
         wide, long = build_year(year)
         if len(long) == 0:
             print(f"  {year}: no micro rows — skipping empty-year output")

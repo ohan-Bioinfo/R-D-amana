@@ -555,8 +555,13 @@ def _write(df: pd.DataFrame, path) -> int:
 def main() -> int:
     sections = list(PANELS) + ["pesticides", "veterinary_drugs", "rejected"]
     print(f"{'file':<42} {'rows':>6}")
-    for year in P.DELIVER_YEARS + P.VALIDATE_YEARS:
-        outdir = P.CLEANED / "chem" if year in P.DELIVER_YEARS else P.VALID
+    for year in P.DELIVER_YEARS + P.VALIDATE_YEARS + P.EXTRACT_YEARS:
+        if year in P.DELIVER_YEARS:
+            outdir = P.CLEANED / "chem"
+        elif year in P.EXTRACT_YEARS:
+            outdir = P.EXTRACT / "chem"
+        else:
+            outdir = P.VALID
         for section in sections:
             df = build_section_year(section, year)
             if len(df) == 0:

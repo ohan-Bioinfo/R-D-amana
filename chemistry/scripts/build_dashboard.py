@@ -690,6 +690,7 @@ footer::before { content: "۞"; color: var(--gold-500); margin-right: 8px;
       <h2 class="title-ar">مختبرات أمانة الرياض</h2>
       <div class="title-en">Riyadh Municipality · Research &amp; Development</div>
       <div class="subtitle-block">Chemistry Decision Dashboard</div>
+      <div class="subtitle-note" style="font-size:11.5px;color:#8a7f70;margin-top:2px">2024–2026 · <b style="color:#7a4d2b">2026 is year-to-date (partial)</b></div>
     </div>
     <div class="meta-strip">
       <span class="label">Last build</span>

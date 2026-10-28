@@ -1,5 +1,6 @@
 # Derived artifacts (rebuild with scripts/00_cache_sheets.py)
 _raw_parquet/
 _validation/
+_extract/
 # Source workbook (29 MB binary, not versioned — see NOTES.md)
 LIMS_Recovery_Master.xlsx
