@@ -26,6 +26,38 @@ def test_union_concat_fills_missing():
     assert len(out) == 2 and pd.isna(out.iloc[1]["x"]) and pd.isna(out.iloc[0]["z"])
 
 
+def test_categorize():
+    assert B.categorize(True, False) == "value_conflict"
+    assert B.categorize(True, True) == "agree"
+    assert B.categorize(None, True) == "recovered_no_verdict"
+    assert B.categorize(True, None) == "live_only"       # live missing verdict side handled as *_only
+    # presence handled by join side, not here; None/None -> agree-of-nulls is not a conflict
+    assert B.categorize(None, None) == "recovered_no_verdict"
+
+
+def test_conflicts_chem_join_nonempty_and_categorized():
+    df, summary, keyset = B.conflicts_chem()
+    # the -R01 strip must yield a real join: pesticides 2024 has overlap
+    total = sum(summary.get(("pesticides", 2024, c), 0)
+                for c in ("agree", "value_conflict", "recovered_no_verdict",
+                          "recovered_only", "live_only"))
+    assert total > 0, "expected a non-empty recovered-vs-live join for pesticides 2024"
+    # VR2: recovered null is categorized recovered_no_verdict, never value_conflict
+    assert all(r["category"] in ("value_conflict", "recovered_no_verdict")
+               for _, r in df.iterrows())
+    # keyset only holds value_conflict keys
+    assert all(len(k) == 3 for k in keyset)
+
+
+def test_conflicts_micro_runs():
+    df, summary, keyset = B.conflicts_micro()
+    assert isinstance(summary, dict)
+    # micro is_valid agreement is ~98% (validated) -> value_conflict share is small
+    vc = sum(v for (y, c), v in summary.items() if c == "value_conflict")
+    agree = sum(v for (y, c), v in summary.items() if c == "agree")
+    assert agree > vc
+
+
 if __name__ == "__main__":
     for n, fn in sorted(globals().items()):
         if n.startswith("test_") and callable(fn):

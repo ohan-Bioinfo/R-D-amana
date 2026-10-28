@@ -56,3 +56,88 @@ def union_concat(frames: list[pd.DataFrame]) -> pd.DataFrame:
             if c not in cols:
                 cols.append(c)
     return pd.concat([f.reindex(columns=cols) for f in frames], ignore_index=True)
+
+
+def categorize(recov, live) -> str:
+    rv = None if recov is None or pd.isna(recov) else bool(recov)
+    lv = None if live is None or pd.isna(live) else bool(live)
+    if rv is None and lv is None:
+        return "recovered_no_verdict"
+    if rv is None:
+        return "recovered_no_verdict"      # VR2: recovered has no verdict
+    if lv is None:
+        return "live_only"                 # live row exists but no verdict
+    return "agree" if rv == lv else "value_conflict"
+
+
+def _valid_map_micro(path: Path) -> dict:
+    """{normalized micro key: is_valid} from a micro wide parquet."""
+    if not path.exists():
+        return {}
+    df = pd.read_parquet(path)
+    out = {}
+    for t in df.itertuples(index=False):
+        k = micro_key({"barcode": getattr(t, "barcode", None),
+                       "sample_id": getattr(t, "sample_id", None)})
+        if k:
+            out[k] = getattr(t, "is_valid", None)
+    return out
+
+
+def _valid_map_chem(path: Path) -> dict:
+    if not path.exists():
+        return {}
+    df = pd.read_parquet(path)
+    out = {}
+    for t in df.itertuples(index=False):
+        k = norm_key(getattr(t, "sample_id", None))
+        if k:
+            out[k] = getattr(t, "is_valid", None)
+    return out
+
+
+def _conflicts(pairs, label_section):
+    """pairs: list of (section, year, recov_path, live_path, mapper). Returns
+    (rows_df, summary, value_conflict_keyset)."""
+    rows, summary, keyset = [], {}, set()
+    for section, year, recov_path, live_path, mapper in pairs:
+        rmap = mapper(recov_path)
+        lmap = mapper(live_path)
+        for k in set(rmap) | set(lmap):
+            in_r, in_l = k in rmap, k in lmap
+            if in_r and in_l:
+                cat = categorize(rmap[k], lmap[k])
+            elif in_r:
+                cat = "recovered_only"
+            else:
+                cat = "live_only"
+            summary[(section, year, cat)] = summary.get((section, year, cat), 0) + 1
+            if cat == "value_conflict":
+                keyset.add((section, year, k))
+            if cat in ("value_conflict", "recovered_no_verdict"):
+                rows.append({"sample_key": k, "section": section, "year": year,
+                             "field": "is_valid",
+                             "recovered_value": rmap.get(k), "live_value": lmap.get(k),
+                             "category": cat})
+    cols = ["sample_key", "section", "year", "field", "recovered_value", "live_value", "category"]
+    return pd.DataFrame(rows, columns=cols), summary, keyset
+
+
+def conflicts_chem():
+    pairs = [(s, y, VALID / f"chem_{s}_{y}.parquet",
+              CHEM_LIVE / f"chem_{s}_{y}.parquet", _valid_map_chem)
+             for s in CHEM_SECTIONS for y in (2024, 2025)]
+    return _conflicts(pairs, label_section=True)
+
+
+def conflicts_micro():
+    pairs = [("micro", y, VALID / f"micro_wide_{y}.parquet",
+              MICRO_LIVE / f"data{y}.parquet", _valid_map_micro)
+             for y in (2024, 2025)]
+    df, summary, keyset = _conflicts(pairs, label_section=False)
+    # collapse summary/keyset to (year, cat) / (year, key) for the micro API
+    summ2 = {}
+    for (s, y, c), v in summary.items():
+        summ2[(y, c)] = summ2.get((y, c), 0) + v
+    keys2 = {(y, k) for (s, y, k) in keyset}
+    return df, summ2, keys2
