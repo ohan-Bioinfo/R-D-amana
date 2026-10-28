@@ -1,0 +1,1282 @@
+Id,TestNameEn,TestNameAr,SampleType,GSOCode,Laboratory,Section,MinimumLimit,MaximumLimit,Unit
+2,Aeromonas spp,Aeromonas spp,Raw Fish and Fish Products (Chilled or Frozen),D-1,Microbiology Laboratory,Microbiology Section,0,1000,
+3,C.botulinum,كلوسترديوم بوتشلنيوم,Raw Fish and Fish Products (Chilled or Frozen),D-1,Microbiology Laboratory,Microbiology Section,0,,
+4,C.botulinum,كلوسترديوم بوتشلنيوم,Honey,L-8,Microbiology Laboratory,Microbiology Section,0,,
+5,C.perfringens,كلوستريديوم بيرفرينجنز,Fried Potatoes,J-8,Microbiology Laboratory,Microbiology Section,0,0,
+6,C.perfringens,كلوستريديوم بيرفرينجنز,Puffed Flaked and Cereal Products,I-10,Microbiology Laboratory,Microbiology Section,0,,
+7,C.perfringens,كلوستريديوم بيرفرينجنز,Sauces,G-3,Microbiology Laboratory,Microbiology Section,0,1000,
+8,C.perfringens,كلوستريديوم بيرفرينجنز,Dried Herbs and Spices Ready to Eat,G-5,Microbiology Laboratory,Microbiology Section,0,1000,
+9,C.perfringens,كلوستريديوم بيرفرينجنز,  Cereals Flours and by Products such as Bran,I-2,Microbiology Laboratory,Microbiology Section,0,,
+10,C.perfringens,كلوستريديوم بيرفرينجنز,Starch and Starch Containing Products,I-4,Microbiology Laboratory,Microbiology Section,0,,
+11,C.perfringens,كلوستريديوم بيرفرينجنز,Swabs,ISO,Microbiology Laboratory,Microbiology Section,0,1000,
+12,C.perfringens,كلوستريديوم بيرفرينجنز,Cooked Sausages,C-8,Microbiology Laboratory,Microbiology Section,0,1000,
+14,C.perfringens,كلوستريديوم بيرفرينجنز,Cured and / or Smoked Meat,C-6,Microbiology Laboratory,Microbiology Section,0,1000,
+16,C.perfringens,كلوستريديوم بيرفرينجنز,Dried Seafood and Fish Protein,D-6,Microbiology Laboratory,Microbiology Section,0,1000,
+17,C.perfringens,كلوستريديوم بيرفرينجنز,Salted and / or Fermented Fish,D-7,Microbiology Laboratory,Microbiology Section,0,10000,
+20,C.perfringens,كلوستريديوم بيرفرينجنز, Rice,P-5,Microbiology Laboratory,Microbiology Section,0,100,
+21,Campylobacter jejuni,كامبيلوباكتر جيجوني,Raw Poultry (Chilled or Frozen) ,C-2,Microbiology Laboratory,Microbiology Section,0,,
+23,Campylobacter jejuni,كامبيلوباكتر جيجوني,Cured and / or Smoked Poultry,C-7,Microbiology Laboratory,Microbiology Section,0,,
+24,Campylobacter jejuni,كامبيلوباكتر جيجوني,Fresh Whole Eggs,E-1,Microbiology Laboratory,Microbiology Section,0,,
+25,Candida,كانديدا,Edible Essential Water,Q-4,Microbiology Laboratory,Microbiology Section,0,0,
+26,E.coli O157,إيشريشيا كولاي 0157,Pasteurized Soya Drink,O-7,Microbiology Laboratory,Microbiology Section,0,,
+27,E.coli O157,إيشريشيا كولاي 0157,Sandwiches and Filled Rolls With Salad,P-1,Microbiology Laboratory,Microbiology Section,0,,
+28,E.coli O157,إيشريشيا كولاي 0157,(Coleslaw (Cabbage,P-3,Microbiology Laboratory,Microbiology Section,0,,
+29,E.coli O157,إيشريشيا كولاي 0157,Fresh Fruits and Vegetables,J-1,Microbiology Laboratory,Microbiology Section,0,,
+30,E.coli O157,إيشريشيا كولاي 0157,Arabic Sweets,L-9,Microbiology Laboratory,Microbiology Section,0,,
+31,E.coli O157,إيشريشيا كولاي 0157,Cooked Poultry Meat Frozen to be Reheated before Eating,C-9,Microbiology Laboratory,Microbiology Section,0,,
+32,E.coli O157,إيشريشيا كولاي 0157,Cured and / or Smoked Meat,C-6,Microbiology Laboratory,Microbiology Section,0,,
+34,E.coli O157,إيشريشيا كولاي 0157,Salted and / or Fermented Fish,D-7,Microbiology Laboratory,Microbiology Section,0,,
+36,E.coli O157,إيشريشيا كولاي 0157,Shelf Stable Dried Biscuits,B-2,Microbiology Laboratory,Microbiology Section,0,,
+37,E.coli O157,إيشريشيا كولاي 0157,Biscuits,B-1,Microbiology Laboratory,Microbiology Section,0,,
+38,Faecal Coliforms,Faecal Coliforms,Dried Herbs and Spices Ready to Eat,G-5,Microbiology Laboratory,Microbiology Section,0,100,
+39,Fecal streptococci,فيكال ستربتوكوكاي,Unbottled Water,N-3,Microbiology Laboratory,Microbiology Section,0,0,
+40,L.monocytogenes,L.monocytogenes,Arabic Sweets,L-9,Microbiology Laboratory,Microbiology Section,0,,
+41,L.monocytogenes,L.monocytogenes,(Coleslaw (Cabbage,P-3,Microbiology Laboratory,Microbiology Section,0,,
+42,L.monocytogenes,L.monocytogenes,Sandwiches and Filled Rolls With Salad,P-1,Microbiology Laboratory,Microbiology Section,0,100,
+43,Lipolytic bacteria,Lipolytic bacteria,Butter Salted and Unsalted,F-1,Microbiology Laboratory,Microbiology Section,0,1000,
+44,Pseudomonas aeruginosa,سودوموناس أيروجينوزا,Bottled Water,N-1,Microbiology Laboratory,Microbiology Section,0,,
+45,Pseudomonas aeruginosa,سودوموناس أيروجينوزا,Edible Essential Water,Q-4,Microbiology Laboratory,Microbiology Section,0,,
+46,Sulphite-reducing Clostridia,كلوستريديا مختزلة الكبريتيت,Unbottled Water,N-3,Microbiology Laboratory,Microbiology Section,0,,
+47,Sulphite-reducing Clostridia,كلوستريديا مختزلة الكبريتيت,Uncooked Pasta and Noodles (With or Without Filling),I-5,Microbiology Laboratory,Microbiology Section,0,100,
+48,Sulphite-reducing anaerobes ,Sulphite-reducing anaerobes ,Honey,L-8,Microbiology Laboratory,Microbiology Section,0,1000,
+49,V. parahaemolyticus,V. parahaemolyticus,Salted and / or Fermented Fish,D-7,Microbiology Laboratory,Microbiology Section,0,0,
+50,V. parahaemolyticus,V. parahaemolyticus,(Cooked Crustacean and Molluscans (Chilled or Frozen,D-8,Microbiology Laboratory,Microbiology Section,0,1000,
+51,V. parahaemolyticus,V. parahaemolyticus,Smoked Fish,D-5,Microbiology Laboratory,Microbiology Section,0,1000,
+52,V. parahaemolyticus,V. parahaemolyticus,(Raw Crustaceans (Chilled or Frozen,D-2,Microbiology Laboratory,Microbiology Section,0,1000,
+53,V. parahaemolyticus,V. parahaemolyticus,Live Mollusks,D-3,Microbiology Laboratory,Microbiology Section,0,1000,
+54,V. parahaemolyticus,V. parahaemolyticus,"(Breaded Fish, Crustaceans and Mollusks Products (Frozen or Chilled",D-4,Microbiology Laboratory,Microbiology Section,0,1000,
+55,V. parahaemolyticus,V. parahaemolyticus,Raw Fish and Fish Products (Chilled or Frozen),D-1,Microbiology Laboratory,Microbiology Section,0,1000,
+56,Staphylococcus aureus,ستافيلوكوكس اورياس,Cooked Sausages,C-8,Microbiology Laboratory,Microbiology Section,0,1000,
+57,Staphylococcus aureus,ستافيلوكوكس اورياس,,,Microbiology Laboratory,Microbiology Section,0,10000,
+58,Staphylococcus aureus,ستافيلوكوكس اورياس,Cured and / or Smoked Meat,C-6,Microbiology Laboratory,Microbiology Section,0,5000,
+60,Staphylococcus aureus,ستافيلوكوكس اورياس,"(Breaded Fish, Crustaceans and Mollusks Products (Frozen or Chilled",D-4,Microbiology Laboratory,Microbiology Section,0,10000,
+61,Staphylococcus aureus,ستافيلوكوكس اورياس,Smoked Fish,D-5,Microbiology Laboratory,Microbiology Section,0,10000,
+62,Staphylococcus aureus,ستافيلوكوكس اورياس,(Raw Crustaceans (Chilled or Frozen,D-2,Microbiology Laboratory,Microbiology Section,0,1000,
+63,Staphylococcus aureus,ستافيلوكوكس اورياس,Dried Seafood and Fish Protein,D-6,Microbiology Laboratory,Microbiology Section,0,1000,
+64,Staphylococcus aureus,ستافيلوكوكس اورياس,(Cooked Crustacean and Molluscans (Chilled or Frozen,D-8,Microbiology Laboratory,Microbiology Section,0,1000,
+65,Staphylococcus aureus,ستافيلوكوكس اورياس,,,Microbiology Laboratory,Microbiology Section,0,100,
+66,Staphylococcus aureus,ستافيلوكوكس اورياس,Milk Shakes,A-18,Microbiology Laboratory,Microbiology Section,0,100,
+67,Staphylococcus aureus,ستافيلوكوكس اورياس,Hard and Semi Hard Cheese,A-13,Microbiology Laboratory,Microbiology Section,0,1000,
+68,Staphylococcus aureus,ستافيلوكوكس اورياس,Ice Cream,A-16,Microbiology Laboratory,Microbiology Section,0,100,
+69,Staphylococcus aureus,ستافيلوكوكس اورياس,Shelf Stable Dried Biscuits,B-2,Microbiology Laboratory,Microbiology Section,0,100,
+73,Staphylococcus aureus,ستافيلوكوكس اورياس,Condensed and Sweeten Condensed Milk,A-4,Microbiology Laboratory,Microbiology Section,0,10,
+74,Staphylococcus aureus,ستافيلوكوكس اورياس,Whipped Cream,A-7,Microbiology Laboratory,Microbiology Section,0,100,
+75,Staphylococcus aureus,ستافيلوكوكس اورياس,Fermented Cream,A-8,Microbiology Laboratory,Microbiology Section,0,100,
+76,Staphylococcus aureus,ستافيلوكوكس اورياس,Soft Cheese,A-12,Microbiology Laboratory,Microbiology Section,0,1000,
+77,Staphylococcus aureus,ستافيلوكوكس اورياس,Arabic Sweets,L-9,Microbiology Laboratory,Microbiology Section,0,,
+78,Staphylococcus aureus,ستافيلوكوكس اورياس,Dehydrated Desserts,L-2,Microbiology Laboratory,Microbiology Section,0,1000,
+79,Staphylococcus aureus,ستافيلوكوكس اورياس,Malt Malt Derivatives,I-13,Microbiology Laboratory,Microbiology Section,0,1000,
+80,Staphylococcus aureus,ستافيلوكوكس اورياس,Fresh Fruits and Vegetables,J-1,Microbiology Laboratory,Microbiology Section,0,1000,
+81,Staphylococcus aureus,ستافيلوكوكس اورياس,Puffed Flaked and Cereal Products,I-10,Microbiology Laboratory,Microbiology Section,0,100,
+82,Staphylococcus aureus,ستافيلوكوكس اورياس,Cakes and Bakery Products Ready to Eat,I-9,Microbiology Laboratory,Microbiology Section,0,100,
+83,Staphylococcus aureus,ستافيلوكوكس اورياس,"(Pizza, Meat Pies and Frozen Dough (With or Without Filling",I-6,Microbiology Laboratory,Microbiology Section,0,10000,
+84,Staphylococcus aureus,ستافيلوكوكس اورياس,Special Breads,I-8,Microbiology Laboratory,Microbiology Section,0,100,
+85,Staphylococcus aureus,ستافيلوكوكس اورياس,Starch and Starch Containing Products,I-4,Microbiology Laboratory,Microbiology Section,0,100,
+86,Staphylococcus aureus,ستافيلوكوكس اورياس,Dried Herbs and Spices Ready to Eat,G-5,Microbiology Laboratory,Microbiology Section,0,1000,
+87,Staphylococcus aureus,ستافيلوكوكس اورياس,Salted and / or Fermented Fish,D-7,Microbiology Laboratory,Microbiology Section,0,100,
+88,Staphylococcus aureus,ستافيلوكوكس اورياس,Butter Salted and Unsalted,F-1,Microbiology Laboratory,Microbiology Section,0,,
+89,Staphylococcus aureus,ستافيلوكوكس اورياس,Ghee (Butter Oil) and Fats from Milk,F-2,Microbiology Laboratory,Microbiology Section,0,10,
+90,Staphylococcus aureus,ستافيلوكوكس اورياس,Margarine (Plant-Based Extract),F-3,Microbiology Laboratory,Microbiology Section,0,,
+91,Staphylococcus aureus,ستافيلوكوكس اورياس,Sauces,G-3,Microbiology Laboratory,Microbiology Section,0,100,
+92,Staphylococcus aureus,ستافيلوكوكس اورياس,(Liquorice Root Extract (Concentrates or Drink,O-6,Microbiology Laboratory,Microbiology Section,0,,
+93,Staphylococcus aureus,ستافيلوكوكس اورياس,Sandwiches and Filled Rolls With Salad,P-1,Microbiology Laboratory,Microbiology Section,0,100,
+94,Staphylococcus aureus,ستافيلوكوكس اورياس,Pasteurized Soya Drink,O-7,Microbiology Laboratory,Microbiology Section,0,,
+95,Staphylococcus aureus,ستافيلوكوكس اورياس,Ready-to-Eat Meals,P-4,Microbiology Laboratory,Microbiology Section,0,100,
+96,Staphylococcus aureus,ستافيلوكوكس اورياس,Swabs,ISO,Microbiology Laboratory,Microbiology Section,0,,
+98,Staphylococcus aureus,ستافيلوكوكس اورياس,Sesame Seed Products,Q-2,Microbiology Laboratory,Microbiology Section,0,100,
+99,Staphylococcus aureus,ستافيلوكوكس اورياس, Rice,P-5,Microbiology Laboratory,Microbiology Section,0,100,
+100,Staphylococcus aureus,ستافيلوكوكس اورياس,(Coleslaw (Cabbage,P-3,Microbiology Laboratory,Microbiology Section,0,10000,
+101,molds,الاعفان,Sesame Seed Products,Q-2,Microbiology Laboratory,Microbiology Section,0,1000,
+102,molds,الاعفان,All Kinds of Nut Butters,F-4,Microbiology Laboratory,Microbiology Section,0,500,
+103,molds,الاعفان,Dried Herbs and Spices Ready to Eat,G-5,Microbiology Laboratory,Microbiology Section,0,1000000,
+104,molds,الاعفان,All Kinds of Tomato Products,G-2,Microbiology Laboratory,Microbiology Section,0,,
+105,molds,الاعفان,Soya Flours,I-3,Microbiology Laboratory,Microbiology Section,0,10000,
+106,molds,الاعفان,Cereal and Legume ,I-1,Microbiology Laboratory,Microbiology Section,0,10000,
+107,molds,الاعفان,  Cereals Flours and by Products such as Bran,I-2,Microbiology Laboratory,Microbiology Section,0,10000,
+108,molds,الاعفان,Puffed Flaked and Cereal Products,I-10,Microbiology Laboratory,Microbiology Section,0,10000,
+109,molds,الاعفان,Dried Fruits,J-3,Microbiology Laboratory,Microbiology Section,0,1000,
+110,molds,الاعفان,Pickled Vegetables or Fruits,J-7,Microbiology Laboratory,Microbiology Section,0,,
+111,molds,الاعفان,Concentrated Tamarind,J-9,Microbiology Laboratory,Microbiology Section,0,,
+112,molds,الاعفان,Nuts,L-6,Microbiology Laboratory,Microbiology Section,0,10000,
+113,molds,الاعفان,Ice Cream,A-16,Microbiology Laboratory,Microbiology Section,0,10000,
+114,الخمائر,الخمائر,Pickled Vegetables or Fruits,J-7,Microbiology Laboratory,Microbiology Section,0,0,
+115,الخمائر,الخمائر,Dried Fruits,J-3,Microbiology Laboratory,Microbiology Section,0,1000,
+116,الخمائر,الخمائر,Edible Essential Water,Q-4,Microbiology Laboratory,Microbiology Section,0,20,
+117,Yeasts and Molds,الخمائر و الأعفان,Low Calories Beverages,O-9,Microbiology Laboratory,Microbiology Section,0,2,
+118,Yeasts and Molds,الخمائر و الأعفان,Sterilized Soya Drink,O-8,Microbiology Laboratory,Microbiology Section,0,0,
+119,Yeasts and Molds,الخمائر و الأعفان,(Liquorice Root Extract (Concentrates or Drink,O-6,Microbiology Laboratory,Microbiology Section,0,100,
+120,Yeasts and Molds,الخمائر و الأعفان,Pasteurized Fruit Juice and Drink,O-3,Microbiology Laboratory,Microbiology Section,0,1000,
+121,Yeasts and Molds,الخمائر و الأعفان,Flavored Drink and its Concentrates,O-4,Microbiology Laboratory,Microbiology Section,0,0,
+122,Yeasts and Molds,الخمائر و الأعفان,Carbonated Beverages,O-1,Microbiology Laboratory,Microbiology Section,0,10,
+123,Yeasts and Molds,الخمائر و الأعفان,Fresh Unpasteurized Juices,O-2,Microbiology Laboratory,Microbiology Section,0,10000,
+124,Yeasts and Molds,الخمائر و الأعفان,All Types of Molasses and Hard Brown Sugar,L-10,Microbiology Laboratory,Microbiology Section,0,1000,
+125,Yeasts and Molds,الخمائر و الأعفان,Concentrated Cane Syrup,L-11,Microbiology Laboratory,Microbiology Section,0,10,
+126,Yeasts and Molds,الخمائر و الأعفان,Malt Malt Derivatives,I-13,Microbiology Laboratory,Microbiology Section,0,5000,
+127,Yeasts and Molds,الخمائر و الأعفان,Bread,I-7,Microbiology Laboratory,Microbiology Section,0,10000,
+128,Yeasts and Molds,الخمائر و الأعفان,Special Breads,I-8,Microbiology Laboratory,Microbiology Section,0,2000,
+129,Yeasts and Molds,الخمائر و الأعفان,Cocoa,L-4,Microbiology Laboratory,Microbiology Section,0,10000,
+130,Yeasts and Molds,الخمائر و الأعفان,Honey,L-8,Microbiology Laboratory,Microbiology Section,0,1000,
+131,Yeasts and Molds,الخمائر و الأعفان,"Jam, Jelly and Marmalade",K-1,Microbiology Laboratory,Microbiology Section,0,10000,
+132,Yeasts and Molds,الخمائر و الأعفان,Hard and Soft Candy,L-3,Microbiology Laboratory,Microbiology Section,0,100,
+133,Yeasts and Molds,الخمائر و الأعفان,Dried Herbs,G-6,Microbiology Laboratory,Microbiology Section,0,100,
+134,Yeasts and Molds,الخمائر و الأعفان,Coffee and Derivatives,G-8,Microbiology Laboratory,Microbiology Section,0,1000,
+135,Yeasts and Molds,الخمائر و الأعفان,Uncooked Pasta and Noodles (With or Without Filling),I-5,Microbiology Laboratory,Microbiology Section,0,1000,
+136,Yeasts and Molds,الخمائر و الأعفان,Starch and Starch Containing Products,I-4,Microbiology Laboratory,Microbiology Section,0,1000,
+137,Yeasts and Molds,الخمائر و الأعفان,Margarine (Plant-Based Extract),F-3,Microbiology Laboratory,Microbiology Section,0,100,
+138,Yeasts and Molds,الخمائر و الأعفان,Sauces,G-3,Microbiology Laboratory,Microbiology Section,0,100,
+139,Yeasts and Molds,الخمائر و الأعفان,Ghee (Butter Oil) and Fats from Milk,F-2,Microbiology Laboratory,Microbiology Section,0,0,
+140,Yeasts and Molds,الخمائر و الأعفان,Butter Salted and Unsalted,F-1,Microbiology Laboratory,Microbiology Section,0,100,
+141,Yeasts and Molds,الخمائر و الأعفان,,,Microbiology Laboratory,Microbiology Section,0,100,
+142,Yeasts and Molds,الخمائر و الأعفان,Fermented Cream,A-8,Microbiology Laboratory,Microbiology Section,10,100,
+143,Yeasts and Molds,الخمائر و الأعفان,Pasteurized Cream (With or Without Added Flavour),A-6,Microbiology Laboratory,Microbiology Section,0,100,
+145,Yeasts and Molds,الخمائر و الأعفان,Dried Seafood and Fish Protein,D-6,Microbiology Laboratory,Microbiology Section,0,10000,
+146,Salmonella,السالمونيلا,Dried Seafood and Fish Protein,D-6,Microbiology Laboratory,Microbiology Section,0,,
+147,Salmonella,السالمونيلا,(Cooked Crustacean and Molluscans (Chilled or Frozen,D-8,Microbiology Laboratory,Microbiology Section,0,,
+148,Salmonella,السالمونيلا,Salted and / or Fermented Fish,D-7,Microbiology Laboratory,Microbiology Section,0,,
+149,Salmonella,السالمونيلا,(Raw Crustaceans (Chilled or Frozen,D-2,Microbiology Laboratory,Microbiology Section,0,,
+150,Salmonella,السالمونيلا,Live Mollusks,D-3,Microbiology Laboratory,Microbiology Section,0,,
+151,Salmonella,السالمونيلا,"(Breaded Fish, Crustaceans and Mollusks Products (Frozen or Chilled",D-4,Microbiology Laboratory,Microbiology Section,0,,
+152,Salmonella,السالمونيلا,Cured and / or Smoked Meat,C-6,Microbiology Laboratory,Microbiology Section,0,,
+153,Salmonella,السالمونيلا,Raw Ediable Offal,C-5,Microbiology Laboratory,Microbiology Section,0,,
+155,Salmonella,السالمونيلا,Cooked Sausages,C-8,Microbiology Laboratory,Microbiology Section,0,,
+157,Salmonella,السالمونيلا,(Fermented Milk Products (With or Without Added Flavour,A-3,Microbiology Laboratory,Microbiology Section,0,,
+159,Salmonella,السالمونيلا,Pasteurized Milk (With or Without Added Flavour),A-1,Microbiology Laboratory,Microbiology Section,0,,
+160,Salmonella,السالمونيلا,Pasteurized Cream (With or Without Added Flavour),A-6,Microbiology Laboratory,Microbiology Section,0,,
+161,Salmonella,السالمونيلا,Whipped Cream,A-7,Microbiology Laboratory,Microbiology Section,0,,
+162,Salmonella,السالمونيلا,Soft Cheese,A-12,Microbiology Laboratory,Microbiology Section,0,,
+163,Salmonella,السالمونيلا,Hard and Semi Hard Cheese,A-13,Microbiology Laboratory,Microbiology Section,0,,
+164,Salmonella,السالمونيلا,Raw Poultry (Chilled or Frozen) ,C-2,Microbiology Laboratory,Microbiology Section,0,,
+165,Salmonella,السالمونيلا,Shelf Stable Dried Biscuits,B-2,Microbiology Laboratory,Microbiology Section,0,,
+167,Salmonella,السالمونيلا,Ice Cream,A-16,Microbiology Laboratory,Microbiology Section,0,,
+168,Salmonella,السالمونيلا,Milk Shakes,A-18,Microbiology Laboratory,Microbiology Section,0,,
+169,Salmonella,السالمونيلا,Dried Ice Cream Mixtures,A-17,Microbiology Laboratory,Microbiology Section,0,,
+170,Salmonella,السالمونيلا,UHT Milk (With or Without Added Flavour),A-2,Microbiology Laboratory,Microbiology Section,0,,
+171,Salmonella,السالمونيلا,Fresh Whole Eggs,E-1,Microbiology Laboratory,Microbiology Section,0,,
+172,Salmonella,السالمونيلا,Ghee (Butter Oil) and Fats from Milk,F-2,Microbiology Laboratory,Microbiology Section,0,,
+173,Salmonella,السالمونيلا,Butter Salted and Unsalted,F-1,Microbiology Laboratory,Microbiology Section,0,,
+174,Salmonella,السالمونيلا,Sauces,G-3,Microbiology Laboratory,Microbiology Section,0,,
+175,Salmonella,السالمونيلا,All Kinds of Nut Butters,F-4,Microbiology Laboratory,Microbiology Section,0,,
+176,Salmonella,السالمونيلا,Margarine (Plant-Based Extract),F-3,Microbiology Laboratory,Microbiology Section,0,,
+177,Salmonella,السالمونيلا,All Kinds of Tomato Products,G-2,Microbiology Laboratory,Microbiology Section,0,,
+178,Salmonella,السالمونيلا,Uncooked Pasta and Noodles (With or Without Filling),I-5,Microbiology Laboratory,Microbiology Section,0,,
+179,Salmonella,السالمونيلا,"(Pizza, Meat Pies and Frozen Dough (With or Without Filling",I-6,Microbiology Laboratory,Microbiology Section,0,,
+180,Salmonella,السالمونيلا,Soya Flours,I-3,Microbiology Laboratory,Microbiology Section,0,,
+181,Salmonella,السالمونيلا,Starch and Starch Containing Products,I-4,Microbiology Laboratory,Microbiology Section,0,,
+182,Salmonella,السالمونيلا,Dried Herbs and Spices Ready to Eat,G-5,Microbiology Laboratory,Microbiology Section,0,,
+183,Salmonella,السالمونيلا,Cereal and Legume ,I-1,Microbiology Laboratory,Microbiology Section,0,,
+184,Salmonella,السالمونيلا,Dehydrated Desserts,L-2,Microbiology Laboratory,Microbiology Section,0,,
+185,Salmonella,السالمونيلا,Hard and Soft Candy,L-3,Microbiology Laboratory,Microbiology Section,0,,
+186,Salmonella,السالمونيلا,Chocolate,L-1,Microbiology Laboratory,Microbiology Section,0,,
+187,Salmonella,السالمونيلا,Fried Potatoes,J-8,Microbiology Laboratory,Microbiology Section,0,,
+188,Salmonella,السالمونيلا,Nuts,L-6,Microbiology Laboratory,Microbiology Section,0,,
+189,Salmonella,السالمونيلا,Cocoa,L-4,Microbiology Laboratory,Microbiology Section,0,,
+190,Salmonella,السالمونيلا,Special Breads,I-8,Microbiology Laboratory,Microbiology Section,0,,
+191,Salmonella,السالمونيلا,Cakes and Bakery Products Ready to Eat,I-9,Microbiology Laboratory,Microbiology Section,0,,
+192,Salmonella,السالمونيلا,Puffed Flaked and Cereal Products,I-10,Microbiology Laboratory,Microbiology Section,0,,
+193,Salmonella,السالمونيلا,Malt Malt Derivatives,I-13,Microbiology Laboratory,Microbiology Section,0,,
+194,Salmonella,السالمونيلا,Fresh Fruits and Vegetables,J-1,Microbiology Laboratory,Microbiology Section,0,,
+195,Salmonella,السالمونيلا,Dried Fruits,J-3,Microbiology Laboratory,Microbiology Section,0,,
+196,Salmonella,السالمونيلا,Concentrated Cane Syrup,L-11,Microbiology Laboratory,Microbiology Section,0,,
+197,Salmonella,السالمونيلا,Arabic Sweets,L-9,Microbiology Laboratory,Microbiology Section,0,,
+198,Salmonella,السالمونيلا,All Types of Molasses and Hard Brown Sugar,L-10,Microbiology Laboratory,Microbiology Section,0,,
+199,Salmonella,السالمونيلا,Fresh Unpasteurized Juices,O-2,Microbiology Laboratory,Microbiology Section,0,,
+200,Salmonella,السالمونيلا,(Liquorice Root Extract (Concentrates or Drink,O-6,Microbiology Laboratory,Microbiology Section,0,,
+201,Salmonella,السالمونيلا,Sandwiches and Filled Rolls With Salad,P-1,Microbiology Laboratory,Microbiology Section,0,,
+202,Salmonella,السالمونيلا,Ready-to-Eat Meals,P-4,Microbiology Laboratory,Microbiology Section,0,,
+203,Salmonella,السالمونيلا, Rice,P-5,Microbiology Laboratory,Microbiology Section,0,,
+204,Salmonella,السالمونيلا,Sesame Seed Products,Q-2,Microbiology Laboratory,Microbiology Section,0,,
+206,Salmonella,السالمونيلا,Swabs,ISO,Microbiology Laboratory,Microbiology Section,0,,
+207,Total Bacterial Count (TBC),العد الكلي للبكتيريا,Swabs,ISO,Microbiology Laboratory,Microbiology Section,,100,
+208,Total Bacterial Count (TBC),العد الكلي للبكتيريا,Edible Essential Water,Q-4,Microbiology Laboratory,Microbiology Section,0,100,
+209,Total Bacterial Count (TBC),العد الكلي للبكتيريا,Falafel and Bhaji,P-6/1,Microbiology Laboratory,Microbiology Section,0,10000,
+210,Total Bacterial Count (TBC),العد الكلي للبكتيريا,"All Kinds Soup, Samosa, Mashed Potato and Desserts",P-6/2,Microbiology Laboratory,Microbiology Section,0,100000,
+211,Total Bacterial Count (TBC),العد الكلي للبكتيريا,Spring Rolls - Trifle,P-6/3,Microbiology Laboratory,Microbiology Section,0,1000000,
+212,Total Bacterial Count (TBC),العد الكلي للبكتيريا,Dipping Appetizers,P-6/4,Microbiology Laboratory,Microbiology Section,0,10000000,
+214,Total Bacterial Count (TBC),العد الكلي للبكتيريا, Rice,P-5,Microbiology Laboratory,Microbiology Section,0,1000000,
+215,Total Bacterial Count (TBC),العد الكلي للبكتيريا,Sandwiches and Filled Rolls Without Salad,P-2,Microbiology Laboratory,Microbiology Section,0,10000000,
+216,Total Bacterial Count (TBC),العد الكلي للبكتيريا,(Coleslaw (Cabbage,P-3,Microbiology Laboratory,Microbiology Section,0,1000000,
+217,Total Bacterial Count (TBC),العد الكلي للبكتيريا,Low Calories Beverages,O-9,Microbiology Laboratory,Microbiology Section,0,100,
+218,Total Bacterial Count (TBC),العد الكلي للبكتيريا,Pasteurized Soya Drink,O-7,Microbiology Laboratory,Microbiology Section,0,100000,
+219,Total Bacterial Count (TBC),العد الكلي للبكتيريا,Pasteurized Fruit Juice and Drink,O-3,Microbiology Laboratory,Microbiology Section,0,10000,
+220,Total Bacterial Count (TBC),العد الكلي للبكتيريا,(Liquorice Root Extract (Concentrates or Drink,O-6,Microbiology Laboratory,Microbiology Section,0,10000,
+221,Total Bacterial Count (TBC),العد الكلي للبكتيريا,Flavored Drink and its Concentrates,O-4,Microbiology Laboratory,Microbiology Section,0,100,
+222,Total Bacterial Count (TBC),العد الكلي للبكتيريا,Carbonated Beverages,O-1,Microbiology Laboratory,Microbiology Section,0,300,
+223,Total Bacterial Count (TBC),العد الكلي للبكتيريا,Malt Malt Derivatives,I-13,Microbiology Laboratory,Microbiology Section,0,100000,
+224,Total Bacterial Count (TBC),العد الكلي للبكتيريا,Puffed Flaked and Cereal Products,I-10,Microbiology Laboratory,Microbiology Section,0,100000,
+225,Total Bacterial Count (TBC),العد الكلي للبكتيريا,Cakes and Bakery Products Ready to Eat,I-9,Microbiology Laboratory,Microbiology Section,0,100000,
+226,Total Bacterial Count (TBC),العد الكلي للبكتيريا,Fried Potatoes,J-8,Microbiology Laboratory,Microbiology Section,0,100000,
+227,Total Bacterial Count (TBC),العد الكلي للبكتيريا,Chocolate,L-1,Microbiology Laboratory,Microbiology Section,0,1000000,
+228,Total Bacterial Count (TBC),العد الكلي للبكتيريا,Dehydrated Desserts,L-2,Microbiology Laboratory,Microbiology Section,0,1000000,
+229,Total Bacterial Count (TBC),العد الكلي للبكتيريا,Hard and Soft Candy,L-3,Microbiology Laboratory,Microbiology Section,0,5000,
+230,Total Bacterial Count (TBC),العد الكلي للبكتيريا,Starch and Starch Containing Products,I-4,Microbiology Laboratory,Microbiology Section,0,100000,
+231,Total Bacterial Count (TBC),العد الكلي للبكتيريا,Sauces,G-3,Microbiology Laboratory,Microbiology Section,0,10000,
+232,Total Bacterial Count (TBC),العد الكلي للبكتيريا,All Kinds of Nut Butters,F-4,Microbiology Laboratory,Microbiology Section,0,10000,
+233,Total Bacterial Count (TBC),العد الكلي للبكتيريا,Vinegar,G-4,Microbiology Laboratory,Microbiology Section,0,100,
+234,Total Bacterial Count (TBC),العد الكلي للبكتيريا,Dried Herbs and Spices Ready to Eat,G-5,Microbiology Laboratory,Microbiology Section,0,1000000,
+235,Total Bacterial Count (TBC),العد الكلي للبكتيريا,Margarine (Plant-Based Extract),F-3,Microbiology Laboratory,Microbiology Section,0,100000,
+236,Total Bacterial Count (TBC),العد الكلي للبكتيريا,Dried Ice Cream Mixtures,A-17,Microbiology Laboratory,Microbiology Section,0,200000,
+239,Total Bacterial Count (TBC),العد الكلي للبكتيريا,Raw Poultry (Chilled or Frozen) ,C-2,Microbiology Laboratory,Microbiology Section,0,5000000,
+240,Total Bacterial Count (TBC),العد الكلي للبكتيريا,Ice Cream,A-16,Microbiology Laboratory,Microbiology Section,0,100000,
+241,Total Bacterial Count (TBC),العد الكلي للبكتيريا,Whipped Cream,A-7,Microbiology Laboratory,Microbiology Section,0,500000,
+242,Total Bacterial Count (TBC),العد الكلي للبكتيريا,Pasteurized Cream (With or Without Added Flavour),A-6,Microbiology Laboratory,Microbiology Section,0,100000,
+243,Total Bacterial Count (TBC),العد الكلي للبكتيريا,Pasteurized Milk (With or Without Added Flavour),A-1,Microbiology Laboratory,Microbiology Section,0,100000,
+244,Total Bacterial Count (TBC),العد الكلي للبكتيريا,Condensed and Sweeten Condensed Milk,A-4,Microbiology Laboratory,Microbiology Section,0,1000,
+245,Total Bacterial Count (TBC),العد الكلي للبكتيريا,Raw Fish and Fish Products (Chilled or Frozen),D-1,Microbiology Laboratory,Microbiology Section,0,1000000,
+246,Total Bacterial Count (TBC),العد الكلي للبكتيريا,Cooked Sausages,C-8,Microbiology Laboratory,Microbiology Section,0,100000,
+247,Total Bacterial Count (TBC),العد الكلي للبكتيريا,,,Microbiology Laboratory,Microbiology Section,0,100000,
+248,Total Bacterial Count (TBC),العد الكلي للبكتيريا,Raw Ediable Offal,C-5,Microbiology Laboratory,Microbiology Section,0,1000000,
+249,Total Bacterial Count (TBC),العد الكلي للبكتيريا,Cured and / or Smoked Meat,C-6,Microbiology Laboratory,Microbiology Section,0,5000000,
+251,Total Bacterial Count (TBC),العد الكلي للبكتيريا,Smoked Fish,D-5,Microbiology Laboratory,Microbiology Section,0,1000000,
+252,Total Bacterial Count (TBC),العد الكلي للبكتيريا,"(Breaded Fish, Crustaceans and Mollusks Products (Frozen or Chilled",D-4,Microbiology Laboratory,Microbiology Section,0,10000000,
+253,Total Bacterial Count (TBC),العد الكلي للبكتيريا,(Raw Crustaceans (Chilled or Frozen,D-2,Microbiology Laboratory,Microbiology Section,0,10000000,
+254,Total Bacterial Count (TBC),العد الكلي للبكتيريا,(Cooked Crustacean and Molluscans (Chilled or Frozen,D-8,Microbiology Laboratory,Microbiology Section,0,1000000,
+255,Total Bacterial Count (TBC),العد الكلي للبكتيريا,Salted and / or Fermented Fish,D-7,Microbiology Laboratory,Microbiology Section,0,1000000,
+256,Total Bacterial Count (TBC),العد الكلي للبكتيريا,Dried Seafood and Fish Protein,D-6,Microbiology Laboratory,Microbiology Section,0,1000000,
+257,العد الكلي للبكتيريا اللاهوائية,العد الكلي للبكتيريا اللاهوائية,Dried Herbs,G-6,Microbiology Laboratory,Microbiology Section,0,1000,
+258,Total Count of Aerobic Bacteria,العد الكلي للبكتيريا الهوائية,Dried Herbs,G-6,Microbiology Laboratory,Microbiology Section,0,10000,
+259,Listeria monocytogenes,ليستيريا مونوسايتوجينيس,Butter Salted and Unsalted,F-1,Microbiology Laboratory,Microbiology Section,0,,
+260,Listeria monocytogenes,ليستيريا مونوسايتوجينيس,Margarine (Plant-Based Extract),F-3,Microbiology Laboratory,Microbiology Section,0,,
+261,Listeria monocytogenes,ليستيريا مونوسايتوجينيس,Cakes and Bakery Products Ready to Eat,I-9,Microbiology Laboratory,Microbiology Section,0,,
+262,Listeria monocytogenes,ليستيريا مونوسايتوجينيس,Fresh Fruits and Vegetables,J-1,Microbiology Laboratory,Microbiology Section,0,,
+263,Listeria monocytogenes,ليستيريا مونوسايتوجينيس,(Cooked Crustacean and Molluscans (Chilled or Frozen,D-8,Microbiology Laboratory,Microbiology Section,0,,
+264,Listeria monocytogenes,ليستيريا مونوسايتوجينيس,(Raw Crustaceans (Chilled or Frozen,D-2,Microbiology Laboratory,Microbiology Section,0,,
+265,Listeria monocytogenes,ليستيريا مونوسايتوجينيس,Smoked Fish,D-5,Microbiology Laboratory,Microbiology Section,0,,
+266,Listeria monocytogenes,ليستيريا مونوسايتوجينيس,Cured and / or Smoked Meat,C-6,Microbiology Laboratory,Microbiology Section,0,,
+268,Listeria monocytogenes,ليستيريا مونوسايتوجينيس,Cooked Poultry Meat Frozen to be Reheated before Eating,C-9,Microbiology Laboratory,Microbiology Section,0,,
+269,Listeria monocytogenes,ليستيريا مونوسايتوجينيس,Soft Cheese,A-12,Microbiology Laboratory,Microbiology Section,0,,
+270,Listeria monocytogenes,ليستيريا مونوسايتوجينيس,Hard and Semi Hard Cheese,A-13,Microbiology Laboratory,Microbiology Section,0,,
+271,Enterobacteriaceae,انتيروباكتريسي,Dried Ice Cream Mixtures,A-17,Microbiology Laboratory,Microbiology Section,0,100,
+272,Enterobacteriaceae,انتيروباكتريسي,Shelf Stable Dried Biscuits,B-2,Microbiology Laboratory,Microbiology Section,0,100,
+273,Enterobacteriaceae,انتيروباكتريسي,,,Microbiology Laboratory,Microbiology Section,0,100,
+275,Enterobacteriaceae,انتيروباكتريسي,Hard and Semi Hard Cheese,A-13,Microbiology Laboratory,Microbiology Section,0,1000,
+276,Enterobacteriaceae,انتيروباكتريسي,Ice Cream,A-16,Microbiology Laboratory,Microbiology Section,0,100,
+277,Enterobacteriaceae,انتيروباكتريسي,Fermented Cream,A-8,Microbiology Laboratory,Microbiology Section,0,20,
+278,Enterobacteriaceae,انتيروباكتريسي,Soft Cheese,A-12,Microbiology Laboratory,Microbiology Section,0,1000,
+279,Enterobacteriaceae,انتيروباكتريسي,Condensed and Sweeten Condensed Milk,A-4,Microbiology Laboratory,Microbiology Section,0,,
+280,Enterobacteriaceae,انتيروباكتريسي,Pasteurized Milk (With or Without Added Flavour),A-1,Microbiology Laboratory,Microbiology Section,0,5,
+282,Enterobacteriaceae,انتيروباكتريسي,Pasteurized Cream (With or Without Added Flavour),A-6,Microbiology Laboratory,Microbiology Section,0,20,
+283,Enterobacteriaceae,انتيروباكتريسي,Whipped Cream,A-7,Microbiology Laboratory,Microbiology Section,0,20,
+284,Enterobacteriaceae,انتيروباكتريسي,Fresh Whole Eggs,E-1,Microbiology Laboratory,Microbiology Section,0,100,
+285,Enterobacteriaceae,انتيروباكتريسي,Cakes and Bakery Products Ready to Eat,I-9,Microbiology Laboratory,Microbiology Section,0,1000,
+286,Enterobacteriaceae,انتيروباكتريسي,Hard and Soft Candy,L-3,Microbiology Laboratory,Microbiology Section,0,,
+287,Enterobacteriaceae,انتيروباكتريسي,Chocolate,L-1,Microbiology Laboratory,Microbiology Section,0,10,
+288,Enterobacteriaceae,انتيروباكتريسي,Cocoa,L-4,Microbiology Laboratory,Microbiology Section,0,10,
+289,Enterobacteriaceae,انتيروباكتريسي,All Kinds of Nut Butters,F-4,Microbiology Laboratory,Microbiology Section,0,100,
+290,Enterobacteriaceae,انتيروباكتريسي,Sauces,G-3,Microbiology Laboratory,Microbiology Section,0,100,
+291,Enterobacteriaceae,انتيروباكتريسي,Butter Salted and Unsalted,F-1,Microbiology Laboratory,Microbiology Section,0,20,
+292,Enterobacteriaceae,انتيروباكتريسي,Ghee (Butter Oil) and Fats from Milk,F-2,Microbiology Laboratory,Microbiology Section,0,10,
+293,Enterobacteriaceae,انتيروباكتريسي,Bread,I-7,Microbiology Laboratory,Microbiology Section,0,100,
+294,Enterobacteriaceae,انتيروباكتريسي,Special Breads,I-8,Microbiology Laboratory,Microbiology Section,0,100,
+295,Enterobacteriaceae,انتيروباكتريسي,(Liquorice Root Extract (Concentrates or Drink,O-6,Microbiology Laboratory,Microbiology Section,0,100,
+296,Enterobacteriaceae,انتيروباكتريسي,Sandwiches and Filled Rolls With Salad,P-1,Microbiology Laboratory,Microbiology Section,0,10000,
+297,Enterobacteriaceae,انتيروباكتريسي, Rice,P-5,Microbiology Laboratory,Microbiology Section,0,10000,
+298,Enterobacteriaceae,انتيروباكتريسي,Ready-to-Eat Meals,P-4,Microbiology Laboratory,Microbiology Section,0,10000,
+301,Escherichia coli,ايشريشيا كولاي,Ready-to-Eat Meals,P-4,Microbiology Laboratory,Microbiology Section,0,100,
+302,Escherichia coli,ايشريشيا كولاي, Rice,P-5,Microbiology Laboratory,Microbiology Section,0,100,
+303,Escherichia coli,ايشريشيا كولاي,Sandwiches and Filled Rolls With Salad,P-1,Microbiology Laboratory,Microbiology Section,0,100,
+304,Escherichia coli,ايشريشيا كولاي,(Coleslaw (Cabbage,P-3,Microbiology Laboratory,Microbiology Section,0,100,
+305,Escherichia coli,ايشريشيا كولاي,Low Calories Beverages,O-9,Microbiology Laboratory,Microbiology Section,0,,
+306,Escherichia coli,ايشريشيا كولاي,Bottled Water,N-1,Microbiology Laboratory,Microbiology Section,0,,
+307,Escherichia coli,ايشريشيا كولاي,(Liquorice Root Extract (Concentrates or Drink,O-6,Microbiology Laboratory,Microbiology Section,0,,
+308,Escherichia coli,ايشريشيا كولاي,Fresh Unpasteurized Juices,O-2,Microbiology Laboratory,Microbiology Section,0,1000,
+309,Escherichia coli,ايشريشيا كولاي,All Types of Molasses and Hard Brown Sugar,L-10,Microbiology Laboratory,Microbiology Section,0,10,
+310,Escherichia coli,ايشريشيا كولاي,Concentrated Cane Syrup,L-11,Microbiology Laboratory,Microbiology Section,0,,
+311,Escherichia coli,ايشريشيا كولاي,Edible Essential Water,Q-4,Microbiology Laboratory,Microbiology Section,0,,
+312,Escherichia coli,ايشريشيا كولاي,Sesame Seed Products,Q-2,Microbiology Laboratory,Microbiology Section,0,,
+313,Escherichia coli,ايشريشيا كولاي,Swabs,ISO,Microbiology Laboratory,Microbiology Section,0,,
+314,Escherichia coli,ايشريشيا كولاي,Uncooked Pasta and Noodles (With or Without Filling),I-5,Microbiology Laboratory,Microbiology Section,0,,
+315,Escherichia coli,ايشريشيا كولاي,Soya Flours,I-3,Microbiology Laboratory,Microbiology Section,0,,
+316,Escherichia coli,ايشريشيا كولاي,Margarine (Plant-Based Extract),F-3,Microbiology Laboratory,Microbiology Section,0,,
+317,Escherichia coli,ايشريشيا كولاي,Butter Salted and Unsalted,F-1,Microbiology Laboratory,Microbiology Section,0,,
+318,Escherichia coli,ايشريشيا كولاي,Sauces,G-3,Microbiology Laboratory,Microbiology Section,0,10,
+319,Escherichia coli,ايشريشيا كولاي,Nuts,L-6,Microbiology Laboratory,Microbiology Section,0,10,
+320,Escherichia coli,ايشريشيا كولاي,Concentrated Tamarind,J-9,Microbiology Laboratory,Microbiology Section,0,,
+321,Escherichia coli,ايشريشيا كولاي,Dehydrated Desserts,L-2,Microbiology Laboratory,Microbiology Section,0,,
+322,Escherichia coli,ايشريشيا كولاي,Cakes and Bakery Products Ready to Eat,I-9,Microbiology Laboratory,Microbiology Section,0,,
+323,Escherichia coli,ايشريشيا كولاي,Puffed Flaked and Cereal Products,I-10,Microbiology Laboratory,Microbiology Section,0,10,
+324,Escherichia coli,ايشريشيا كولاي,Fresh Fruits and Vegetables,J-1,Microbiology Laboratory,Microbiology Section,0,100,
+325,Escherichia coli,ايشريشيا كولاي,Dried Fruits,J-3,Microbiology Laboratory,Microbiology Section,0,10,
+326,Escherichia coli,ايشريشيا كولاي,Dried Vegetables,J-2,Microbiology Laboratory,Microbiology Section,0,1000,
+327,Escherichia coli,ايشريشيا كولاي,(Cooked Crustacean and Molluscans (Chilled or Frozen,D-8,Microbiology Laboratory,Microbiology Section,0,500,
+328,Escherichia coli,ايشريشيا كولاي,Salted and / or Fermented Fish,D-7,Microbiology Laboratory,Microbiology Section,0,400,
+329,Escherichia coli,ايشريشيا كولاي,Smoked Fish,D-5,Microbiology Laboratory,Microbiology Section,0,500,
+330,Escherichia coli,ايشريشيا كولاي,(Raw Crustaceans (Chilled or Frozen,D-2,Microbiology Laboratory,Microbiology Section,0,500,
+331,Escherichia coli,ايشريشيا كولاي,"(Breaded Fish, Crustaceans and Mollusks Products (Frozen or Chilled",D-4,Microbiology Laboratory,Microbiology Section,0,500,
+332,Escherichia coli,ايشريشيا كولاي,Live Mollusks,D-3,Microbiology Laboratory,Microbiology Section,0,700,
+333,Escherichia coli,ايشريشيا كولاي,Raw Fish and Fish Products (Chilled or Frozen),D-1,Microbiology Laboratory,Microbiology Section,0,500,
+334,Escherichia coli,ايشريشيا كولاي,Whipped Cream,A-7,Microbiology Laboratory,Microbiology Section,0,,
+335,Escherichia coli,ايشريشيا كولاي,Pasteurized Cream (With or Without Added Flavour),A-6,Microbiology Laboratory,Microbiology Section,0,,
+337,Escherichia coli,ايشريشيا كولاي,Pasteurized Milk (With or Without Added Flavour),A-1,Microbiology Laboratory,Microbiology Section,0,,
+338,Escherichia coli,ايشريشيا كولاي,Soft Cheese,A-12,Microbiology Laboratory,Microbiology Section,0,100,
+339,Escherichia coli,ايشريشيا كولاي,Fermented Cream,A-8,Microbiology Laboratory,Microbiology Section,0,,
+340,Escherichia coli,ايشريشيا كولاي,Ice Cream,A-16,Microbiology Laboratory,Microbiology Section,0,,
+341,Escherichia coli,ايشريشيا كولاي,Hard and Semi Hard Cheese,A-13,Microbiology Laboratory,Microbiology Section,0,,
+342,Escherichia coli,ايشريشيا كولاي,Dried Ice Cream Mixtures,A-17,Microbiology Laboratory,Microbiology Section,0,,
+343,Enumeration of Bacillus cereus,باسيليس سيريس,Biscuits,B-1,Microbiology Laboratory,Microbiology Section,0,1000,
+344,Enumeration of Bacillus cereus,باسيليس سيريس,Shelf Stable Dried Biscuits,B-2,Microbiology Laboratory,Microbiology Section,0,1000,
+345,Enumeration of Bacillus cereus,باسيليس سيريس,Dried and Instant Products Requiring Reconstitution,B-3,Microbiology Laboratory,Microbiology Section,0,1000,
+347,Enumeration of Bacillus cereus,باسيليس سيريس,Cured and / or Smoked Meat,C-6,Microbiology Laboratory,Microbiology Section,0,1000,
+348,Enumeration of Bacillus cereus,باسيليس سيريس,Puffed Flaked and Cereal Products,I-10,Microbiology Laboratory,Microbiology Section,0,100000,
+349,Enumeration of Bacillus cereus,باسيليس سيريس,Cakes and Bakery Products Ready to Eat,I-9,Microbiology Laboratory,Microbiology Section,0,0,
+350,Enumeration of Bacillus cereus,باسيليس سيريس,Fried Potatoes,J-8,Microbiology Laboratory,Microbiology Section,0,100000,
+351,Enumeration of Bacillus cereus,باسيليس سيريس,Dried Herbs and Spices Ready to Eat,G-5,Microbiology Laboratory,Microbiology Section,0,10000,
+352,Enumeration of Bacillus cereus,باسيليس سيريس,Soya Flours,I-3,Microbiology Laboratory,Microbiology Section,0,0,
+353,Enumeration of Bacillus cereus,باسيليس سيريس,  Cereals Flours and by Products such as Bran,I-2,Microbiology Laboratory,Microbiology Section,0,10000,
+354,Enumeration of Bacillus cereus,باسيليس سيريس,Uncooked Pasta and Noodles (With or Without Filling),I-5,Microbiology Laboratory,Microbiology Section,0,1000,
+355,Enumeration of Bacillus cereus,باسيليس سيريس,Starch and Starch Containing Products,I-4,Microbiology Laboratory,Microbiology Section,0,100000,
+356,Enumeration of Bacillus cereus,باسيليس سيريس,Edible Essential Water,Q-4,Microbiology Laboratory,Microbiology Section,0,0,
+357,Enumeration of Bacillus cereus,باسيليس سيريس, Rice,P-5,Microbiology Laboratory,Microbiology Section,0,10000,
+358,Enumeration of Bacillus cereus,باسيليس سيريس,Sandwiches and Filled Rolls With Salad,P-1,Microbiology Laboratory,Microbiology Section,0,10000,
+359,Enumeration of Bacillus cereus,باسيليس سيريس,Ready-to-Eat Meals,P-4,Microbiology Laboratory,Microbiology Section,0,10000,
+360,Coliforms,كوليفورم,Low Calories Beverages,O-9,Microbiology Laboratory,Microbiology Section,0,1,
+361,Coliforms,كوليفورم,Bottled Water,N-1,Microbiology Laboratory,Microbiology Section,0,,
+362,Coliforms,كوليفورم,Carbonated Beverages,O-1,Microbiology Laboratory,Microbiology Section,0,10,
+363,Coliforms,كوليفورم,Unbottled Water,N-3,Microbiology Laboratory,Microbiology Section,0,10,
+364,Coliforms,كوليفورم,Pasteurized Soya Drink,O-7,Microbiology Laboratory,Microbiology Section,0,10,
+365,Coliforms,كوليفورم,Pasteurized Fruit Juice and Drink,O-3,Microbiology Laboratory,Microbiology Section,0,100,
+366,Coliforms,كوليفورم,Edible Essential Water,Q-4,Microbiology Laboratory,Microbiology Section,0,10,
+367,Coliforms,كوليفورم,Uncooked Pasta and Noodles (With or Without Filling),I-5,Microbiology Laboratory,Microbiology Section,0,100,
+368,Coliforms,كوليفورم,Coffee and Derivatives,G-8,Microbiology Laboratory,Microbiology Section,0,100,
+369,Coliforms,كوليفورم,Dried Herbs,G-6,Microbiology Laboratory,Microbiology Section,0,10000,
+370,Coliforms,كوليفورم,All Types of Tea,G-7,Microbiology Laboratory,Microbiology Section,0,100,
+371,Coliforms,كوليفورم,Arabic Sweets,L-9,Microbiology Laboratory,Microbiology Section,0,,
+372,Coliforms,كوليفورم,Milk Shakes,A-18,Microbiology Laboratory,Microbiology Section,0,10,
+373,Moisture,الرطوبة,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Food Chemistry Analysis Section,,,%
+374,Moisture,الرطوبة,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Food Chemistry Analysis Section,,8,%
+375,Moisture,الرطوبة,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Food Chemistry Analysis Section,,10,%
+376,Moisture,الرطوبة,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Food Chemistry Analysis Section,,13,%
+377,Moisture,الرطوبة,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+378,Moisture,الرطوبة,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Food Chemistry Analysis Section,,13,%
+379,Moisture,الرطوبة,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Food Chemistry Analysis Section,,,%
+380,Moisture,الرطوبة,Sesame Seed Products,Q-2,Chemistry Laboratory,Food Chemistry Analysis Section,,,%
+381,Moisture,الرطوبة,Cereal and Legume ,I-1,Chemistry Laboratory,Food Chemistry Analysis Section,,14,%
+382,Temperature C,درجة الحرارة,Unbottled Water,N-3,Chemistry Laboratory,Water Chemistry Analysis Section,,,C
+383,Temperature C,درجة الحرارة,Bottled Water,N-1,Chemistry Laboratory,Water Chemistry Analysis Section,,,C
+384,PH,الرقم الهيدروجيني,Unbottled Water,N-3,Chemistry Laboratory,Water Chemistry Analysis Section,6.5,8.5,
+385,PH,الرقم الهيدروجيني,Bottled Water,N-1,Chemistry Laboratory,Water Chemistry Analysis Section,6.5,8.5,
+386,Total dissolved salt TDS ppm,إجمالي الأملاح الذائبة جزء في المليون,Unbottled Water,N-3,Chemistry Laboratory,Water Chemistry Analysis Section,100,1000,mg/l
+387,Total dissolved salt TDS ppm,إجمالي الأملاح الذائبة جزء في المليون,Bottled Water,N-1,Chemistry Laboratory,Water Chemistry Analysis Section,100,500,mg/l
+388,Dissolved Oxygen,الأكسجين المذاب,Unbottled Water,N-3,Chemistry Laboratory,Water Chemistry Analysis Section,,,%
+389,Dissolved Oxygen,الأكسجين المذاب,Bottled Water,N-1,Chemistry Laboratory,Water Chemistry Analysis Section,,,%
+390,Turbidity  (NTU),العكارة,Unbottled Water,N-3,Chemistry Laboratory,Water Chemistry Analysis Section,0,5,NUT
+391,Turbidity  (NTU),العكارة,Bottled Water,N-1,Chemistry Laboratory,Water Chemistry Analysis Section,0,5,NUT
+392,Total Hardness,صلابة كاملة,Unbottled Water,N-3,Chemistry Laboratory,Water Chemistry Analysis Section,0,300,mg/l
+393,Total Hardness,صلابة كاملة,Bottled Water,N-1,Chemistry Laboratory,Water Chemistry Analysis Section,0,300,mg/l
+394,Total Alkalinity,القلوية الكلية,Unbottled Water,N-3,Chemistry Laboratory,Water Chemistry Analysis Section,,,mg/l
+395,Total Alkalinity,القلوية الكلية,Bottled Water,N-1,Chemistry Laboratory,Water Chemistry Analysis Section,,,mg/l
+396,Carbonate,كربونات,Unbottled Water,N-3,Chemistry Laboratory,Water Chemistry Analysis Section,,,mg/l
+397,Carbonate,كربونات,Bottled Water,N-1,Chemistry Laboratory,Water Chemistry Analysis Section,,,mg/l
+398,Floride,فلورايد,Unbottled Water,N-3,Chemistry Laboratory,Water Chemistry Analysis Section,0,1.5,mg/l
+399,Floride,فلورايد,Bottled Water,N-1,Chemistry Laboratory,Water Chemistry Analysis Section,0.7,1.5,mg/l
+400,Chloride,كلوريد,Unbottled Water,N-3,Chemistry Laboratory,Water Chemistry Analysis Section,0,250,mg/l
+401,Chloride,كلوريد,Bottled Water,N-1,Chemistry Laboratory,Water Chemistry Analysis Section,0,250,mg/l
+402,Nitrite,النتريت,Unbottled Water,N-3,Chemistry Laboratory,Water Chemistry Analysis Section,0,3,mg/l
+403,Nitrite,النتريت,Bottled Water,N-1,Chemistry Laboratory,Water Chemistry Analysis Section,0,3,mg/l
+404,Bromide,البروميد,Unbottled Water,N-3,Chemistry Laboratory,Water Chemistry Analysis Section,,,mg/l
+405,Bromide,البروميد,Bottled Water,N-1,Chemistry Laboratory,Water Chemistry Analysis Section,,,mg/l
+406,Nitrate,نترات,Unbottled Water,N-3,Chemistry Laboratory,Water Chemistry Analysis Section,0,50,mg/l
+407,Nitrate,نترات,Bottled Water,N-1,Chemistry Laboratory,Water Chemistry Analysis Section,0,50,mg/l
+408,Phosphate,فوسفات,Unbottled Water,N-3,Chemistry Laboratory,Water Chemistry Analysis Section,,,mg/l
+409,Phosphate,فوسفات,Bottled Water,N-1,Chemistry Laboratory,Water Chemistry Analysis Section,,,mg/l
+410,Sulphate,الكبريتات,Unbottled Water,N-3,Chemistry Laboratory,Water Chemistry Analysis Section,0,250,mg/l
+411,Sulphate,الكبريتات,Bottled Water,N-1,Chemistry Laboratory,Water Chemistry Analysis Section,0,250,mg/l
+412,Sodium,الصوديوم,Unbottled Water,N-3,Chemistry Laboratory,Water Chemistry Analysis Section,0,200,mg/l
+413,Sodium,الصوديوم,Bottled Water,N-1,Chemistry Laboratory,Water Chemistry Analysis Section,0,200,mg/l
+414,Ammonium,الأمونيوم,Unbottled Water,N-3,Chemistry Laboratory,Water Chemistry Analysis Section,,,mg/l
+415,Ammonium,الأمونيوم,Bottled Water,N-1,Chemistry Laboratory,Water Chemistry Analysis Section,,,mg/l
+416,Potassium,البوتاسيوم,Unbottled Water,N-3,Chemistry Laboratory,Water Chemistry Analysis Section,,,mg/l
+417,Potassium,البوتاسيوم,Bottled Water,N-1,Chemistry Laboratory,Water Chemistry Analysis Section,,,mg/l
+418,Magnesium,المغنيسيوم,Unbottled Water,N-3,Chemistry Laboratory,Water Chemistry Analysis Section,,,mg/l
+419,Magnesium,المغنيسيوم,Bottled Water,N-1,Chemistry Laboratory,Water Chemistry Analysis Section,,,mg/l
+420,Calcium,الكالسيوم,Unbottled Water,N-3,Chemistry Laboratory,Water Chemistry Analysis Section,,,mg/l
+421,Calcium,الكالسيوم,Bottled Water,N-1,Chemistry Laboratory,Water Chemistry Analysis Section,0,200,mg/l
+422,G2 (ppb),جي 2,,,Chemistry Laboratory,Mycotoxin Analysis Section,,,
+424,G1 (ppb),جي 1,Coffee and Derivatives,G-8,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+464,Total Aflatoxins,الأفلاتوكسينات الكلية,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Mycotoxin Analysis Section,,4,
+465,Total Aflatoxins,الأفلاتوكسينات الكلية,Cereal and Legume ,I-1,Chemistry Laboratory,Mycotoxin Analysis Section,,20,
+468,Total Aflatoxins,الأفلاتوكسينات الكلية,Sesame Seed Products,Q-2,Chemistry Laboratory,Mycotoxin Analysis Section,,20,
+471,Total Aflatoxins,الأفلاتوكسينات الكلية,Nuts,L-6,Chemistry Laboratory,Mycotoxin Analysis Section,,10,ppb
+472,Total Aflatoxins,الأفلاتوكسينات الكلية,Nuts,L-6,Chemistry Laboratory,Mycotoxin Analysis Section,,20,ppb
+473,Total Aflatoxins,الأفلاتوكسينات الكلية,Nuts,L-6,Chemistry Laboratory,Mycotoxin Analysis Section,,15,ppb
+474,Total Aflatoxins,الأفلاتوكسينات الكلية,Nuts,L-6,Chemistry Laboratory,Mycotoxin Analysis Section,,15,
+475,Total Aflatoxins,الأفلاتوكسينات الكلية,Nuts,L-6,Chemistry Laboratory,Mycotoxin Analysis Section,,20,
+476,Total Aflatoxins,الأفلاتوكسينات الكلية,Nuts,L-6,Chemistry Laboratory,Mycotoxin Analysis Section,,10,ppb
+501,Total Aflatoxins,الأفلاتوكسينات الكلية,Sauces,G-3,Chemistry Laboratory,Mycotoxin Analysis Section,,20,
+503,Total Aflatoxins,الأفلاتوكسينات الكلية,Fried Potatoes,J-8,Chemistry Laboratory,Mycotoxin Analysis Section,,20,
+504,Total Aflatoxins,الأفلاتوكسينات الكلية,Dried Fruits,J-3,Chemistry Laboratory,Mycotoxin Analysis Section,,20,
+505,Barium,الباريوم,(Raw Meat (Cold or Chilled,C-1,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+506,Barium,الباريوم,(Raw Crustaceans (Chilled or Frozen,D-2,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+507,Barium,الباريوم,Raw Fish and Fish Products (Chilled or Frozen),D-1,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+508,Barium,الباريوم,Unbottled Water,N-3,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+509,Barium,الباريوم,Bottled Water,N-1,Chemistry Laboratory,Heavy Metal Analysis Section,,700,ppb
+510,Barium,الباريوم,Raw Ediable Offal,C-5,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+511,Barium,الباريوم,All Types of Molasses and Hard Brown Sugar,L-10,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+512,Barium,الباريوم,Honey,L-8,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+513,Barium,الباريوم,Raw Poultry (Chilled or Frozen) ,C-2,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+514,beryllium,البريليوم,Unbottled Water,N-3,Chemistry Laboratory,Heavy Metal Analysis Section,,700,ppb
+515,beryllium,البريليوم,Bottled Water,N-1,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+516,beryllium,البريليوم,Raw Ediable Offal,C-5,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+517,beryllium,البريليوم,(Raw Meat (Cold or Chilled,C-1,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+518,beryllium,البريليوم,(Raw Crustaceans (Chilled or Frozen,D-2,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+519,beryllium,البريليوم,Raw Fish and Fish Products (Chilled or Frozen),D-1,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+520,beryllium,البريليوم,Honey,L-8,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+521,beryllium,البريليوم,All Types of Molasses and Hard Brown Sugar,L-10,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+522,beryllium,البريليوم,Raw Poultry (Chilled or Frozen) ,C-2,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+523,Cadmium,الكادميوم,(Raw Meat (Cold or Chilled,C-1,Chemistry Laboratory,Heavy Metal Analysis Section,,50,ppb
+524,Cadmium,الكادميوم,(Raw Crustaceans (Chilled or Frozen,D-2,Chemistry Laboratory,Heavy Metal Analysis Section,,100,ppb
+525,Cadmium,الكادميوم,Raw Fish and Fish Products (Chilled or Frozen),D-1,Chemistry Laboratory,Heavy Metal Analysis Section,,50,ppb
+526,Cadmium,الكادميوم,Unbottled Water,N-3,Chemistry Laboratory,Heavy Metal Analysis Section,,3,ppb
+527,Cadmium,الكادميوم,Bottled Water,N-1,Chemistry Laboratory,Heavy Metal Analysis Section,,3,ppb
+528,Cadmium,الكادميوم,Raw Ediable Offal,C-5,Chemistry Laboratory,Heavy Metal Analysis Section,,1000,ppb
+529,Cadmium,الكادميوم,Raw Ediable Offal,C-5,Chemistry Laboratory,Heavy Metal Analysis Section,,500,ppb
+530,Cadmium,الكادميوم,Raw Fish and Fish Products (Chilled or Frozen),D-1,Chemistry Laboratory,Heavy Metal Analysis Section,,500,ppb
+531,Cadmium,الكادميوم,(Raw Crustaceans (Chilled or Frozen,D-2,Chemistry Laboratory,Heavy Metal Analysis Section,,500,ppb
+532,Cadmium,الكادميوم,Raw Fish and Fish Products (Chilled or Frozen),D-1,Chemistry Laboratory,Heavy Metal Analysis Section,,250,ppb
+533,Cadmium,الكادميوم,(Raw Crustaceans (Chilled or Frozen,D-2,Chemistry Laboratory,Heavy Metal Analysis Section,,500,ppb
+534,Cadmium,الكادميوم,Raw Poultry (Chilled or Frozen) ,C-2,Chemistry Laboratory,Heavy Metal Analysis Section,,50,ppb
+535,Cadmium,الكادميوم,All Types of Molasses and Hard Brown Sugar,L-10,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+536,Cadmium,الكادميوم,Honey,L-8,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+537,Chromium,الكروم,Raw Ediable Offal,C-5,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+540,Chromium,الكروم,Raw Fish and Fish Products (Chilled or Frozen),D-1,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+541,Chromium,الكروم,Raw Poultry (Chilled or Frozen) ,C-2,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+542,Chromium,الكروم,Honey,L-8,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+543,Chromium,الكروم,(Raw Crustaceans (Chilled or Frozen,D-2,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+544,Chromium,الكروم,All Types of Molasses and Hard Brown Sugar,L-10,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+545,Chromium,الكروم,Unbottled Water,N-3,Chemistry Laboratory,Heavy Metal Analysis Section,,50,ppb
+546,Chromium,الكروم,Bottled Water,N-1,Chemistry Laboratory,Heavy Metal Analysis Section,,50,ppb
+547,Copper,نحاس,Raw Ediable Offal,C-5,Chemistry Laboratory,Heavy Metal Analysis Section,,,
+548,Copper,نحاس,Raw Poultry (Chilled or Frozen) ,C-2,Chemistry Laboratory,Heavy Metal Analysis Section,,,
+549,Copper,نحاس,Raw Fish and Fish Products (Chilled or Frozen),D-1,Chemistry Laboratory,Heavy Metal Analysis Section,,,
+550,Copper,نحاس,(Raw Crustaceans (Chilled or Frozen,D-2,Chemistry Laboratory,Heavy Metal Analysis Section,,,
+551,Copper,نحاس,Honey,L-8,Chemistry Laboratory,Heavy Metal Analysis Section,,,
+552,Copper,نحاس,All Types of Molasses and Hard Brown Sugar,L-10,Chemistry Laboratory,Heavy Metal Analysis Section,,,
+553,Copper,نحاس,Unbottled Water,N-3,Chemistry Laboratory,Heavy Metal Analysis Section,,2000,ppb
+554,Copper,نحاس,Bottled Water,N-1,Chemistry Laboratory,Heavy Metal Analysis Section,,2000,ppb
+555,Copper,نحاس,(Raw Meat (Cold or Chilled,C-1,Chemistry Laboratory,Heavy Metal Analysis Section,,,
+556,Chromium,الكروم,(Raw Meat (Cold or Chilled,C-1,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+557,Manganese,المنغنيز,Raw Ediable Offal,C-5,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+558,Manganese,المنغنيز,(Raw Meat (Cold or Chilled,C-1,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+559,Manganese,المنغنيز,Raw Poultry (Chilled or Frozen) ,C-2,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+560,Manganese,المنغنيز,Raw Fish and Fish Products (Chilled or Frozen),D-1,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+561,Manganese,المنغنيز,(Raw Crustaceans (Chilled or Frozen,D-2,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+562,Manganese,المنغنيز,Honey,L-8,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+563,Manganese,المنغنيز,All Types of Molasses and Hard Brown Sugar,L-10,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+564,Manganese,المنغنيز,Unbottled Water,N-3,Chemistry Laboratory,Heavy Metal Analysis Section,,400,ppb
+565,Manganese,المنغنيز,Bottled Water,N-1,Chemistry Laboratory,Heavy Metal Analysis Section,,500,ppb
+566,Nickle,نيكل,Raw Ediable Offal,C-5,Chemistry Laboratory,Heavy Metal Analysis Section,,,
+567,Nickle,نيكل,Raw Poultry (Chilled or Frozen) ,C-2,Chemistry Laboratory,Heavy Metal Analysis Section,,,
+568,Nickle,نيكل,(Raw Meat (Cold or Chilled,C-1,Chemistry Laboratory,Heavy Metal Analysis Section,,,
+569,Nickle,نيكل,Raw Fish and Fish Products (Chilled or Frozen),D-1,Chemistry Laboratory,Heavy Metal Analysis Section,,,
+570,Nickle,نيكل,(Raw Crustaceans (Chilled or Frozen,D-2,Chemistry Laboratory,Heavy Metal Analysis Section,,,
+571,Nickle,نيكل,Honey,L-8,Chemistry Laboratory,Heavy Metal Analysis Section,,,
+572,Nickle,نيكل,All Types of Molasses and Hard Brown Sugar,L-10,Chemistry Laboratory,Heavy Metal Analysis Section,,,
+573,Nickle,نيكل,Unbottled Water,N-3,Chemistry Laboratory,Heavy Metal Analysis Section,,70,ppb
+574,Nickle,نيكل,Bottled Water,N-1,Chemistry Laboratory,Heavy Metal Analysis Section,,20,ppb
+575,lead,رصاص,(Raw Meat (Cold or Chilled,C-1,Chemistry Laboratory,Heavy Metal Analysis Section,,100,ppb
+576,lead,رصاص,(Raw Crustaceans (Chilled or Frozen,D-2,Chemistry Laboratory,Heavy Metal Analysis Section,,500,ppb
+577,lead,رصاص,Raw Fish and Fish Products (Chilled or Frozen),D-1,Chemistry Laboratory,Heavy Metal Analysis Section,,300,ppb
+578,lead,رصاص,Raw Fish and Fish Products (Chilled or Frozen),D-1,Chemistry Laboratory,Heavy Metal Analysis Section,,2000,ppb
+579,lead,رصاص,Unbottled Water,N-3,Chemistry Laboratory,Heavy Metal Analysis Section,,10,ppb
+580,lead,رصاص,Bottled Water,N-1,Chemistry Laboratory,Heavy Metal Analysis Section,,10,ppb
+581,lead,رصاص,Raw Ediable Offal,C-5,Chemistry Laboratory,Heavy Metal Analysis Section,,500,ppb
+582,lead,رصاص,All Types of Molasses and Hard Brown Sugar,L-10,Chemistry Laboratory,Heavy Metal Analysis Section,,,
+583,lead,رصاص,Honey,L-8,Chemistry Laboratory,Heavy Metal Analysis Section,,100,ppb
+584,lead,رصاص,Raw Poultry (Chilled or Frozen) ,C-2,Chemistry Laboratory,Heavy Metal Analysis Section,,100,ppb
+585,Selenium,السيلينيوم,Raw Ediable Offal,C-5,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+586,Selenium,السيلينيوم,Raw Poultry (Chilled or Frozen) ,C-2,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+587,Selenium,السيلينيوم,(Raw Meat (Cold or Chilled,C-1,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+588,Selenium,السيلينيوم,Raw Fish and Fish Products (Chilled or Frozen),D-1,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+589,Selenium,السيلينيوم,Honey,L-8,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+590,Selenium,السيلينيوم,All Types of Molasses and Hard Brown Sugar,L-10,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+591,Selenium,السيلينيوم,Unbottled Water,N-3,Chemistry Laboratory,Heavy Metal Analysis Section,,40,ppb
+592,Selenium,السيلينيوم,Bottled Water,N-1,Chemistry Laboratory,Heavy Metal Analysis Section,,10,ppb
+593,Selenium,السيلينيوم,(Raw Crustaceans (Chilled or Frozen,D-2,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+594,Uranium,اليورانيوم,Raw Ediable Offal,C-5,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+595,Uranium,اليورانيوم,Raw Poultry (Chilled or Frozen) ,C-2,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+596,Uranium,اليورانيوم,(Raw Meat (Cold or Chilled,C-1,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+597,Uranium,اليورانيوم,Raw Fish and Fish Products (Chilled or Frozen),D-1,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+598,Uranium,اليورانيوم,(Raw Crustaceans (Chilled or Frozen,D-2,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+599,Uranium,اليورانيوم,All Types of Molasses and Hard Brown Sugar,L-10,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+600,Uranium,اليورانيوم,Honey,L-8,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+601,Uranium,اليورانيوم,Unbottled Water,N-3,Chemistry Laboratory,Heavy Metal Analysis Section,,30,ppb
+602,Uranium,اليورانيوم,Bottled Water,N-1,Chemistry Laboratory,Heavy Metal Analysis Section,,2,ppb
+603,Total Mercury,إجمالي الزئبق,(Raw Meat (Cold or Chilled,C-1,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+604,Total Mercury,إجمالي الزئبق,Raw Ediable Offal,C-5,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+605,Total Mercury,إجمالي الزئبق,Raw Poultry (Chilled or Frozen) ,C-2,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+606,Total Mercury,إجمالي الزئبق,Raw Fish and Fish Products (Chilled or Frozen),D-1,Chemistry Laboratory,Heavy Metal Analysis Section,,1000,ppb
+607,Total Mercury,إجمالي الزئبق,(Raw Crustaceans (Chilled or Frozen,D-2,Chemistry Laboratory,Heavy Metal Analysis Section,,500,ppb
+608,Total Mercury,إجمالي الزئبق,(Raw Crustaceans (Chilled or Frozen,D-2,Chemistry Laboratory,Heavy Metal Analysis Section,,1000,ppb
+609,Total Mercury,إجمالي الزئبق,Unbottled Water,N-3,Chemistry Laboratory,Heavy Metal Analysis Section,,6,ppb
+610,Total Mercury,إجمالي الزئبق,Bottled Water,N-1,Chemistry Laboratory,Heavy Metal Analysis Section,,1,ppb
+611,Total Mercury,إجمالي الزئبق,All Types of Molasses and Hard Brown Sugar,L-10,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+612,Total Mercury,إجمالي الزئبق,Honey,L-8,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+613,Zinc,الزنك,Raw Ediable Offal,C-5,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+614,Zinc,الزنك,(Raw Meat (Cold or Chilled,C-1,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+615,Zinc,الزنك,Raw Fish and Fish Products (Chilled or Frozen),D-1,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+616,Zinc,الزنك,Raw Poultry (Chilled or Frozen) ,C-2,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+617,Zinc,الزنك,Honey,L-8,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+618,Zinc,الزنك,All Types of Molasses and Hard Brown Sugar,L-10,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+619,Zinc,الزنك,Unbottled Water,N-3,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+620,Zinc,الزنك,Bottled Water,N-1,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+621,Zinc,الزنك,(Raw Crustaceans (Chilled or Frozen,D-2,Chemistry Laboratory,Heavy Metal Analysis Section,,40000,ppb
+634,Moisture,الرطوبة,Cereal and Legume ,I-1,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+635,Moisture,الرطوبة,Cereal and Legume ,I-1,Chemistry Laboratory,Food Chemistry Analysis Section,,14.5,%
+636,Moisture,الرطوبة,Cereal and Legume ,I-1,Chemistry Laboratory,Food Chemistry Analysis Section,,14,%
+637,Moisture,الرطوبة,Cereal and Legume ,I-1,Chemistry Laboratory,Food Chemistry Analysis Section,,13,%
+638,Moisture,الرطوبة,Cereal and Legume ,I-1,Chemistry Laboratory,Food Chemistry Analysis Section,,9,%
+639,Moisture,الرطوبة,Cereal and Legume ,I-1,Chemistry Laboratory,Food Chemistry Analysis Section,,15,%
+640,Moisture,الرطوبة,Cereal and Legume ,I-1,Chemistry Laboratory,Food Chemistry Analysis Section,,15,%
+641,Moisture,الرطوبة,Cereal and Legume ,I-1,Chemistry Laboratory,Food Chemistry Analysis Section,,13,%
+642,Moisture,الرطوبة,Cereal and Legume ,I-1,Chemistry Laboratory,Food Chemistry Analysis Section,,12,%
+643,Moisture,الرطوبة,Dried Fruits,J-3,Chemistry Laboratory,Food Chemistry Analysis Section,,,%
+644,Moisture,الرطوبة,Sauces,G-3,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+645,Moisture,الرطوبة,  Cereals Flours and by Products such as Bran,I-2,Chemistry Laboratory,Food Chemistry Analysis Section,,14.5,%
+646,Moisture,الرطوبة,  Cereals Flours and by Products such as Bran,I-2,Chemistry Laboratory,Food Chemistry Analysis Section,,,%
+647,Moisture,الرطوبة,Fried Potatoes,J-8,Chemistry Laboratory,Food Chemistry Analysis Section,,3.29,%
+648,Moisture,الرطوبة,Nuts,L-6,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+649,Moisture,الرطوبة,Nuts,L-6,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+650,Moisture,الرطوبة,Nuts,L-6,Chemistry Laboratory,Food Chemistry Analysis Section,,,%
+651,Moisture,الرطوبة,Coffee and Derivatives,G-8,Chemistry Laboratory,Food Chemistry Analysis Section,,6,%
+652,Moisture,الرطوبة,Fresh Unpasteurized Juices,O-2,Chemistry Laboratory,Food Chemistry Analysis Section,,,%
+653,Moisture,الرطوبة,Malt Malt Derivatives,I-13,Chemistry Laboratory,Food Chemistry Analysis Section,,,%
+654,Moisture,الرطوبة,Arabic Sweets,L-9,Chemistry Laboratory,Food Chemistry Analysis Section,11,14,%
+655,Ash,الرماد,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+656,Ash,الرماد,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Food Chemistry Analysis Section,,8,%
+657,Ash,الرماد,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Food Chemistry Analysis Section,,12,%
+658,Ash,الرماد,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Food Chemistry Analysis Section,,7,%
+659,Ash,الرماد,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Food Chemistry Analysis Section,,,%
+660,Ash,الرماد,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Food Chemistry Analysis Section,,9.5,%
+661,Ash,الرماد,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Food Chemistry Analysis Section,,8,%
+662,Ash,الرماد,Cereal and Legume ,I-1,Chemistry Laboratory,Food Chemistry Analysis Section,,1.3,%
+663,Ash,الرماد,Cereal and Legume ,I-1,Chemistry Laboratory,Food Chemistry Analysis Section,,7,%
+664,Ash,الرماد,Cereal and Legume ,I-1,Chemistry Laboratory,Food Chemistry Analysis Section,,3,%
+665,Ash,الرماد,Sauces,G-3,Chemistry Laboratory,Food Chemistry Analysis Section,,10,%
+666,Ash,الرماد,Fresh Fruits and Vegetables,J-1,Chemistry Laboratory,Food Chemistry Analysis Section,,,%
+667,Ash,الرماد,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Food Chemistry Analysis Section,,6,%
+668,Ash,الرماد,  Cereals Flours and by Products such as Bran,I-2,Chemistry Laboratory,Food Chemistry Analysis Section,,1.75,%
+669,Ash,الرماد,  Cereals Flours and by Products such as Bran,I-2,Chemistry Laboratory,Food Chemistry Analysis Section,,,%
+670,Concentration,التركيز,Fresh Unpasteurized Juices,O-2,Chemistry Laboratory,Food Chemistry Analysis Section,15.35,,%
+671,Concentration,التركيز,Fresh Unpasteurized Juices,O-2,Chemistry Laboratory,Food Chemistry Analysis Section,14.81,,%
+672,Concentration,التركيز,Fresh Unpasteurized Juices,O-2,Chemistry Laboratory,Food Chemistry Analysis Section,10.55,,%
+673,Concentration,التركيز,Fresh Fruits and Vegetables,J-1,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+674,Refractive index,معامل الانكسار,Sauces,G-3,Chemistry Laboratory,Food Chemistry Analysis Section,1.4677,1.4705,
+675,Acidity,الحموضة,Sauces,G-3,Chemistry Laboratory,Food Chemistry Analysis Section,,3.3,%
+676,Acidity,الحموضة,Sauces,G-3,Chemistry Laboratory,Food Chemistry Analysis Section,0.3,1.5,
+677,Acidity,الحموضة,Fresh Unpasteurized Juices,O-2,Chemistry Laboratory,Food Chemistry Analysis Section,0.25,0.5,%
+678,Rancidity,التزنخ,Sauces,G-3,Chemistry Laboratory,Food Chemistry Analysis Section,,10,
+679,PH,الرقم الهيدروجيني,Fresh Unpasteurized Juices,O-2,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+680,Aflatoxin G1,أفلاتوكسين جي 1,,,Chemistry Laboratory,Mycotoxin Analysis Section,,,
+681,Aflatoxin B2,أفلاتوكسين بي 2,,,Chemistry Laboratory,Mycotoxin Analysis Section,,,
+682,Aflatoxin B1,أفلاتوكسين بي 1,,,Chemistry Laboratory,Mycotoxin Analysis Section,,,
+683,Total Aflatoxins,الأفلاتوكسينات الكلية,Coffee and Derivatives,G-8,Chemistry Laboratory,Mycotoxin Analysis Section,,,
+684,Total Aflatoxins,الأفلاتوكسينات الكلية,Malt Malt Derivatives,I-13,Chemistry Laboratory,Mycotoxin Analysis Section,,20,
+685,Total Aflatoxins,الأفلاتوكسينات الكلية,Fresh Fruits and Vegetables,J-1,Chemistry Laboratory,Mycotoxin Analysis Section,,20,
+686,Total Aflatoxins,الأفلاتوكسينات الكلية,Honey,L-8,Chemistry Laboratory,Mycotoxin Analysis Section,,20,
+687,Detection of pesticide residues,الكشف عن متبقيات المبيدات,,,Microbiology Laboratory,,,,
+688,Detection of pesticide residues,الكشف عن متبقيات المبيدات,,,Chemistry Laboratory,Pesticide Analysis Section,,,
+689,Detection of pesticide residues,الكشف عن متبقيات المبيدات,Fresh Fruits and Vegetables,J-1,Chemistry Laboratory,Pesticide Analysis Section,,10,PPM
+690,G1 (ppb),جي 1,,,Chemistry Laboratory,Mycotoxin Analysis Section,,,
+691,Acidity,الحموضة,Honey,L-8,Chemistry Laboratory,Food Chemistry Analysis Section,,50,meq/Kg
+692,Acidity,الحموضة,,,,,,,
+693,Concentration,التركيز,Fresh Unpasteurized Juices,O-2,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+694,Pesticide concentrations less than 0.01,تراكيز المبيدات أقل من 0.01,,,,,,,
+695,Sliver,الفضة,(Raw Meat (Cold or Chilled,C-1,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+696,Detection of pesticide residues,تراكيز المبيدات أقل من 0.01,Fresh Fruits and Vegetables,J-1,Chemistry Laboratory,Pesticide Analysis Section,,,
+697,Aluminum,الألومنيوم,(Raw Meat (Cold or Chilled,C-1,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+698,textures test,اختبار القوام,Fresh Fruits and Vegetables,J-1,Chemistry Laboratory,Pesticide Analysis Section,,,
+699,Total  Arsenic,الزرنيخ الكلي,(Raw Meat (Cold or Chilled,C-1,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+700,Cobalt,الكوبالت,(Raw Meat (Cold or Chilled,C-1,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+701,Cesium,السيزيوم,(Raw Meat (Cold or Chilled,C-1,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+702,Copper,النحاس,(Raw Meat (Cold or Chilled,C-1,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+703,Iron,الحديد,(Raw Meat (Cold or Chilled,C-1,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+704,Nickel,النيكل,(Raw Meat (Cold or Chilled,C-1,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+705,Rubidium,الروبيديوم,(Raw Meat (Cold or Chilled,C-1,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+706,Strontium,السترونشيوم,(Raw Meat (Cold or Chilled,C-1,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+707,Vanadium,الفاناديوم,(Raw Meat (Cold or Chilled,C-1,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+708,Electrical conductivity,التوصيلية الكهربائية,Unbottled Water,N-3,Chemistry Laboratory,Water Chemistry Analysis Section,,,µS/cm
+709,Electrical conductivity,التوصيلية الكهربائية,Bottled Water,N-1,Chemistry Laboratory,Water Chemistry Analysis Section,,,µS/cm
+710,Lead,الرصاص,(Raw Meat (Cold or Chilled,C-1,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+711,Fructose,الفركتوز,Honey,L-8,Chemistry Laboratory,Food Chemistry Analysis Section,,,%
+712,Glucose,الجلوكوز,Honey,L-8,Chemistry Laboratory,Food Chemistry Analysis Section,,,%
+713,Sucrose,السكروز,Honey,L-8,,Food Chemistry Analysis Section,,5,%
+714,Sucrose,السكروز,,,,,,,
+715,Maltose,المالتوز,Honey,L-8,Chemistry Laboratory,Food Chemistry Analysis Section,,,%
+716,Fructose + Glucose,الفركتوز + الجلوكوز,Honey,L-8,Chemistry Laboratory,Food Chemistry Analysis Section,60,,%
+717,HMF,هيدروكسي ميثيل فورفورال,Honey,L-8,Chemistry Laboratory,Food Chemistry Analysis Section,,80,ppm
+718,Aluminum,الألومنيوم,Raw Ediable Offal,C-5,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+719,Aluminum,الألومنيوم,Raw Poultry (Chilled or Frozen) ,C-2,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+720,Aluminum,الألومنيوم,Raw Fish and Fish Products (Chilled or Frozen),D-1,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+721,Aluminum,الألومنيوم,(Raw Crustaceans (Chilled or Frozen,D-2,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+722,Aluminum,الألومنيوم,Bottled Water,N-1,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+723,Aluminum,الألومنيوم,Unbottled Water,N-3,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+724,Aluminum,الألومنيوم,All Types of Molasses and Hard Brown Sugar,L-10,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+725,Aluminum,الألومنيوم,Honey,L-8,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+726,Iron,الحديد,Raw Ediable Offal,C-5,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+727,Iron,الحديد,Raw Poultry (Chilled or Frozen) ,C-2,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+728,Iron,الحديد,Raw Fish and Fish Products (Chilled or Frozen),D-1,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+729,Iron,الحديد,(Raw Crustaceans (Chilled or Frozen,D-2,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+730,Iron,الحديد,Bottled Water,N-1,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+731,Iron,الحديد,Unbottled Water,N-3,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+732,Iron,الحديد,All Types of Molasses and Hard Brown Sugar,L-10,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+733,Iron,الحديد,Honey,L-8,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+734,Lead,الرصاص,Raw Ediable Offal,C-5,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+735,Lead,الرصاص,Raw Poultry (Chilled or Frozen) ,C-2,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+736,Lead,الرصاص,Raw Fish and Fish Products (Chilled or Frozen),D-1,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+737,Lead,الرصاص,(Raw Crustaceans (Chilled or Frozen,D-2,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+738,Lead,الرصاص,Bottled Water,N-1,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+739,Lead,الرصاص,Unbottled Water,N-3,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+740,Lead,الرصاص,All Types of Molasses and Hard Brown Sugar,L-10,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+741,Lead,الرصاص,Honey,L-8,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+742,Rubidium,الروبيديوم,Raw Ediable Offal,C-5,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+743,Rubidium,الروبيديوم,Raw Poultry (Chilled or Frozen) ,C-2,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+744,Rubidium,الروبيديوم,Raw Fish and Fish Products (Chilled or Frozen),D-1,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+745,Rubidium,الروبيديوم,(Raw Crustaceans (Chilled or Frozen,D-2,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+746,Rubidium,الروبيديوم,Bottled Water,N-1,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+747,Rubidium,الروبيديوم,Unbottled Water,N-3,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+748,Rubidium,الروبيديوم,All Types of Molasses and Hard Brown Sugar,L-10,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+749,Rubidium,الروبيديوم,Honey,L-8,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+750,Total  Arsenic,الزرنيخ الكلي,Raw Ediable Offal,C-5,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+751,Total  Arsenic,الزرنيخ الكلي,Raw Poultry (Chilled or Frozen) ,C-2,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+752,Total  Arsenic,الزرنيخ الكلي,Raw Fish and Fish Products (Chilled or Frozen),D-1,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+753,Total  Arsenic,الزرنيخ الكلي,(Raw Crustaceans (Chilled or Frozen,D-2,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+754,Total  Arsenic,الزرنيخ الكلي,Bottled Water,N-1,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+755,Total  Arsenic,الزرنيخ الكلي,Unbottled Water,N-3,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+756,Total  Arsenic,الزرنيخ الكلي,All Types of Molasses and Hard Brown Sugar,L-10,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+757,Total  Arsenic,الزرنيخ الكلي,Honey,L-8,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+758,Strontium,السترونشيوم,Raw Ediable Offal,C-5,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+759,Strontium,السترونشيوم,Raw Poultry (Chilled or Frozen) ,C-2,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+760,Strontium,السترونشيوم,Raw Fish and Fish Products (Chilled or Frozen),D-1,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+761,Strontium,السترونشيوم,(Raw Crustaceans (Chilled or Frozen,D-2,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+762,Strontium,السترونشيوم,Bottled Water,N-1,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+763,Strontium,السترونشيوم,Unbottled Water,N-3,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+764,Strontium,السترونشيوم,All Types of Molasses and Hard Brown Sugar,L-10,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+765,Strontium,السترونشيوم,Honey,L-8,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+766,Cesium,السيزيوم,Raw Ediable Offal,C-5,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+767,Cesium,السيزيوم,Raw Poultry (Chilled or Frozen) ,C-2,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+768,Cesium,السيزيوم,Raw Fish and Fish Products (Chilled or Frozen),D-1,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+769,Cesium,السيزيوم,(Raw Crustaceans (Chilled or Frozen,D-2,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+770,Cesium,السيزيوم,Bottled Water,N-1,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+771,Cesium,السيزيوم,Unbottled Water,N-3,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+772,Cesium,السيزيوم,All Types of Molasses and Hard Brown Sugar,L-10,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+773,Cesium,السيزيوم,Honey,L-8,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+774,Vanadium,الفاناديوم,Raw Ediable Offal,C-5,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+775,Vanadium,الفاناديوم,Raw Poultry (Chilled or Frozen) ,C-2,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+776,Vanadium,الفاناديوم,Raw Fish and Fish Products (Chilled or Frozen),D-1,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+777,Vanadium,الفاناديوم,(Raw Crustaceans (Chilled or Frozen,D-2,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+778,Vanadium,الفاناديوم,Bottled Water,N-1,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+779,Vanadium,الفاناديوم,Unbottled Water,N-3,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+780,Vanadium,الفاناديوم,All Types of Molasses and Hard Brown Sugar,L-10,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+781,Vanadium,الفاناديوم,Honey,L-8,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+782,Sliver,الفضة,Raw Ediable Offal,C-5,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+783,Sliver,الفضة,Raw Poultry (Chilled or Frozen) ,C-2,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+784,Sliver,الفضة,Raw Fish and Fish Products (Chilled or Frozen),D-1,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+785,Sliver,الفضة,(Raw Crustaceans (Chilled or Frozen,D-2,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+786,Sliver,الفضة,Bottled Water,N-1,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+787,Sliver,الفضة,Unbottled Water,N-3,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+788,Sliver,الفضة,All Types of Molasses and Hard Brown Sugar,L-10,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+789,Sliver,الفضة,Honey,L-8,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+790,Cobalt,الكوبالت,Raw Ediable Offal,C-5,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+791,Cobalt,الكوبالت,Raw Poultry (Chilled or Frozen) ,C-2,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+792,Cobalt,الكوبالت,Raw Fish and Fish Products (Chilled or Frozen),D-1,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+793,Cobalt,الكوبالت,(Raw Crustaceans (Chilled or Frozen,D-2,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+794,Cobalt,الكوبالت,Bottled Water,N-1,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+795,Cobalt,الكوبالت,Unbottled Water,N-3,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+796,Cobalt,الكوبالت,All Types of Molasses and Hard Brown Sugar,L-10,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+797,Cobalt,الكوبالت,Honey,L-8,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+798,Copper,النحاس,Raw Ediable Offal,C-5,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+799,Copper,النحاس,Raw Poultry (Chilled or Frozen) ,C-2,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+800,Copper,النحاس,Raw Fish and Fish Products (Chilled or Frozen),D-1,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+801,Copper,النحاس,(Raw Crustaceans (Chilled or Frozen,D-2,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+802,Copper,النحاس,Bottled Water,N-1,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+803,Copper,النحاس,Unbottled Water,N-3,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+804,Copper,النحاس,All Types of Molasses and Hard Brown Sugar,L-10,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+805,Copper,النحاس,Honey,L-8,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+806,Nickel,النيكل,Raw Ediable Offal,C-5,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+807,Nickel,النيكل,Raw Poultry (Chilled or Frozen) ,C-2,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+808,Nickel,النيكل,Raw Fish and Fish Products (Chilled or Frozen),D-1,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+809,Nickel,النيكل,(Raw Crustaceans (Chilled or Frozen,D-2,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+810,Nickel,النيكل,Bottled Water,N-1,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+811,Nickel,النيكل,Unbottled Water,N-3,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+812,Nickel,النيكل,All Types of Molasses and Hard Brown Sugar,L-10,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+813,Nickel,النيكل,Honey,L-8,Chemistry Laboratory,Heavy Metal Analysis Section,,,ppb
+814,Cronobacter sakazakii,كرونو باكتر ساكازاكي,,,,,0,0,
+815,Cronobacter sakazakii,كرونو باكتر ساكازاكي,Dried and Instant Products Requiring Reconstitution,B-3,Microbiology Laboratory,Microbiology Section,,0,
+816,Cronobacter sakazakii,كرونو باكتر ساكازاكي,,,Microbiology Laboratory,Microbiology Section,0,0,
+817,Cronobacter sakazakii,كرونو باكتر ساكازاكي,Dried Products Requiring Heating to Boiling Before Consumption,B-6,Microbiology Laboratory,Microbiology Section,,0,
+818,Escherichia coli,ايشريشيا كولاي,(Fermented Milk Products (With or Without Added Flavour,A-3,Microbiology Laboratory,Microbiology Section,0,,
+819,Escherichia coli,ايشريشيا كولاي,Pudding Powder Containing Egg,E-4,Microbiology Laboratory,Microbiology Section,0,10,
+820,Escherichia coli,ايشريشيا كولاي,Dehydrated Egg Mix,E-5,Microbiology Laboratory,Microbiology Section,0,,
+821,Escherichia coli,ايشريشيا كولاي,Vegetable Soup Powder,J-6,Microbiology Laboratory,Microbiology Section,0,,
+822,Escherichia coli,ايشريشيا كولاي,Not UHT Tofu,Q-1,Microbiology Laboratory,Microbiology Section,0,,
+823,Listeria monocytogenes,ليستيريا مونوسايتوجينيس,Processed Cheese Packed in Non-Metal Containers,A-14,Microbiology Laboratory,Microbiology Section,0,,
+824,Listeria monocytogenes,ليستيريا مونوسايتوجينيس,Cereal Based Foods for Infant,B-4,Microbiology Laboratory,Microbiology Section,0,,
+825,Listeria monocytogenes,ليستيريا مونوسايتوجينيس,Powder Infant Formula,B-5,Microbiology Laboratory,Microbiology Section,0,,
+826,Listeria monocytogenes,ليستيريا مونوسايتوجينيس,Dietetic Foods Intended for High-Risk Consumers,B-8,Microbiology Laboratory,Microbiology Section,0,,
+827,Sulphite reducing anaerobes,المختزلات اللاهوائية للكبريتيت,Chocolate,L-1,Microbiology Laboratory,Microbiology Section,100,1000,
+828,Sulphite reducing anaerobes,المختزلات اللاهوائية للكبريتيت,Unbottled Water,N-3,Microbiology Laboratory,Microbiology Section,0,2,
+829,Staphylococcus aureus,ستافيلوكوكس اورياس,,,,,10,100,
+830,Staphylococcus aureus,ستافيلوكوكس اورياس,,,,,5,10,
+831,Staphylococcus aureus,ستافيلوكوكس اورياس,,,,,10,100,
+832,Staphylococcus aureus,ستافيلوكوكس اورياس,,,,,10,100,
+833,Staphylococcus aureus,ستافيلوكوكس اورياس,,,,,10,100,
+834,Staphylococcus aureus,ستافيلوكوكس اورياس,,,,,100,1000,
+835,Staphylococcus aureus,ستافيلوكوكس اورياس,,,,,100,1000,
+836,Staphylococcus aureus,ستافيلوكوكس اورياس,,,,,10,100,
+837,Staphylococcus aureus,ستافيلوكوكس اورياس,,,,,10,100,
+838,Staphylococcus aureus,ستافيلوكوكس اورياس,,,,,10,100,
+839,Staphylococcus aureus,ستافيلوكوكس اورياس,,,,,10,100,
+840,Staphylococcus aureus,ستافيلوكوكس اورياس,,,,,10,100,
+841,Staphylococcus aureus,ستافيلوكوكس اورياس,,,,,10,100,
+842,Staphylococcus aureus,ستافيلوكوكس اورياس,,,,,10,100,
+843,Staphylococcus aureus,ستافيلوكوكس اورياس,,,,,10,100,
+844,Staphylococcus aureus,ستافيلوكوكس اورياس,,,,,10,100,
+845,Staphylococcus aureus,ستافيلوكوكس اورياس,,,,,0,0,
+846,Staphylococcus aureus,ستافيلوكوكس اورياس,,,,,100,1000,
+847,Staphylococcus aureus,ستافيلوكوكس اورياس,,,,,500,1000,
+848,Staphylococcus aureus,ستافيلوكوكس اورياس,,,,,500,5000,
+849,Staphylococcus aureus,ستافيلوكوكس اورياس,,,,,1000,10000,
+850,Staphylococcus aureus,ستافيلوكوكس اورياس,,,,,100,1000,
+851,Staphylococcus aureus,ستافيلوكوكس اورياس,,,,,1000,10000,
+852,Staphylococcus aureus,ستافيلوكوكس اورياس,,,,,100,1000,
+853,Staphylococcus aureus,ستافيلوكوكس اورياس,,,,,100,1000,
+854,Staphylococcus aureus,ستافيلوكوكس اورياس,,,,,1000,10000,
+855,Staphylococcus aureus,ستافيلوكوكس اورياس,,,,,1000,10000,
+856,Staphylococcus aureus,ستافيلوكوكس اورياس,,,,,100,1000,
+857,Staphylococcus aureus,ستافيلوكوكس اورياس,,,,,10,100,
+858,Staphylococcus aureus,ستافيلوكوكس اورياس,,,,,100,1000,
+859,Staphylococcus aureus,ستافيلوكوكس اورياس,,,,,0,0,
+860,Staphylococcus aureus,ستافيلوكوكس اورياس,,,,,0,10,
+861,Staphylococcus aureus,ستافيلوكوكس اورياس,,,,,0,0,
+862,Staphylococcus aureus,ستافيلوكوكس اورياس,,,,,10,100,
+863,Staphylococcus aureus,ستافيلوكوكس اورياس,,,,,100,1000,
+864,Staphylococcus aureus,ستافيلوكوكس اورياس,,,,,10,100,
+865,Staphylococcus aureus,ستافيلوكوكس اورياس,,,,,10,100,
+866,Staphylococcus aureus,ستافيلوكوكس اورياس,,,,,10,100,
+867,Staphylococcus aureus,ستافيلوكوكس اورياس,,,,,10,100,
+868,Staphylococcus aureus,ستافيلوكوكس اورياس,,,,,100,1000,
+869,Staphylococcus aureus,ستافيلوكوكس اورياس,,,,,100,1000,
+870,Staphylococcus aureus,ستافيلوكوكس اورياس,,,,,10,1000,
+871,Staphylococcus aureus,ستافيلوكوكس اورياس,,,,,0,0,
+872,Staphylococcus aureus,ستافيلوكوكس اورياس,,,,,0,0,
+873,Staphylococcus aureus,ستافيلوكوكس اورياس,,,,,0,0,
+874,Staphylococcus aureus,ستافيلوكوكس اورياس,,,,,20,100,
+875,Staphylococcus aureus,ستافيلوكوكس اورياس,,,,,100,10000,
+876,Staphylococcus aureus,ستافيلوكوكس اورياس,,,,,20,100,
+877,Staphylococcus aureus,ستافيلوكوكس اورياس,,,,,20,100,
+878,Staphylococcus aureus,ستافيلوكوكس اورياس,,,,,10,100,
+879,Staphylococcus aureus,ستافيلوكوكس اورياس,,,,,0,0,
+880,Staphylococcus aureus,ستافيلوكوكس اورياس,(Fermented Milk Products (With or Without Added Flavour,A-3,Microbiology Laboratory,Microbiology Section,,100,
+881,Staphylococcus aureus,ستافيلوكوكس اورياس,Condensed and Sweeten Condensed Milk,A-4,Microbiology Laboratory,Microbiology Section,,10,
+882,Staphylococcus aureus,ستافيلوكوكس اورياس,Whipped Cream,A-7,Microbiology Laboratory,Microbiology Section,,100,
+883,Staphylococcus aureus,ستافيلوكوكس اورياس,Fermented Cream,A-8,Microbiology Laboratory,Microbiology Section,,100,
+884,Staphylococcus aureus,ستافيلوكوكس اورياس,Ready-to-Eat Meals,P-4,Microbiology Laboratory,Microbiology Section,,100,
+885,Staphylococcus aureus,ستافيلوكوكس اورياس,Soft Cheese,A-12,Microbiology Laboratory,Microbiology Section,,1000,
+886,Staphylococcus aureus,ستافيلوكوكس اورياس,Hard and Semi Hard Cheese,A-13,Microbiology Laboratory,Microbiology Section,,1000,
+887,Staphylococcus aureus,ستافيلوكوكس اورياس,Cakes and Bakery Products Ready to Eat,I-9,Microbiology Laboratory,Microbiology Section,,100,
+888,Staphylococcus aureus,ستافيلوكوكس اورياس,Ice Cream,A-16,Microbiology Laboratory,Microbiology Section,,100,
+889,Staphylococcus aureus,ستافيلوكوكس اورياس,Milk Shakes,A-18,Microbiology Laboratory,Microbiology Section,,100,
+890,Staphylococcus aureus,ستافيلوكوكس اورياس,Shelf Stable Dried Biscuits,B-2,Microbiology Laboratory,Microbiology Section,,100,
+891,Staphylococcus aureus,ستافيلوكوكس اورياس,Cereal Based Foods for Infant,B-4,Microbiology Laboratory,Microbiology Section,,100,
+892,Staphylococcus aureus,ستافيلوكوكس اورياس,Pickled Vegetables or Fruits,J-7,Microbiology Laboratory,Microbiology Section,,100,
+893,Staphylococcus aureus,ستافيلوكوكس اورياس,,,Microbiology Laboratory,Microbiology Section,,100,
+894,Staphylococcus aureus,ستافيلوكوكس اورياس,Swabs,ISO,Microbiology Laboratory,Microbiology Section,,0,
+895,Staphylococcus aureus,ستافيلوكوكس اورياس,Raw Minced Meat and Poultry (Chilled or Frozen),C-3,Microbiology Laboratory,Microbiology Section,,1000,
+896,Staphylococcus aureus,ستافيلوكوكس اورياس,Raw Minced or Pieces Meat (Chilled or Frozen) With Soy or Marinated,C-4,Microbiology Laboratory,Microbiology Section,,1000,
+897,Staphylococcus aureus,ستافيلوكوكس اورياس,Cured and / or Smoked Meat,C-6,Microbiology Laboratory,Microbiology Section,,5000,
+898,Enterococcus faecalis,إنتيروكوكس فيكالس,Unbottled Water,N-3,Microbiology Laboratory,Microbiology Section,0,2,
+899,Campylobacter jejuni,كامبيلوباكتر جيجوني,Cooked Poultry Meat Frozen to be Reheated before Eating,C-9,Microbiology Laboratory,Microbiology Section,0,,
+900,Campylobacter jejuni,كامبيلوباكتر جيجوني,Vacuum-Packed Semi-Preserved but Perishable Meat and Poultry Products,C-12,Microbiology Laboratory,Microbiology Section,0,,
+901,Campylobacter jejuni,كامبيلوباكتر جيجوني,Liquid Pasteurized Eggs Whole or Yolk or White (Chilled or Frozen),E-2,Microbiology Laboratory,Microbiology Section,0,,
+902,Coliforms,كوليفورم,Drink Powder Dry,O-5,Microbiology Laboratory,Microbiology Section,0,,
+903,Coliforms,كوليفورم,Nutritious Powder,Q-5,Microbiology Laboratory,Microbiology Section,0,10,
+904,Yeasts and Molds,الخمائر و الأعفان,(Fermented Milk Products (With or Without Added Flavour,A-3,Microbiology Laboratory,Microbiology Section,0,100,
+905,Yeasts and Molds,الخمائر و الأعفان,(Powder Whipped Cream (With or Without Added Flavour,A-11,Microbiology Laboratory,Microbiology Section,0,100,
+906,test1,تست1,,,,,,,
+907,Moisture,الرطوبة,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+908,Moisture,الرطوبة,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+909,Moisture,الرطوبة,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Food Chemistry Analysis Section,,10,%
+910,Staphylococcus aureus,ستافيلوكوكس اورياس,Sauces,G-3,Microbiology Laboratory,Microbiology Section,,100,
+911,Staphylococcus aureus,ستافيلوكوكس اورياس,Sesame Seed Products,Q-2,Microbiology Laboratory,Microbiology Section,0,100,
+912,Staphylococcus aureus,ستافيلوكوكس اورياس,Fresh Fruits and Vegetables,J-1,Microbiology Laboratory,Microbiology Section,,1000,
+913,Moisture,الرطوبة,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+914,Moisture,الرطوبة,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Food Chemistry Analysis Section,,10,
+915,Moisture,الرطوبة,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+916,Moisture,الرطوبة,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Food Chemistry Analysis Section,,10,%
+917,Yeasts and Molds,الخمائر و الأعفان,Biscuits,B-1,Microbiology Laboratory,Microbiology Section,0,100,
+918,Yeasts and Molds,الخمائر و الأعفان,Body Building Foods,B-9,Microbiology Laboratory,Microbiology Section,0,300,
+919,Yeasts and Molds,الخمائر و الأعفان,Vegetable Soup Powder,J-6,Microbiology Laboratory,Microbiology Section,0,1000,
+920,Yeasts and Molds,الخمائر و الأعفان,Chewing Gum,L-7,Microbiology Laboratory,Microbiology Section,0,1000,
+921,Yeasts and Molds,الخمائر و الأعفان,Drink Powder Dry,O-5,Microbiology Laboratory,Microbiology Section,0,100,
+922,Aeromonas spp,ايروموناس,Raw Fish and Fish Products (Chilled or Frozen),D-1,Microbiology Laboratory,Microbiology Section,,1000,
+923,Aeromonas spp,ايروموناس,Raw Fish and Fish Products (Chilled or Frozen),D-1,Microbiology Laboratory,Microbiology Section,0,1000,
+924,E.coli O157,إيشريشيا كولاي 0157,Dried and Instant Products Requiring Reconstitution,B-3,Microbiology Laboratory,Microbiology Section,0,,
+925,E.coli O157,إيشريشيا كولاي 0157,(Raw Meat (Cold or Chilled,C-1,Microbiology Laboratory,Microbiology Section,0,,
+926,Yeasts,خمائر,Dried Fruits,J-3,Microbiology Laboratory,Microbiology Section,0,100,
+927,Yeasts,خمائر,Pickled Vegetables or Fruits,J-7,Microbiology Laboratory,Microbiology Section,0,2,
+928,Yeasts,خمائر,Edible Essential Water,Q-4,Microbiology Laboratory,Microbiology Section,0,20,
+929,E.coli O157,إيشريشيا كولاي 0157,Dietetic Foods Intended for High-Risk Consumers,B-8,Microbiology Laboratory,Microbiology Section,0,,
+930,E.coli O157,إيشريشيا كولاي 0157,Raw Minced Meat and Poultry (Chilled or Frozen),C-3,Microbiology Laboratory,Microbiology Section,0,,
+931,E.coli O157,إيشريشيا كولاي 0157,Raw Minced or Pieces Meat (Chilled or Frozen) With Soy or Marinated,C-4,Microbiology Laboratory,Microbiology Section,0,,
+932,Salmonella,السالمونيلا,Powder Milk - Whey (Dried or Powdered Condensed),A-10,Microbiology Laboratory,Microbiology Section,0,,
+933,Salmonella,السالمونيلا,(Powder Whipped Cream (With or Without Added Flavour,A-11,Microbiology Laboratory,Microbiology Section,0,,
+934,Salmonella,السالمونيلا,Processed Cheese Packed in Non-Metal Containers,A-14,Microbiology Laboratory,Microbiology Section,0,,
+935,Salmonella,السالمونيلا,Caseinate,A-15,Microbiology Laboratory,Microbiology Section,0,,
+936,Salmonella,السالمونيلا,Biscuits,B-1,Microbiology Laboratory,Microbiology Section,0,,
+937,Salmonella,السالمونيلا,Dried and Instant Products Requiring Reconstitution,B-3,Microbiology Laboratory,Microbiology Section,0,,
+938,Listeria monocytogenes,ليستيريا مونوسايتوجينيس,Cured and / or Smoked Poultry,C-7,Microbiology Laboratory,Microbiology Section,0,,
+939,Listeria monocytogenes,ليستيريا مونوسايتوجينيس,Cooked Poultry Meat Frozen to be Reheated before Eating,C-9,Microbiology Laboratory,Microbiology Section,0,,
+940,Listeria monocytogenes,ليستيريا مونوسايتوجينيس,  Dehydrated Meat or Poultry and Concentrates of Protein Derived from Meat or Poultry,C-11,Microbiology Laboratory,Microbiology Section,0,,
+941,Listeria monocytogenes,ليستيريا مونوسايتوجينيس,Arabic Sweets,L-9,Microbiology Laboratory,Microbiology Section,,,
+942,Listeria monocytogenes,ليستيريا مونوسايتوجينيس,Sandwiches and Filled Rolls With Salad,P-1,Microbiology Laboratory,Microbiology Section,0,100,
+943,Listeria monocytogenes,ليستيريا مونوسايتوجينيس,(Coleslaw (Cabbage,P-3,Microbiology Laboratory,Microbiology Section,0,,
+944,Salmonella,السالمونيلا,Powder Infant Formula,B-5,Microbiology Laboratory,Microbiology Section,0,,
+945,Salmonella,السالمونيلا,Nutritious Powder,Q-5,Microbiology Laboratory,Microbiology Section,0,,
+946,Salmonella,السالمونيلا,Cultured Seeds and Grains,Q-3,Microbiology Laboratory,Microbiology Section,0,,
+947,Salmonella,السالمونيلا,Sandwiches and Filled Rolls Without Salad,P-2,Microbiology Laboratory,Microbiology Section,0,,
+948,Salmonella,السالمونيلا,Drink Powder Dry,O-5,Microbiology Laboratory,Microbiology Section,0,,
+949,Salmonella,السالمونيلا,Chewing Gum,L-7,Microbiology Laboratory,Microbiology Section,0,,
+950,Salmonella,السالمونيلا,Jelly Powder,K-2,Microbiology Laboratory,Microbiology Section,0,,
+951,Salmonella,السالمونيلا,Dried Products Requiring Heating to Boiling Before Consumption,B-6,Microbiology Laboratory,Microbiology Section,0,,
+952,Salmonella,السالمونيلا,Dietetic Foods Intended for High-Risk Consumers,B-8,Microbiology Laboratory,Microbiology Section,0,,
+953,Salmonella,السالمونيلا,Body Building Foods,B-9,Microbiology Laboratory,Microbiology Section,0,,
+954,Salmonella,السالمونيلا,Cooked Poultry Meat Frozen to be Reheated before Eating,C-9,Microbiology Laboratory,Microbiology Section,,,
+955,Salmonella,السالمونيلا,Meat & Poultry Soup (Concentrated or Powder),C-10,Microbiology Laboratory,Microbiology Section,0,,
+956,Salmonella,السالمونيلا,  Dehydrated Meat or Poultry and Concentrates of Protein Derived from Meat or Poultry,C-11,Microbiology Laboratory,Microbiology Section,0,,
+957,Salmonella,السالمونيلا,Vacuum-Packed Semi-Preserved but Perishable Meat and Poultry Products,C-12,Microbiology Laboratory,Microbiology Section,0,,
+958,Salmonella,السالمونيلا,Liquid Pasteurized Eggs Whole or Yolk or White (Chilled or Frozen),E-2,Microbiology Laboratory,Microbiology Section,0,,
+959,Salmonella,السالمونيلا,All Egg Products Intended for Special Dietary Purposes,E-3,Microbiology Laboratory,Microbiology Section,0,,
+960,Salmonella,السالمونيلا,Pudding Powder Containing Egg,E-4,Microbiology Laboratory,Microbiology Section,0,,
+961,Salmonella,السالمونيلا,Dehydrated Egg Mix,E-5,Microbiology Laboratory,Microbiology Section,0,,
+962,Salmonella,السالمونيلا,Dried Cake Mixes with High Egg Content,E-6,Microbiology Laboratory,Microbiology Section,0,,
+963,Salmonella,السالمونيلا,Vegetable Soup Powder,J-6,Microbiology Laboratory,Microbiology Section,0,,
+964,Salmonella,السالمونيلا,"Cakes, Desserts and Bakery Products (Frozen or Dehydrated)",I-12,Microbiology Laboratory,Microbiology Section,0,,
+965,Salmonella,السالمونيلا,,,Microbiology Laboratory,Microbiology Section,,,
+966,Listeria monocytogenes,ليستيريا مونوسايتوجينيس,Pudding Powder Containing Egg,E-4,Microbiology Laboratory,Microbiology Section,0,,
+967,Coliforms,كوليفورم,Body Building Foods,B-9,Microbiology Laboratory,Microbiology Section,0,10,
+968,Coliforms,كوليفورم,Sterilized Soya Drink,O-8,Microbiology Laboratory,Microbiology Section,0,,
+969,Escherichia coli,ايشريشيا كولاي,Cultured Seeds and Grains,Q-3,Microbiology Laboratory,Microbiology Section,0,,
+970,Escherichia coli,ايشريشيا كولاي,Cream Caramel Powder,Q-6,Microbiology Laboratory,Microbiology Section,0,10,
+971,Escherichia coli,ايشريشيا كولاي,Powder Milk - Whey (Dried or Powdered Condensed),A-10,Microbiology Laboratory,Microbiology Section,0,,
+972,Escherichia coli,ايشريشيا كولاي,(Powder Whipped Cream (With or Without Added Flavour,A-11,Microbiology Laboratory,Microbiology Section,0,,
+973,Escherichia coli,ايشريشيا كولاي,Processed Cheese Packed in Non-Metal Containers,A-14,Microbiology Laboratory,Microbiology Section,0,,
+974,Escherichia coli,ايشريشيا كولاي,Caseinate,A-15,Microbiology Laboratory,Microbiology Section,0,,
+975,Escherichia coli,ايشريشيا كولاي,Dried Products Requiring Heating to Boiling Before Consumption,B-6,Microbiology Laboratory,Microbiology Section,0,,
+976,Escherichia coli,ايشريشيا كولاي,Dietetic Foods Intended for High-Risk Consumers,B-8,Microbiology Laboratory,Microbiology Section,0,10,
+977,Escherichia coli,ايشريشيا كولاي,Body Building Foods,B-9,Microbiology Laboratory,Microbiology Section,0,,
+978,Escherichia coli,ايشريشيا كولاي,"Cakes, Desserts and Bakery Products (Frozen or Dehydrated)",I-12,Microbiology Laboratory,Microbiology Section,0,10,
+979,Escherichia coli,ايشريشيا كولاي,Frozen Vegetables and Fruits,J-4,Microbiology Laboratory,Microbiology Section,0,1000,
+980,Escherichia coli,ايشريشيا كولاي,Sandwiches and Filled Rolls Without Salad,P-2,Microbiology Laboratory,Microbiology Section,0,100,
+981,Moisture,الرطوبة,Dried Fruits,J-3,Chemistry Laboratory,Food Chemistry Analysis Section,,14,%
+982,Sensory tests,الاختبارات الحسية,,,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+983,Sensory tests,الاختبارات الحسية,,,,,,,
+984,E.coli O157,إيشريشيا كولاي 0157,Dietetic Foods Intended for High-Risk Consumers,B-8,Microbiology Laboratory,Microbiology Section,0,,
+985,E.coli O157,إيشريشيا كولاي 0157,Raw Minced Meat and Poultry (Chilled or Frozen),C-3,Microbiology Laboratory,Microbiology Section,0,,
+986,Salmonella,السالمونيلا,Cereal Based Foods for Infant,B-4,Microbiology Laboratory,Microbiology Section,0,,
+987,Salmonella,السالمونيلا,(Raw Meat (Cold or Chilled,C-1,Microbiology Laboratory,Microbiology Section,0,,
+988,Salmonella,السالمونيلا,Raw Minced Meat and Poultry (Chilled or Frozen),C-3,Microbiology Laboratory,Microbiology Section,0,,
+989,Salmonella,السالمونيلا,Raw Minced or Pieces Meat (Chilled or Frozen) With Soy or Marinated,C-4,Microbiology Laboratory,Microbiology Section,0,,
+990,Salmonella,السالمونيلا,Cured and / or Smoked Poultry,C-7,Microbiology Laboratory,Microbiology Section,0,,
+991,Salmonella,السالمونيلا,Coconut (Grated or Desiccated),L-5,Microbiology Laboratory,Microbiology Section,0,,
+992,Salmonella,السالمونيلا,Cream Caramel Powder,Q-6,Microbiology Laboratory,Microbiology Section,0,,
+993,Staphylococcus aureus,ستافيلوكوكس اورياس,Powder Milk - Whey (Dried or Powdered Condensed),A-10,Microbiology Laboratory,Microbiology Section,,100,
+994,Staphylococcus aureus,ستافيلوكوكس اورياس,Biscuits,B-1,Microbiology Laboratory,Microbiology Section,,100,
+995,Staphylococcus aureus,ستافيلوكوكس اورياس,Cured and / or Smoked Poultry,C-7,Microbiology Laboratory,Microbiology Section,,10000,
+996,Staphylococcus aureus,ستافيلوكوكس اورياس,  Dehydrated Meat or Poultry and Concentrates of Protein Derived from Meat or Poultry,C-11,Microbiology Laboratory,Microbiology Section,,1000,
+997,Sensory Test (Color),اختبار حسي (اللون),,,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+998,Sensory Tests,الاختبارات الحسية,Cereal and Legume ,I-1,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+999,Sensory Test (Texture),اختبار حسي (القوام),,,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1000,Sensory Test (Taste),اختبار حسي (الطعم),,,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1001,Sensory Tests,الاختبارات الحسية,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1002,Sensory Tests,الاختبارات الحسية,Cereal and Legume ,I-1,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1003,Sensory Tests,الاختبارات الحسية,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1004,Sensory Tests,الاختبارات الحسية,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1005,Sensory Tests,الاختبارات الحسية,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1006,Sensory Tests,الاختبارات الحسية,Cereal and Legume ,I-1,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1007,Sensory Tests,الاختبارات الحسية,Cereal and Legume ,I-1,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1008,Sensory Tests,الاختبارات الحسية,Dried Fruits,J-3,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1009,Sensory Tests,الاختبارات الحسية,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1010,Sensory Tests,الاختبارات الحسية,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1011,Sensory Tests,الاختبارات الحسية,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1012,Sensory Tests,الاختبارات الحسية,Cereal and Legume ,I-1,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1013,Enumeration of Bacillus cereus,باسيليس سيريس,Cereal Based Foods for Infant,B-4,Microbiology Laboratory,Microbiology Section,0,1000,
+1014,Enumeration of Bacillus cereus,باسيليس سيريس,Dried Products Requiring Heating to Boiling Before Consumption,B-6,Microbiology Laboratory,Microbiology Section,0,1000,
+1015,Enumeration of Bacillus cereus,باسيليس سيريس,Dietetic Foods Intended for High-Risk Consumers,B-8,Microbiology Laboratory,Microbiology Section,0,1000,
+1016,Enumeration of Bacillus cereus,باسيليس سيريس,Raw Minced Meat and Poultry (Chilled or Frozen),C-3,Microbiology Laboratory,Microbiology Section,0,1000,
+1017,Enumeration of Bacillus cereus,باسيليس سيريس,Raw Minced or Pieces Meat (Chilled or Frozen) With Soy or Marinated,C-4,Microbiology Laboratory,Microbiology Section,0,0,
+1018,Enumeration of Bacillus cereus,باسيليس سيريس,Cooked Poultry Meat Frozen to be Reheated before Eating,C-9,Microbiology Laboratory,Microbiology Section,0,1000,
+1019,Enumeration of Bacillus cereus,باسيليس سيريس,Meat & Poultry Soup (Concentrated or Powder),C-10,Microbiology Laboratory,Microbiology Section,0,10000,
+1020,Enumeration of Bacillus cereus,باسيليس سيريس,Dried Seafood and Fish Protein,D-6,Microbiology Laboratory,Microbiology Section,0,0,
+1021,Enumeration of Bacillus cereus,باسيليس سيريس,Pudding Powder Containing Egg,E-4,Microbiology Laboratory,Microbiology Section,0,1000,
+1022,Enumeration of Bacillus cereus,باسيليس سيريس,Dried Cake Mixes with High Egg Content,E-6,Microbiology Laboratory,Microbiology Section,0,0,
+1023,Enumeration of Bacillus cereus,باسيليس سيريس,Soup Entrees Containing Rice or Corn Flour as Main Ingredient (Frozen or Dried),I-11,Microbiology Laboratory,Microbiology Section,0,10000,
+1024,Enumeration of Bacillus cereus,باسيليس سيريس,Drink Powder Dry,O-5,Microbiology Laboratory,Microbiology Section,0,0,
+1025,Enumeration of Bacillus cereus,باسيليس سيريس,Sandwiches and Filled Rolls Without Salad,P-2,Microbiology Laboratory,Microbiology Section,0,10000,
+1026,Enumeration of Bacillus cereus,باسيليس سيريس,Nutritious Powder,Q-5,Microbiology Laboratory,Microbiology Section,0,0,
+1027,Enumeration of Bacillus cereus,باسيليس سيريس,Powder Infant Formula,B-5,Microbiology Laboratory,Microbiology Section,0,10,
+1028,Total Bacterial Count (TBC),العد الكلي للبكتيريا,UHT Milk (With or Without Added Flavour),A-2,Microbiology Laboratory,Microbiology Section,,0,
+1029,Total Bacterial Count (TBC),العد الكلي للبكتيريا,Evaporated Milk,A-5,Microbiology Laboratory,Microbiology Section,,,
+1030,Total Bacterial Count (TBC),العد الكلي للبكتيريا,Processed Cheese Packed in Non-Metal Containers,A-14,Microbiology Laboratory,Microbiology Section,0,10000,
+1031,Total Bacterial Count (TBC),العد الكلي للبكتيريا,Ghee (Butter Oil) and Fats from Milk,F-2,Microbiology Laboratory,Microbiology Section,,200000,
+1032,Total Bacterial Count (TBC),العد الكلي للبكتيريا,Dried and Instant Products Requiring Reconstitution,B-3,Microbiology Laboratory,Microbiology Section,0,100000,
+1033,Total Bacterial Count (TBC),العد الكلي للبكتيريا,Cereal Based Foods for Infant,B-4,Microbiology Laboratory,Microbiology Section,0,10000,
+1034,Total Bacterial Count (TBC),العد الكلي للبكتيريا,Dried Products Requiring Heating to Boiling Before Consumption,B-6,Microbiology Laboratory,Microbiology Section,0,1000000,
+1035,Total Bacterial Count (TBC),العد الكلي للبكتيريا,Dietetic Foods Intended for High-Risk Consumers,B-8,Microbiology Laboratory,Microbiology Section,0,10000,
+1036,Total Bacterial Count (TBC),العد الكلي للبكتيريا,Body Building Foods,B-9,Microbiology Laboratory,Microbiology Section,0,10000,
+1037,Total Bacterial Count (TBC),العد الكلي للبكتيريا,(Raw Meat (Cold or Chilled,C-1,Microbiology Laboratory,Microbiology Section,0,1000000,
+1038,Total Bacterial Count (TBC),العد الكلي للبكتيريا,Raw Minced Meat and Poultry (Chilled or Frozen),C-3,Microbiology Laboratory,Microbiology Section,0,5000000,
+1039,Total Bacterial Count (TBC),العد الكلي للبكتيريا,Raw Minced or Pieces Meat (Chilled or Frozen) With Soy or Marinated,C-4,Microbiology Laboratory,Microbiology Section,0,10000000,
+1040,Total Bacterial Count (TBC),العد الكلي للبكتيريا,Cured and / or Smoked Poultry,C-7,Microbiology Laboratory,Microbiology Section,0,100000,
+1041,Total Bacterial Count (TBC),العد الكلي للبكتيريا,Cooked Poultry Meat Frozen to be Reheated before Eating,C-9,Microbiology Laboratory,Microbiology Section,0,100000,
+1042,Total Bacterial Count (TBC),العد الكلي للبكتيريا,Meat & Poultry Soup (Concentrated or Powder),C-10,Microbiology Laboratory,Microbiology Section,0,100000,
+1043,Total Bacterial Count (TBC),العد الكلي للبكتيريا,Vacuum-Packed Semi-Preserved but Perishable Meat and Poultry Products,C-12,Microbiology Laboratory,Microbiology Section,0,10000000,
+1044,Total Bacterial Count (TBC),العد الكلي للبكتيريا,Liquid Pasteurized Eggs Whole or Yolk or White (Chilled or Frozen),E-2,Microbiology Laboratory,Microbiology Section,0,100000,
+1045,Total Bacterial Count (TBC),العد الكلي للبكتيريا,All Egg Products Intended for Special Dietary Purposes,E-3,Microbiology Laboratory,Microbiology Section,0,1000000,
+1046,Total Bacterial Count (TBC),العد الكلي للبكتيريا,Pudding Powder Containing Egg,E-4,Microbiology Laboratory,Microbiology Section,0,100000,
+1047,Total Bacterial Count (TBC),العد الكلي للبكتيريا,Dehydrated Egg Mix,E-5,Microbiology Laboratory,Microbiology Section,0,100000,
+1048,Total Bacterial Count (TBC),العد الكلي للبكتيريا,Dried Herbs,G-6,Microbiology Laboratory,Microbiology Section,0,10000,
+1049,Total Bacterial Count (TBC),العد الكلي للبكتيريا,"Cakes, Desserts and Bakery Products (Frozen or Dehydrated)",I-12,Microbiology Laboratory,Microbiology Section,0,1000000,
+1050,Total Bacterial Count (TBC),العد الكلي للبكتيريا,Vegetable Soup Powder,J-6,Microbiology Laboratory,Microbiology Section,0,100000,
+1051,Total Bacterial Count (TBC),العد الكلي للبكتيريا,Chewing Gum,L-7,Microbiology Laboratory,Microbiology Section,0,1000000,
+1052,Total Bacterial Count (TBC),العد الكلي للبكتيريا,Jelly Powder,K-2,Microbiology Laboratory,Microbiology Section,0,100000,
+1053,Total Bacterial Count (TBC),العد الكلي للبكتيريا,Bottled Water,N-1,Microbiology Laboratory,Microbiology Section,0,1000,
+1054,Total Bacterial Count (TBC),العد الكلي للبكتيريا,Fresh Unpasteurized Juices,O-2,Microbiology Laboratory,Microbiology Section,0,0,
+1055,Total Bacterial Count (TBC),العد الكلي للبكتيريا,Drink Powder Dry,O-5,Microbiology Laboratory,Microbiology Section,0,10000,
+1056,Total Bacterial Count (TBC),العد الكلي للبكتيريا,Sterilized Soya Drink,O-8,Microbiology Laboratory,Microbiology Section,0,10,
+1057,Total Bacterial Count (TBC),العد الكلي للبكتيريا,"Jam, Jelly and Marmalade",K-1,Microbiology Laboratory,Microbiology Section,0,100,
+1058,Total Bacterial Count (TBC),العد الكلي للبكتيريا,Nutritious Powder,Q-5,Microbiology Laboratory,Microbiology Section,0,10000,
+1059,Total Bacterial Count (TBC),العد الكلي للبكتيريا,Cream Caramel Powder,Q-6,Microbiology Laboratory,Microbiology Section,0,1000000,
+1060,Moisture,الرطوبة,Nuts,L-6,Chemistry Laboratory,Food Chemistry Analysis Section,,7,%
+1061,Ash,الرماد,Coffee and Derivatives,G-8,Chemistry Laboratory,Food Chemistry Analysis Section,,5,%
+1062,Sensory Tests,الاختبارات الحسية,Coffee and Derivatives,G-8,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1063,Sensory Tests,الاختبارات الحسية,Nuts,L-6,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1064,Sensory Tests,الاختبارات الحسية,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1065,Sensory Tests,الاختبارات الحسية,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1066,Sensory Tests,الاختبارات الحسية,Dried Herbs,G-6,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1067,Staphylococcus aureus,ستافيلوكوكس اورياس,Processed Cheese Packed in Non-Metal Containers,A-14,Microbiology Laboratory,Microbiology Section,,100,
+1068,Staphylococcus aureus,ستافيلوكوكس اورياس,Dried and Instant Products Requiring Reconstitution,B-3,Microbiology Laboratory,Microbiology Section,,0,
+1069,Staphylococcus aureus,ستافيلوكوكس اورياس,Dietetic Foods Intended for High-Risk Consumers,B-8,Microbiology Laboratory,Microbiology Section,,100,
+1070,Staphylococcus aureus,ستافيلوكوكس اورياس,"(Breaded Fish, Crustaceans and Mollusks Products (Frozen or Chilled",D-4,Microbiology Laboratory,Microbiology Section,,10000,
+1071,Staphylococcus aureus,ستافيلوكوكس اورياس,Smoked Fish,D-5,Microbiology Laboratory,Microbiology Section,,10000,
+1072,Staphylococcus aureus,ستافيلوكوكس اورياس,Dried Seafood and Fish Protein,D-6,Microbiology Laboratory,Microbiology Section,,1000,
+1073,Staphylococcus aureus,ستافيلوكوكس اورياس,Salted and / or Fermented Fish,D-7,Microbiology Laboratory,Microbiology Section,,100,
+1074,Staphylococcus aureus,ستافيلوكوكس اورياس,(Cooked Crustacean and Molluscans (Chilled or Frozen,D-8,Microbiology Laboratory,Microbiology Section,,1000,
+1075,Staphylococcus aureus,ستافيلوكوكس اورياس,Ghee (Butter Oil) and Fats from Milk,F-2,Microbiology Laboratory,Microbiology Section,,10,
+1076,Staphylococcus aureus,ستافيلوكوكس اورياس,Dried Herbs and Spices Ready to Eat,G-5,Microbiology Laboratory,Microbiology Section,,1000,
+1077,Staphylococcus aureus,ستافيلوكوكس اورياس,Starch and Starch Containing Products,I-4,Microbiology Laboratory,Microbiology Section,,100,
+1078,Staphylococcus aureus,ستافيلوكوكس اورياس,"(Pizza, Meat Pies and Frozen Dough (With or Without Filling",I-6,Microbiology Laboratory,Microbiology Section,,10000,
+1079,Staphylococcus aureus,ستافيلوكوكس اورياس,Bread,I-7,Microbiology Laboratory,Microbiology Section,,100,
+1080,Staphylococcus aureus,ستافيلوكوكس اورياس,Malt Malt Derivatives,I-13,Microbiology Laboratory,Microbiology Section,,1000,
+1081,Staphylococcus aureus,ستافيلوكوكس اورياس,Pudding Powder Containing Egg,E-4,Microbiology Laboratory,Microbiology Section,,1000,
+1082,Staphylococcus aureus,ستافيلوكوكس اورياس,Dehydrated Egg Mix,E-5,Microbiology Laboratory,Microbiology Section,,0,
+1083,Staphylococcus aureus,ستافيلوكوكس اورياس,Dried Cake Mixes with High Egg Content,E-6,Microbiology Laboratory,Microbiology Section,,1000,
+1084,Staphylococcus aureus,ستافيلوكوكس اورياس,"Cakes, Desserts and Bakery Products (Frozen or Dehydrated)",I-12,Microbiology Laboratory,Microbiology Section,,1000,
+1085,Staphylococcus aureus,ستافيلوكوكس اورياس,All Types of Molasses and Hard Brown Sugar,L-10,Microbiology Laboratory,Microbiology Section,,10,
+1086,Staphylococcus aureus,ستافيلوكوكس اورياس,Not UHT Tofu,Q-1,Microbiology Laboratory,Microbiology Section,,1000,
+1087,Staphylococcus aureus,ستافيلوكوكس اورياس,Cream Caramel Powder,Q-6,Microbiology Laboratory,Microbiology Section,,1000,
+1088,Moisture,الرطوبة,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Food Chemistry Analysis Section,,9,%
+1089,Ash,الرماد,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Food Chemistry Analysis Section,,7,%
+1090,Sensory Tests,الاختبارات الحسية,Dried Herbs,G-6,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1091,Staphylococcus aureus,ستافيلوكوكس اورياس,Arabic Sweets,L-9,Microbiology Laboratory,Microbiology Section,,,
+1092,Sensory Tests,الاختبارات الحسية,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1093,Sensory Tests,الاختبارات الحسية,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1094,Sensory Tests,الاختبارات الحسية,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1095,Moisture,الرطوبة,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Food Chemistry Analysis Section,,12,%
+1096,Moisture,الرطوبة,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Food Chemistry Analysis Section,,9,%
+1097,Moisture,الرطوبة,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Food Chemistry Analysis Section,,10,%
+1098,Ash,الرماد,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Food Chemistry Analysis Section,,7,%
+1099,Ash,الرماد,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Food Chemistry Analysis Section,,7,%
+1100,Moisture,الرطوبة,Cereal and Legume ,I-1,Chemistry Laboratory,Food Chemistry Analysis Section,,14,%
+1101,Moisture,الرطوبة,Cereal and Legume ,I-1,Chemistry Laboratory,Food Chemistry Analysis Section,,12,%
+1102,Sensory Tests,الاختبارات الحسية,Cereal and Legume ,I-1,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1103,Sensory Tests,الاختبارات الحسية,Cereal and Legume ,I-1,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1104,Sensory Tests,الاختبارات الحسية,Cereal and Legume ,I-1,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1105,Sensory Tests,الاختبارات الحسية,Coffee and Derivatives,G-8,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1106,Sensory Tests,الاختبارات الحسية,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1107,Moisture,الرطوبة,Coffee and Derivatives,G-8,Chemistry Laboratory,Food Chemistry Analysis Section,,13,%
+1108,Enterobacteriaceae,انتيروباكتريسي,(Fermented Milk Products (With or Without Added Flavour,A-3,Microbiology Laboratory,Microbiology Section,,10,
+1109,Sensory Tests,الاختبارات الحسية,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1110,Sensory Tests,الاختبارات الحسية,Nuts,L-6,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1111,Sensory Tests,الاختبارات الحسية,Nuts,L-6,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1112,Staphylococcus aureus,ستافيلوكوكس اورياس,Arabic Sweets,L-9,Microbiology Laboratory,Microbiology Section,,,
+1113,Staphylococcus aureus,ستافيلوكوكس اورياس,Arabic Sweets,L-9,Microbiology Laboratory,Microbiology Section,,,
+1114,Sensory Tests,الاختبارات الحسية,Dried Fruits,J-3,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1115,Sensory Tests,الاختبارات الحسية,Dried Fruits,J-3,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1116,Moisture,الرطوبة,Dried Fruits,J-3,Chemistry Laboratory,Food Chemistry Analysis Section,,23,%
+1117,Moisture,الرطوبة,Dried Fruits,J-3,Chemistry Laboratory,Food Chemistry Analysis Section,,19,%
+1118,Sensory Tests,الاختبارات الحسية,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1119,Sensory Tests,الاختبارات الحسية,Sesame Seed Products,Q-2,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1120,Sensory Tests,الاختبارات الحسية,Dried Vegetables,J-2,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1121,Moisture,الرطوبة,Dried Vegetables,J-2,Chemistry Laboratory,Food Chemistry Analysis Section,,,%
+1122,Ash,الرماد,Dried Vegetables,J-2,Chemistry Laboratory,Food Chemistry Analysis Section,,,%
+1123,Sensory Tests,الاختبارات الحسية,Cereal and Legume ,I-1,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1124,Moisture,الرطوبة,Cereal and Legume ,I-1,Chemistry Laboratory,Food Chemistry Analysis Section,,15,%
+1125,Moisture,الرطوبة,Nuts,L-6,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1126,Sensory Tests,الاختبارات الحسية,Nuts,L-6,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1127,Moisture,الرطوبة,Cereal and Legume ,I-1,Chemistry Laboratory,Food Chemistry Analysis Section,,15,
+1128,Sensory Tests,الاختبارات الحسية,Cereal and Legume ,I-1,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1129,Sensory Tests,الاختبارات الحسية,Nuts,L-6,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1130,Moisture,الرطوبة,Nuts,L-6,Chemistry Laboratory,Food Chemistry Analysis Section,,9,%
+1131,Sensory Tests,الاختبارات الحسية,Cereal and Legume ,I-1,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1132,Moisture,الرطوبة,Cereal and Legume ,I-1,Chemistry Laboratory,Food Chemistry Analysis Section,,15,%
+1133,Sensory Tests,الاختبارات الحسية,Nuts,L-6,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1134,Moisture,الرطوبة,Nuts,L-6,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1135,Sensory Tests,الاختبارات الحسية,Ready-to-Eat Meals,P-4,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1136,Moisture,الرطوبة,Cereal and Legume ,I-1,Chemistry Laboratory,Food Chemistry Analysis Section,,14,%
+1137,Sensory Tests,الاختبارات الحسية,Cereal and Legume ,I-1,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1138,Sensory Tests,الاختبارات الحسية,Cereal and Legume ,I-1,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1139,Moisture,الرطوبة,Cereal and Legume ,I-1,Chemistry Laboratory,Food Chemistry Analysis Section,,12,%
+1140,Sensory Tests,الاختبارات الحسية,Nuts,L-6,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1141,Sensory Tests,الاختبارات الحسية,Cereal and Legume ,I-1,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1142,Ash,الرماد,Cereal and Legume ,I-1,Chemistry Laboratory,Food Chemistry Analysis Section,,2.1,%
+1143,Sensory Tests,الاختبارات الحسية,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1144,Moisture,الرطوبة,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Food Chemistry Analysis Section,,12,%
+1145,Ash,الرماد,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Food Chemistry Analysis Section,,10,%
+1146,Sensory Tests,الاختبارات الحسية,Dried Vegetables,J-2,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1147,Moisture,الرطوبة,Dried Vegetables,J-2,Chemistry Laboratory,Food Chemistry Analysis Section,,6,%
+1148,Ash,الرماد,Dried Vegetables,J-2,Chemistry Laboratory,Food Chemistry Analysis Section,,5,%
+1149,Sensory Tests,الاختبارات الحسية,Dried Vegetables,J-2,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1150,Moisture,الرطوبة,Dried Vegetables,J-2,Chemistry Laboratory,Food Chemistry Analysis Section,,8,%
+1151,Ash,الرماد,Dried Vegetables,J-2,Chemistry Laboratory,Food Chemistry Analysis Section,,6,%
+1152,Sensory Tests,الاختبارات الحسية,Arabic Sweets,L-9,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1153,Sensory Tests,الاختبارات الحسية,Coffee and Derivatives,G-8,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1154,Moisture,الرطوبة,Coffee and Derivatives,G-8,Chemistry Laboratory,Food Chemistry Analysis Section,,17,%
+1155,Ash,الرماد,Coffee and Derivatives,G-8,Chemistry Laboratory,Food Chemistry Analysis Section,,7,%
+1156,Sensory Tests,الاختبارات الحسية,Coconut (Grated or Desiccated),L-5,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1157,Moisture,الرطوبة,Coconut (Grated or Desiccated),L-5,Chemistry Laboratory,Food Chemistry Analysis Section,,4,%
+1158,Ash,الرماد,Coconut (Grated or Desiccated),L-5,Chemistry Laboratory,Food Chemistry Analysis Section,,2.5,%
+1159,Sensory Tests,الاختبارات الحسية,Cereal and Legume ,I-1,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1160,Moisture,الرطوبة,Cereal and Legume ,I-1,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1161,Caffeine,كافيين,Coffee and Derivatives,G-8,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1162,Pseudomonas aeruginosa,سودوموناس أيروجينوزا,Unbottled Water,N-3,Microbiology Laboratory,Microbiology Section,,0,
+1163,Escherichia coli,ايشريشيا كولاي,Unbottled Water,N-3,Microbiology Laboratory,Microbiology Section,,0,
+1164,Sensory Tests,الاختبارات الحسية,Coffee and Derivatives,G-8,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1165,Moisture,الرطوبة,Coffee and Derivatives,G-8,Chemistry Laboratory,Food Chemistry Analysis Section,,6,%
+1166,Ash,الرماد,Coffee and Derivatives,G-8,Chemistry Laboratory,Food Chemistry Analysis Section,,5,%
+1167,Concentration,التركيز,Honey,L-8,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1168,Moisture,الرطوبة,Honey,L-8,Chemistry Laboratory,Food Chemistry Analysis Section,,20,%
+1169,Sucrose,السكروز,Honey,L-8,Chemistry Laboratory,Food Chemistry Analysis Section,,5,%
+1170,Fructose,الفركتوز,Honey,L-8,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1171,HMF,هيدروكسي ميثيل فورفورال,Honey,L-8,Chemistry Laboratory,Food Chemistry Analysis Section,,80,ppm
+1172,Maltose,المالتوز,Honey,L-8,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1173,Fructose + Glucose,الفركتوز + الجلوكوز,Honey,L-8,Chemistry Laboratory,Food Chemistry Analysis Section,60,,%
+1174,Sensory Tests,الاختبارات الحسية,Honey,L-8,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1175,Glucose,الجلوكوز,Honey,L-8,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1176,Sensory Tests,الاختبارات الحسية,Honey,L-8,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1177,Concentration,التركيز,Honey,L-8,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1178,Glucose,الجلوكوز,Honey,L-8,Chemistry Laboratory,Food Chemistry Analysis Section,,,%
+1179,Moisture,الرطوبة,Honey,L-8,Chemistry Laboratory,Food Chemistry Analysis Section,,20,%
+1180,Sucrose,السكروز,Honey,L-8,Chemistry Laboratory,Food Chemistry Analysis Section,,5,%
+1181,Fructose,الفركتوز,Honey,L-8,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1182,Fructose + Glucose,الفركتوز + الجلوكوز,Honey,L-8,Chemistry Laboratory,Food Chemistry Analysis Section,60,,%
+1183,Maltose,المالتوز,Honey,L-8,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1184,HMF,هيدروكسي ميثيل فورفورال,Honey,L-8,Chemistry Laboratory,Food Chemistry Analysis Section,,80,ppm
+1185,Sensory Tests,الاختبارات الحسية,Honey,L-8,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1186,Concentration,التركيز,Honey,L-8,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1187,Glucose,الجلوكوز,Honey,L-8,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1188,Acidity,الحموضة,Honey,L-8,Chemistry Laboratory,Food Chemistry Analysis Section,,50,meq/Kg
+1189,Moisture,الرطوبة,Honey,L-8,Chemistry Laboratory,Food Chemistry Analysis Section,,20,%
+1190,Sucrose,السكروز,Honey,L-8,Chemistry Laboratory,Food Chemistry Analysis Section,,5,%
+1191,Fructose,الفركتوز,Honey,L-8,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1192,Fructose + Glucose,الفركتوز + الجلوكوز,Honey,L-8,Chemistry Laboratory,Food Chemistry Analysis Section,60,,%
+1193,Maltose,المالتوز,Honey,L-8,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1194,HMF,هيدروكسي ميثيل فورفورال,Honey,L-8,Chemistry Laboratory,Food Chemistry Analysis Section,,80,ppm
+1195,Sensory Tests,الاختبارات الحسية,Fresh Unpasteurized Juices,O-2,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1196,Acidity,الحموضة,Fresh Unpasteurized Juices,O-2,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1197,Enumeration of Bacillus cereus,باسيليس سيريس,Cured and / or Smoked Poultry,C-7,Microbiology Laboratory,Microbiology Section,0,1000,
+1198,Sensory Tests,الاختبارات الحسية,Arabic Sweets,L-9,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1199,Moisture,الرطوبة,Arabic Sweets,L-9,Chemistry Laboratory,Food Chemistry Analysis Section,11,14,%
+1200,Sensory Tests,الاختبارات الحسية,Margarine (Plant-Based Extract),F-3,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1201,Moisture,الرطوبة,Margarine (Plant-Based Extract),F-3,Chemistry Laboratory,Food Chemistry Analysis Section,,0.2,%
+1202,Refractive index,معامل الانكسار,Margarine (Plant-Based Extract),F-3,Chemistry Laboratory,Food Chemistry Analysis Section,1.4677,1.4705,
+1203,Sensory Tests,الاختبارات الحسية,Dried Vegetables,J-2,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1204,Moisture,الرطوبة,Dried Vegetables,J-2,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1205,Ash,الرماد,Dried Vegetables,J-2,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1206,Sensory Tests,الاختبارات الحسية,Cereal and Legume ,I-1,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1207,Moisture,الرطوبة,Cereal and Legume ,I-1,Chemistry Laboratory,Food Chemistry Analysis Section,,15,%
+1208,Staphylococcus aureus,ستافيلوكوكس اورياس,Margarine (Plant-Based Extract),F-3,Microbiology Laboratory,Microbiology Section,,,
+1209,Sensory Tests,الاختبارات الحسية,Honey,L-8,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1210,Concentration,التركيز,Honey,L-8,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1211,Glucose,الجلوكوز,Honey,L-8,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1212,Moisture,الرطوبة,Honey,L-8,Chemistry Laboratory,Food Chemistry Analysis Section,,20,%
+1213,Sucrose,السكروز,Honey,L-8,Chemistry Laboratory,Food Chemistry Analysis Section,,5,%
+1214,Fructose,الفركتوز,Honey,L-8,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1215,Fructose + Glucose,الفركتوز + الجلوكوز,Honey,L-8,Chemistry Laboratory,Food Chemistry Analysis Section,60,,%
+1216,Maltose,المالتوز,Honey,L-8,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1217,HMF,هيدروكسي ميثيل فورفورال,Honey,L-8,Chemistry Laboratory,Food Chemistry Analysis Section,,80,ppm
+1218,Sensory Tests,الاختبارات الحسية,Cereal and Legume ,I-1,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1219,Moisture,الرطوبة,Cereal and Legume ,I-1,Chemistry Laboratory,Food Chemistry Analysis Section,,15,%
+1220,Sensory Tests,الاختبارات الحسية,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1221,Moisture,الرطوبة,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Food Chemistry Analysis Section,,14,%
+1222,Ash,الرماد,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Food Chemistry Analysis Section,,7,%
+1223,Sensory Tests,الاختبارات الحسية,Nuts,L-6,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1224,Moisture,الرطوبة,Nuts,L-6,Chemistry Laboratory,Food Chemistry Analysis Section,,9,%
+1225,Sensory Tests,الاختبارات الحسية,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1226,Moisture,الرطوبة,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Food Chemistry Analysis Section,,14,%
+1227,Sensory Tests,الاختبارات الحسية,Cereal and Legume ,I-1,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1228,Moisture,الرطوبة,Cereal and Legume ,I-1,Chemistry Laboratory,Food Chemistry Analysis Section,,6,%
+1229,Sensory Tests,الاختبارات الحسية,Cereal and Legume ,I-1,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1230,Moisture,الرطوبة,Cereal and Legume ,I-1,Chemistry Laboratory,Food Chemistry Analysis Section,,14.5,%
+1231,Ash,الرماد,Cereal and Legume ,I-1,Chemistry Laboratory,Food Chemistry Analysis Section,,2.1,%
+1232,Sensory Tests,الاختبارات الحسية,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1233,Moisture,الرطوبة,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Food Chemistry Analysis Section,,10,%
+1234,Ash,الرماد,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Food Chemistry Analysis Section,,4,%
+1235,Sensory Tests,الاختبارات الحسية,Malt Malt Derivatives,I-13,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1236,Moisture,الرطوبة,Malt Malt Derivatives,I-13,Chemistry Laboratory,Food Chemistry Analysis Section,,13.5,%
+1237,Ash,الرماد,Malt Malt Derivatives,I-13,Chemistry Laboratory,Food Chemistry Analysis Section,,3,%
+1238,Sensory Tests,الاختبارات الحسية,Sauces,G-3,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1239,PH,الرقم الهيدروجيني,Sauces,G-3,Chemistry Laboratory,Food Chemistry Analysis Section,,4.1,
+1240,Sensory Tests,الاختبارات الحسية,Flavored Drink and its Concentrates,O-4,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1241,PH,الرقم الهيدروجيني,Flavored Drink and its Concentrates,O-4,Chemistry Laboratory,Food Chemistry Analysis Section,,3.5,
+1242,Concentration,التركيز,Flavored Drink and its Concentrates,O-4,Chemistry Laboratory,Food Chemistry Analysis Section,8,,%
+1243,Sensory Tests,الاختبارات الحسية,All Types of Molasses and Hard Brown Sugar,L-10,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1244,Glucose,الجلوكوز,All Types of Molasses and Hard Brown Sugar,L-10,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1245,Moisture,الرطوبة,All Types of Molasses and Hard Brown Sugar,L-10,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1246,Sucrose,السكروز,All Types of Molasses and Hard Brown Sugar,L-10,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1247,Fructose,الفركتوز,All Types of Molasses and Hard Brown Sugar,L-10,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1248,Fructose + Glucose,الفركتوز + الجلوكوز,All Types of Molasses and Hard Brown Sugar,L-10,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1249,Maltose,المالتوز,All Types of Molasses and Hard Brown Sugar,L-10,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1250,HMF,هيدروكسي ميثيل فورفورال,All Types of Molasses and Hard Brown Sugar,L-10,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1251,Concentration,التركيز,All Types of Molasses and Hard Brown Sugar,L-10,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1252,Staphylococcus aureus,ستافيلوكوكس اورياس,(Coleslaw (Cabbage,P-3,Microbiology Laboratory,Microbiology Section,,10000,
+1253,Moisture,الرطوبة,Cereal and Legume ,I-1,Chemistry Laboratory,Food Chemistry Analysis Section,,15,%
+1254,Sensory Tests,الاختبارات الحسية,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1255,Moisture,الرطوبة,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Food Chemistry Analysis Section,,15,%
+1256,Ash,الرماد,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Food Chemistry Analysis Section,,7,%
+1257,Sensory Tests,الاختبارات الحسية,Arabic Sweets,L-9,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1258,Staphylococcus aureus,ستافيلوكوكس اورياس,Special Breads,I-8,Microbiology Laboratory,Microbiology Section,,100,
+1259,Moisture,الرطوبة,Arabic Sweets,L-9,Chemistry Laboratory,Food Chemistry Analysis Section,11,14,%
+1260,Sensory Tests,الاختبارات الحسية,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1261,Staphylococcus aureus,ستافيلوكوكس اورياس, Rice,P-5,Microbiology Laboratory,Microbiology Section,,100,
+1262,Moisture,الرطوبة,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Food Chemistry Analysis Section,,,%
+1263,Sensory Tests,الاختبارات الحسية,Cereal and Legume ,I-1,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1264,Moisture,الرطوبة,Cereal and Legume ,I-1,Chemistry Laboratory,Food Chemistry Analysis Section,,15,%
+1265,Sensory Tests,الاختبارات الحسية,Malt Malt Derivatives,I-13,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1266,Moisture,الرطوبة,Malt Malt Derivatives,I-13,Chemistry Laboratory,Food Chemistry Analysis Section,,,%
+1267,Moisture,الرطوبة,Cereal and Legume ,I-1,Chemistry Laboratory,Food Chemistry Analysis Section,,14,%
+1268,Moisture,الرطوبة,Sesame Seed Products,Q-2,Chemistry Laboratory,Food Chemistry Analysis Section,,1.5,%
+1269,Ash,الرماد,Sesame Seed Products,Q-2,Chemistry Laboratory,Food Chemistry Analysis Section,,3.5,%
+1270,Sensory Tests,الاختبارات الحسية,Sesame Seed Products,Q-2,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1271,Staphylococcus aureus,ستافيلوكوكس اورياس,Cooked Sausages,C-8,Microbiology Laboratory,Microbiology Section,0,1000,
+1272,Sensory Tests,الاختبارات الحسية,Dried Herbs,G-6,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1273,Moisture,الرطوبة,Dried Herbs,G-6,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1274,PH,الرقم الهيدروجيني,Fresh Fruits and Vegetables,J-1,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1275,Sensory Tests,الاختبارات الحسية,Fresh Fruits and Vegetables,J-1,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1276,Ash,الرماد,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1277,Enterobacteriaceae,انتيروباكتريسي,Biscuits,B-1,Microbiology Laboratory,Microbiology Section,,100,
+1278,Sensory Tests,الاختبارات الحسية,Biscuits,B-1,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1279,Moisture,الرطوبة,Biscuits,B-1,Chemistry Laboratory,Food Chemistry Analysis Section,,5,%
+1280,Staphylococcus aureus,ستافيلوكوكس اورياس,(Raw Crustaceans (Chilled or Frozen,D-2,Microbiology Laboratory,Microbiology Section,,1000,
+1281,Moisture,الرطوبة,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Food Chemistry Analysis Section,,11,%
+1282,Ash,الرماد,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Food Chemistry Analysis Section,,10,%
+1283,Sensory Tests,الاختبارات الحسية,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1284,diastase enzyme,انزيم الدياستيز,All Types of Molasses and Hard Brown Sugar,L-10,Chemistry Laboratory,Food Chemistry Analysis Section,,,schade unit
+1285,diastase enzyme,انزيم الدياستيز,Honey,L-8,Chemistry Laboratory,Food Chemistry Analysis Section,8,,schade unit
+1286,diastase enzyme,انزيم الدياستيز,Honey,L-8,Chemistry Laboratory,Food Chemistry Analysis Section,8,,Schade unit
+1287,Sensory Tests,الاختبارات الحسية,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1288,Moisture,الرطوبة,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Food Chemistry Analysis Section,,11,%
+1289,Ash,الرماد,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Food Chemistry Analysis Section,,10,%
+1290,Sensory Tests,الاختبارات الحسية,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1291,Moisture,الرطوبة,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Food Chemistry Analysis Section,,,%
+1292,Sensory Tests,الاختبارات الحسية,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1293,Moisture,الرطوبة,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Food Chemistry Analysis Section,,10,%
+1294,Ash,الرماد,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Food Chemistry Analysis Section,,7,%
+1295,Sensory Tests,الاختبارات الحسية,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1296,Ash,الرماد,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Food Chemistry Analysis Section,,10,%
+1297,Moisture,الرطوبة,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Food Chemistry Analysis Section,,11,%
+1298,Sensory Tests,الاختبارات الحسية,Dried Vegetables,J-2,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1299,Ash,الرماد,Dried Vegetables,J-2,Chemistry Laboratory,Food Chemistry Analysis Section,,,%
+1300,Moisture,الرطوبة,Dried Vegetables,J-2,Chemistry Laboratory,Food Chemistry Analysis Section,,,%
+1301,Moisture,الرطوبة,Puffed Flaked and Cereal Products,I-10,Chemistry Laboratory,Food Chemistry Analysis Section,,,%
+1302,Sensory Tests,الاختبارات الحسية,Puffed Flaked and Cereal Products,I-10,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1303,Ochratoxin A,أوكراتوكسين,Cereal and Legume ,I-1,Chemistry Laboratory,Mycotoxin Analysis Section,,,ppb
+1304,Ochratoxin A,أوكراتوكسين,Nuts,L-6,Chemistry Laboratory,Mycotoxin Analysis Section,,,ppb
+1305,Ochratoxin A,أوكراتوكسين,Nuts,L-6,Chemistry Laboratory,Mycotoxin Analysis Section,,,ppb
+1306,Ochratoxin A,أوكراتوكسين,Nuts,L-6,Chemistry Laboratory,Mycotoxin Analysis Section,,,ppb
+1307,Ochratoxin A,أوكراتوكسين,Nuts,L-6,Chemistry Laboratory,Mycotoxin Analysis Section,,,ppb
+1308,Aflatoxin B2,أفلاتوكسين بي 2,Cereal and Legume ,I-1,Chemistry Laboratory,Mycotoxin Analysis Section,,,
+1309,Aflatoxin B2,أفلاتوكسين بي 2,Nuts,L-6,Chemistry Laboratory,Mycotoxin Analysis Section,,,
+1310,Aflatoxin B2,أفلاتوكسين بي 2,Nuts,L-6,Chemistry Laboratory,Mycotoxin Analysis Section,,,
+1311,Aflatoxin B2,أفلاتوكسين بي 2,Nuts,L-6,Chemistry Laboratory,Mycotoxin Analysis Section,,,
+1312,Aflatoxin B2,أفلاتوكسين بي 2,Nuts,L-6,Chemistry Laboratory,Mycotoxin Analysis Section,,,
+1313,G2 (ppb),جي 2,Nuts,L-6,Chemistry Laboratory,Mycotoxin Analysis Section,,,
+1314,G2 (ppb),جي 2,Nuts,L-6,Chemistry Laboratory,Mycotoxin Analysis Section,,,
+1315,G2 (ppb),جي 2,Nuts,L-6,Chemistry Laboratory,Mycotoxin Analysis Section,,,
+1316,G2 (ppb),جي 2,Nuts,L-6,Chemistry Laboratory,Mycotoxin Analysis Section,,,
+1317,G2 (ppb),جي 2,Cereal and Legume ,I-1,Chemistry Laboratory,Mycotoxin Analysis Section,,,
+1318,Aflatoxin G2,أفلاتوكسين جي 2,Cereal and Legume ,I-1,Chemistry Laboratory,Mycotoxin Analysis Section,,,ppb
+1319,Aflatoxin G2,أفلاتوكسين جي 2,Nuts,L-6,Chemistry Laboratory,Mycotoxin Analysis Section,,,ppb
+1320,Aflatoxin G2,أفلاتوكسين جي 2,Nuts,L-6,Chemistry Laboratory,Mycotoxin Analysis Section,,,ppb
+1321,Aflatoxin G2,أفلاتوكسين جي 2,Nuts,L-6,Chemistry Laboratory,Mycotoxin Analysis Section,,,ppb
+1322,Aflatoxin G2,أفلاتوكسين جي 2,Nuts,L-6,Chemistry Laboratory,Mycotoxin Analysis Section,,,ppb
+1323,Aflatoxin B2,أفلاتوكسين بي 2,Cereal and Legume ,I-1,Chemistry Laboratory,Mycotoxin Analysis Section,,,ppb
+1324,Aflatoxin B2,أفلاتوكسين بي 2,Nuts,L-6,Chemistry Laboratory,Mycotoxin Analysis Section,,,ppb
+1325,Aflatoxin B2,أفلاتوكسين بي 2,Nuts,L-6,Chemistry Laboratory,Mycotoxin Analysis Section,,,ppb
+1326,Aflatoxin B2,أفلاتوكسين بي 2,Nuts,L-6,Chemistry Laboratory,Mycotoxin Analysis Section,,,ppb
+1327,Aflatoxin B2,أفلاتوكسين بي 2,Nuts,L-6,Chemistry Laboratory,Mycotoxin Analysis Section,,,ppb
+1328,Sensory Tests,الاختبارات الحسية,Dried Vegetables,J-2,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1329,Moisture,الرطوبة,Dried Vegetables,J-2,Chemistry Laboratory,Food Chemistry Analysis Section,,6,%
+1330,Ash,الرماد,Dried Vegetables,J-2,Chemistry Laboratory,Food Chemistry Analysis Section,,5,%
+1331,molds,الاعفان,Fresh Unpasteurized Juices,O-2,Microbiology Laboratory,Microbiology Section,,,
+1332,V. parahaemolyticus,V. parahaemolyticus,  Cereals Flours and by Products such as Bran,I-2,Microbiology Laboratory,Microbiology Section,,,
+1333,diastase enzyme,انزيم الدياستيز,Honey,L-8,Chemistry Laboratory,Food Chemistry Analysis Section,8,,D.N
+1334,Sensory Tests,الاختبارات الحسية,Honey,L-8,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1335,HMF,هيدروكسي ميثيل فورفورال,Honey,L-8,Chemistry Laboratory,Food Chemistry Analysis Section,,80,ppm
+1336,Fructose + Glucose,الفركتوز + الجلوكوز,Honey,L-8,Chemistry Laboratory,Food Chemistry Analysis Section,60,,%
+1337,Maltose,المالتوز,Honey,L-8,Chemistry Laboratory,Food Chemistry Analysis Section,,,%
+1338,Sucrose,السكروز,Honey,L-8,Chemistry Laboratory,Food Chemistry Analysis Section,,5,%
+1339,Glucose,الجلوكوز,Honey,L-8,Chemistry Laboratory,Food Chemistry Analysis Section,,,%
+1340,Fructose,الفركتوز,Honey,L-8,Chemistry Laboratory,Food Chemistry Analysis Section,,,%
+1341,Moisture,الرطوبة,Honey,L-8,Chemistry Laboratory,Food Chemistry Analysis Section,,20,%
+1342,Aflatoxin G2,أفلاتوكسين جي 2,Nuts,L-6,Chemistry Laboratory,Mycotoxin Analysis Section,,,ppb
+1343,Aflatoxin G2,أفلاتوكسين جي 2,Nuts,L-6,Chemistry Laboratory,Mycotoxin Analysis Section,,,ppb
+1344,Aflatoxin G2,أفلاتوكسين جي 2,Nuts,L-6,Chemistry Laboratory,Mycotoxin Analysis Section,,,ppb
+1345,Aflatoxin G2,أفلاتوكسين جي 2,Nuts,L-6,Chemistry Laboratory,Mycotoxin Analysis Section,,,ppb
+1346,Aflatoxin G2,أفلاتوكسين جي 2,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Mycotoxin Analysis Section,,,ppb
+1347,Aflatoxin B2,أفلاتوكسين بي 2,Nuts,L-6,Chemistry Laboratory,Mycotoxin Analysis Section,,,ppb
+1348,Aflatoxin B2,أفلاتوكسين بي 2,Nuts,L-6,Chemistry Laboratory,Mycotoxin Analysis Section,,,ppb
+1349,Aflatoxin B2,أفلاتوكسين بي 2,Nuts,L-6,Chemistry Laboratory,Mycotoxin Analysis Section,,,ppb
+1350,Aflatoxin B2,أفلاتوكسين بي 2,Nuts,L-6,Chemistry Laboratory,Mycotoxin Analysis Section,,,ppb
+1351,Aflatoxin B2,أفلاتوكسين بي 2,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Mycotoxin Analysis Section,,,ppb
+1352,Ochratoxin A,أوكراتوكسين,Nuts,L-6,Chemistry Laboratory,Mycotoxin Analysis Section,,,ppb
+1353,Ochratoxin A,أوكراتوكسين,Nuts,L-6,Chemistry Laboratory,Mycotoxin Analysis Section,,,ppb
+1354,Ochratoxin A,أوكراتوكسين,Nuts,L-6,Chemistry Laboratory,Mycotoxin Analysis Section,,,ppb
+1355,Ochratoxin A,أوكراتوكسين,Nuts,L-6,Chemistry Laboratory,Mycotoxin Analysis Section,,,ppb
+1356,Ochratoxin A,أوكراتوكسين,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Mycotoxin Analysis Section,,15,ppb
+1357,Aflatoxin B1,أفلاتوكسين بي 1,Nuts,L-6,Chemistry Laboratory,Mycotoxin Analysis Section,,,ppb
+1358,Aflatoxin B1,أفلاتوكسين بي 1,Nuts,L-6,Chemistry Laboratory,Mycotoxin Analysis Section,,,ppb
+1359,Aflatoxin B1,أفلاتوكسين بي 1,Nuts,L-6,Chemistry Laboratory,Mycotoxin Analysis Section,,,ppb
+1360,Aflatoxin B1,أفلاتوكسين بي 1,Cereal and Legume ,I-1,Chemistry Laboratory,Mycotoxin Analysis Section,,,ppb
+1361,Aflatoxin B1,أفلاتوكسين بي 1,Nuts,L-6,Chemistry Laboratory,Mycotoxin Analysis Section,,,ppb
+1362,Aflatoxin B1,أفلاتوكسين بي 1,Nuts,L-6,Chemistry Laboratory,Mycotoxin Analysis Section,,,ppb
+1363,Aflatoxin B1,أفلاتوكسين بي 1,Nuts,L-6,Chemistry Laboratory,Mycotoxin Analysis Section,,,ppb
+1364,Aflatoxin B1,أفلاتوكسين بي 1,Nuts,L-6,Chemistry Laboratory,Mycotoxin Analysis Section,,,ppb
+1365,Aflatoxin B1,أفلاتوكسين بي 1,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Mycotoxin Analysis Section,,,ppb
+1366,Aflatoxin G1,أفلاتوكسين جي 1,Nuts,L-6,Chemistry Laboratory,Mycotoxin Analysis Section,,,ppb
+1367,Aflatoxin G1,أفلاتوكسين جي 1,Nuts,L-6,Chemistry Laboratory,Mycotoxin Analysis Section,,,ppb
+1368,Aflatoxin G1,أفلاتوكسين جي 1,Nuts,L-6,Chemistry Laboratory,Mycotoxin Analysis Section,,,ppb
+1369,Aflatoxin G1,أفلاتوكسين جي 1,Cereal and Legume ,I-1,Chemistry Laboratory,Mycotoxin Analysis Section,,,ppb
+1370,Aflatoxin G1,أفلاتوكسين جي 1,Nuts,L-6,Chemistry Laboratory,Mycotoxin Analysis Section,,,ppb
+1371,Aflatoxin G1,أفلاتوكسين جي 1,Nuts,L-6,Chemistry Laboratory,Mycotoxin Analysis Section,,,ppb
+1372,Aflatoxin G1,أفلاتوكسين جي 1,Nuts,L-6,Chemistry Laboratory,Mycotoxin Analysis Section,,,ppb
+1373,Aflatoxin G1,أفلاتوكسين جي 1,Nuts,L-6,Chemistry Laboratory,Mycotoxin Analysis Section,,,ppb
+1374,Aflatoxin G1,أفلاتوكسين جي 1,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Mycotoxin Analysis Section,,,ppb
+1375,Total Aflatoxins,الأفلاتوكسينات الكلية,Nuts,L-6,Chemistry Laboratory,Mycotoxin Analysis Section,,10,ppb
+1376,Total Aflatoxins,الأفلاتوكسينات الكلية,Cereal and Legume ,I-1,Chemistry Laboratory,Mycotoxin Analysis Section,,10,ppb
+1377,Total Aflatoxins,الأفلاتوكسينات الكلية,Nuts,L-6,Chemistry Laboratory,Mycotoxin Analysis Section,,10,ppb
+1378,Total Aflatoxins,الأفلاتوكسينات الكلية,Nuts,L-6,Chemistry Laboratory,Mycotoxin Analysis Section,,10,ppb
+1379,Total Aflatoxins,الأفلاتوكسينات الكلية,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Mycotoxin Analysis Section,,10,ppb
+1380,diastase enzyme,انزيم الدياستيز,Honey,L-8,Chemistry Laboratory,Food Chemistry Analysis Section,8,,D.N
+1381,Sensory Tests,الاختبارات الحسية,Honey,L-8,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1382,HMF,هيدروكسي ميثيل فورفورال,Honey,L-8,Chemistry Laboratory,Food Chemistry Analysis Section,,80,ppm
+1383,Fructose + Glucose,الفركتوز + الجلوكوز,Honey,L-8,Chemistry Laboratory,Food Chemistry Analysis Section,60,,%
+1384,Maltose,المالتوز,Honey,L-8,Chemistry Laboratory,Food Chemistry Analysis Section,,,%
+1385,Sucrose,السكروز,Honey,L-8,Chemistry Laboratory,Food Chemistry Analysis Section,,5,%
+1386,Glucose,الجلوكوز,Honey,L-8,Chemistry Laboratory,Food Chemistry Analysis Section,,,%
+1387,Fructose,الفركتوز,Honey,L-8,Chemistry Laboratory,Food Chemistry Analysis Section,,,%
+1388,Concentration,التركيز,Honey,L-8,Chemistry Laboratory,Food Chemistry Analysis Section,,,%
+1389,Moisture,الرطوبة,Honey,L-8,Chemistry Laboratory,Food Chemistry Analysis Section,,20,%
+1390,Concentration,التركيز,Honey,L-8,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1391,Concentration,التركيز,Honey,L-8,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1392,Sensory Tests,الاختبارات الحسية,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Food Chemistry Analysis Section,,,
+1393,Ash,الرماد,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Food Chemistry Analysis Section,,6,%
+1394,Moisture,الرطوبة,Dried Herbs and Spices Ready to Eat,G-5,Chemistry Laboratory,Food Chemistry Analysis Section,,13,%

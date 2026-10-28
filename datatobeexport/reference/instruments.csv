@@ -1,0 +1,21 @@
+Id,NameEn,NameAr
+37,Stomacher,جهاز الهوموجينايزر
+38,Diluflow,جهاز التخفيف الأوتوماتيكي
+39,Incubator,الحاضنة الميكروبيولوجية
+40,Gas Coordinator,وحدة التحكم في الغاز
+41,Vacuum Pump,مضخة تفريغ
+42,Multimeter,جهاز قياس متعدد
+43,Turbidity Meter (NTU),مقياس العكارة
+44,Ion Chromatography,كروماتوغرافيا الأيونات
+45,Liquid chromatography-tandem mass spectrometry (LC-MS/MS),الاستشراب السائل - مطياف الكتلة الترادفي
+46,Inductively Coupled Plasma Mass Spectrometry (ICP-MS),مطياف الكتلة بالبلازما المقترنة حثيًا
+47,Gas Chromatography Mass Spectrometry,الكروماتوغرافيا الغازية مطياف الكتلة
+48,High-performance liquid chromatography - Refractive index detector,الكروماتوغرافيا السائلة عالية الكفاءة - كاشف معامل الانكسار
+49,High-performance liquid chromatography - fluorescence light detector - Diode array detector,الكروماتوغرافيا السائلة عالية الكفاءة - كاشف التألق - مصفوفة الصمام الثنائي
+50,High-performance liquid chromatography - Refractive index - Ultraviolet and visible,الكروماتوغرافيا السائلة عالية الكفاءة - كاشف معامل الانكسار - الأشعة فوق البنفسجية/المرئية
+51,Drying oven,فرن تجفيف
+52,Muffle furnace,فرن دثر
+53,Moisture analyzer,محلل الرطوبة
+54,pH meter,مقياس الرقم الهيدروجيني
+55,Refractometer,مقياس الانكسار
+56,UV-Vis spectrophotometer,مقياس الطيف الضوئي للأشعة المرئية وفوق البنفسجية

@@ -1,0 +1,8 @@
+SectionId,LaboratoryId,SectionNameEn,SectionNameAr,SectionCode,LaboratoryNameEn,LaboratoryNameAr,LaboratoryCode
+10,3,Food Chemistry Analysis Section,قسم تحليل كيمياء الأغذية,F,Chemistry Laboratory,مختبر الكيمياء,C
+11,3,Pesticide Analysis Section,قسم تحليل المبيدات,P,Chemistry Laboratory,مختبر الكيمياء,C
+12,3,Mycotoxin Analysis Section,قسم تحليل السموم الفطرية,M,Chemistry Laboratory,مختبر الكيمياء,C
+15,3,Heavy Metal Analysis Section,قسم تحليل المعادن الثقيلة,H,Chemistry Laboratory,مختبر الكيمياء,C
+16,3,Antibiotics and Hormones Analysis Section,قسم تحليل المضادات الحيوية والهرمونات,A,Chemistry Laboratory,مختبر الكيمياء,C
+9,3,Water Chemistry Analysis Section,قسم تحليل كيمياء المياه,W,Chemistry Laboratory,مختبر الكيمياء,C
+14,4,Microbiology Section,قسم الأحياء الدقيقة,,Microbiology Laboratory,مختبر الميكروبيولوجي,M

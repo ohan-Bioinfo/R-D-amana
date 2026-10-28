@@ -1,0 +1,1108 @@
+SubTypeId,SampleTypeId,SubTypeNameEn,SubTypeNameAr,GSOCode,SampleTypeNameEn,SampleTypeNameAr
+701,123,Spanish Milk,حليب سبانيش,A-1,Pasteurized Milk (With or Without Added Flavour),الحليب المبستر (مع أو بدون نكهة)
+702,123,Strawberry Milk,حليب بالفراولة,A-1,Pasteurized Milk (With or Without Added Flavour),الحليب المبستر (مع أو بدون نكهة)
+703,123,Camel Milk,حليب جمل,A-1,Pasteurized Milk (With or Without Added Flavour),الحليب المبستر (مع أو بدون نكهة)
+704,123,Camel Milk with Chocolate,حليب جمل بالشوكولاتة,A-1,Pasteurized Milk (With or Without Added Flavour),الحليب المبستر (مع أو بدون نكهة)
+705,123,Camel Milk with Strawberry,حليب جمل بالفراولة,A-1,Pasteurized Milk (With or Without Added Flavour),الحليب المبستر (مع أو بدون نكهة)
+706,123,White Mocha Milk,حليب وايت موكا,A-1,Pasteurized Milk (With or Without Added Flavour),الحليب المبستر (مع أو بدون نكهة)
+8,123,Chocolate Milk,حليب بالشوكولاتة,A-1,Pasteurized Milk (With or Without Added Flavour),الحليب المبستر (مع أو بدون نكهة)
+9,123,Plain Milk,حليب سادة,A-1,Pasteurized Milk (With or Without Added Flavour),الحليب المبستر (مع أو بدون نكهة)
+15,123,Evaporated milk,حليب مبخر,A-1,Pasteurized Milk (With or Without Added Flavour),الحليب المبستر (مع أو بدون نكهة)
+1009,123,Coconut Milk,حليب جوز الهند,A-1,Pasteurized Milk (With or Without Added Flavour),الحليب المبستر (مع أو بدون نكهة)
+1114,123,Milk with Cream,حليب بالكريمة,A-1,Pasteurized Milk (With or Without Added Flavour),الحليب المبستر (مع أو بدون نكهة)
+1154,123,Almond Milk,حليب اللوز,A-1,Pasteurized Milk (With or Without Added Flavour),الحليب المبستر (مع أو بدون نكهة)
+1199,123,Matcha,ماتشا,A-1,Pasteurized Milk (With or Without Added Flavour),الحليب المبستر (مع أو بدون نكهة)
+1200,123,Pistachio Milk,حليب بالفستق,A-1,Pasteurized Milk (With or Without Added Flavour),الحليب المبستر (مع أو بدون نكهة)
+1215,123,Salted Caramel Milk,حليب بالكراميل مملح,A-1,Pasteurized Milk (With or Without Added Flavour),الحليب المبستر (مع أو بدون نكهة)
+23,81,Liquid Cheese,جبنة سائلة,A-12,Soft Cheese,جبن طري/ جبن سائل
+24,81,Liquid Cheese Substitute,شبيه جبن سائل,A-12,Soft Cheese,جبن طري/ جبن سائل
+340,81,Cheese Sfiha,سحاوق جبن,A-12,Soft Cheese,جبن طري/ جبن سائل
+347,74,Cheese with Tomato,جبنة مش بالطماطم,A-13,Hard and Semi Hard Cheese,الأجبان الجامدة وشبه جامدة
+353,74,Halloumi Cheese,جبنة حلوم,A-13,Hard and Semi Hard Cheese,الأجبان الجامدة وشبه جامدة
+286,74,Feta Cheese,جبنة فيتا,A-13,Hard and Semi Hard Cheese,الأجبان الجامدة وشبه جامدة
+305,74,Wagyu Cheese,جبنة واقيو,A-13,Hard and Semi Hard Cheese,الأجبان الجامدة وشبه جامدة
+308,74,Smoked Cheese,جبنة مدخنة,A-13,Hard and Semi Hard Cheese,الأجبان الجامدة وشبه جامدة
+25,74,Sliced Cheese,جبنة شرائح,A-13,Hard and Semi Hard Cheese,الأجبان الجامدة وشبه جامدة
+26,74,Cheddar Cheese,جبنة شيدر,A-13,Hard and Semi Hard Cheese,الأجبان الجامدة وشبه جامدة
+28,74,Parmesan Cheese,جبنة بارميزان,A-13,Hard and Semi Hard Cheese,الأجبان الجامدة وشبه جامدة
+30,74,Mish Cheese,جبنة مش,A-13,Hard and Semi Hard Cheese,الأجبان الجامدة وشبه جامدة
+31,74,Cottage Cheese,جبنة قريش,A-13,Hard and Semi Hard Cheese,الأجبان الجامدة وشبه جامدة
+653,74,Kashkaval Cheese,جبنة قشقوان,A-13,Hard and Semi Hard Cheese,الأجبان الجامدة وشبه جامدة
+369,74,White Cheese,جبنة بيضاء,A-13,Hard and Semi Hard Cheese,الأجبان الجامدة وشبه جامدة
+376,74,Mozzarella Cheese,جبنة موازريلا,A-13,Hard and Semi Hard Cheese,الأجبان الجامدة وشبه جامدة
+389,74,Cheese Sauce,صوص جبنة,A-13,Hard and Semi Hard Cheese,الأجبان الجامدة وشبه جامدة
+411,74,Ackawi Cheese,جبنة عكاوي,A-13,Hard and Semi Hard Cheese,الأجبان الجامدة وشبه جامدة
+428,74,Salty Cheese,جبنة مالحة,A-13,Hard and Semi Hard Cheese,الأجبان الجامدة وشبه جامدة
+1235,74,Burrata Cheese,جبن بوراتا,A-13,Hard and Semi Hard Cheese,الأجبان الجامدة وشبه جامدة
+1245,74,Cheddar and Mozzarella Cheese,جبن شيدر مع موزاريلا,A-13,Hard and Semi Hard Cheese,الأجبان الجامدة وشبه جامدة
+1250,74,Hungarian Cheese,جبن هنغاري,A-13,Hard and Semi Hard Cheese,الأجبان الجامدة وشبه جامدة
+1169,74,Istanbul Cheese,جبنة إٍسطنبول,A-13,Hard and Semi Hard Cheese,الأجبان الجامدة وشبه جامدة
+1170,74,Baramili Cheese with Pepper,جبنة براميلي بالفلفل,A-13,Hard and Semi Hard Cheese,الأجبان الجامدة وشبه جامدة
+1121,74,Mixed Grated Cheese,جبن مشكل مبشور,A-13,Hard and Semi Hard Cheese,الأجبان الجامدة وشبه جامدة
+1146,74,Turkish Cheese,جبنة تركية,A-13,Hard and Semi Hard Cheese,الأجبان الجامدة وشبه جامدة
+1097,74,Mozzarella Cheese with Kashkaval Cheese,جبن موزاريلا مع قشقوان,A-13,Hard and Semi Hard Cheese,الأجبان الجامدة وشبه جامدة
+1086,74,Shalal Cheese,جبنة شلل,A-13,Hard and Semi Hard Cheese,الأجبان الجامدة وشبه جامدة
+1087,74,Cheese with Black Cumin,جبنة بحبة البركة,A-13,Hard and Semi Hard Cheese,الأجبان الجامدة وشبه جامدة
+1089,74,Cheese Salad,سلطة أجبان مشكلة,A-13,Hard and Semi Hard Cheese,الأجبان الجامدة وشبه جامدة
+1070,74,Crumbled Feta Cheese with Vegetables,جبنة فيتا مفروكة بالخضار,A-13,Hard and Semi Hard Cheese,الأجبان الجامدة وشبه جامدة
+1071,74,Feta Cheese Salad with Herbs,سلطة جبنة فيتا مع الأعشاب,A-13,Hard and Semi Hard Cheese,الأجبان الجامدة وشبه جامدة
+1012,74,Spicy Seasoned Cheese,جبنة متبلة حارة,A-13,Hard and Semi Hard Cheese,الأجبان الجامدة وشبه جامدة
+1031,74,White Cheese with Zaatar,جبنة بيضاء بالزعتر,A-13,Hard and Semi Hard Cheese,الأجبان الجامدة وشبه جامدة
+991,74,White Cheese with Vegetables,جبنة بيضاء بالخضار,A-13,Hard and Semi Hard Cheese,الأجبان الجامدة وشبه جامدة
+800,74,Romy Cheese,جبنة رومي,A-13,Hard and Semi Hard Cheese,الأجبان الجامدة وشبه جامدة
+801,74,Goat Cheese,جبنة ماعز,A-13,Hard and Semi Hard Cheese,الأجبان الجامدة وشبه جامدة
+802,74,Nabulsi Cheese,جبنة نابولسية,A-13,Hard and Semi Hard Cheese,الأجبان الجامدة وشبه جامدة
+785,72,Vanilla Ice Cream,ايس كريم بالفانيليا,A-16,Ice Cream,ايسكريم
+786,72,Chocolate Ice Cream,ايس كريم بالشوكولاتة,A-16,Ice Cream,ايسكريم
+787,72,Mango Ice Cream,ايس كريم بالمنجا,A-16,Ice Cream,ايسكريم
+788,72,Pistachio Ice Cream,ايس كريم بالفستق,A-16,Ice Cream,ايسكريم
+789,72,Strawberry Ice Cream,ايس كريم بالفراولة,A-16,Ice Cream,ايسكريم
+790,72,Bluberry Ice Cream,ايس كريم بالتوت الازرق,A-16,Ice Cream,ايسكريم
+791,72,Cotton Candy Ice Cream,ايس كريم بغزل البنات,A-16,Ice Cream,ايسكريم
+792,72,Hazelnut Ice Cream,ايس كريم بالبندق,A-16,Ice Cream,ايسكريم
+793,72,Banana Ice Cream,ايس كريم بالموز,A-16,Ice Cream,ايسكريم
+794,72,Cheesecake Ice Cream,ايس كريم بالتشيز كيك,A-16,Ice Cream,ايسكريم
+795,72,Coconut Ice Cream,ايس كريم بجوز الهند,A-16,Ice Cream,ايسكريم
+796,72,Cookies Ice Cream,ايس كريم بالكوكيز,A-16,Ice Cream,ايسكريم
+797,72,Lemon Ice Cream,ايس كريم بالليمون,A-16,Ice Cream,ايسكريم
+798,72,Raspberry Ice Cream,ايس كريم بالتوت الاحمر,A-16,Ice Cream,ايسكريم
+799,72,Watermelon Ice Cream,ايس كريم بالبطيخ,A-16,Ice Cream,ايسكريم
+38,189,Dried Ice Cream Mix,خليط ايسكريم مجفف,A-17,Dried Ice Cream Mixtures,خليط الآيس كريم المجفف
+39,200,Vanilla Milkshake,ميلك شيك فانيلا,A-18,Milk Shakes,ميلك شيك
+783,200,Chocolate Milkshake,ميلك شيك شوكولاتة,A-18,Milk Shakes,ميلك شيك
+784,200,Strawberry Milkshake,ميلك شيك فراولة,A-18,Milk Shakes,ميلك شيك
+746,197,Kishka,كشكة,A-3,(Fermented Milk Products (With or Without Added Flavour,منتجات الحليب المتخمر ة (مع أو بدون نكهة)
+747,197,Labneh Jarashiyah,لبنة جراشية,A-3,(Fermented Milk Products (With or Without Added Flavour,منتجات الحليب المتخمر ة (مع أو بدون نكهة)
+744,197,Yogurt with Spices,زبادي مع بهارات,A-3,(Fermented Milk Products (With or Without Added Flavour,منتجات الحليب المتخمر ة (مع أو بدون نكهة)
+735,197,Yogurt with Honey,زبادي بالعسل,A-3,(Fermented Milk Products (With or Without Added Flavour,منتجات الحليب المتخمر ة (مع أو بدون نكهة)
+736,197,Yogurt with Peanut Butter,زبادي بالفول السوداني,A-3,(Fermented Milk Products (With or Without Added Flavour,منتجات الحليب المتخمر ة (مع أو بدون نكهة)
+737,197,Yogurt with Nuts,زبادي بالمكسرات,A-3,(Fermented Milk Products (With or Without Added Flavour,منتجات الحليب المتخمر ة (مع أو بدون نكهة)
+738,197,Yogurt with Fruits,زبادي بالفواكة,A-3,(Fermented Milk Products (With or Without Added Flavour,منتجات الحليب المتخمر ة (مع أو بدون نكهة)
+1023,197,Aged Labneh with Pepper,لبنة معتقة بالفلفل,A-3,(Fermented Milk Products (With or Without Added Flavour,منتجات الحليب المتخمر ة (مع أو بدون نكهة)
+1013,197,Za'atar Labneh,لبنة بالزعتر,A-3,(Fermented Milk Products (With or Without Added Flavour,منتجات الحليب المتخمر ة (مع أو بدون نكهة)
+1124,197,Labneh with Jalapeno,لبنة هلابينو,A-3,(Fermented Milk Products (With or Without Added Flavour,منتجات الحليب المتخمر ة (مع أو بدون نكهة)
+1125,197,Labneh with Mint and Basil,لبنة بالنعناع والريحان,A-3,(Fermented Milk Products (With or Without Added Flavour,منتجات الحليب المتخمر ة (مع أو بدون نكهة)
+1179,197,Labneh with Tomato,لبنة بالطماطم,A-3,(Fermented Milk Products (With or Without Added Flavour,منتجات الحليب المتخمر ة (مع أو بدون نكهة)
+1222,197,Yogurt with Chili,زبادي بالشطة,A-3,(Fermented Milk Products (With or Without Added Flavour,منتجات الحليب المتخمر ة (مع أو بدون نكهة)
+11,197,Plain Laban,لبن سادة,A-3,(Fermented Milk Products (With or Without Added Flavour,منتجات الحليب المتخمر ة (مع أو بدون نكهة)
+6,197,Plain Yogurt,زبادي سادة,A-3,(Fermented Milk Products (With or Without Added Flavour,منتجات الحليب المتخمر ة (مع أو بدون نكهة)
+7,197,Plain Labneh,لبنة سادة,A-3,(Fermented Milk Products (With or Without Added Flavour,منتجات الحليب المتخمر ة (مع أو بدون نكهة)
+517,197,Cold mashed dish,مفروكه بارده,A-3,(Fermented Milk Products (With or Without Added Flavour,منتجات الحليب المتخمر ة (مع أو بدون نكهة)
+515,197,Spicy mashed dish,مفروكه حاره,A-3,(Fermented Milk Products (With or Without Added Flavour,منتجات الحليب المتخمر ة (مع أو بدون نكهة)
+639,197,Ayran,لبن عيران,A-3,(Fermented Milk Products (With or Without Added Flavour,منتجات الحليب المتخمر ة (مع أو بدون نكهة)
+707,197,Labneh with Beetroot,لبنة بالشمندر,A-3,(Fermented Milk Products (With or Without Added Flavour,منتجات الحليب المتخمر ة (مع أو بدون نكهة)
+708,197,Labneh with Pizza Flavor,لبنة بالبيتزا,A-3,(Fermented Milk Products (With or Without Added Flavour,منتجات الحليب المتخمر ة (مع أو بدون نكهة)
+709,197,Grilled Labneh,لبنة مشوية,A-3,(Fermented Milk Products (With or Without Added Flavour,منتجات الحليب المتخمر ة (مع أو بدون نكهة)
+710,197,Spicy Labneh,لبنة حارة,A-3,(Fermented Milk Products (With or Without Added Flavour,منتجات الحليب المتخمر ة (مع أو بدون نكهة)
+711,197,Labneh with Makdous,لبنة بالمكدوس,A-3,(Fermented Milk Products (With or Without Added Flavour,منتجات الحليب المتخمر ة (مع أو بدون نكهة)
+712,197,Labneh with Avocado,لبنة بالأفوكادو,A-3,(Fermented Milk Products (With or Without Added Flavour,منتجات الحليب المتخمر ة (مع أو بدون نكهة)
+713,197,Labneh with Garlic and Zaatar,لبنة بالثوم والزعتر,A-3,(Fermented Milk Products (With or Without Added Flavour,منتجات الحليب المتخمر ة (مع أو بدون نكهة)
+714,197,Labneh with Black Seed,لبنة بالحبة السوداء,A-3,(Fermented Milk Products (With or Without Added Flavour,منتجات الحليب المتخمر ة (مع أو بدون نكهة)
+715,197,Labneh with Dill,لبنة بالشبت,A-3,(Fermented Milk Products (With or Without Added Flavour,منتجات الحليب المتخمر ة (مع أو بدون نكهة)
+716,197,Labneh with Mint,لبنة بالنعناع,A-3,(Fermented Milk Products (With or Without Added Flavour,منتجات الحليب المتخمر ة (مع أو بدون نكهة)
+717,197,Labneh with Garlic,لبنة بالثوم,A-3,(Fermented Milk Products (With or Without Added Flavour,منتجات الحليب المتخمر ة (مع أو بدون نكهة)
+718,197,Labneh with Blueberry,لبنة بالتوت الأزرق,A-3,(Fermented Milk Products (With or Without Added Flavour,منتجات الحليب المتخمر ة (مع أو بدون نكهة)
+719,197,Labneh with Vegetables,لبنة بالخضار,A-3,(Fermented Milk Products (With or Without Added Flavour,منتجات الحليب المتخمر ة (مع أو بدون نكهة)
+720,197,Spicy Labneh with Olives,لبنة بالزيتون حارة,A-3,(Fermented Milk Products (With or Without Added Flavour,منتجات الحليب المتخمر ة (مع أو بدون نكهة)
+721,197,Labneh with Pomegranate,لبنة بالرمان,A-3,(Fermented Milk Products (With or Without Added Flavour,منتجات الحليب المتخمر ة (مع أو بدون نكهة)
+722,197,Labneh with Pesto,لبنة بالبيستو,A-3,(Fermented Milk Products (With or Without Added Flavour,منتجات الحليب المتخمر ة (مع أو بدون نكهة)
+723,197,Low Fat Labneh,لبنة قليلة الدسم,A-3,(Fermented Milk Products (With or Without Added Flavour,منتجات الحليب المتخمر ة (مع أو بدون نكهة)
+724,197,Labneh with Olive Oil,لبنة بالزيت الزيتون,A-3,(Fermented Milk Products (With or Without Added Flavour,منتجات الحليب المتخمر ة (مع أو بدون نكهة)
+725,197,Labneh with Cheese,لبنة بالجبن,A-3,(Fermented Milk Products (With or Without Added Flavour,منتجات الحليب المتخمر ة (مع أو بدون نكهة)
+611,197,Labneh with Zaatar,لبنه بالزعتر,A-3,(Fermented Milk Products (With or Without Added Flavour,منتجات الحليب المتخمر ة (مع أو بدون نكهة)
+12,124,Condensed milk,حليب مكثف,A-4,Condensed and Sweeten Condensed Milk,الحليب المكثف والحليب المكثف المحلى
+16,77,Plain Cream,قشطة سادة,A-6,Pasteurized Cream (With or Without Added Flavour),قشطة مبسترة (مع أو بدون نكهة)
+18,77,Qaymar Cream,قشطة قيمر,A-6,Pasteurized Cream (With or Without Added Flavour),قشطة مبسترة (مع أو بدون نكهة)
+19,77,Strawberry Cream,قشطة بالفراولة,A-6,Pasteurized Cream (With or Without Added Flavour),قشطة مبسترة (مع أو بدون نكهة)
+530,77,Cream Puff,شبيه قشطة,A-6,Pasteurized Cream (With or Without Added Flavour),قشطة مبسترة (مع أو بدون نكهة)
+1010,77,Cream with Coconut,قشطة بالجوز الهند,A-6,Pasteurized Cream (With or Without Added Flavour),قشطة مبسترة (مع أو بدون نكهة)
+748,77,Qaymar Cream Analog,شبيه قشطة قيمر,A-6,Pasteurized Cream (With or Without Added Flavour),قشطة مبسترة (مع أو بدون نكهة)
+749,77,Cream with Honey,قشطة بالعسل,A-6,Pasteurized Cream (With or Without Added Flavour),قشطة مبسترة (مع أو بدون نكهة)
+20,108,Whipping cream,كريمة خفق,A-7,Whipped Cream,كريمة مخفوقة
+21,92,Sour Cream,القشطة الحامضة,A-8,Fermented Cream,كريمة متخمرة
+22,92,Cream Cheese,جبنة كريمية,A-8,Fermented Cream,كريمة متخمرة
+809,117,Biscuits,بسكويت سادة,B-1,Biscuits,البسكويت
+806,117,Crunshed Biscuits,بسكويت مطحون,B-1,Biscuits,البسكويت
+1120,117,Coconut Biscuits,بسكويت بجوز الهند,B-1,Biscuits,البسكويت
+807,80,Date Biscuits,بسكويت بالتمر,B-2,Shelf Stable Dried Biscuits,البسكويت من الانواع الجافة التي لها فترة حفظ طويلة
+808,80,Sesame Biscuits,بسكويت بالسمسم,B-2,Shelf Stable Dried Biscuits,البسكويت من الانواع الجافة التي لها فترة حفظ طويلة
+804,80,Vanilla Biscuits,بسكويت بالفانيليا,B-2,Shelf Stable Dried Biscuits,البسكويت من الانواع الجافة التي لها فترة حفظ طويلة
+805,80,Strawberry Biscuits,بسكويت بالفراولة,B-2,Shelf Stable Dried Biscuits,البسكويت من الانواع الجافة التي لها فترة حفظ طويلة
+41,80,Chocolate Biscuits,بسكويت بالشوكولاتة,B-2,Shelf Stable Dried Biscuits,البسكويت من الانواع الجافة التي لها فترة حفظ طويلة
+594,185,Harri Meat,لحم حري,C-1,(Raw Meat (Cold or Chilled,لحوم نيئة (مبردة أو مجمدة)
+595,185,Camel Meat,لحم حاشي,C-1,(Raw Meat (Cold or Chilled,لحوم نيئة (مبردة أو مجمدة)
+578,185,Naeemi Meat,لحم نعيمي,C-1,(Raw Meat (Cold or Chilled,لحوم نيئة (مبردة أو مجمدة)
+580,185,Goat Meat,لحم تيس,C-1,(Raw Meat (Cold or Chilled,لحوم نيئة (مبردة أو مجمدة)
+581,185,Najdi Meat,لحم نجدي,C-1,(Raw Meat (Cold or Chilled,لحوم نيئة (مبردة أو مجمدة)
+768,185,Barbary Meat,لحم بربري,C-1,(Raw Meat (Cold or Chilled,لحوم نيئة (مبردة أو مجمدة)
+619,208,Ground Meat,لحم مفروم,C-3,Raw Minced Meat and Poultry (Chilled or Frozen),اللحوم والدواجن المفرومة النيئة (مبردة أو مجمدة)
+46,208,All types of cut raw chicken,جميع انواع دجاج ني المقطع,C-3,Raw Minced Meat and Poultry (Chilled or Frozen),اللحوم والدواجن المفرومة النيئة (مبردة أو مجمدة)
+48,184,Raw meat kebab,كباب لحم نيء,C-4,Raw Minced or Pieces Meat (Chilled or Frozen) With Soy or Marinated,لحوم مقطعه أو مفرومه نيئة (مبردة أو مجمدة) مع صويا أو متبلة
+49,184,Minced meat,لحم مفروم,C-4,Raw Minced or Pieces Meat (Chilled or Frozen) With Soy or Marinated,لحوم مقطعه أو مفرومه نيئة (مبردة أو مجمدة) مع صويا أو متبلة
+492,184,Raw chicken kebab,كباب دجاج نيء,C-4,Raw Minced or Pieces Meat (Chilled or Frozen) With Soy or Marinated,لحوم مقطعه أو مفرومه نيئة (مبردة أو مجمدة) مع صويا أو متبلة
+1190,184,Raw Minced Meat with Pomegranate Molasses,لحم مفروم نيء بدبس الرمان,C-4,Raw Minced or Pieces Meat (Chilled or Frozen) With Soy or Marinated,لحوم مقطعه أو مفرومه نيئة (مبردة أو مجمدة) مع صويا أو متبلة
+770,109,Row Camel Liver,كبدة حاشي نيئة,C-5,Raw Ediable Offal,أجزاء قابلة للأكل من الذبيحة
+371,109,Brain,مخ,C-5,Raw Ediable Offal,أجزاء قابلة للأكل من الذبيحة
+613,109,Heart,قلب,C-5,Raw Ediable Offal,أجزاء قابلة للأكل من الذبيحة
+602,109,Sheep Kidney,كلية غنم,C-5,Raw Ediable Offal,أجزاء قابلة للأكل من الذبيحة
+603,109,Camel Kidney,كلية حاشي,C-5,Raw Ediable Offal,أجزاء قابلة للأكل من الذبيحة
+42,109,Veal thigh/back meat,لحم فخذ/ظهر عجل,C-5,Raw Ediable Offal,أجزاء قابلة للأكل من الذبيحة
+43,109,Veal shoulder meat,لحم عجل كتف,C-5,Raw Ediable Offal,أجزاء قابلة للأكل من الذبيحة
+51,109,Local Veal Kidney,كلية عجل بلدي,C-5,Raw Ediable Offal,أجزاء قابلة للأكل من الذبيحة
+53,109,Row Lamb Liver,كبدة غنم نيئة,C-5,Raw Ediable Offal,أجزاء قابلة للأكل من الذبيحة
+54,139,Beef Mortadella,مرتديلا لحم,C-6,Cured and / or Smoked Meat,اللحوم المعالجة و / أو المدخنة
+55,139,Pepperoni Slices,بيبروني قطع,C-6,Cured and / or Smoked Meat,اللحوم المعالجة و / أو المدخنة
+47,139,Minced,مفروم,C-6,Cured and / or Smoked Meat,اللحوم المعالجة و / أو المدخنة
+590,139,Pepperoni,بيبروني,C-6,Cured and / or Smoked Meat,اللحوم المعالجة و / أو المدخنة
+660,139,Cured Meat,لحم مقدد,C-6,Cured and / or Smoked Meat,اللحوم المعالجة و / أو المدخنة
+1085,139,Beef Mortadella with Olives,مرتديلا لحم بالزيتون,C-6,Cured and / or Smoked Meat,اللحوم المعالجة و / أو المدخنة
+632,128,Turkey,ديك رومي,C-7,Cured and / or Smoked Poultry,الدواجن المعالجة و / أو المدخنة
+56,128,Chicken mortadella,مرتديلا دجاج,C-7,Cured and / or Smoked Poultry,الدواجن المعالجة و / أو المدخنة
+58,128,Chicken Mortadella,مرتديلا دجاج,C-7,Cured and / or Smoked Poultry,الدواجن المعالجة و / أو المدخنة
+651,131,Beef Sausages,نقانق لحم,C-8,Cooked Sausages,السجق المطبوخ
+810,131,Chicken Sausages,نقانق دجاج,C-8,Cooked Sausages,السجق المطبوخ
+771,94,Raw Fish Fillet,سمك فيلية نيء,D-1,Raw Fish and Fish Products (Chilled or Frozen),الاسماك النيئة و منتجات الاسماك (مبردة أو مجمدة)
+772,94,Sardine Fish,سمك ساردين,D-1,Raw Fish and Fish Products (Chilled or Frozen),الاسماك النيئة و منتجات الاسماك (مبردة أو مجمدة)
+948,94,Arrow Tuna Fish,سمك التونة السهمي,D-1,Raw Fish and Fish Products (Chilled or Frozen),الاسماك النيئة و منتجات الاسماك (مبردة أو مجمدة)
+949,94,Bream Fish,سمك الابراميس,D-1,Raw Fish and Fish Products (Chilled or Frozen),الاسماك النيئة و منتجات الاسماك (مبردة أو مجمدة)
+950,94,Marlin Fish,سمك المارلن,D-1,Raw Fish and Fish Products (Chilled or Frozen),الاسماك النيئة و منتجات الاسماك (مبردة أو مجمدة)
+951,94,Kingfish,سمك الكنعد,D-1,Raw Fish and Fish Products (Chilled or Frozen),الاسماك النيئة و منتجات الاسماك (مبردة أو مجمدة)
+952,94,Tilapia Fish,سمك البلطي,D-1,Raw Fish and Fish Products (Chilled or Frozen),الاسماك النيئة و منتجات الاسماك (مبردة أو مجمدة)
+953,94,Mullet Fish,سمك بوري,D-1,Raw Fish and Fish Products (Chilled or Frozen),الاسماك النيئة و منتجات الاسماك (مبردة أو مجمدة)
+954,94,Sea Bream,سمك دنيس,D-1,Raw Fish and Fish Products (Chilled or Frozen),الاسماك النيئة و منتجات الاسماك (مبردة أو مجمدة)
+955,94,Rohu Fish,سمك روهو,D-1,Raw Fish and Fish Products (Chilled or Frozen),الاسماك النيئة و منتجات الاسماك (مبردة أو مجمدة)
+956,94,Pomfret,سمك زبيدي,D-1,Raw Fish and Fish Products (Chilled or Frozen),الاسماك النيئة و منتجات الاسماك (مبردة أو مجمدة)
+957,94,Salmon Fish,سمك السالمون,D-1,Raw Fish and Fish Products (Chilled or Frozen),الاسماك النيئة و منتجات الاسماك (مبردة أو مجمدة)
+958,94,Hilsa Fish,سمك شابلا,D-1,Raw Fish and Fish Products (Chilled or Frozen),الاسماك النيئة و منتجات الاسماك (مبردة أو مجمدة)
+959,94,Sole Fish,سمك الشعور,D-1,Raw Fish and Fish Products (Chilled or Frozen),الاسماك النيئة و منتجات الاسماك (مبردة أو مجمدة)
+960,94,Cat Fish,سمك صافي,D-1,Raw Fish and Fish Products (Chilled or Frozen),الاسماك النيئة و منتجات الاسماك (مبردة أو مجمدة)
+961,94,Mackerel,سمك الماكريل,D-1,Raw Fish and Fish Products (Chilled or Frozen),الاسماك النيئة و منتجات الاسماك (مبردة أو مجمدة)
+962,94,Anchovy Fish,سمك الأنشوجة,D-1,Raw Fish and Fish Products (Chilled or Frozen),الاسماك النيئة و منتجات الاسماك (مبردة أو مجمدة)
+963,94,Rasbora Fish,سمك فسكر,D-1,Raw Fish and Fish Products (Chilled or Frozen),الاسماك النيئة و منتجات الاسماك (مبردة أو مجمدة)
+964,94,Grouper,سمك هامور,D-1,Raw Fish and Fish Products (Chilled or Frozen),الاسماك النيئة و منتجات الاسماك (مبردة أو مجمدة)
+965,94,Threadfin Bream Fish,سمك ناجل,D-1,Raw Fish and Fish Products (Chilled or Frozen),الاسماك النيئة و منتجات الاسماك (مبردة أو مجمدة)
+773,63,Sea Shrimp,روبيان البحر,D-2,(Raw Crustaceans (Chilled or Frozen,قشريات نيئة (مبردة أو مجمدة)
+769,63,Farm Shrimp,روبيان المزرعة,D-2,(Raw Crustaceans (Chilled or Frozen,قشريات نيئة (مبردة أو مجمدة)
+66,63,Raw Shrimp,روبيان ني,D-2,(Raw Crustaceans (Chilled or Frozen,قشريات نيئة (مبردة أو مجمدة)
+67,63,Raw Crab,سلطعون ني,D-2,(Raw Crustaceans (Chilled or Frozen,قشريات نيئة (مبردة أو مجمدة)
+68,63,Raw Crab,كابوريا ني,D-2,(Raw Crustaceans (Chilled or Frozen,قشريات نيئة (مبردة أو مجمدة)
+69,42,Raw Oysters,محار نيء,D-3,Live Mollusks,الرخويات الحية
+70,42,Raw Octopus,اخطبوط نيء,D-3,Live Mollusks,الرخويات الحية
+71,42,Raw Squid,حبار نيء,D-3,Live Mollusks,الرخويات الحية
+72,42,Raw Snail,حلزون نيء,D-3,Live Mollusks,الرخويات الحية
+73,57,Fish Fingers,اصابع سمك,D-4,"(Breaded Fish, Crustaceans and Mollusks Products (Frozen or Chilled",منتجات الأسماك والقشريات والرخويات المغطاة بالبقسماط (المبردة أو المجمدة)
+75,149,Smoked Fish,سمك مدخن,D-5,Smoked Fish,الأسماك المدخنة
+815,149,Smoked Salmone,سالمون مدخن,D-5,Smoked Fish,الأسماك المدخنة
+816,149,Herring,رنجة,D-5,Smoked Fish,الأسماك المدخنة
+77,150,Seaweed,أعشاب بحرية,D-6,Dried Seafood and Fish Protein,أطعمة البحر المجففة وبروتين السمك
+78,171,Salted Fish,سمك مملح,D-7,Salted and / or Fermented Fish,الأسماك المملحة و / أو المخمرة
+79,171,Fesikh,فسيخ,D-7,Salted and / or Fermented Fish,الأسماك المملحة و / أو المخمرة
+817,171,Fish Roe,بطارخ,D-7,Salted and / or Fermented Fish,الأسماك المملحة و / أو المخمرة
+811,129,Cooked Squid,حبار مطبوخ,D-8,(Cooked Crustacean and Molluscans (Chilled or Frozen,الرخويات والقشريات المطبوخة (مبردة أو مجمدة)
+812,129,Cooked Octopus,اخطبوط مطبوخ,D-8,(Cooked Crustacean and Molluscans (Chilled or Frozen,الرخويات والقشريات المطبوخة (مبردة أو مجمدة)
+813,129,Fried Shrimp,روبيان مقلي,D-8,(Cooked Crustacean and Molluscans (Chilled or Frozen,الرخويات والقشريات المطبوخة (مبردة أو مجمدة)
+814,129,Grilled Shrimp,روبيان مشوي,D-8,(Cooked Crustacean and Molluscans (Chilled or Frozen,الرخويات والقشريات المطبوخة (مبردة أو مجمدة)
+81,129,Cooked Crab,قبقب مطبوخ,D-8,(Cooked Crustacean and Molluscans (Chilled or Frozen,الرخويات والقشريات المطبوخة (مبردة أو مجمدة)
+82,129,Cooked Crab,سلطعون مطبوخ,D-8,(Cooked Crustacean and Molluscans (Chilled or Frozen,الرخويات والقشريات المطبوخة (مبردة أو مجمدة)
+457,129,Cooked Shrimp,روبيان مطبوخ,D-8,(Cooked Crustacean and Molluscans (Chilled or Frozen,الرخويات والقشريات المطبوخة (مبردة أو مجمدة)
+847,119,Raw Egg,بيض نيء,E-1,Fresh Whole Eggs,البيض الكامل الطازج
+85,130,Butter,زبدة,F-1,Butter Salted and Unsalted,الزبدة المالحة و الغير مالحة
+87,168,Animal Ghee,سمن حيواني,F-2,Ghee (Butter Oil) and Fats from Milk,السمن (زيت الزبدة) و الدهون المستخلصة من الحليب
+88,66,Vegetable Ghee,سمن نباتي,F-3,Margarine (Plant-Based Extract),مرجرين (مستخلص نباتي)
+819,66,Frying Oil,زيت قلي,F-3,Margarine (Plant-Based Extract),مرجرين (مستخلص نباتي)
+820,66,Cooking Oil,زيت طبخ,F-3,Margarine (Plant-Based Extract),مرجرين (مستخلص نباتي)
+821,66,Olive Oil,زيت الزيتون,F-3,Margarine (Plant-Based Extract),مرجرين (مستخلص نباتي)
+818,157,Lotus Biscoff Butter,زبدة اللوتس,F-4,All Kinds of Nut Butters,جميع أنواع زبدة المكسرات
+89,157,Peanut Butter,زبدة الفول السوداني,F-4,All Kinds of Nut Butters,جميع أنواع زبدة المكسرات
+90,157,Pecan Butter,زبدة البيكان,F-4,All Kinds of Nut Butters,جميع أنواع زبدة المكسرات
+91,157,Pistachio Butter,زبدة الفستق,F-4,All Kinds of Nut Butters,جميع أنواع زبدة المكسرات
+92,158,Ketchup,كاتشب,G-2,All Kinds of Tomato Products,جميع أنواع منتجات الطماطم
+93,158,Muhammara,محمرة,G-2,All Kinds of Tomato Products,جميع أنواع منتجات الطماطم
+94,158,Tomato Sauce,صلصة طماطم,G-2,All Kinds of Tomato Products,جميع أنواع منتجات الطماطم
+95,158,Pizza Sauce,صلصة بيتزا,G-2,All Kinds of Tomato Products,جميع أنواع منتجات الطماطم
+96,176,Ranch Sauce,صوص رانش,G-3,Sauces,صوصات
+97,176,Truffle Sauce,صوص ترافل,G-3,Sauces,صوصات
+98,176,Garlic Sauce,صوص ثوم,G-3,Sauces,صوصات
+270,176,Honey Mastered Sauce,صوص خردل بالعسل,G-3,Sauces,صوصات
+275,176,Avocado Sauce,صوص أفوكادو,G-3,Sauces,صوصات
+280,176,Spaghetti Sauce,صوص سباقتي,G-3,Sauces,صوصات
+309,176,Thousand Island Sauce,صوص ثاوزند آيلاند,G-3,Sauces,صوصات
+315,176,Dynamite Sauce,صوص ديناميت,G-3,Sauces,صوصات
+317,176,Hot chili,شطة حارة,G-3,Sauces,صوصات
+318,176,Daqous,دقوس,G-3,Sauces,صوصات
+296,176,Mayonnaise Sauce,صوص مايونيز,G-3,Sauces,صوصات
+298,176,Vegetable Sauce,صوص خضار,G-3,Sauces,صوصات
+300,176,Barbecue Sauce,صوص باربكيو,G-3,Sauces,صوصات
+287,176,Facility-specific,خاص بالمنشأة,G-3,Sauces,صوصات
+339,176,Italian Sauce,صوص إيطالي,G-3,Sauces,صوصات
+348,176,Garlic Mayonnaise Sauce,صوص مايونيز بالثوم,G-3,Sauces,صوصات
+329,176,Tortilla Sauce,صوص تورتيلا,G-3,Sauces,صوصات
+337,176,Chipotle Sauce,صوص تشيبوتلي,G-3,Sauces,صوصات
+453,176,Alfredo Sauce,صوص الفريدو,G-3,Sauces,صوصات
+408,176,Shami Chili,شطة شامية,G-3,Sauces,صوصات
+413,176,Nashville Sauce,صوص ناشفل,G-3,Sauces,صوصات
+414,176,Peri peri Sauce,صوص بيريبري,G-3,Sauces,صوصات
+386,176,Chili Sauce,صوص تشيلي,G-3,Sauces,صوصات
+394,176,Mushroom Sauce,صوص فطر,G-3,Sauces,صوصات
+395,176,Sweet Onion Sauce,صوص بصل حلو,G-3,Sauces,صوصات
+398,176,Mustard Sauce,صوص خردل,G-3,Sauces,صوصات
+399,176,Vinegar and Lemon Sauce,صوص خل و ليمون,G-3,Sauces,صوصات
+491,176,French Sauce,صوص فرنسي,G-3,Sauces,صوصات
+487,176,Soy Sauce,صوص صويا,G-3,Sauces,صوصات
+516,176,Pesto Sauce,صوص بيستو,G-3,Sauces,صوصات
+534,176,Cocktail Sauce,صوص كوكتيل,G-3,Sauces,صوصات
+536,176,Spicy Garlic Sauce,صوص ثوم حار,G-3,Sauces,صوصات
+659,176,Caesar Sauce,صوص سيزر,G-3,Sauces,صوصات
+623,176,Shrimp Sauce,صوص روبيان,G-3,Sauces,صوصات
+624,176,Basil Sauce,صوص ريحان,G-3,Sauces,صوصات
+628,176,Fatta Sauce,صوص فته,G-3,Sauces,صوصات
+553,176,Green Chili Sauce,شطة خضراء,G-3,Sauces,صوصات
+555,176,Red Chili Sauce,شطة حمراء,G-3,Sauces,صوصات
+560,176,Spicy Mayonnaise Sauce,صوص مايونيز حار,G-3,Sauces,صوصات
+745,176,Tarator Sauce,صوص طراطور,G-3,Sauces,صوصات
+740,176,Yogurt with Mint Sauce,صوص زبادي بالنعناع,G-3,Sauces,صوصات
+741,176,Yogurt with Saffron Sauce,صوص زبادي بالزعفران,G-3,Sauces,صوصات
+742,176,Yogurt with Beetroot Sauce,صوص زبادي بالشمندر,G-3,Sauces,صوصات
+743,176,Yogurt with Tahini Sauce,صوص زبادي بالطحينة,G-3,Sauces,صوصات
+1021,176,Spicy Sauce,صوص سبايسي,G-3,Sauces,صوصات
+1112,176,Burger Sauce,صوص برجر,G-3,Sauces,صوصات
+1061,176,Signature Sauce,صوص سقنتشر,G-3,Sauces,صوصات
+1062,176,Buffalo Sauce,صوص بافلو,G-3,Sauces,صوصات
+1116,176,Tahini Cheese Sauce,صوص طحينة بالجبن,G-3,Sauces,صوصات
+1129,176,Tabbouleh Sauce,صوص تبولة,G-3,Sauces,صوصات
+1130,176,Vinegar Sauce,صوص صلصة الخل,G-3,Sauces,صوصات
+1131,176,Kale Sauce,صوص الكيل,G-3,Sauces,صوصات
+1132,176,Smoky Sauce,صوص سموك,G-3,Sauces,صوصات
+1133,176,Burrito Sauce,صوص بوريتو,G-3,Sauces,صوصات
+1134,176,Harissa Sauce,صوص هريسة,G-3,Sauces,صوصات
+1176,176,Mustard Sauce with Garlic,صوص خردل بالثوم,G-3,Sauces,صوصات
+1167,176,Smoky Sauce,صوص مدخن,G-3,Sauces,صوصات
+1202,176,Garlic Sauce with Mint,صوص ثوم بالنعناع,G-3,Sauces,صوصات
+1220,176,Mayonnaise and Ketchup Sauce,صوص مايونيز و كاتشب,G-3,Sauces,صوصات
+1221,176,Garlic and Coriander Sauce,صوص ثوم و كزبرة,G-3,Sauces,صوصات
+1207,176,White Pasta Sauce,صوص باستا أبيض,G-3,Sauces,صوصات
+1251,176,Tikka Sauce,صوص تكا,G-3,Sauces,صوصات
+1244,176,Maple Sauce,صوص ميبل,G-3,Sauces,صوصات
+1233,176,Mayonnaise and Mustard Sauce,صوص مايونيز وخردل,G-3,Sauces,صوصات
+1234,176,Mayonnaise Sauce with Lemon,صوص مايونيز بالليمون,G-3,Sauces,صوصات
+849,127,Apple Cider Vinegar,خل التفاح,G-4,Vinegar,الخل
+850,127,Balsamic Vinegar,خل بلسمك,G-4,Vinegar,الخل
+99,127,White Vinegar,خل أبيض,G-4,Vinegar,الخل
+415,47,White Pepper,فلفل أبيض,G-5,Dried Herbs and Spices Ready to Eat,الأعشاب والتوابل الجافة الجاهزة للأكل
+417,47,Cumin,كمون,G-5,Dried Herbs and Spices Ready to Eat,الأعشاب والتوابل الجافة الجاهزة للأكل
+418,47,Black Pepper,فلفل أسود,G-5,Dried Herbs and Spices Ready to Eat,الأعشاب والتوابل الجافة الجاهزة للأكل
+420,47,Whole Cardamom Pods,هيل حب,G-5,Dried Herbs and Spices Ready to Eat,الأعشاب والتوابل الجافة الجاهزة للأكل
+421,47,Hot Paprika,بابريكا حار,G-5,Dried Herbs and Spices Ready to Eat,الأعشاب والتوابل الجافة الجاهزة للأكل
+422,47,Ground  Black Lime,ليمون أسود مطحون,G-5,Dried Herbs and Spices Ready to Eat,الأعشاب والتوابل الجافة الجاهزة للأكل
+423,47,Red Pepper,فليفلة حمراء,G-5,Dried Herbs and Spices Ready to Eat,الأعشاب والتوابل الجافة الجاهزة للأكل
+851,47,Ground Cinnamon,قرفة مطحونة,G-5,Dried Herbs and Spices Ready to Eat,الأعشاب والتوابل الجافة الجاهزة للأكل
+852,47,Ground Corainder,كزبرة مطحونة,G-5,Dried Herbs and Spices Ready to Eat,الأعشاب والتوابل الجافة الجاهزة للأكل
+842,47,Thyme,زعتر,G-5,Dried Herbs and Spices Ready to Eat,الأعشاب والتوابل الجافة الجاهزة للأكل
+843,47,Cinnamon Sticks,أعواد قرفة,G-5,Dried Herbs and Spices Ready to Eat,الأعشاب والتوابل الجافة الجاهزة للأكل
+683,47,Crushed Chili,فلفل مجروش,G-5,Dried Herbs and Spices Ready to Eat,الأعشاب والتوابل الجافة الجاهزة للأكل
+686,47,Mild Paprika,بابريكا بارد,G-5,Dried Herbs and Spices Ready to Eat,الأعشاب والتوابل الجافة الجاهزة للأكل
+678,47,Mixed Spices,بهارات مشكلة,G-5,Dried Herbs and Spices Ready to Eat,الأعشاب والتوابل الجافة الجاهزة للأكل
+679,47,Sweet Paprika,بابريكا حلوة,G-5,Dried Herbs and Spices Ready to Eat,الأعشاب والتوابل الجافة الجاهزة للأكل
+689,47,Curry Spices,بهارات كاري,G-5,Dried Herbs and Spices Ready to Eat,الأعشاب والتوابل الجافة الجاهزة للأكل
+690,47,Biryani Spices,بهارات برياني,G-5,Dried Herbs and Spices Ready to Eat,الأعشاب والتوابل الجافة الجاهزة للأكل
+691,47,Hot Spices,بهارات حارة,G-5,Dried Herbs and Spices Ready to Eat,الأعشاب والتوابل الجافة الجاهزة للأكل
+692,47,Kabsa Spices,بهارات كبسة,G-5,Dried Herbs and Spices Ready to Eat,الأعشاب والتوابل الجافة الجاهزة للأكل
+693,47,Fish Spices,بهارات سمك,G-5,Dried Herbs and Spices Ready to Eat,الأعشاب والتوابل الجافة الجاهزة للأكل
+694,47,Smoked Paprika,بابريكا مدخن,G-5,Dried Herbs and Spices Ready to Eat,الأعشاب والتوابل الجافة الجاهزة للأكل
+762,47,Coriander Seeds,كزبرة حب,G-5,Dried Herbs and Spices Ready to Eat,الأعشاب والتوابل الجافة الجاهزة للأكل
+766,47,Black Seed,حبة سوداء,G-5,Dried Herbs and Spices Ready to Eat,الأعشاب والتوابل الجافة الجاهزة للأكل
+1006,47,Ground Zaatar Mix,خليط الزعتر المطحون,G-5,Dried Herbs and Spices Ready to Eat,الأعشاب والتوابل الجافة الجاهزة للأكل
+1002,47,Anise,يانسون,G-5,Dried Herbs and Spices Ready to Eat,الأعشاب والتوابل الجافة الجاهزة للأكل
+1004,47,Star Anise,يانسون نجمي,G-5,Dried Herbs and Spices Ready to Eat,الأعشاب والتوابل الجافة الجاهزة للأكل
+981,47,Red Pepper,فلفل أحمر,G-5,Dried Herbs and Spices Ready to Eat,الأعشاب والتوابل الجافة الجاهزة للأكل
+987,47,Ground Cardamom,هيل مطحون,G-5,Dried Herbs and Spices Ready to Eat,الأعشاب والتوابل الجافة الجاهزة للأكل
+988,47,Whole Cloves,قرنفل حب,G-5,Dried Herbs and Spices Ready to Eat,الأعشاب والتوابل الجافة الجاهزة للأكل
+989,47,Chicken Seasoning,بهارات دجاج,G-5,Dried Herbs and Spices Ready to Eat,الأعشاب والتوابل الجافة الجاهزة للأكل
+990,47,round Cloves,قرنفل مطحون,G-5,Dried Herbs and Spices Ready to Eat,الأعشاب والتوابل الجافة الجاهزة للأكل
+973,47,ground ginger,زنجبيل مطحون,G-5,Dried Herbs and Spices Ready to Eat,الأعشاب والتوابل الجافة الجاهزة للأكل
+976,47,Turmeric,كركم,G-5,Dried Herbs and Spices Ready to Eat,الأعشاب والتوابل الجافة الجاهزة للأكل
+1246,47,Ground Black Pepper,فلفل أسود مطحون,G-5,Dried Herbs and Spices Ready to Eat,الأعشاب والتوابل الجافة الجاهزة للأكل
+844,115,Dried Rose,ورد مجفف,G-6,Dried Herbs,الأعشاب المجففة
+845,115,Rosemary,اكليل الجبل,G-6,Dried Herbs,الأعشاب المجففة
+846,115,Dried Mint,نعناع مجفف,G-6,Dried Herbs,الأعشاب المجففة
+848,115,Bay Leaves,اوراق الغار,G-6,Dried Herbs,الأعشاب المجففة
+101,115,Hibiscus tea,كركدية,G-6,Dried Herbs,الأعشاب المجففة
+102,115,Chamomile tea,بابونج,G-6,Dried Herbs,الأعشاب المجففة
+103,156,Peach Iced Tea,شاي خوخ مثلج,G-7,All Types of Tea,جميع أنواع الشاي
+833,156,Black Tea,شاي أسود,G-7,All Types of Tea,جميع أنواع الشاي
+834,156,Green Tea,شاي أخضر,G-7,All Types of Tea,جميع أنواع الشاي
+835,156,Herbal Tea,شاي أعشاب,G-7,All Types of Tea,جميع أنواع الشاي
+836,156,Flower Tea,شاي أزهار,G-7,All Types of Tea,جميع أنواع الشاي
+837,156,Karak Tea,شاي كرك,G-7,All Types of Tea,جميع أنواع الشاي
+838,156,Ginger Tea,شاي زنجبيل,G-7,All Types of Tea,جميع أنواع الشاي
+839,156,Iced Fruit Tea,شاي فواكه مثلج,G-7,All Types of Tea,جميع أنواع الشاي
+840,156,Iced Lemon Tea,شاي ليمون مثلج,G-7,All Types of Tea,جميع أنواع الشاي
+841,156,Anise Tea,شاي يانسون,G-7,All Types of Tea,جميع أنواع الشاي
+1216,156,Watermelon Iced Tea,شاي جح مثلج,G-7,All Types of Tea,جميع أنواع الشاي
+822,134,V60 Cold,في 60 بارد,G-8,Coffee and Derivatives,القهوة ومشتقاتها
+823,134,V60 Hot,في 60 حار,G-8,Coffee and Derivatives,القهوة ومشتقاتها
+824,134,Espresso,اسبريسو,G-8,Coffee and Derivatives,القهوة ومشتقاتها
+825,134,Hot Coffee Day,قهوة اليوم حار,G-8,Coffee and Derivatives,القهوة ومشتقاتها
+826,134,Cold Coffe Day,قهوة اليوم بارد,G-8,Coffee and Derivatives,القهوة ومشتقاتها
+828,134,Coffee Husk,قهوة قشر,G-8,Coffee and Derivatives,القهوة ومشتقاتها
+829,134,Green Coffee Ground,قهوة نية مطحونة,G-8,Coffee and Derivatives,القهوة ومشتقاتها
+830,134,Green Coffee Whole Bean,قهوة نية غير مطحونة,G-8,Coffee and Derivatives,القهوة ومشتقاتها
+831,134,Roasted Coffee Ground,قهوة محمصة مطحونة,G-8,Coffee and Derivatives,القهوة ومشتقاتها
+832,134,Roasted Coffee Whole Bean,قهوة محمصة غير مطحونة,G-8,Coffee and Derivatives,القهوة ومشتقاتها
+1008,134,Coffee Husk,قشر البن,G-8,Coffee and Derivatives,القهوة ومشتقاتها
+105,134,Cold Brew,كولد برو,G-8,Coffee and Derivatives,القهوة ومشتقاتها
+454,50,Whole White Chickpeas,حمص ابيض,I-1,Cereal and Legume,الحبوب والبقوليات
+455,50,Red Lentils,عدس احمر,I-1,Cereal and Legume,الحبوب والبقوليات
+456,50,Brown Lentils,عدس بني,I-1,Cereal and Legume,الحبوب والبقوليات
+458,50,Black Lentils,عدس اسود,I-1,Cereal and Legume,الحبوب والبقوليات
+459,50,Fine Semolina,سميد ناعم,I-1,Cereal and Legume,الحبوب والبقوليات
+460,50,Coarse Semolina,سميد خشن,I-1,Cereal and Legume,الحبوب والبقوليات
+466,50,Quinoa,كينوا,I-1,Cereal and Legume,الحبوب والبقوليات
+474,50,Bitter lupine,ترمس مر,I-1,Cereal and Legume,الحبوب والبقوليات
+478,50,Raw Crushed Wheat,جريش نيء,I-1,Cereal and Legume,الحبوب والبقوليات
+577,50,Fine Bulgur,برغل ناعم,I-1,Cereal and Legume,الحبوب والبقوليات
+1029,50,White Cowpeas,لوبيا بيضاء,I-1,Cereal and Legume,الحبوب والبقوليات
+1005,50,Pumpkin Seeds,بذور القرع,I-1,Cereal and Legume,الحبوب والبقوليات
+971,50,Yellow lentils,عدس أصفر,I-1,Cereal and Legume,الحبوب والبقوليات
+996,50,Dried White Beans,فاصولياء بيضاء جافة,I-1,Cereal and Legume,الحبوب والبقوليات
+997,50,Dried Red Beans,فاصولياء حمراء جافة,I-1,Cereal and Legume,الحبوب والبقوليات
+765,50,Raw Bean,فول ني,I-1,Cereal and Legume,الحبوب والبقوليات
+776,50,Smooth Porridge,هريس ني,I-1,Cereal and Legume,الحبوب والبقوليات
+676,50,Corn Kernels,ذرة حبوب,I-1,Cereal and Legume,الحبوب والبقوليات
+673,50,Green Lentils,عدس اخضر,I-1,Cereal and Legume,الحبوب والبقوليات
+674,50,Sweet Lupin Beans,ترمس حلو,I-1,Cereal and Legume,الحبوب والبقوليات
+687,50,Coarse Bulgur,برغل خشن,I-1,Cereal and Legume,الحبوب والبقوليات
+684,50,Oat Flakes,رقائق الشوفان,I-1,Cereal and Legume,الحبوب والبقوليات
+685,50,White Lentils,عدس ابيض,I-1,Cereal and Legume,الحبوب والبقوليات
+682,50,Black Chickpeas,حمص اسود,I-1,Cereal and Legume,الحبوب والبقوليات
+1187,167,Nachos,ناتشوز,I-10,Puffed Flaked and Cereal Products,منتجات الحبوب المنفوخة و الرقائق
+1188,167,Cheese Popcorn,فشار بالجبن,I-10,Puffed Flaked and Cereal Products,منتجات الحبوب المنفوخة و الرقائق
+1189,167,Caramel Popcorn,فشار بالكراميل,I-10,Puffed Flaked and Cereal Products,منتجات الحبوب المنفوخة و الرقائق
+125,167,Corn Flakes,كورن فلكس,I-10,Puffed Flaked and Cereal Products,منتجات الحبوب المنفوخة و الرقائق
+126,167,Butter Popcorn,فشار بالزبدة,I-10,Puffed Flaked and Cereal Products,منتجات الحبوب المنفوخة و الرقائق
+669,53,Raw Barley,شعير ني,I-13,Malt Malt Derivatives,الشعير مشتقات الشعير
+671,53,Roasted Barley,شعير محمص,I-13,Malt Malt Derivatives,الشعير مشتقات الشعير
+1007,53,Barley Flour,دقيق الشعير,I-13,Malt Malt Derivatives,الشعير مشتقات الشعير
+774,166,Whole Wheat Flour,دقيق بر,I-2,Cereals Flours and by Products such as Bran,دقيق الحبوب والمنتجات الثانوية مثل النخالة
+1219,166,Oat Flour,دقيق الشوفان,I-2,Cereals Flours and by Products such as Bran,دقيق الحبوب والمنتجات الثانوية مثل النخالة
+108,166,White Flour,دقيق أبيض,I-2,Cereals Flours and by Products such as Bran,دقيق الحبوب والمنتجات الثانوية مثل النخالة
+109,201,Soy Flour,دقيق الصويا,I-3,Soya Flours,دقيق فول الصويا
+110,56,Starch,نشا,I-4,Starch and Starch Containing Products,النشا والمنتجات التي تحتوي على النشا
+111,43,Raw pasta,معكرونة نيء,I-5,Uncooked Pasta and Noodles (With or Without Filling),المكرونة و النودلز الغير مطبوخة (مع أو بدون حشوة)
+113,118,Frozen Pizza,بيتزا مجمدة,I-6,"(Pizza, Meat Pies and Frozen Dough (With or Without Filling",البيتزا، فطائر اللحم، والعجين المجمد (مع أو بدون حشوة)
+114,118,Frozen Dough,عجينة مجمدة,I-6,"(Pizza, Meat Pies and Frozen Dough (With or Without Filling",البيتزا، فطائر اللحم، والعجين المجمد (مع أو بدون حشوة)
+115,125,White Bread,خبز أبيض,I-7,Bread,الخبـز
+116,125,White Samouli bread,خبز صامولي أبيض,I-7,Bread,الخبـز
+342,125,Whole Wheat Bread,خبز بر,I-7,Bread,الخبـز
+363,125,Pita bread,خبز فيتا,I-7,Bread,الخبـز
+367,125,Fried Bread,خبز مقلي,I-7,Bread,الخبـز
+633,125,Saj Bread,خبز صاج,I-7,Bread,الخبـز
+505,125,Chapati Bread,شباتي بر,I-7,Bread,الخبـز
+375,125,White Chapati,شباتي أبيض,I-7,Bread,الخبـز
+1155,125,Burger Bun,خبز برجر,I-7,Bread,الخبـز
+1156,125,Tortilla Bread,خبز تورتيلا,I-7,Bread,الخبـز
+853,125,Whole Wheat Samoli Bread,خبز صامولي بر,I-7,Bread,الخبـز
+860,125,Fattoush Bread,خبز فتوش,I-7,Bread,الخبـز
+861,125,White Flatbread,خبز مفرود أبيض,I-7,Bread,الخبـز
+862,125,Whole Wheat Flatbread,خبز مفرود أسمر,I-7,Bread,الخبـز
+863,125,Tamees Bread,تميس,I-7,Bread,الخبـز
+864,125,Focaccia Bread,خبز الفوكاشيا,I-7,Bread,الخبـز
+859,104,Brioche,بريوش,I-8,Special Breads,خبز خاص
+1151,104,Bran Bread,خبز النخالة,I-8,Special Breads,خبز خاص
+1227,104,Corn Bread,خبز بالذرة,I-8,Special Breads,خبز خاص
+117,104,Egg Bread,خبز بالبيض,I-8,Special Breads,خبز خاص
+118,104,Milk Bread,خبز بالحليب,I-8,Special Breads,خبز خاص
+119,104,Potato Bread,خبز بالبطاطس,I-8,Special Breads,خبز خاص
+120,137,Vanilla Cake,كيك فانيليا,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+121,137,San Sebastian Cheesecake,تشيز سان سباستيان,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+122,137,Cookies,كوكيز,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+123,137,Plain Croissant,كرواسون  سادة,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+362,137,Jallabi,جلابي,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+343,137,Lotus Cheesecake,تشيز كيك لوتس,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+344,137,Tiramisu,تيراميسو,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+334,137,Oreo Dessert,حلا اوريو,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+335,137,Berry Dessert,حلا توت,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+437,137,Fruit Dessert,حلا فواكه,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+444,137,Chocolate Cake,كيك شوكولاتة,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+510,137,Oreo Cheesecake,تشيز كيك اوريو,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+511,137,Date Cake,كيك تمر,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+513,137,Date Pudding Cake,كيك تمر بودنيق,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+518,137,Strawberry Cheesecake,تشيز كيك فراولة,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+519,137,Vanilla Cheesecake,تشيز كيك فانيليا,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+538,137,Cheese and Zaatar Pie,فطيرة جبنة وزعتر,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+531,137,Spinach Pie,فطيرة سبانخ,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+532,137,Labneh Pie,فطيرة لبنة,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+533,137,Cheese Pie,فطيرة جبن,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+467,137,Egg Pie,فطيرة البيض,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+451,137,Brownie Cake,كيك براوني,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+473,137,Potato Pie,فطيرة البطاطس,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+497,137,Cheese Croissant,كرواسون بالجبن,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+503,137,Thyme Croissant,كرواسون  بالزعتر,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+504,137,Chocolate Croissant,كرواسون  بالشوكولاتة,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+626,137,Honey Cake,كيكة عسل,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+630,137,Zaatar Pie,فطيرة زعتر,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+641,137,Cupcake,كب كيك,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+643,137,Red Velvet Cake,كيك ريد فيلفت,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+657,137,Meshaltet with Labneh and Honey,مشلتت لبنة بالعسل,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+658,137,Banana Cake,كيك موز,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+652,137,Shaboura,شابورة,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+726,137,Labneh and Zaatar Pie,فطيرة لبنة بالزعتر,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+727,137,Labneh and Olive Pie,فطيرة لبنة بالزيتون,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+728,137,Spicy Labneh Pie,فطيرة لبنة حارة,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+729,137,Labneh and Honey Pie,فطيرة لبنة بالعسل,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+730,137,Labneh and Zaatar Croissant,كرواسون لبنة بالزعتر,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+731,137,Labneh and Honey Croissant,كرواسون لبنة بالعسل,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+592,137,Crepe,كريب سادة,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+593,137,White Chocolate Crepe,كريب شوكولاتة بيضاء,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+599,137,Blueberry Cheesecake,تشيز كيك توت بري,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+614,137,Date Pie,فطيرة تمر,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+616,137,Cinnamon Roll,سينابون,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+610,137,Meshaltet,مشلتت,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+558,137,Butter Pie,فطيرة بالزبدة,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+584,137,Muffin Cake,مافن كيك,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+586,137,Danish Chocolate,دانيش بالشوكولاتة,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+568,137,Donut,دونات سادة,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+1230,137,Liver Pie,فطيرة كبدة,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+1231,137,Halloumi Pie,فطيرة حلوم,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+1236,137,Fruit Danish,دانيش فواكه,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+1237,137,Turkey Pretzel,برتزل تيركي,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+1206,137,Chicken Pie,فطيرة دجاج,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+1213,137,Galaxy Dessert,حلا جالكسي,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+1214,137,Mango Pudding,مانجو بودينق,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+1198,137,Chocolate Cookie Cup,كب كوكيز بالشوكولاته,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+1152,137,Danish with Salty Cheese,دانيش بالجبنة المالحة,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+1153,137,Croissant with Pistachio,كرواسون بالفستق,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+1159,137,Madrid Cheesecake,تشيز كيك مدريد,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+1160,137,Sausage Croissant,كرواسون نقانق,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+1182,137,Muhammara Pie with Cheese,فطيرة محمرة بالجبن,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+1166,137,Pistachio Cookie Cup,كب كوكيز بالفستق,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+1135,137,Whole Wheat Fattah with Dates,فتة بر بالتمر,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+1118,137,Turkey Pie,فطيرة ديك رومي,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+1111,137,Classic Pancakes,بان كيك,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+1140,137,Blueberry Muffin,مافن توت أزرق,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+1141,137,Tomato and Cheese Danish,دانيش بالطماطم والجبن,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+1143,137,Spinach and Cheese Pretzel,برتزل بالسبانخ والجبن,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+1144,137,Chicken and Cheese Pretzel,برتزل بالدجاج والجبن,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+1050,137,Sausage Pie,فطيرة نقانق,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+1064,137,Suji,سوجي,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+1072,137,Cheese and Butter Croissant,كرواسون بالجبن والزبدة,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+1076,137,English Cake,كيك إنجليزي,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+1043,137,Vegetable Pizza Pie,فطيرة بيتزا بالخضار,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+1044,137,Labneh and Muhammara Pie,فطيرة لبنة ومحمرة,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+1045,137,Tuna Pie,فطيرة تونه,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+1054,137,Caramel Cake,كيكة كراميل,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+1109,137,Cheese Khaliyah,خلية جبن,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+1093,137,Cream Cake,كيكة كريمة,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+1094,137,Saffron Cake,كيكة زعفران,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+1095,137,Coconut Cheesecake,تشيزكيك جوز الهند,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+1032,137,Fruit Cheesecake,تشيز كيك فواكة,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+1033,137,Pistachio Swiss Roll,سويس رول فستق,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+992,137,Shakarpara,شكرباره,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+993,137,Swabi,سوابي,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+994,137,Laddu,لدو,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+854,137,Chocolate Dounts,دونات بالشوكولاتة,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+855,137,Glazed Dount,دونات جليز,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+856,137,Dount Custerd Cream,دونات محشية كاسترد,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+857,137,Dount Nutella,دونات محشية نوتيلا,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+858,137,Almond Croissant,كرواسون باللوز,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+756,137,Meshaltet with Cream,مشلتت بالقشطة,I-9,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+998,82,Chicken Storage Container Swab,مسحة حافظة دجاج,ISO,Swabs,المسحات
+974,82,Blondfolded Frama Swab,مسحة فرامة معصوب,ISO,Swabs,المسحات
+970,82,Coffee machine swab,مسحة آلة قهوة,ISO,Swabs,المسحات
+979,82,Vegetable Cutter Swab,مسحة قطاعة خضار,ISO,Swabs,المسحات
+980,82,Vegetable Peeler Swab,مسحة بشارة خضار,ISO,Swabs,المسحات
+1019,82,Vegetable Cutting Table Swab,مسحة طاولة تقطيع خضروات,ISO,Swabs,المسحات
+1011,82,tahini  swab,مسحة طحينة,ISO,Swabs,المسحات
+1015,82,Mortadella Slicer Surface Swab,مسحة قطاعة مرتديلا,ISO,Swabs,المسحات
+1053,82,Cheese Cutting Table Swab,مسحة طاولة تقطيع الأجبان,ISO,Swabs,المسحات
+1113,82,Food Storage Container Swab,مسحة حافظة أكل,ISO,Swabs,المسحات
+1035,82,Shaborah Storage Container Swab,مسحة حافظة شابورة,ISO,Swabs,المسحات
+1046,82,Dessert Storage Container Swab,مسحة حافظة حلويات,ISO,Swabs,المسحات
+1065,82,Potato Storage Container Swab,مسحة حافظة بطاطس,ISO,Swabs,المسحات
+1123,82,Chicken Shawarma Cutter Swab,مسحة قطاعة شاورما دجاج,ISO,Swabs,المسحات
+1172,82,Carrot Juicer Swab,مسحة عصارة جزر,ISO,Swabs,المسحات
+1184,82,Pie Spoon Swab,مسحة ملعقة فطائر,ISO,Swabs,المسحات
+1161,82,Cheese Grater Swab,مسحة بشارة أجبان,ISO,Swabs,المسحات
+1168,82,Cheese Slicer Swab,مسحة قطاعة أجبان,ISO,Swabs,المسحات
+1196,82,Ice Storage Container Swab,مسحة حافظة ثلج,ISO,Swabs,المسحات
+1208,82,Dough Preparation Table Swab,مسحة طاولة عجينة,ISO,Swabs,المسحات
+1217,82,Egg Slicer Swab,مسحة قطاعة بيض,ISO,Swabs,المسحات
+1240,82,Sushi Cutting Board Swab,مسحة لوح تقطيع سوشي,ISO,Swabs,المسحات
+1229,82,Onion Chopper Swab,مسحة فرامة بصل,ISO,Swabs,المسحات
+569,82,Chicken Cutting Table Swab,مسحة طاولة تقطيع دجاج,ISO,Swabs,المسحات
+562,82,Shawarma Cutting Board Swab,مسحة طاولة تقطيع شاورما,ISO,Swabs,المسحات
+565,82,Orange Juicer Swab,مسحة عصارة برتقال,ISO,Swabs,المسحات
+410,82,Preparation Table Swab,مسحة طاولة تحضير,ISO,Swabs,المسحات
+546,82,Potato Slicer Swab,مسحة قطاعة بطاطس,ISO,Swabs,المسحات
+412,82,Hand Swab,مسحة يد,ISO,Swabs,المسحات
+385,82,Freezer Swab,مسحة فريزر,ISO,Swabs,المسحات
+387,82,Refrigerator Swab,مسحة ثلاجة,ISO,Swabs,المسحات
+380,82,Bread Cutting Board Swab,مسحة لوحة تقطيع مخبوزات,ISO,Swabs,المسحات
+390,82,Ice Maker Swab,مسحة صانعة ثلج,ISO,Swabs,المسحات
+359,82,Fruit Cutting Board Swab,مسحة لوحة قطاعة فواكه,ISO,Swabs,المسحات
+324,82,Chicken Cutting Board Swab,مسحة لوحة تقطيع دجاج,ISO,Swabs,المسحات
+326,82,Meat Cutting Board Swab,مسحة لوحة تقطيع لحم,ISO,Swabs,المسحات
+316,179,Mushrooms,فطر,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+306,179,Hot Green Salad,سلطة حارة خضراء,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+356,179,Watermelon,جح,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+357,179,Papaya,بابايا,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+366,179,Cherry Tomatoes,طماطم شيري,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+330,179,Hot Red Salad,سلطة حارة حمراء,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+128,179,Cauliflower,زهرة,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+130,179,Mango,مانجو,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+281,179,Green Salad,سلطة الخضراء,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+282,179,Persimmon,الكاكي,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+276,179,Jujube,النبق,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+277,179,Celery,كرفس,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+278,179,Flat Peach,كعب الغزال,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+279,179,Chard,سلق,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+271,179,Citron,أترج,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+272,179,Date,تمر,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+273,179,basil,ريحان,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+203,179,Green Apple,تفاح أخضر,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+204,179,Rocket,جرجير,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+205,179,Orange,برتقال,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+206,179,Banana,موز,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+207,179,Yellow Lemon,ليمون أصفر,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+208,179,Lime,ليمون أخضر,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+209,179,Red Apple,تفاح أحمر,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+210,179,Mandarin,يوسفندي,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+211,179,Nectarine,نكتارين,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+212,179,Pear,كمثرى,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+213,179,Plum,بخارة,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+214,179,Strawberry,فراولة,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+215,179,Peach,خوخ,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+216,179,Raspberry,توت أحمر,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+217,179,Blueberry,توت أزرق,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+218,179,Blackberry,توت أسود,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+219,179,Tomato,طماطم,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+220,179,Guava,جوافة,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+221,179,Grapefruit,جريب فروت,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+222,179,Yellow Apple,تفاح أصفر,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+223,179,Kiwi,كيوي,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+224,179,Avocado,أفوكادو,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+225,179,Eggplant,باذنجان,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+226,179,Parsley,بقدونس,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+227,179,Purslane,رجلة,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+228,179,Leek,كراث,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+229,179,Mint,نعناع,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+230,179,Basil,حبق,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+231,179,Red Onion,بصل أحمر,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+232,179,Green Onion,بصل أخضر,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+233,179,White Onion,بصل أبيض,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+234,179,Garlic,ثوم,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+235,179,Carrot,جزر,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+236,179,Potato,بطاطس,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+237,179,Sweet Potato,بطاطا حلوة,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+238,179,Green Grape,عنب أخضر,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+239,179,Black Grape,عنب أسود,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+240,179,Radish,فجل,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+241,179,Pomegranate,رمان,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+242,179,Ginger,زنجبيل,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+243,179,Cucumber,خيار,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+244,179,Zucchini,كوسة,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+245,179,Coriander,كزبرة,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+246,179,Pumpkin,قرع,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+247,179,Beet root,شمندر,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+248,179,Cabbage,ملفوف,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+249,179,Spinach,سبانخ,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+250,179,Broccoli,بروكلي,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+251,179,Corn,ذرة,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+252,179,Green Beans,فاصولياء خضراء,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+253,179,Coconut,جوز الهند,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+254,179,Dragon fruit,فاكهة التنين,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+255,179,Apricot,مشمش,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+256,179,Fig,تين,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+258,179,Passion Fruit,باشن فروت,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+259,179,Cherry,كرز,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+260,179,Melon,شمام,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+261,179,Pineapple,أناناس,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+262,179,Lettuce,خس,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+263,179,Dill,شبت,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+264,179,Mallow,ملوخية,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+265,179,Currant,كشمش,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+266,179,Okra,باميه,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+267,179,Red Grape,عنب أحمر,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+268,179,Green Bell Pepper,فلفل رومي أخضر,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+269,179,Hot Pepper,فلفل حار,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+447,179,White Beans,فاصولياء بيضاء,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+542,179,Cut Tomatoes,طماطم مقطع,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+539,179,Chopped Parsley,بقدونس مقطع,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+557,179,Peeled Orange,برتقال مقشر,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+579,179,Onion Salad with Pepper and Lemon,سلطة بصل مع فلفل وليمون,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+576,179,Arugula Salad,سلطة جرجير,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+601,179,Peas,بازلاء,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+1225,179,Cut Arugula,جرجير مقطع,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+1243,179,Mashed Avocado,افوكادو مهروس,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+1209,179,Cut Hot Pepper,فلفل حار مقطع,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+1204,179,Cut Mango,مانجو مقطع,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+1171,179,Cut Red Apple,تفاح أحمر مقطع,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+1162,179,Cut Beetroot,شمندر مقطع,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+1149,179,Chopped Onion and Tomato,بصل وطماطم مقطعة,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+1119,179,Sliced Kiwi,كيوي مقطع,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+1066,179,Fruit Salad,سلطة فواكة,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+1055,179,Peeled Lemon,ليمون مقشر,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+1056,179,Cut Pineapple,أناناس مقطع,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+1057,179,Peeled Kiwi,كيوي مقشر,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+1058,179,Cut Melon,شمام مقطع,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+1059,179,Cut Watermelon,جح مقطع,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+1107,179,Pomegranate Seeds,حب رمان,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+978,179,Sliced Cucumber,خيار مقطع,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+681,179,Red Beans,فاصولياء حمراء,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+865,179,Chopped Lettuce,خس مقطع,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+866,179,Cut Lemon,ليمون مقطع,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+867,179,Chopped Onion,بصل مقطع,J-1,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+697,163,Dried Onion,بصل مجفف,J-2,Dried Vegetables,خضروات مجففة
+1003,163,Dried Garlic,ثوم مجفف,J-2,Dried Vegetables,خضروات مجففة
+1000,163,Dried Red Pepper,فلفل أحمر مجفف,J-2,Dried Vegetables,خضروات مجففة
+1174,163,Raw Dried Onion,بصل مجفف نيء,J-2,Dried Vegetables,خضروات مجففة
+1175,163,Roasted Dried Onion,بصل مجفف محمص,J-2,Dried Vegetables,خضروات مجففة
+419,163,Dried Red Cherry Pepper,فلفل كرز أحمر مجفف,J-2,Dried Vegetables,خضروات مجففة
+132,178,Dried Tomatoes,طماطم مجفف,J-3,Dried Fruits,فواكه مجففة
+133,178,Black Raisins,زبيب اسود,J-3,Dried Fruits,فواكه مجففة
+134,178,Dried Figs,تين مجفف,J-3,Dried Fruits,فواكه مجففة
+135,178,Dried Apricots,مشمش مجفف,J-3,Dried Fruits,فواكه مجففة
+319,178,Date Paste,تمر معجون,J-3,Dried Fruits,فواكه مجففة
+975,178,Black Lemon,ليمون اسود,J-3,Dried Fruits,فواكه مجففة
+982,178,Dhamid Dates,تمر ضميد,J-3,Dried Fruits,فواكه مجففة
+869,178,Dried Olives,زيتون مجفف,J-3,Dried Fruits,فواكه مجففة
+677,178,Golden yellow raisins,زبيب اصفر ذهبي,J-3,Dried Fruits,فواكه مجففة
+675,178,Red Raisins,زبيب احمر,J-3,Dried Fruits,فواكه مجففة
+1163,162,Frozen Mango,مانجو مجمد,J-4,Frozen Vegetables and Fruits,خضروات و فواكه مجمدة
+1203,162,Frozen Strawberry,فراولة مجمدة,J-4,Frozen Vegetables and Fruits,خضروات و فواكه مجمدة
+136,164,Frozen vegetables and fruits,خضروات وفواكة مجمدة,J-5,Frozen Vegetables and Fruits With pH Less Than 4.5,خضروات وفواكه مجمدة لها رقم هيدروجيني اقل من 4.5
+137,202,Pickled Cucumber,مخلل خيار,J-7,Pickled Vegetables or Fruits,الخضروات أو الفواكه المخللة
+138,202,Pickled Turnip,مخلل لفت,J-7,Pickled Vegetables or Fruits,الخضروات أو الفواكه المخللة
+314,202,Black Olives,زيتون اسود,J-7,Pickled Vegetables or Fruits,الخضروات أو الفواكه المخللة
+333,202,Jalapeno,هلابينو,J-7,Pickled Vegetables or Fruits,الخضروات أو الفواكه المخللة
+361,202,Pickled Beetroot,مخلل شمندر,J-7,Pickled Vegetables or Fruits,الخضروات أو الفواكه المخللة
+354,202,Mixed Pickles,مخلل مشكل,J-7,Pickled Vegetables or Fruits,الخضروات أو الفواكه المخللة
+382,202,Pickled Lemon,مخلل ليمون,J-7,Pickled Vegetables or Fruits,الخضروات أو الفواكه المخللة
+383,202,Green Olives,زيتون اخضر,J-7,Pickled Vegetables or Fruits,الخضروات أو الفواكه المخللة
+372,202,Kimchi,كمتشي,J-7,Pickled Vegetables or Fruits,الخضروات أو الفواكه المخللة
+591,202,Pickled Vegetables,طرشي,J-7,Pickled Vegetables or Fruits,الخضروات أو الفواكه المخللة
+582,202,Makdous,مكدوس,J-7,Pickled Vegetables or Fruits,الخضروات أو الفواكه المخللة
+583,202,Olive Slices,شرائح زيتون,J-7,Pickled Vegetables or Fruits,الخضروات أو الفواكه المخللة
+1194,202,Hijazi Pickles,مخلل حجازي,J-7,Pickled Vegetables or Fruits,الخضروات أو الفواكه المخللة
+1181,202,Olive Paste,معجون الزيتون,J-7,Pickled Vegetables or Fruits,الخضروات أو الفواكه المخللة
+1126,202,Pickled Cauliflower,مخلل زهرة,J-7,Pickled Vegetables or Fruits,الخضروات أو الفواكه المخللة
+1127,202,Pickled Pepper,مخلل فلفل,J-7,Pickled Vegetables or Fruits,الخضروات أو الفواكه المخللة
+1104,202,Green Olives Stuffed with Carrots,زيتون أخضر محشي جزر,J-7,Pickled Vegetables or Fruits,الخضروات أو الفواكه المخللة
+1082,202,Spicy Mixed Pickles,مشكل مخلل حار,J-7,Pickled Vegetables or Fruits,الخضروات أو الفواكه المخللة
+1083,202,Grilled Green Olives,زيتون أخضر مشوي,J-7,Pickled Vegetables or Fruits,الخضروات أو الفواكه المخللة
+1084,202,Spicy Green Olives,زيتون أخضر حار,J-7,Pickled Vegetables or Fruits,الخضروات أو الفواكه المخللة
+1096,202,Sliced Olives with Bell Peppers,زيتون مع فلفل رومي مقطع,J-7,Pickled Vegetables or Fruits,الخضروات أو الفواكه المخللة
+1090,202,Mixed Olives,زيتون مشكل,J-7,Pickled Vegetables or Fruits,الخضروات أو الفواكه المخللة
+874,202,Pickled Carrots,مخلل جزر,J-7,Pickled Vegetables or Fruits,الخضروات أو الفواكه المخللة
+734,202,Olives Stuffed with Labneh,زيتون محشي لبنة,J-7,Pickled Vegetables or Fruits,الخضروات أو الفواكه المخللة
+1014,202,Pickled Onions,مخلل بصل,J-7,Pickled Vegetables or Fruits,الخضروات أو الفواكه المخللة
+1034,202,Olives with Walnuts,زيتون عين الجمل,J-7,Pickled Vegetables or Fruits,الخضروات أو الفواكه المخللة
+872,58,Batata Harra with Toppings,بطاطا حرة مع إضافات,J-8,Fried Potatoes,بطاطس مقلية
+873,58,Potato Wedges,بطاطس ويدجز,J-8,Fried Potatoes,بطاطس مقلية
+139,58,Fried Potatoes,بطاطس مقلي,J-8,Fried Potatoes,بطاطس مقلية
+140,203,Tamarind,تمر هندي,J-9,Concentrated Tamarind,التمر الهندي المركز
+868,203,Tamarind Paste,معجون تمر هندي,J-9,Concentrated Tamarind,التمر الهندي المركز
+699,54,Cherry Jam,مربى كرز,K-1,"Jam, Jelly and Marmalade","المربى, الجيلي و المرمالاد"
+700,54,Rose Jam,مربى ورد,K-1,"Jam, Jelly and Marmalade","المربى, الجيلي و المرمالاد"
+1037,54,Mixed Fruit Jam,مربى فواكة,K-1,"Jam, Jelly and Marmalade","المربى, الجيلي و المرمالاد"
+1138,54,Mango Jam,مربى مانجو,K-1,"Jam, Jelly and Marmalade","المربى, الجيلي و المرمالاد"
+141,54,Berry Jam,مربى توت,K-1,"Jam, Jelly and Marmalade","المربى, الجيلي و المرمالاد"
+195,54,Jelly,جيلي,K-1,"Jam, Jelly and Marmalade","المربى, الجيلي و المرمالاد"
+196,54,Strawberry jelly,جلي فراولة,K-1,"Jam, Jelly and Marmalade","المربى, الجيلي و المرمالاد"
+301,54,Strawberry Jam,مربى فراولة,K-1,"Jam, Jelly and Marmalade","المربى, الجيلي و المرمالاد"
+545,54,Pumpkin Jam,مربى قرع,K-1,"Jam, Jelly and Marmalade","المربى, الجيلي و المرمالاد"
+431,54,Apricot Jam,مربى مشمش,K-1,"Jam, Jelly and Marmalade","المربى, الجيلي و المرمالاد"
+432,54,Watermelon Jam,مربى جح,K-1,"Jam, Jelly and Marmalade","المربى, الجيلي و المرمالاد"
+496,54,Orange Jam,مربى برتقال,K-1,"Jam, Jelly and Marmalade","المربى, الجيلي و المرمالاد"
+494,54,Fig Jam,مربى تين,K-1,"Jam, Jelly and Marmalade","المربى, الجيلي و المرمالاد"
+520,132,Hershey Chocolate Sauce,صوص شوكولاته هيرشي,L-1,Chocolate,الشوكولاته
+656,132,Dark Chocolate Sauce,صوص شوكولاته سوداء,L-1,Chocolate,الشوكولاته
+345,132,Belgian Chocolate Sauce,صوص شوكولاته بلجيكيه,L-1,Chocolate,الشوكولاته
+341,132,White Chocolate Sauce,صوص شوكولاته بيضاء,L-1,Chocolate,الشوكولاته
+143,132,Nutella,نوتيلا,L-1,Chocolate,الشوكولاته
+144,132,White Mocha Sauce,صوص وايت موكا,L-1,Chocolate,الشوكولاته
+145,132,Chocolate sauce,صوص شوكلاتة,L-1,Chocolate,الشوكولاته
+1074,132,Salted Caramel Sauce,سولتد كاراميل,L-1,Chocolate,الشوكولاته
+1075,132,Arabic Coffee Sauce,صوص قهوة عربية,L-1,Chocolate,الشوكولاته
+875,132,Chocolate with Hazelnuts Sauce,صوص شوكولاته بالبندق,L-1,Chocolate,الشوكولاته
+876,132,Chocolate with Almonds,شوكولاته باللوز,L-1,Chocolate,الشوكولاته
+877,132,Kinder Sauce,صوص كندر,L-1,Chocolate,الشوكولاته
+1022,55,Pepper Molasses,دبس فليفلة,L-10,All Types of Molasses and Hard Brown Sugar,جميع أنواع الدبس و السكر البني الصلب
+1142,55,Dolce Sauce,صوص دولتشي,L-10,All Types of Molasses and Hard Brown Sugar,جميع أنواع الدبس و السكر البني الصلب
+161,55,Date Molasses,دبس التمر,L-10,All Types of Molasses and Hard Brown Sugar,جميع أنواع الدبس و السكر البني الصلب
+162,55,Honey substitute,شبية العسل,L-10,All Types of Molasses and Hard Brown Sugar,جميع أنواع الدبس و السكر البني الصلب
+635,55,Toffee Sauce,صوص توفي,L-10,All Types of Molasses and Hard Brown Sugar,جميع أنواع الدبس و السكر البني الصلب
+548,55,Pomegranate Molasses Sauce,دبس رمان,L-10,All Types of Molasses and Hard Brown Sugar,جميع أنواع الدبس و السكر البني الصلب
+465,55,Caramel,كراميل,L-10,All Types of Molasses and Hard Brown Sugar,جميع أنواع الدبس و السكر البني الصلب
+384,55,Shira,شيره,L-10,All Types of Molasses and Hard Brown Sugar,جميع أنواع الدبس و السكر البني الصلب
+163,172,Concentrated Sugarcane Syrup,شراب القصب المركز,L-11,Concentrated Cane Syrup,شراب القصب المركز
+985,97,Sprinkles,حبيبات التزيين,L-3,Hard and Soft Candy,الحلوى الصلبة و الطرية
+878,97,Candy Sauce,صوص كاندي,L-3,Hard and Soft Candy,الحلوى الصلبة و الطرية
+150,135,Cocoa Powder,بودرة الكاكاو,L-4,Cocoa,الكاكاو
+152,205,Grated Dried Coconut,جوز الهند المجفف المبشور,L-5,Coconut (Grated or Desiccated),جوز الهند (المبشور أو المجفف)
+448,143,Raw Cashew,كاجو نيء,L-6,Nuts,المكسرات
+449,143,Roasted Almond,لوز محمص,L-6,Nuts,المكسرات
+450,143,Raw Pine Nut,صنوبر نيء,L-6,Nuts,المكسرات
+446,143,Raw Pistachio,فستق نيء,L-6,Nuts,المكسرات
+484,143,Roasted Walnut,عين الجمل محمص,L-6,Nuts,المكسرات
+485,143,Ground Pistachio,فستق مطحون,L-6,Nuts,المكسرات
+470,143,Raw Walnut,عين الجمل نيء,L-6,Nuts,المكسرات
+471,143,Raw Peanut,فول سوداني نيء,L-6,Nuts,المكسرات
+472,143,Chestnut,كستناء,L-6,Nuts,المكسرات
+479,143,Roasted Cashew,كاجو محمص,L-6,Nuts,المكسرات
+480,143,Cashews with Lemon,كاجو بالليمون,L-6,Nuts,المكسرات
+481,143,Roasted Peanut,فول سوداني محمص,L-6,Nuts,المكسرات
+482,143,Roasted Pine Nut,صنوبر محمص,L-6,Nuts,المكسرات
+475,143,Roasted pistachio,فستق محمص,L-6,Nuts,المكسرات
+476,143,Pistachios with Lemon,فستق بالليمون,L-6,Nuts,المكسرات
+665,143,Raw Almonds,لوز نيء,L-6,Nuts,المكسرات
+668,143,Smoked Almonds,لوز مدخن,L-6,Nuts,المكسرات
+695,143,Smoked Cashews,كاجو مدخن,L-6,Nuts,المكسرات
+767,143,Salty Sunflower Seeds,حب دوار الشمس مالح,L-6,Nuts,المكسرات
+995,143,Spicy Mixed Nuts,مكسرات مشكلة حارة,L-6,Nuts,المكسرات
+1193,143,Hazelnut,بندق,L-6,Nuts,المكسرات
+1247,143,Salted Cashews,كاجو مملح,L-6,Nuts,المكسرات
+1248,143,Pecan,بيكان,L-6,Nuts,المكسرات
+1212,45,Natural Honey,عسل طبيعي,L-8,Honey,العسل
+1186,45,Floral Honey,عسل أزهار,L-8,Honey,العسل
+1016,45,Beeswax,شمع العسل,L-8,Honey,العسل
+1018,45,Samrah Honey,عسل سمرة,L-8,Honey,العسل
+885,45,Sidr Honey,عسل السدر,L-8,Honey,العسل
+886,45,Talh Honey,عسل الطلح,L-8,Honey,العسل
+966,45,Black Honey,عسل أسود,L-8,Honey,العسل
+155,45,White Honey,عسل أبيض,L-8,Honey,العسل
+158,122,Om Ali,ام علي,L-9,Arabic Sweets,الحلويات العربية
+159,122,Date Maamoul,معمول بالتمر,L-9,Arabic Sweets,الحلويات العربية
+292,122,Baklava,بقلاوة,L-9,Arabic Sweets,الحلويات العربية
+320,122,Luqaimat,لقيمات,L-9,Arabic Sweets,الحلويات العربية
+549,122,Basbousa with Cheese,بسبوسة بالجبن,L-9,Arabic Sweets,الحلويات العربية
+550,122,Basbousa with Nutella,بسبوسة بالنوتيلا,L-9,Arabic Sweets,الحلويات العربية
+551,122,Basbousa with Pistachios,بسبوسة بالفستق,L-9,Arabic Sweets,الحلويات العربية
+552,122,Basbousa,بسبوسة سادة,L-9,Arabic Sweets,الحلويات العربية
+556,122,Kunafa with Cream,كنافة بالقشطة,L-9,Arabic Sweets,الحلويات العربية
+563,122,Kunafa with Chocolate,كنافة بالشوكولاتة,L-9,Arabic Sweets,الحلويات العربية
+559,122,Kunafa with Cheese,كنافة بالجبن,L-9,Arabic Sweets,الحلويات العربية
+561,122,Kunafa with Pistachios,كنافة بالفستق,L-9,Arabic Sweets,الحلويات العربية
+589,122,Petit Four,بيتي فور,L-9,Arabic Sweets,الحلويات العربية
+597,122,Baklava with Pistachios,بقلاوة بالفستق,L-9,Arabic Sweets,الحلويات العربية
+598,122,Baklava with Chocolate,بقلاوة بالشوكولاتة,L-9,Arabic Sweets,الحلويات العربية
+618,122,Basbousa with Lotus,بسبوسة باللوتس,L-9,Arabic Sweets,الحلويات العربية
+620,122,Brazouq,برازق,L-9,Arabic Sweets,الحلويات العربية
+621,122,Birds Nest Pastry,عش البلبل,L-9,Arabic Sweets,الحلويات العربية
+622,122,Cashew Baklava,بقلاوة بالكاجو,L-9,Arabic Sweets,الحلويات العربية
+490,122,Milk Pudding,مهلبية,L-9,Arabic Sweets,الحلويات العربية
+523,122,Kunafa,كنافة سادة,L-9,Arabic Sweets,الحلويات العربية
+547,122,Basbousa with Cream,بسبوسة بالقشطة,L-9,Arabic Sweets,الحلويات العربية
+391,122,Balah Elsham,بلح الشام,L-9,Arabic Sweets,الحلويات العربية
+1026,122,Maamoul with Toffee,معمول بالتوفي,L-9,Arabic Sweets,الحلويات العربية
+757,122,Kunafa with Cream and Lotus,كنافة بالقشطة واللوتس,L-9,Arabic Sweets,الحلويات العربية
+758,122,Kunafa with Cream and Pistachio,كنافة بالقشطة والفستق,L-9,Arabic Sweets,الحلويات العربية
+750,122,Date Maamoul with Cream,معمول تمر بالقشطة,L-9,Arabic Sweets,الحلويات العربية
+751,122,Mabrouma with Cream,مبرومة بالقشطة,L-9,Arabic Sweets,الحلويات العربية
+752,122,Wardat with Cream,وردات بالقشطة,L-9,Arabic Sweets,الحلويات العربية
+753,122,Warbat with Cream,وربات بالقشطة,L-9,Arabic Sweets,الحلويات العربية
+754,122,Balah Elsham with Cream,بلح الشام بالقشطة,L-9,Arabic Sweets,الحلويات العربية
+755,122,Ward Alsham with Cream,ورد الشام بالقشطة,L-9,Arabic Sweets,الحلويات العربية
+879,122,Baklava with Nuts,بقلاوة بالمكسرات,L-9,Arabic Sweets,الحلويات العربية
+880,122,Balah Elsham with Chocolate,بلح الشام بالشوكولاتة,L-9,Arabic Sweets,الحلويات العربية
+881,122,Nuts Maamoul,معمول بالمكسرات,L-9,Arabic Sweets,الحلويات العربية
+882,122,Date Maamoul with Thyme,معمول تمر بالزعتر,L-9,Arabic Sweets,الحلويات العربية
+883,122,Qatayef,قطايف,L-9,Arabic Sweets,الحلويات العربية
+884,122,Ghraybeh,غريبة,L-9,Arabic Sweets,الحلويات العربية
+1073,122,Muhallebi with Mixed Nuts,مهلبية بالمسكرات,L-9,Arabic Sweets,الحلويات العربية
+1067,122,Basbousa with Snickers,بسبوسة بالسنكرز,L-9,Arabic Sweets,الحلويات العربية
+1068,122,Rice Pudding Dessert,حلا أرز بالحليب,L-9,Arabic Sweets,الحلويات العربية
+1038,122,Whole Wheat Maamoul,معمول بر,L-9,Arabic Sweets,الحلويات العربية
+1039,122,Maamoul with Dates and Walnuts,معمول بالتمر والجوز,L-9,Arabic Sweets,الحلويات العربية
+1040,122,Zainab's Fingers,أصابع زينب,L-9,Arabic Sweets,الحلويات العربية
+1041,122,Baklava with Chocolate and Cashews,بقلاوة بالشوكولاته والكاجو,L-9,Arabic Sweets,الحلويات العربية
+1042,122,Mushabak,مشبك,L-9,Arabic Sweets,الحلويات العربية
+1079,122,Sweet Samosa with Syrup,سمبوسة شيرة,L-9,Arabic Sweets,الحلويات العربية
+1101,122,Cheese Baklava,بقلاوة بالجبن,L-9,Arabic Sweets,الحلويات العربية
+1102,122,Pistachio Mabrouma,مبرومة بالفستق,L-9,Arabic Sweets,الحلويات العربية
+1103,122,Pistachio Baklava Boqja,بقلاوة بقجة بالفستق,L-9,Arabic Sweets,الحلويات العربية
+1027,147,Bottled Drinking Water,مياه معبأه للأكل,N-1,Bottled Water,المياه المعبأة
+164,147,Bottled Drinking Water,مياه شرب معبأة,N-1,Bottled Water,المياه المعبأة
+165,146,Dishwashing Water,مياه غسيل أدوات,N-3,Unbottled Water,المياه الغير المعبأة
+429,146,Cooking Water,مياه طبخ,N-3,Unbottled Water,المياه الغير المعبأة
+430,146,Filtered water for cooking,مياه فلتر للطبخ,N-3,Unbottled Water,المياه الغير المعبأة
+469,146,Filtered Water,مياه فلتر للعجانة,N-3,Unbottled Water,المياه الغير المعبأة
+986,146,Unfiltered Water for Dough Mixer,مياه غير مفلتره للعجانة,N-3,Unbottled Water,المياه الغير المعبأة
+1001,146,Vegetable Spraying Water,مياه رش خضروات,N-3,Unbottled Water,المياه الغير المعبأة
+1063,146,Filtered Drinking Water,مياه فلتر للشرب,N-3,Unbottled Water,المياه الغير المعبأة
+1137,146,Filtered Water for Juices,مياه فلتر للعصائر,N-3,Unbottled Water,المياه الغير المعبأة
+1218,146,Rice Washing Water,مياه غسيل أرز,N-3,Unbottled Water,المياه الغير المعبأة
+1249,146,Tank Water,مياه خزان,N-3,Unbottled Water,المياه الغير المعبأة
+887,140,Shani,شاني,O-1,Carbonated Beverages,المشروبات الغازية
+888,140,Mountain Dew Slush,سلاش ماونتن ديو,O-1,Carbonated Beverages,المشروبات الغازية
+889,140,Pepsi Slush,سلاش بيبسي,O-1,Carbonated Beverages,المشروبات الغازية
+890,140,Mirinda Orange Slush,سلاش ميراندا برتقال,O-1,Carbonated Beverages,المشروبات الغازية
+609,140,Coca Cola,كوكاكولا,O-1,Carbonated Beverages,المشروبات الغازية
+605,140,7UP,سفن اب,O-1,Carbonated Beverages,المشروبات الغازية
+606,140,Mountain Dew,ماونتن ديو,O-1,Carbonated Beverages,المشروبات الغازية
+607,140,Mirinda Orange,ميرندا برتقال,O-1,Carbonated Beverages,المشروبات الغازية
+596,140,Sprite,سبرايت,O-1,Carbonated Beverages,المشروبات الغازية
+627,140,Fanta Orange,فانتا برتقال,O-1,Carbonated Beverages,المشروبات الغازية
+166,140,Pepsi,بيبسي,O-1,Carbonated Beverages,المشروبات الغازية
+168,133,Orange Juice,عصير برتقال,O-2,Fresh Unpasteurized Juices,العصائر الطازجة الغير المبسترة
+169,133,Apple Juice,عصير تفاح,O-2,Fresh Unpasteurized Juices,العصائر الطازجة الغير المبسترة
+636,133,Dragon Fruit Juice,عصير فاكهة التنين,O-2,Fresh Unpasteurized Juices,العصائر الطازجة الغير المبسترة
+648,133,Awar Qalb Juice,عصير عوار قلب,O-2,Fresh Unpasteurized Juices,العصائر الطازجة الغير المبسترة
+649,133,Avocado Juice,عصير افوكادو,O-2,Fresh Unpasteurized Juices,العصائر الطازجة الغير المبسترة
+650,133,Avocado Smoothie,سموذي افوكادو,O-2,Fresh Unpasteurized Juices,العصائر الطازجة الغير المبسترة
+608,133,Cherry juice,عصير كرز,O-2,Fresh Unpasteurized Juices,العصائر الطازجة الغير المبسترة
+567,133,Pomegranate Juice,عصير رمان,O-2,Fresh Unpasteurized Juices,العصائر الطازجة الغير المبسترة
+468,133,Mango juice,عصير مانجو,O-2,Fresh Unpasteurized Juices,العصائر الطازجة الغير المبسترة
+535,133,Cocktail juice,عصير كوكتيل,O-2,Fresh Unpasteurized Juices,العصائر الطازجة الغير المبسترة
+524,133,Carrot Juice,عصير جزر,O-2,Fresh Unpasteurized Juices,العصائر الطازجة الغير المبسترة
+525,133,Berry Juice,عصير توت,O-2,Fresh Unpasteurized Juices,العصائر الطازجة الغير المبسترة
+526,133,Watermelon Juice,عصير جح,O-2,Fresh Unpasteurized Juices,العصائر الطازجة الغير المبسترة
+527,133,Beetroot Juice,عصير شمندر,O-2,Fresh Unpasteurized Juices,العصائر الطازجة الغير المبسترة
+528,133,Lemon Juice,عصير ليمون,O-2,Fresh Unpasteurized Juices,العصائر الطازجة الغير المبسترة
+777,133,Strawberry juice,عصير فراولة,O-2,Fresh Unpasteurized Juices,العصائر الطازجة الغير المبسترة
+778,133,Guava Juice,عصير جوافة,O-2,Fresh Unpasteurized Juices,العصائر الطازجة الغير المبسترة
+1228,133,Tamarind Juice,عصير تمر هندي,O-2,Fresh Unpasteurized Juices,العصائر الطازجة الغير المبسترة
+1241,133,Lemon and Ginger Juice,عصير ليمون وزنجبيل,O-2,Fresh Unpasteurized Juices,العصائر الطازجة الغير المبسترة
+1205,133,Avocado and Mango Juice,عصير أفوكادو مع مانجو,O-2,Fresh Unpasteurized Juices,العصائر الطازجة الغير المبسترة
+1139,133,Arayesi Juice,عصير عرايسي,O-2,Fresh Unpasteurized Juices,العصائر الطازجة الغير المبسترة
+894,101,Orange Juices,عصير برتقال,O-3,Pasteurized Fruit Juice and Drink,عصائر الفواكه والمشروبات المبسترة
+895,101,Apple Juices,عصير تفاح,O-3,Pasteurized Fruit Juice and Drink,عصائر الفواكه والمشروبات المبسترة
+968,173,Rosella,كركدية,O-4,Flavored Drink and its Concentrates,شراب بنكهة و مركزاتها
+969,173,Vimto,فيمتو,O-4,Flavored Drink and its Concentrates,شراب بنكهة و مركزاتها
+920,173,Vimto Flavor,نكهة فيمتو,O-4,Flavored Drink and its Concentrates,شراب بنكهة و مركزاتها
+921,173,Lemon Flavor,نكهة ليمون,O-4,Flavored Drink and its Concentrates,شراب بنكهة و مركزاتها
+922,173,Kiwi Flavor,نكهة كيوي,O-4,Flavored Drink and its Concentrates,شراب بنكهة و مركزاتها
+916,173,Strawberry Flavor,نكهة فراولة,O-4,Flavored Drink and its Concentrates,شراب بنكهة و مركزاتها
+917,173,Fruit Flavor,نكهة فواكة,O-4,Flavored Drink and its Concentrates,شراب بنكهة و مركزاتها
+918,173,Toffee Flavor,نكهة توفي,O-4,Flavored Drink and its Concentrates,شراب بنكهة و مركزاتها
+1165,173,Slush Karkade,سلاش كركديه,O-4,Flavored Drink and its Concentrates,شراب بنكهة و مركزاتها
+1192,173,Blueberry Slush,سلاش توت أزرق,O-4,Flavored Drink and its Concentrates,شراب بنكهة و مركزاتها
+1210,173,Peach Tea Flavor,نكهة شاي بالخوخ,O-4,Flavored Drink and its Concentrates,شراب بنكهة و مركزاتها
+1238,173,Cherry Flavor,نكهة كرز,O-4,Flavored Drink and its Concentrates,شراب بنكهة و مركزاتها
+522,173,Rose Flavor,نكهة ورد,O-4,Flavored Drink and its Concentrates,شراب بنكهة و مركزاتها
+512,173,Hazelnut Flavor,نكهة بندق,O-4,Flavored Drink and its Concentrates,شراب بنكهة و مركزاتها
+506,173,Watermelon flavor,نكهة بطيخ,O-4,Flavored Drink and its Concentrates,شراب بنكهة و مركزاتها
+507,173,Caramel Flavor,نكهة كراميل,O-4,Flavored Drink and its Concentrates,شراب بنكهة و مركزاتها
+499,173,Pomegranate Flavor,نكهة رمان,O-4,Flavored Drink and its Concentrates,شراب بنكهة و مركزاتها
+501,173,Blueberry Flavor,نكهة توت ازرق,O-4,Flavored Drink and its Concentrates,شراب بنكهة و مركزاتها
+502,173,Peach Flavor,نكهة خوخ,O-4,Flavored Drink and its Concentrates,شراب بنكهة و مركزاتها
+585,173,Vanilla Flavor,نكهة فانيلا,O-4,Flavored Drink and its Concentrates,شراب بنكهة و مركزاتها
+573,173,Redberry Flavor,نكهة توت احمر,O-4,Flavored Drink and its Concentrates,شراب بنكهة و مركزاتها
+655,173,Coconut Flavor,نكهة جوز الهند,O-4,Flavored Drink and its Concentrates,شراب بنكهة و مركزاتها
+637,173,Mint Flavor,نكهة نعناع,O-4,Flavored Drink and its Concentrates,شراب بنكهة و مركزاتها
+638,173,Mango Flavor,نكهة مانجو,O-4,Flavored Drink and its Concentrates,شراب بنكهة و مركزاتها
+625,173,Sugarcane Flavor,نكهة قصب السكر,O-4,Flavored Drink and its Concentrates,شراب بنكهة و مركزاتها
+644,173,Orange Peel Flavor,نكهة قشر برتقال,O-4,Flavored Drink and its Concentrates,شراب بنكهة و مركزاتها
+640,173,Pineapple Flavor,نكهة اناناس,O-4,Flavored Drink and its Concentrates,شراب بنكهة و مركزاتها
+172,173,Blackberry Flavor,نكهة توت اسود,O-4,Flavored Drink and its Concentrates,شراب بنكهة و مركزاتها
+328,173,Passion Fruit Flavor,نكهة باشن فروت,O-4,Flavored Drink and its Concentrates,شراب بنكهة و مركزاتها
+173,191,Licorice Drink,مشروب عرق سوس,O-6,(Liquorice Root Extract (Concentrates or Drink,مستخلص جذر عرق السوس (مركز أو مشروب)
+897,194,Full Fat Soy Milk,حليب الصويا كامل الدسم,O-7,Pasteurized Soya Drink,مشروب الصويا المبستر
+898,194,Low Fat Soy Milk,حليب الصويا منخفض الدسم,O-7,Pasteurized Soya Drink,مشروب الصويا المبستر
+899,194,Skim Soy Milk,حليب الصويا خالي الدسم,O-7,Pasteurized Soya Drink,مشروب الصويا المبستر
+891,195,Diet Cocacola,دايت كوكاكولا,O-9,Low Calories Beverages,مشروبات منخفضة السعرات الحرارية
+892,195,Diet 7Up,دايت سفن اب,O-9,Low Calories Beverages,مشروبات منخفضة السعرات الحرارية
+893,195,Diet Sprite,دايت سبرايت,O-9,Low Calories Beverages,مشروبات منخفضة السعرات الحرارية
+896,195,Diet Mountain Dew,دايت ماونتن ديو,O-9,Low Calories Beverages,مشروبات منخفضة السعرات الحرارية
+175,195,Diet Pepsi,دايت بيبسي,O-9,Low Calories Beverages,مشروبات منخفضة السعرات الحرارية
+176,62,Turkey Sandwich with Salad,ساندويتش تيركي مع سلطة,P-1,Sandwiches and Filled Rolls With Salad,ساندويتش يحتوي على سلطة
+179,62,Grilled Beef Burger,برجر لحم مشوي,P-1,Sandwiches and Filled Rolls With Salad,ساندويتش يحتوي على سلطة
+977,62,Cheese Tamees,تميس بالجبنة,P-1,Sandwiches and Filled Rolls With Salad,ساندويتش يحتوي على سلطة
+983,62,Chicken Shawarma Sandwich,ساندوتش شاورما دجاج,P-1,Sandwiches and Filled Rolls With Salad,ساندويتش يحتوي على سلطة
+984,62,Beef Shawarma Sandwich,ساندوتش شاورما لحم,P-1,Sandwiches and Filled Rolls With Salad,ساندويتش يحتوي على سلطة
+923,62,Grilled Chicken Burger,برجر دجاج مشوي,P-1,Sandwiches and Filled Rolls With Salad,ساندويتش يحتوي على سلطة
+924,62,Fried Chicken Burger,برجر دجاج مقلي,P-1,Sandwiches and Filled Rolls With Salad,ساندويتش يحتوي على سلطة
+925,62,Fried Beef Burger,برجر لحم مقلي,P-1,Sandwiches and Filled Rolls With Salad,ساندويتش يحتوي على سلطة
+901,62,Chicken Salad Sandwich,ساندوتش دجاج بالسلطة,P-1,Sandwiches and Filled Rolls With Salad,ساندويتش يحتوي على سلطة
+902,62,Beef Salad Sandwich,ساندوتش لحم بالسلطة,P-1,Sandwiches and Filled Rolls With Salad,ساندويتش يحتوي على سلطة
+903,62,Tuna Sandwich with Salad,ساندوتش تونة مع سلطة,P-1,Sandwiches and Filled Rolls With Salad,ساندويتش يحتوي على سلطة
+904,62,Egg Salad Sandwich,ساندوتش بيض بالسلطة,P-1,Sandwiches and Filled Rolls With Salad,ساندويتش يحتوي على سلطة
+905,62,Falafel Salad Sandwich,ساندوتش فلافل بالسلطة,P-1,Sandwiches and Filled Rolls With Salad,ساندويتش يحتوي على سلطة
+906,62,Sausage Salad Sandwich,ساندوتش سجق بالسلطة,P-1,Sandwiches and Filled Rolls With Salad,ساندويتش يحتوي على سلطة
+1158,62,Halloumi Sandwich with Salad,ساندويتش حلوم مع سلطة,P-1,Sandwiches and Filled Rolls With Salad,ساندويتش يحتوي على سلطة
+1049,62,Muhammara Bread,خبز محمرة,P-1,Sandwiches and Filled Rolls With Salad,ساندويتش يحتوي على سلطة
+177,86,Coleslaw,كولسلو,P-3,(Coleslaw (Cabbage,الكولسلو (الملفوف)
+178,204,Saleeg,سليق,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+274,204,Chicken Muqalqal,مقلقل دجاج,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+283,204,Fattoush Salad,سلطة فتوش,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+284,204,Grilled Chicken,دجاج مشوي,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+285,204,Chicken Masala,دجاج بالمسالا,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+83,204,Fried Eggs,بيض مقلي,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+84,204,Boiled Eggs,بيض مسلوق,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+76,204,Tuna,تونة,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+50,204,Chicken Kibbeh,كبة دجاج,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+74,204,Fried Fish,سمك مقلي,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+322,204,Vegetable Stew,إيدام خضار,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+323,204,Porridge,عصيدة,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+304,204,Cooked Beans,فاصولياء مطبوخة,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+311,204,Caramelized Onion,بصل مكرمل,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+293,204,Fried Chicken,دجاج مقلي,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+294,204,Boiled Pasta,مكرونة مسلوقة,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+295,204,Shakshouka,شكشوكة,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+288,204,Boiled Egg,بيض مسلوق,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+302,204,Egg Masala,بيض بالمسالا,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+299,204,Grilled Fish Fillet,سمك فيليه مشوي,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+332,204,Mathbi Chicken,دجاج مظبي,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+336,204,Okra Stew,إيدام بامية,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+338,204,Mandi Chicken,دجاج مندي,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+350,204,Caesar Salad,سلطة سيزر,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+360,204,Meat Muqalqal,مقلقل لحم,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+364,204,Boiled Beans,فول مسلوق,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+368,204,Stuffed Zucchini,كوسة محشية,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+59,204,Mortadella Salad,سلطة مرتديلا,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+61,204,Barbecue Chicken,دجاج بالباربكيو,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+62,204,Lemon Chicken,دجاج بالليمون,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+63,204,Broasted Chicken,دجاج بروستد,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+10,204,Yogurt and Cucumber Salad,سلطة زبادي بالخيار,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+35,204,Cheese Salad with Mint,سلطة جبنة بالنعناع,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+646,204,Stuffed Cabbage,ملفوف محشي,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+732,204,Labneh and Cucumber Salad,سلطة لبنة بالخيار,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+733,204,Pepper Stuffed with Labneh,فلفل محشي لبنة,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+588,204,Meat Lasagna Pasta,مكرونة لازانيا لحم,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+600,204,Vegetable Sushi,سوشي خضار,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+604,204,Beef Kofta,كفتة لحم,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+615,204,Fajita beef,فهيتا لحم,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+617,204,Chicken Fajita,دجاج فاهيتا,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+495,204,Cooked Beef Kebab,كباب لحم مطبوخ,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+498,204,Tuna Salad,سلطة تونة,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+493,204,Cooked Chicken Kebab,كباب دجاج مطبوخ,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+488,204,Meat Kibbeh,كبة لحم,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+489,204,Tabbouleh,تبوله,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+477,204,Crushed Wheat,جريش,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+508,204,Koshari,كشري,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+509,204,Chickpea Stew,إيدام حمص,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+543,204,Harees,هريس,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+544,204,Fried Eggplant,باذنجان مقلي,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+540,204,Stuffed Lamb Intestines,مصارين غنم محشية,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+537,204,Red Pasta,مكرونة حمراء,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+425,204,Beef Shawarma,شاورما لحم,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+426,204,Chicken Shawarma,شاورما دجاج,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+440,204,Fried Onions,بصل مقلي,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+392,204,Kishkeh,كشكه,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+396,204,Half Cooked Chicken,دجاج نصف استواء,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+397,204,Kabibah,كبيبه,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+400,204,Stew with Beans,إيدام فاصوليا,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+401,204,Garnish,كشنة,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+402,204,Spinach Stew,إيدام سبانخ,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+404,204,Chicken Curry,دجاج بالكاري,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+406,204,Eggplant Salad,سلطة باذنجان,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+407,204,Fried Cauliflower,زهرة مقلية,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+381,204,Cooked Plums,برقوق مطبوخ,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+373,204,Moussaka Stew,إيدام مصقعة,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+377,204,Chapati Salad,سلطة شباتي,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+378,204,Couscous Chicken,دجاج كسكسي,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+379,204,Falafel Salad,سلطة فلافل,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+1025,204,Cooked Lentils,عدس مطبوخ,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+1060,204,Spinach Filling,حشوة سبانخ,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+1047,204,Grilled Salad,سلطة مشاوي,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+1048,204,Rotisserie Chicken,دجاج شواية,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+1051,204,Shish Tawook,شيش طاووق,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+1052,204,White Pasta,مكرونة بيضاء,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+1069,204,Russian Salad,سلطة روسية,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+1077,204,Fesh Stew,إيدام سمك,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+1078,204,Cooked Cabbage,ملفوف مطبوخ,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+1105,204,Cooked Beef Cubes,أوصال لحم مطبوخة,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+1106,204,Cooked Lamb Chops,ريش لحم غنم مطبوخة,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+1099,204,Cooked Molokhia,ملوخية مطبوخة,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+1100,204,Oven Baked Potatoes,بطاطس بالفرن,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+1110,204,Grilled Potatoes,بطاطس مشوي,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+1115,204,Turkey Pie,فطيرة ديك رومي,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+1080,204,Garlic and Ginger Salad,سلطة ثوم وزنجبيل,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+1081,204,Tuna with Cheese,تونة بالجبن,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+1088,204,Spicy Cheese Salad,سلطة جبنة حارة,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+1091,204,Grilled Meat,لحم مشوي,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+1092,204,Chicken Stew,إيدام دجاج,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+1157,204,Meat with Pomegranate Molasses,لحم بدبس الرمان,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+1183,204,Laban and Cucumber Salad,سلطة لبن بالخيار,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+1180,204,Makdous Salad,سلطة مكدوس,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+1178,204,Cooked Chicken,دجاج مطبوخ,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+1128,204,Spicy Olive Salad,سلطة زيتون حارة,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+1145,204,Cheese and Cucumber Salad,سلطة جبنة بالخيار,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+1150,204,Boiled Sweet Potato,بطاطا حلوة مسلوقة,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+1147,204,Fried Pepper,فلفل مقلي,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+1148,204,Cooked Tripe (Kamounia),كرشة مطبوخة (كمونية),P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+1117,204,Tahini with Cheese,طحينة مع جبن,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+1122,204,Potato Salad,سلطة بطاطس,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+1136,204,Cooked Corn,ذرة مطبوخة,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+1242,204,Zinger Chicken,دجاج زنجر,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+1232,204,Fried Eggplant and Potatoes,باذنجان وبطاطس مقلية,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+1252,204,Eggplant Stew,إيدام باذنجان,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+1254,204,Shrimp Stew,إيدام روبيان,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+1211,204,Tahini Salad,سلطة طحينة,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+1223,204,Shakshouka with Potatoes,شكشوكة بالبطاطس,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+1224,204,Balila Stew with Egg,إيدام بليلة مع بيض,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+1191,204,Cooked Carrot,جزر مطبوخ,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+1195,204,Cooked Fava Beans,فول مطبوخ,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+1197,204,Beef Steak,ستيك لحم,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+919,204,Potato Stew,إيدام بطاطس,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+940,204,Shrimp Sushi,سوشي روبيان,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+941,204,Cooked Salmon Sushi,سوشي سالمون مطبوخ,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+942,204,Raw Salmon Sushi,سوشي سالمون نيء,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+943,204,Crab Sushi,سوشي كراب,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+944,204,Fettuccine Pasta,مكرونة فيتوتشيني,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+945,204,Stuffed Beef Intestines,مصارين بقري محشية,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+946,204,Chicken Lasagna Pasta,مكرونة لازانيا دجاج,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+947,204,Chicken Kofta,كفتة دجاج,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+967,204,ground meat,لحم مفروم,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+999,204,Korean Chicken,دجاج كوري,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+937,204,Scrambled Eggs,بيض مخفوق,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+972,204,Cooked Lamb Liver,كبدة غنم مطبوخة,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+1017,204,Vegetable pizza,بيتزا خضار,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+1028,204,Pepper Stuffed with Cheese,فلفل محشي جبن,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+1030,204,Olive Salad,سلطة زيتون,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+1020,204,Musakhan Chicken,دجاج المسخن,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+779,204,Grape Leaves,ورق عنب,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+782,204,Meat Stew,إيدام لحم,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+696,204,Boiled Chickpeas,بليلة,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+739,204,Yogurt and Lettuce Salad,سلطة زبادي مع خس,P-4,Ready-to-Eat Meals,أغذية جاهزة للأكل
+938,110,Rice Pudding,أرز باللبن,P-5,Rice,أرز
+939,110,Kabsa,كبسة,P-5,Rice,أرز
+1173,110,Bukhari Rice,أرز بخاري,P-5,Rice,أرز
+370,110,Sayadieh Rice,أرز صيادية,P-5,Rice,أرز
+441,110,Japanese Rice,أرز ياباني,P-5,Rice,أرز
+570,110,Plain rice,أرز شعبي,P-5,Rice,أرز
+571,110,Mandi Rice,أرز مندي,P-5,Rice,أرز
+654,110,White Rice,أرز ابيض,P-5,Rice,أرز
+631,110,Bashawor Rice,أرز بشاور,P-5,Rice,أرز
+645,110,Biryani Rice,أرز برياني,P-5,Rice,أرز
+291,110,Egyptian Rice,أرز مصري,P-5,Rice,أرز
+349,44,Stuffed Falafel,فلافل محشية,P-6/1,Falafel and Bhaji,فلافل و بهاجي
+183,44,Falafel,فلافل,P-6/1,Falafel and Bhaji,فلافل و بهاجي
+1177,44,Falafel with Parsley,فلافل بالبقدونس,P-6/1,Falafel and Bhaji,فلافل و بهاجي
+1253,44,Falafel with Arugula,فلافل بالجرجير,P-6/1,Falafel and Bhaji,فلافل و بهاجي
+1226,103,Custard Cream,كريمة كاسترد,P-6/2,"All Kinds Soup, Samosa, Mashed Potato and Desserts",جميع أنواع الشوربة، السمبوسة، البطاطس المهروسة والحلويات
+1036,103,Oat Soup,شوربة شوفان,P-6/2,"All Kinds Soup, Samosa, Mashed Potato and Desserts",جميع أنواع الشوربة، السمبوسة، البطاطس المهروسة والحلويات
+926,103,Meat Soup,شوربة باللحم,P-6/2,"All Kinds Soup, Samosa, Mashed Potato and Desserts",جميع أنواع الشوربة، السمبوسة، البطاطس المهروسة والحلويات
+927,103,Cream Soup,شوربة كريمة,P-6/2,"All Kinds Soup, Samosa, Mashed Potato and Desserts",جميع أنواع الشوربة، السمبوسة، البطاطس المهروسة والحلويات
+928,103,Pecan Tart,تارت بيكان,P-6/2,"All Kinds Soup, Samosa, Mashed Potato and Desserts",جميع أنواع الشوربة، السمبوسة، البطاطس المهروسة والحلويات
+929,103,Fruit Tart,تارت فواكة,P-6/2,"All Kinds Soup, Samosa, Mashed Potato and Desserts",جميع أنواع الشوربة، السمبوسة، البطاطس المهروسة والحلويات
+930,103,Strawberry Tart,تارت فراولة,P-6/2,"All Kinds Soup, Samosa, Mashed Potato and Desserts",جميع أنواع الشوربة، السمبوسة، البطاطس المهروسة والحلويات
+931,103,Pineapple Tart,تارت أناناس,P-6/2,"All Kinds Soup, Samosa, Mashed Potato and Desserts",جميع أنواع الشوربة، السمبوسة، البطاطس المهروسة والحلويات
+932,103,Apple Tart,تارت تفاح,P-6/2,"All Kinds Soup, Samosa, Mashed Potato and Desserts",جميع أنواع الشوربة، السمبوسة، البطاطس المهروسة والحلويات
+933,103,Pistachio Tart,تارت فستق,P-6/2,"All Kinds Soup, Samosa, Mashed Potato and Desserts",جميع أنواع الشوربة، السمبوسة، البطاطس المهروسة والحلويات
+934,103,Cashew Tart,تارت كاجو,P-6/2,"All Kinds Soup, Samosa, Mashed Potato and Desserts",جميع أنواع الشوربة، السمبوسة، البطاطس المهروسة والحلويات
+935,103,Chocolate Tart,تارت شوكولاته,P-6/2,"All Kinds Soup, Samosa, Mashed Potato and Desserts",جميع أنواع الشوربة، السمبوسة، البطاطس المهروسة والحلويات
+936,103,Tiramisu Tart,تارت تيراميسو,P-6/2,"All Kinds Soup, Samosa, Mashed Potato and Desserts",جميع أنواع الشوربة، السمبوسة، البطاطس المهروسة والحلويات
+185,103,Chicken Samosa,سمبوسة بالدجاج,P-6/2,"All Kinds Soup, Samosa, Mashed Potato and Desserts",جميع أنواع الشوربة، السمبوسة، البطاطس المهروسة والحلويات
+186,103,Mashed Potatoes,بطاطس مهروسة,P-6/2,"All Kinds Soup, Samosa, Mashed Potato and Desserts",جميع أنواع الشوربة، السمبوسة، البطاطس المهروسة والحلويات
+188,103,Creme Caramel,كريمة كراميل,P-6/2,"All Kinds Soup, Samosa, Mashed Potato and Desserts",جميع أنواع الشوربة، السمبوسة، البطاطس المهروسة والحلويات
+303,103,Meat Samosa,سمبوسة باللحم,P-6/2,"All Kinds Soup, Samosa, Mashed Potato and Desserts",جميع أنواع الشوربة، السمبوسة، البطاطس المهروسة والحلويات
+312,103,Potato Samosa,سمبوسة بالبطاطس,P-6/2,"All Kinds Soup, Samosa, Mashed Potato and Desserts",جميع أنواع الشوربة، السمبوسة، البطاطس المهروسة والحلويات
+310,103,Cheese Samosa,سمبوسة بالجبن,P-6/2,"All Kinds Soup, Samosa, Mashed Potato and Desserts",جميع أنواع الشوربة، السمبوسة، البطاطس المهروسة والحلويات
+321,103,Vegetable Samosa,سمبوسة بالخضار,P-6/2,"All Kinds Soup, Samosa, Mashed Potato and Desserts",جميع أنواع الشوربة، السمبوسة، البطاطس المهروسة والحلويات
+331,186,Truffle Cheesecake,حلا ترافل تشيز,P-6/3,Spring Rolls - Trifle,سبرنغ رول - حلى الترايفل
+190,186,Spring Roll,سبرينق رول,P-6/3,Spring Rolls - Trifle,سبرنغ رول - حلى الترايفل
+192,51,Moutabal,متبل,P-6/4,Dipping Appetizers,مقبلات للتغميس
+193,51,Baba Ghanoush,بابا غنوج,P-6/4,Dipping Appetizers,مقبلات للتغميس
+346,51,Garlic Eggplant,باذنجان بالثوم,P-6/4,Dipping Appetizers,مقبلات للتغميس
+351,51,Hummus,حمص,P-6/4,Dipping Appetizers,مقبلات للتغميس
+1024,51,Musabbaha,مسبحة,P-6/4,Dipping Appetizers,مقبلات للتغميس
+1108,51,Beetroot Mutabbal,متبل شمندر,P-6/4,Dipping Appetizers,مقبلات للتغميس
+1098,51,Spicy Hummus,حمص حار,P-6/4,Dipping Appetizers,مقبلات للتغميس
+1201,51,Hummus with Mint,حمص بالنعناع,P-6/4,Dipping Appetizers,مقبلات للتغميس
+1239,102,Liquid Tahini with Pepper,طحينة سائلة بالفلفل,Q-2,Sesame Seed Products,منتجات السمسم
+1164,102,Tahini with Mint and Parsley,طحينة بالنعناع والبقدونس,Q-2,Sesame Seed Products,منتجات السمسم
+900,102,Stringy Tahini,حلاوة طحينية شعر,Q-2,Sesame Seed Products,منتجات السمسم
+352,102,Tahini with Lemon,طحينة بالليمون,Q-2,Sesame Seed Products,منتجات السمسم
+197,102,Solid Tahini Halva,حلاوة طحينية صلبة,Q-2,Sesame Seed Products,منتجات السمسم
+664,102,Liquid Tahini,طحينة سائلة,Q-2,Sesame Seed Products,منتجات السمسم

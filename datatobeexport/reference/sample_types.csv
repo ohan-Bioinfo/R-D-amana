@@ -1,0 +1,131 @@
+Id,GSOCode,Code,NameEn,NameAr
+42,D-3,LM,Live Mollusks,الرخويات الحية
+43,I-5,UPN,Uncooked Pasta and Noodles (With or Without Filling),المكرونة و النودلز الغير مطبوخة (مع أو بدون حشوة)
+44,P-6/1,FAB,Falafel and Bhaji,فلافل و بهاجي
+45,L-8,HO,Honey,العسل
+47,G-5,DHS,Dried Herbs and Spices Ready to Eat,الأعشاب والتوابل الجافة الجاهزة للأكل
+48,E-2,LEG,Liquid Pasteurized Eggs Whole or Yolk or White (Chilled or Frozen),البيض السائل المبستر كامل أو صفار أو بياض (مبرد أو مجمد)
+50,I-1,CL,Cereal and Legume,الحبوب والبقوليات
+51,P-6/4,DIP,Dipping Appetizers,مقبلات للتغميس
+53,I-13,MA,Malt Malt Derivatives,الشعير مشتقات الشعير
+54,K-1,JELLY,"Jam, Jelly and Marmalade","المربى, الجيلي و المرمالاد"
+55,L-10,MDS,All Types of Molasses and Hard Brown Sugar,جميع أنواع الدبس و السكر البني الصلب
+56,I-4,STARCH,Starch and Starch Containing Products,النشا والمنتجات التي تحتوي على النشا
+57,D-4,BFCM,"(Breaded Fish, Crustaceans and Mollusks Products (Frozen or Chilled",منتجات الأسماك والقشريات والرخويات المغطاة بالبقسماط (المبردة أو المجمدة)
+58,J-8,FPO,Fried Potatoes,بطاطس مقلية
+59,C-10,MPS,Meat & Poultry Soup (Concentrated or Powder),حساء اللحوم والدواجن (مركز أو بودرة)
+60,L-2,DD,Dehydrated Desserts,حلويات مجففة
+61,C-2,RP,Raw Poultry (Chilled or Frozen),دواجن نيئة (مبردة او مجمدة)
+62,P-1,SWS,Sandwiches and Filled Rolls With Salad,ساندويتش يحتوي على سلطة
+63,D-2,RC,(Raw Crustaceans (Chilled or Frozen,قشريات نيئة (مبردة أو مجمدة)
+64,C-9,CPM,Cooked Poultry Meat Frozen to be Reheated before Eating,لحم الدواجن المطبوخ ، والمجمد ليتم تسخينه قبل الأكل
+66,F-3,MAR,Margarine (Plant-Based Extract),مرجرين (مستخلص نباتي)
+67,B-5,PIF,Powder Infant Formula,مسحوق حليب الأطفال
+68,I-11,SRC,Soup Entrees Containing Rice or Corn Flour as Main Ingredient (Frozen or Dried),الشوربة التي تحتوي على الأرز أو دقيق الذرة كمكوّن رئيسي (مجمدة أو مجففة)
+70,A-15,CA,Caseinate,كازينات
+72,A-16,ICE,Ice Cream,ايسكريم
+74,A-13,HC,Hard and Semi Hard Cheese,الأجبان الجامدة وشبه جامدة
+77,A-6,PC,Pasteurized Cream (With or Without Added Flavour),قشطة مبسترة (مع أو بدون نكهة)
+78,A-10,PM,Powder Milk - Whey (Dried or Powdered Condensed),حليب البودرة - الشرش (المجفف أو البودرة)
+80,B-2,SBI,Shelf Stable Dried Biscuits,البسكويت من الانواع الجافة التي لها فترة حفظ طويلة
+81,A-12,SC,Soft Cheese,جبن طري/ جبن سائل
+82,ISO,SW,Swabs,المسحات
+83,A-2,UHT,UHT Milk (With or Without Added Flavour),حليب  معقم (مع أو بدون نكهة)
+85,L-7,CHG,Chewing Gum,العلك اللبان
+86,P-3,COL,(Coleslaw (Cabbage,الكولسلو (الملفوف)
+87,O-5,DPD,Drink Powder Dry,مساحيق الشرب الجافة
+88,A-11,PWC,(Powder Whipped Cream (With or Without Added Flavour,مسحوق الكريمة المخفوقة (مع أو بدون نكهة)
+90,Q-4,EEW,Edible Essential Water,مياه عطرية صالحة للأكل
+91,A-5,EV,Evaporated Milk,حليب مبخر
+92,A-8,FC,Fermented Cream,كريمة متخمرة
+94,D-1,FISH,Raw Fish and Fish Products (Chilled or Frozen),الاسماك النيئة و منتجات الاسماك (مبردة أو مجمدة)
+97,L-3,HSC,Hard and Soft Candy,الحلوى الصلبة و الطرية
+98,K-2,JEP,Jelly Powder,مسحوق الجيلي
+99,N-4,MWA,Natural Mineral Water,مياه معدنية طبيعية
+100,Q-5,NP,Nutritious Powder,مسحوق غذائي
+101,O-3,PFJD,Pasteurized Fruit Juice and Drink,عصائر الفواكه والمشروبات المبسترة
+102,Q-2,SSP,Sesame Seed Products,منتجات السمسم
+103,P-6/2,SSMD,"All Kinds Soup, Samosa, Mashed Potato and Desserts",جميع أنواع الشوربة، السمبوسة، البطاطس المهروسة والحلويات
+104,I-8,SBR,Special Breads,خبز خاص
+105,O-8,SSD,Sterilized Soya Drink,مشروب الصويا المعقم
+107,Q-1,NTO,Not UHT Tofu,توفو غير معقم
+108,A-7,WC,Whipped Cream,كريمة مخفوقة
+109,C-5,REW,Raw Ediable Offal,أجزاء قابلة للأكل من الذبيحة
+110,P-5,RI,Rice,أرز
+113,B-8,DFIC,Dietetic Foods Intended for High-Risk Consumers,الحميات الغذائية المخصصة للفئات عالية الخطورة من المستهلكين
+114,B-4,CBF,Cereal Based Foods for Infant,الأطعمة المصنوعة من الحبوب للرضع
+115,G-6,DH,Dried Herbs,الأعشاب المجففة
+117,B-1,BI,Biscuits,البسكويت
+118,I-6,PMFD,"(Pizza, Meat Pies and Frozen Dough (With or Without Filling",البيتزا، فطائر اللحم، والعجين المجمد (مع أو بدون حشوة)
+119,E-1,EGG,Fresh Whole Eggs,البيض الكامل الطازج
+122,L-9,AS,Arabic Sweets,الحلويات العربية
+123,A-1,MILK,Pasteurized Milk (With or Without Added Flavour),الحليب المبستر (مع أو بدون نكهة)
+124,A-4,COND,Condensed and Sweeten Condensed Milk,الحليب المكثف والحليب المكثف المحلى
+125,I-7,BR,Bread,الخبـز
+127,G-4,VI,Vinegar,الخل
+128,C-7,CSP,Cured and / or Smoked Poultry,الدواجن المعالجة و / أو المدخنة
+129,D-8,CCM,(Cooked Crustacean and Molluscans (Chilled or Frozen,الرخويات والقشريات المطبوخة (مبردة أو مجمدة)
+130,F-1,BU,Butter Salted and Unsalted,الزبدة المالحة و الغير مالحة
+131,C-8,CS,Cooked Sausages,السجق المطبوخ
+132,L-1,CHO,Chocolate,الشوكولاته
+133,O-2,FUJ,Fresh Unpasteurized Juices,العصائر الطازجة الغير المبسترة
+134,G-8,COFF,Coffee and Derivatives,القهوة ومشتقاتها
+135,L-4,CO,Cocoa,الكاكاو
+136,I-12,CDB,"Cakes, Desserts and Bakery Products (Frozen or Dehydrated)",الكيك، الحلويات، ومنتجات المخابز (مجمدة أو مجففة).
+137,I-9,CB,Cakes and Bakery Products Ready to Eat,الكعك ومنتجات المخابز الجاهزة للأكل
+139,C-6,CSM,Cured and / or Smoked Meat,اللحوم المعالجة و / أو المدخنة
+140,O-1,CBE,Carbonated Beverages,المشروبات الغازية
+143,L-6,NUT,Nuts,المكسرات
+146,N-3,UBOT,Unbottled Water,المياه الغير المعبأة
+147,N-1,BOT,Bottled Water,المياه المعبأة
+149,D-5,SF,Smoked Fish,الأسماك المدخنة
+150,D-6,DSF,Dried Seafood and Fish Protein,أطعمة البحر المجففة وبروتين السمك
+151,B-9,BBF,Body Building Foods,أطعمة بناء الأجسام
+156,G-7,TEA,All Types of Tea,جميع أنواع الشاي
+157,F-4,NBU,All Kinds of Nut Butters,جميع أنواع زبدة المكسرات
+158,G-2,TO,All Kinds of Tomato Products,جميع أنواع منتجات الطماطم
+159,G-1,CTO,All Kinds of Canned Tomato Products,جميع أنواع منتجات الطماطم المعلبة
+160,E-3,SEG,All Egg Products Intended for Special Dietary Purposes,جميع منتجات البيض المخصصة لأغراض غذائية خاصة
+162,J-4,FVF,Frozen Vegetables and Fruits,خضروات و فواكه مجمدة
+163,J-2,DVE,Dried Vegetables,خضروات مجففة
+164,J-5,FVFP,Frozen Vegetables and Fruits With pH Less Than 4.5,خضروات وفواكه مجمدة لها رقم هيدروجيني اقل من 4.5
+166,I-2,CF,Cereals Flours and by Products such as Bran,دقيق الحبوب والمنتجات الثانوية مثل النخالة
+167,I-10,PFC,Puffed Flaked and Cereal Products,منتجات الحبوب المنفوخة و الرقائق
+168,F-2,GHEE,Ghee (Butter Oil) and Fats from Milk,السمن (زيت الزبدة) و الدهون المستخلصة من الحليب
+169,P-2,SNS,Sandwiches and Filled Rolls Without Salad,ساندويتش لا يحتوي على سلطة
+171,D-7,SFF,Salted and / or Fermented Fish,الأسماك المملحة و / أو المخمرة
+172,L-11,CCS,Concentrated Cane Syrup,شراب القصب المركز
+173,O-4,FL,Flavored Drink and its Concentrates,شراب بنكهة و مركزاتها
+174,J-6,VSP,Vegetable Soup Powder,مسحوق شوربة الخضار
+176,G-3,SAU,Sauces,صوصات
+178,J-3,DFR,Dried Fruits,فواكه مجففة
+179,J-1,FFV,Fresh Fruits and Vegetables,فواكه و خضروات طازجة
+180,A-9,STC,Sterilized Cream,قشطة معقمة
+183,C-11,DMP,Dehydrated Meat or Poultry and Concentrates of Protein Derived from Meat or Poultry,منتجات اللحوم أو الدواجن المجففة أو محتوياتهم من تركيز البروتين
+184,C-4,RMM,Raw Minced or Pieces Meat (Chilled or Frozen) With Soy or Marinated,لحوم مقطعه أو مفرومه نيئة (مبردة أو مجمدة) مع صويا أو متبلة
+185,C-1,RM,(Raw Meat (Cold or Chilled,لحوم نيئة (مبردة أو مجمدة)
+186,P-6/3,ST,Spring Rolls - Trifle,سبرنغ رول - حلى الترايفل
+187,E-5,DEM,Dehydrated Egg Mix,خليط البيض المجفف
+189,A-17,D-ICE,Dried Ice Cream Mixtures,خليط الآيس كريم المجفف
+190,E-6,DCM,Dried Cake Mixes with High Egg Content,خليط الكيك المجففة ذات المحتوى العالي من البيض
+191,O-6,LIR,(Liquorice Root Extract (Concentrates or Drink,مستخلص جذر عرق السوس (مركز أو مشروب)
+192,E-4,PPE,Pudding Powder Containing Egg,مسحوق بودينغ يحتوي على البيض
+193,Q-6,CCP,Cream Caramel Powder,مسحوق كريم الكراميل
+194,O-7,PSD,Pasteurized Soya Drink,مشروب الصويا المبستر
+195,O-9,LCB,Low Calories Beverages,مشروبات منخفضة السعرات الحرارية
+197,A-3,FM,(Fermented Milk Products (With or Without Added Flavour,منتجات الحليب المتخمر ة (مع أو بدون نكهة)
+200,A-18,MSH,Milk Shakes,ميلك شيك
+201,I-3,SF,Soya Flours,دقيق فول الصويا
+202,J-7,PVF,Pickled Vegetables or Fruits,الخضروات أو الفواكه المخللة
+203,J-9,CT,Concentrated Tamarind,التمر الهندي المركز
+204,P-4,RM,Ready-to-Eat Meals,أغذية جاهزة للأكل
+205,L-5,COC,Coconut (Grated or Desiccated),جوز الهند (المبشور أو المجفف)
+207,A-14,PCH,Processed Cheese Packed in Non-Metal Containers,الجبن المصنع والمعبأ في عبوات غير معدنية
+208,C-3,MMP,Raw Minced Meat and Poultry (Chilled or Frozen),اللحوم والدواجن المفرومة النيئة (مبردة أو مجمدة)
+209,K-3,FSS,(Whole or Pieces Fruits in Sugar Syrup (Canned,فواكه كاملة أو قطع في شراب سكري (معلبة)
+210,N-2,CWA,Carbonated Water,المياه المكربنة
+211,Q-3,CSG,Cultured Seeds and Grains,البذور والحبوب المستنبتة
+212,B-3,DIP,Dried and Instant Products Requiring Reconstitution,المنتجات المجففة و الفورية التي تتطلب إعادة تحضير
+213,B-7,TPP,Thermally Processed Products in Sealed Containers,منتجات معالجة حراريًا في عبوات محكمة الإغلاق
+214,B-6,DPRH,Dried Products Requiring Heating to Boiling Before Consumption,المنتجات المجففة التي تتطلب التسخين حتى الغليان قبل الاستهلاك
+215,C-12,VPMP,Vacuum-Packed Semi-Preserved but Perishable Meat and Poultry Products,منتجات اللحوم والدواجن نصف المحفوظة والقابلة للتلف والمعبأة بتفريغ الهواء

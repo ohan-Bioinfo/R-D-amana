@@ -1,0 +1,5 @@
+Sample Code,Test,Min,Max,Concentration,Result,Laboratory,Section,Method,Specification,Insturment,Notes
+SMP-24-1000,Bromide,0,20,15,matching,مختبر الكيمياء,قسم تحليل كيمياء المياه,GSO 147:2022,(GSO 1025/2000),مقياس الانكسار,test 2
+SMP-24-1001,الكادميوم,0,200,150,matching,Chemistry Laboratory,قسم تحليل المعادن الثقيلة,(GSO 1025/2000),5,6,empty notes | فارغ
+SMP-24-1000,24,0,300,150,not matching,Microbiology Laboratory,Microbiology Section,3,GSO 149/2014,pH meter,
+SMP-24-1002,41,0,20,15,matching,3,9,1,4,7,test 1
