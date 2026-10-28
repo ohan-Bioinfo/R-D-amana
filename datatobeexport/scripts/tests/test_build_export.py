@@ -36,6 +36,24 @@ def test_build_samples_micro_lab_section_and_dedupe():
     assert micro[0]["Notes"].endswith("R&D export · 2026-10-28")
 
 
+def test_map_result():
+    assert B.map_result(True) == "matching"
+    assert B.map_result("valid") == "matching"
+    assert B.map_result(False) == "not matching"
+    assert B.map_result("invalid") == "not matching"
+    assert B.map_result(None) == ""
+
+
+def test_micro_tests_rows():
+    rows = B.build_tests_micro(B.cleaned_dirs(REPO), _res(), D, years=[2024, 2025, 2026])
+    assert rows, "expected micro test rows"
+    row = rows[0]
+    assert set(row) == set(B.TESTS_COLUMNS)
+    assert row["Laboratory"] == 4 and row["Section"] == 14
+    assert row["Result"] in ("matching", "not matching", "")
+    assert row["Notes"].endswith("2026-10-28")
+
+
 if __name__ == "__main__":
     for n, fn in sorted(globals().items()):
         if n.startswith("test_") and callable(fn):

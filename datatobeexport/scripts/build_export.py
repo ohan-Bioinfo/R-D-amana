@@ -53,6 +53,56 @@ def _blankrow():
     return {c: "" for c in SAMPLES_COLUMNS}
 
 
+def _tblank():
+    return {c: "" for c in TESTS_COLUMNS}
+
+
+def _num(v):
+    try:
+        f = float(v)
+        return "" if pd.isna(f) else f
+    except (TypeError, ValueError):
+        return ""
+
+
+def map_result(validity) -> str:
+    if validity is None or (not isinstance(validity, (list, tuple)) and pd.isna(validity)):
+        return ""
+    if isinstance(validity, bool):
+        return "matching" if validity else "not matching"
+    s = str(validity).strip().lower()
+    if s in ("true", "valid", "matching", "compliant", "1"):
+        return "matching"
+    if s in ("false", "invalid", "not matching", "non-compliant", "0"):
+        return "not matching"
+    return ""
+
+
+def build_tests_micro(dirs, r: Resolvers, export_date, years) -> list[dict]:
+    lab, sec = r.resolve_micro_section()
+    out = []
+    for y in years:
+        p = dirs["micro_long"].get(y)
+        if not p or not Path(p).exists():
+            continue
+        df = pd.read_parquet(p)
+        for t in df.itertuples(index=False):
+            code = _code(getattr(t, "barcode", None))
+            name = _s(getattr(t, "test_canonical", None)) or _s(getattr(t, "test", None))
+            if not code or not name:
+                continue
+            row = _tblank()
+            row.update({"Sample Code": code,
+                "Test": r.resolve_test(name) or "",
+                "Min": "", "Max": _num(getattr(t, "gso_limit_numeric", None)),
+                "Concentration": _num(getattr(t, "result_numeric", None)),
+                "Result": map_result(getattr(t, "validity", None)),
+                "Laboratory": lab, "Section": sec,
+                "Notes": sig(None, export_date)})
+            out.append(row)
+    return out
+
+
 def build_samples(dirs, r: Resolvers, export_date, years) -> list[dict]:
     seen: dict[str, dict] = {}
     # micro (wide)
