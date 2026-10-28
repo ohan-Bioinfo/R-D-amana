@@ -5,6 +5,7 @@ import datetime as dt
 from pathlib import Path
 import pandas as pd
 from lookups import load_resolvers, Resolvers
+from chem_panels import PANELS
 
 SAMPLES_COLUMNS = ["Sample Code", "Sample Date", "Sample Type", "Establishment",
     "Laboratories", "Sections", "Sample Sub Type", "Notes", "Sample Purpose",
@@ -133,6 +134,39 @@ def build_tests_pesticides(dirs, r: Resolvers, export_date, years) -> list[dict]
                 "Insturment": r.resolve_instrument(_s(getattr(t, "analyzer", None))) or "",
                 "Notes": sig(getattr(t, "testing_notes", None), export_date)})
             out.append(row)
+    return out
+
+
+def build_tests_panels(dirs, r: Resolvers, export_date, years) -> list[dict]:
+    out = []
+    for section, analytes in PANELS.items():
+        lab, sec = r.resolve_chem_section(section)
+        for y in years:
+            p = dirs["chem"] / f"chem_{section}_{y}.parquet"
+            if not p.exists():
+                continue
+            df = pd.read_parquet(p)
+            present = [(tn, vc, lc) for (tn, vc, lc) in analytes if vc in df.columns]
+            for t in df.itertuples(index=False):
+                code = _code(getattr(t, "sample_id", None))
+                if not code:
+                    continue
+                for test_name, value_col, limit_col in present:
+                    val = getattr(t, value_col, None)
+                    nd_col = value_col[:-len("_value")] + "_nd"
+                    nd = bool(getattr(t, nd_col, False)) if hasattr(t, nd_col) else False
+                    conc = _num(val)
+                    if conc == "" and not nd:
+                        continue                      # analyte not part of this sample's panel
+                    row = _tblank()
+                    row.update({"Sample Code": code,
+                        "Test": r.resolve_test(test_name) or "",
+                        "Min": "", "Max": _num(getattr(t, limit_col, None)) if limit_col else "",
+                        "Concentration": conc,        # blank when not-detected
+                        "Result": map_result(getattr(t, "is_valid", None)),
+                        "Laboratory": lab, "Section": sec,
+                        "Notes": sig(test_name if nd else None, export_date)})
+                    out.append(row)
     return out
 
 

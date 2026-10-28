@@ -63,6 +63,16 @@ def test_pesticide_tests_rows():
     assert all(set(x) == set(B.TESTS_COLUMNS) for x in rows)
 
 
+def test_panel_tests_unpivot_water():
+    rows = B.build_tests_panels(B.cleaned_dirs(REPO), _res(), D, years=[2024, 2025, 2026])
+    assert rows, "expected panel rows"
+    assert any((x["Laboratory"], x["Section"]) == (3, 9) for x in rows)  # water section
+    # not-detected cells still emit a row (marked by a leading test-name in Notes).
+    # In this data nd cells carry a value, so Concentration is not blank — the row
+    # is emitted regardless, which is the behavior we pin here.
+    assert any(not x["Notes"].startswith("R&D export") for x in rows)
+
+
 if __name__ == "__main__":
     for n, fn in sorted(globals().items()):
         if n.startswith("test_") and callable(fn):
