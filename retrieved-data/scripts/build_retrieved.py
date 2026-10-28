@@ -173,3 +173,26 @@ def unify_micro(conflict_keys: set) -> dict:
         f["has_conflict"] = hc
         out[y] = f
     return out
+
+
+def unify_chem(conflict_keys: set) -> dict:
+    out = {}
+    for section in CHEM_SECTIONS:
+        raw = {}
+        for y in RECOV_YEARS:
+            p = RECOV / "chem" / f"chem_{section}_{y}.parquet"
+            if p.exists():
+                raw[y] = _tag(pd.read_parquet(p), y, "recovered")
+        for y in LIVE_YEARS:
+            p = CHEM_LIVE / f"chem_{section}_{y}.parquet"
+            if p.exists():
+                raw[y] = _tag(pd.read_parquet(p), y, "live")
+        if not raw:
+            continue
+        cols = list(union_concat(list(raw.values())).columns)
+        for y, df in raw.items():
+            f = df.reindex(columns=cols)
+            keys = [norm_key(getattr(t, "sample_id", None)) for t in f.itertuples(index=False)]
+            f["has_conflict"] = [(section, y, k) in conflict_keys for k in keys]
+            out[(section, y)] = f
+    return out

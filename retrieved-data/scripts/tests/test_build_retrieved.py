@@ -71,6 +71,18 @@ def test_unify_micro_schema_and_tags():
     assert not frames[2018]["has_conflict"].any()
 
 
+def test_unify_chem_per_section_schema():
+    _, _, ckeys = B.conflicts_chem()
+    frames = B.unify_chem(ckeys)
+    # pesticides exists for recovered (2018-2020,2023) + live (2024-2026)
+    pest_years = {y for (s, y) in frames if s == "pesticides"}
+    assert {2018, 2019, 2020, 2023, 2024, 2025, 2026} <= pest_years
+    pest_cols = {tuple(f.columns) for (s, y), f in frames.items() if s == "pesticides"}
+    assert len(pest_cols) == 1, "pesticides year frames must share one column set"
+    assert set(frames[("pesticides", 2019)]["source"]) == {"recovered"}
+    assert set(frames[("pesticides", 2024)]["source"]) == {"live"}
+
+
 if __name__ == "__main__":
     for n, fn in sorted(globals().items()):
         if n.startswith("test_") and callable(fn):
