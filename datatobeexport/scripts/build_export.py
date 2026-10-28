@@ -1,0 +1,99 @@
+"""Build the new-LIMS import workbook (Samples + Sample Tests) from our live
+cleaned parquets. See docs/superpowers/specs/2026-10-28-lims-export-design.md."""
+from __future__ import annotations
+import datetime as dt
+from pathlib import Path
+import pandas as pd
+from lookups import load_resolvers, Resolvers
+
+SAMPLES_COLUMNS = ["Sample Code", "Sample Date", "Sample Type", "Establishment",
+    "Laboratories", "Sections", "Sample Sub Type", "Notes", "Sample Purpose",
+    "Technical Specification", "Production Type", "Sample Name", "Weight", "Unit",
+    "Manufacturer", "Sample Measurements", "Sample Source Description", "Country of Origin"]
+# NOTE: template literally misspells "Insturment" — kept to match the importer.
+TESTS_COLUMNS = ["Sample Code", "Test", "Min", "Max", "Concentration", "Result",
+    "Laboratory", "Section", "Method", "Specification", "Insturment", "Notes"]
+
+CHEM_SECTIONS = ["food_chemistry", "pesticides", "aflatoxins", "heavy_metals",
+                 "honey", "water_analysis", "veterinary_drugs", "rejected"]
+
+
+def cleaned_dirs(repo) -> dict:
+    repo = Path(repo)
+    return {"micro": repo / "microbiology" / "cleaned",
+            "chem": repo / "chemistry" / "cleaned",
+            "micro_long": {2024: repo / "microbiology" / "cleaned" / "data2024_long.parquet",
+                           2025: repo / "Lims-data-retrived" / "_validation" / "micro_long_2025.parquet",
+                           2026: repo / "Lims-data-retrived" / "_extract" / "micro" / "micro_long_2026.parquet"}}
+
+
+def sig(note, export_date: dt.date) -> str:
+    stamp = f"R&D export · {export_date.isoformat()}"
+    note = "" if note is None or str(note).strip().lower() in ("", "nan") else str(note).strip()
+    return f"{note} | {stamp}" if note else stamp
+
+
+def _code(v):
+    s = "" if v is None else str(v).strip()
+    return "" if s.lower() in ("", "nan") else s
+
+
+def _s(v):
+    """NA-safe passthrough: None / NaN / NaT / pd.NA -> "" (the `x or ""` idiom
+    raises 'boolean value of NA is ambiguous' on pandas nullable scalars)."""
+    try:
+        if v is None or (not isinstance(v, (list, tuple)) and pd.isna(v)):
+            return ""
+    except (TypeError, ValueError):
+        pass
+    return v
+
+
+def _blankrow():
+    return {c: "" for c in SAMPLES_COLUMNS}
+
+
+def build_samples(dirs, r: Resolvers, export_date, years) -> list[dict]:
+    seen: dict[str, dict] = {}
+    # micro (wide)
+    for y in years:
+        p = dirs["micro"] / f"data{y}.parquet"
+        if not p.exists():
+            continue
+        lab, sec = r.resolve_micro_section()
+        df = pd.read_parquet(p)
+        for t in df.itertuples(index=False):
+            code = _code(getattr(t, "sample_id", None))
+            if not code or code in seen:
+                continue
+            row = _blankrow()
+            row.update({"Sample Code": code,
+                "Sample Date": _s(getattr(t, "sampling_date", None)),
+                "Sample Type": r.resolve_sample_type(getattr(t, "gso_code_canonical", None)) or "",
+                "Establishment": _s(getattr(t, "facility_name", None)),
+                "Laboratories": lab, "Sections": sec,
+                "Sample Name": _s(getattr(t, "sample_name", None)),
+                "Notes": sig(None, export_date)})
+            seen[code] = row
+    # chem (one file per section per year)
+    for y in years:
+        for section in CHEM_SECTIONS:
+            p = dirs["chem"] / f"chem_{section}_{y}.parquet"
+            if not p.exists():
+                continue
+            lab, sec = r.resolve_chem_section(section)
+            df = pd.read_parquet(p)
+            for t in df.itertuples(index=False):
+                code = _code(getattr(t, "sample_id", None))
+                if not code or code in seen:
+                    continue
+                row = _blankrow()
+                row.update({"Sample Code": code,
+                    "Sample Date": _s(getattr(t, "sampling_date", None)),
+                    "Sample Type": r.resolve_sample_type_by_name(getattr(t, "sample_category_canonical", None)) or "",
+                    "Establishment": _s(getattr(t, "facility_name", None)),
+                    "Laboratories": lab or "", "Sections": sec or "",
+                    "Sample Name": _s(getattr(t, "sample_name", None)),
+                    "Notes": sig(getattr(t, "sample_notes", None), export_date)})
+                seen[code] = row
+    return list(seen.values())

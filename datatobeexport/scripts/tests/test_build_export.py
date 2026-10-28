@@ -1,0 +1,43 @@
+import sys
+import datetime as dt
+from pathlib import Path
+HERE = Path(__file__).resolve()
+sys.path.insert(0, str(HERE.parents[1]))
+from lookups import load_resolvers          # noqa: E402
+import build_export as B                     # noqa: E402
+
+REPO = HERE.parents[3]
+REF = HERE.parents[2] / "reference"
+D = dt.date(2026, 10, 28)
+
+
+def _res():
+    return load_resolvers(REF)
+
+
+def test_samples_columns_match_template():
+    assert B.SAMPLES_COLUMNS[0] == "Sample Code"
+    assert len(B.SAMPLES_COLUMNS) == 18
+    assert B.SAMPLES_COLUMNS[2] == "Sample Type"
+
+
+def test_signature_appended():
+    assert B.sig("note 1", D) == "note 1 | R&D export · 2026-10-28"
+    assert B.sig(None, D) == "R&D export · 2026-10-28"
+
+
+def test_build_samples_micro_lab_section_and_dedupe():
+    rows = B.build_samples(B.cleaned_dirs(REPO), _res(), D, years=[2024, 2025, 2026])
+    codes = [r["Sample Code"] for r in rows]
+    assert len(codes) == len(set(codes))            # deduped
+    micro = [r for r in rows if str(r["Sample Code"]).startswith("1-")]
+    assert micro, "expected micro samples"
+    assert micro[0]["Laboratories"] == 4 and micro[0]["Sections"] == 14
+    assert micro[0]["Notes"].endswith("R&D export · 2026-10-28")
+
+
+if __name__ == "__main__":
+    for n, fn in sorted(globals().items()):
+        if n.startswith("test_") and callable(fn):
+            fn(); print(f"  ok {n}")
+    print("build_export: all passed")
