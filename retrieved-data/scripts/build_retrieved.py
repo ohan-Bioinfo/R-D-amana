@@ -196,3 +196,50 @@ def unify_chem(conflict_keys: set) -> dict:
             f["has_conflict"] = [(section, y, k) in conflict_keys for k in keys]
             out[(section, y)] = f
     return out
+
+
+def _summary_to_json(micro_summary, chem_summary) -> dict:
+    def pack(summ, keyed_by_section):
+        d = {}
+        for key, v in summ.items():
+            if keyed_by_section:
+                s, y, c = key
+                d.setdefault(s, {}).setdefault(str(y), {})[c] = v
+            else:
+                y, c = key
+                d.setdefault(str(y), {})[c] = v
+        return d
+    return {"micro": pack(micro_summary, False), "chem": pack(chem_summary, True)}
+
+
+def write_all():
+    (OUT / "data" / "micro").mkdir(parents=True, exist_ok=True)
+    (OUT / "data" / "chem").mkdir(parents=True, exist_ok=True)
+    (OUT / "conflicts").mkdir(parents=True, exist_ok=True)
+
+    cdf_m, csum_m, ckeys_m = conflicts_micro()
+    cdf_c, csum_c, ckeys_c = conflicts_chem()
+
+    for y, f in unify_micro(ckeys_m).items():
+        f.to_parquet(OUT / "data" / "micro" / f"micro_{y}.parquet", index=False)
+    for (s, y), f in unify_chem(ckeys_c).items():
+        f.to_parquet(OUT / "data" / "chem" / f"chem_{s}_{y}.parquet", index=False)
+
+    cdf_m.to_parquet(OUT / "conflicts" / "conflicts_micro.parquet", index=False)
+    cdf_c.to_parquet(OUT / "conflicts" / "conflicts_chem.parquet", index=False)
+    summary = _summary_to_json(csum_m, csum_c)
+    (OUT / "conflicts" / "conflicts_summary.json").write_text(
+        json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
+    return summary
+
+
+def main() -> int:
+    summary = write_all()
+    nm = sum(sum(c.values()) for c in summary["micro"].values())
+    nc = sum(sum(c.values()) for sec in summary["chem"].values() for c in sec.values())
+    print(f"retrieved-data built. micro conflict-rows≈{nm} chem≈{nc}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

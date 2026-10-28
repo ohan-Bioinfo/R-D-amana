@@ -83,6 +83,23 @@ def test_unify_chem_per_section_schema():
     assert set(frames[("pesticides", 2024)]["source"]) == {"live"}
 
 
+def test_end_to_end_writes_outputs_and_leaves_live_untouched():
+    import subprocess, json
+    repo = B.REPO
+    before = subprocess.run(["git", "-C", str(repo), "status", "--porcelain",
+                             "microbiology/cleaned", "chemistry/cleaned"],
+                            capture_output=True, text=True).stdout
+    B.main()
+    after = subprocess.run(["git", "-C", str(repo), "status", "--porcelain",
+                            "microbiology/cleaned", "chemistry/cleaned"],
+                           capture_output=True, text=True).stdout
+    assert before == after, "live cleaned/ must be untouched by the build"
+    assert (B.OUT / "data" / "micro" / "micro_2026.parquet").exists()
+    assert (B.OUT / "data" / "chem" / "chem_pesticides_2019.parquet").exists()
+    summ = json.loads((B.OUT / "conflicts" / "conflicts_summary.json").read_text())
+    assert "chem" in summ and "micro" in summ
+
+
 if __name__ == "__main__":
     for n, fn in sorted(globals().items()):
         if n.startswith("test_") and callable(fn):
