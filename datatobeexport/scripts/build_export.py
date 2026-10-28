@@ -31,15 +31,28 @@ def cleaned_dirs(repo) -> dict:
                            2026: repo / "Lims-data-retrived" / "_extract" / "micro" / "micro_long_2026.parquet"}}
 
 
+def _isna(v) -> bool:
+    try:
+        return v is None or (not isinstance(v, (list, tuple)) and bool(pd.isna(v)))
+    except (TypeError, ValueError):
+        return False
+
+
 def sig(note, export_date: dt.date) -> str:
     stamp = f"R&D export · {export_date.isoformat()}"
-    note = "" if note is None or str(note).strip().lower() in ("", "nan") else str(note).strip()
+    note = "" if _isna(note) else str(note).strip()
+    if note.lower() in ("", "nan", "<na>", "nat"):
+        note = ""
     return f"{note} | {stamp}" if note else stamp
 
 
 def _code(v):
-    s = "" if v is None else str(v).strip()
-    return "" if s.lower() in ("", "nan") else s
+    """Normalized Sample Code: NA/blank -> ""; else stripped + lowercased so the
+    same physical sample matches across wide/long regardless of case."""
+    if _isna(v):
+        return ""
+    s = str(v).strip()
+    return "" if s.lower() in ("", "nan", "<na>", "nat") else s.lower()
 
 
 def _s(v):
@@ -93,11 +106,14 @@ def build_tests_micro(dirs, r: Resolvers, export_date, years) -> list[dict]:
         for t in df.itertuples(index=False):
             code = _code(getattr(t, "barcode", None))
             name = _s(getattr(t, "test_canonical", None)) or _s(getattr(t, "test", None))
-            if not code or not name:
+            if not code:
+                r.note_unmatched("micro_skipped_no_barcode", str(y))
+                continue
+            if not name:
                 continue
             row = _tblank()
             row.update({"Sample Code": code,
-                "Test": r.resolve_test(name) or "",
+                "Test": r.resolve_test(name, _s(getattr(t, "gso_code_canonical", None))) or "",
                 "Min": "", "Max": _num(getattr(t, "gso_limit_numeric", None)),
                 "Concentration": _num(getattr(t, "result_numeric", None)),
                 "Result": map_result(getattr(t, "validity", None)),
@@ -183,8 +199,16 @@ def build_samples(dirs, r: Resolvers, export_date, years) -> list[dict]:
         lab, sec = r.resolve_micro_section()
         df = pd.read_parquet(p)
         for t in df.itertuples(index=False):
-            code = _code(getattr(t, "sample_id", None))
-            if not code or code in seen:
+            # micro links to its test rows (long) by `barcode`. 2024/2026 wide
+            # carry `barcode`; 2025 wide has no barcode column and stores the same
+            # id in `sample_id` (lowercased). So: barcode if present, else sample_id.
+            # (wide `sample_id` for 2024 is a source-file junk id, but those rows
+            # carry a real barcode, so the fallback only fires for 2025.)
+            code = _code(getattr(t, "barcode", None)) or _code(getattr(t, "sample_id", None))
+            if not code:
+                r.note_unmatched("micro_skipped_no_code", str(y))
+                continue
+            if code in seen:
                 continue
             row = _blankrow()
             row.update({"Sample Code": code,
@@ -217,6 +241,20 @@ def build_samples(dirs, r: Resolvers, export_date, years) -> list[dict]:
                     "Notes": sig(getattr(t, "sample_notes", None), export_date)})
                 seen[code] = row
     return list(seen.values())
+
+
+def drop_orphan_tests(samples, tests, r: Resolvers) -> list[dict]:
+    """Enforce the Sample Code FK: keep only test rows whose sample exists in the
+    Samples sheet. Dropped rows (tests for samples absent from our data) are
+    counted in the manifest, never silently removed."""
+    codes = {row["Sample Code"] for row in samples}
+    kept = []
+    for t in tests:
+        if t["Sample Code"] in codes:
+            kept.append(t)
+        else:
+            r.note_unmatched("orphan_test_dropped", t["Sample Code"])
+    return kept
 
 
 def write_workbook(samples, tests, out_xlsx) -> None:
@@ -256,6 +294,7 @@ def main(export_date: dt.date | None = None) -> int:
     tests = (build_tests_micro(dirs, r, export_date, years)
              + build_tests_pesticides(dirs, r, export_date, years)
              + build_tests_panels(dirs, r, export_date, years))
+    tests = drop_orphan_tests(samples, tests, r)        # enforce Sample Code FK
     stamp = export_date.isoformat()
     write_workbook(samples, tests, out / f"LIMS_Import_{stamp}.xlsx")
     write_manifest(samples, tests, r, out / f"manifest_{stamp}.json", export_date)

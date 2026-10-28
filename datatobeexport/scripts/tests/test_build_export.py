@@ -73,6 +73,29 @@ def test_panel_tests_unpivot_water():
     assert any(not x["Notes"].startswith("R&D export") for x in rows)
 
 
+def test_sig_and_code_handle_na():
+    import pandas as pd
+    assert B.sig(pd.NA, D) == "R&D export · 2026-10-28"      # no "<NA>" leak
+    assert B._code(pd.NA) == ""                              # NA id -> skipped, not "<NA>"
+
+
+def test_micro_fk_no_orphans():
+    r = _res()
+    years = [2024, 2025, 2026]
+    dirs = B.cleaned_dirs(REPO)
+    samples = B.build_samples(dirs, r, D, years)
+    sample_codes = {row["Sample Code"] for row in samples}
+    micro = B.build_tests_micro(dirs, r, D, years)
+    assert micro, "expected micro test rows"
+    # the barcode/sample_id key fix must link the vast majority (was 16% pre-fix)
+    linked = [t for t in micro if t["Sample Code"] in sample_codes]
+    assert len(linked) >= 0.95 * len(micro), f"only {len(linked)}/{len(micro)} micro tests linked"
+    # and the FK-integrity filter must leave ZERO orphans in the shipped set
+    kept = B.drop_orphan_tests(samples, micro, r)
+    assert all(t["Sample Code"] in sample_codes for t in kept)
+    assert len(kept) == len(linked)
+
+
 def test_end_to_end_workbook():
     import openpyxl, json, tempfile
     r = _res()

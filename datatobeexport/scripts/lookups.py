@@ -66,14 +66,21 @@ class Resolvers:
                 self._section_by_code[(lab, row["SectionCode"].strip().upper())] = (lab, sec)
             if normalize(row.get("SectionNameEn")) == "microbiology section":
                 self._micro = (lab, sec)
-        # tests by normalized EN/AR name
+        # tests: the catalog is keyed per (test name × Sample Type/GSO) — the same
+        # name (e.g. "C.perfringens") has a distinct Id+limits per product. Index
+        # both the GSO-scoped form and a name-only fallback (first row wins).
         self._test_by_name: dict[str, int] = {}
+        self._test_by_name_gso: dict[tuple[str, str], int] = {}
         for row in _rows(ref / "tests.csv"):
             tid = _int(row["Id"])
+            gso = normalize(row.get("GSOCode"))
             for col in ("TestNameEn", "TestNameAr"):
                 n = normalize(row.get(col))
-                if n and n not in self._test_by_name:
-                    self._test_by_name[n] = tid
+                if not n:
+                    continue
+                self._test_by_name.setdefault(n, tid)
+                if gso:
+                    self._test_by_name_gso.setdefault((n, gso), tid)
         # pesticides by name -> (id, mrl)
         self._pest_by_name: dict[str, tuple[int | None, float | None]] = {}
         for row in _rows(ref / "pesticides.csv"):
@@ -123,8 +130,20 @@ class Resolvers:
             self.note_unmatched(kind, name)
         return v
 
-    def resolve_test(self, name):
-        return self._lookup(self._test_by_name, name, "test")
+    def resolve_test(self, name, gso=None):
+        """Resolve to the catalog Id scoped to the sample's GSO when known
+        (spec §7); fall back to the name-only (first) row otherwise."""
+        if not name:
+            return None
+        nn = normalize(name)
+        if gso:
+            scoped = self._test_by_name_gso.get((nn, normalize(gso)))
+            if scoped is not None:
+                return scoped
+        v = self._test_by_name.get(nn)
+        if v is None:
+            self.note_unmatched("test", name)
+        return v
 
     def resolve_spec(self, name):
         return self._lookup(self._spec, name, "specification")
