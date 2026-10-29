@@ -1,7 +1,11 @@
-# Retrieved Data (Sub-project A) — implementer handoff
+# Retrieved Data — implementer handoff
 
-**You are implementing:** `docs/superpowers/plans/2026-10-28-retrieved-data.md`
-**Design authority (read first):** `docs/superpowers/specs/2026-10-28-retrieved-data-design.md`
+**Sub-project A (unified dataset + conflicts): DONE** (plan `docs/superpowers/plans/2026-10-28-retrieved-data.md`, spec `...2026-10-28-retrieved-data-design.md`) — audited, merged nothing to live.
+
+**NOW implementing — Historical Upgrade (aside):**
+**Plan:** `docs/superpowers/plans/2026-10-30-historical-upgrade.md`
+**Design authority (read first):** `docs/superpowers/specs/2026-10-29-historical-upgrade-design.md`
+Run `retrieved-data/scripts/build_retrieved.py` once before starting (the upgrade post-processes the archive copies it writes).
 
 ## Rules
 - Branch: **`historical-integration`**. Work only here.
