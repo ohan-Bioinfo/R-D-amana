@@ -100,6 +100,23 @@ def test_end_to_end_writes_outputs_and_leaves_live_untouched():
     assert "chem" in summ and "micro" in summ
 
 
+def test_f1_live_only_sections_included():
+    _, _, ckeys = B.conflicts_chem()
+    frames = B.unify_chem(ckeys)
+    assert ("jam", 2024) in frames, "jam (live-only) must be in the unified set"
+    assert ("hormones_antibiotics", 2025) in frames, "hormones_antibiotics (live-only) must be included"
+    assert set(frames[("jam", 2024)]["source"]) == {"live"}
+    assert not frames[("jam", 2024)]["has_conflict"].any()   # no recovery counterpart -> no conflict
+
+
+def test_f2_conflict_totals_counts_only_conflict_categories():
+    summary = {"micro": {"2024": {"agree": 10, "value_conflict": 2, "recovered_no_verdict": 3, "live_only": 1}},
+               "chem": {"pesticides": {"2024": {"agree": 5, "value_conflict": 1, "recovered_no_verdict": 4}}}}
+    mc, cc = B.conflict_totals(summary)
+    assert mc == 5    # value_conflict(2) + recovered_no_verdict(3)
+    assert cc == 5    # value_conflict(1) + recovered_no_verdict(4)
+
+
 if __name__ == "__main__":
     for n, fn in sorted(globals().items()):
         if n.startswith("test_") and callable(fn):

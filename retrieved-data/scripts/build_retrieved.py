@@ -19,7 +19,10 @@ CHEM_LIVE = REPO / "chemistry" / "cleaned"
 MICRO_RECOV_YEARS = [2018, 2019, 2020, 2023]
 MICRO_LIVE_YEARS = [2024, 2025, 2026]
 CHEM_SECTIONS = ["food_chemistry", "pesticides", "aflatoxins", "heavy_metals",
-                 "honey", "water_analysis"]
+                 "honey", "water_analysis",
+                 # live-only sections (no recovered counterpart → no conflict),
+                 # included so the unified set holds ALL live chem data too.
+                 "jam", "hormones_antibiotics"]
 RECOV_YEARS = [2018, 2019, 2020, 2021, 2023]
 LIVE_YEARS = [2024, 2025, 2026]
 
@@ -233,11 +236,24 @@ def write_all():
     return summary
 
 
+_CONFLICT_CATS = ("value_conflict", "recovered_no_verdict")
+
+
+def conflict_totals(summary) -> tuple[int, int]:
+    """(micro, chem) counts of the rows written to the conflict report —
+    value_conflict + recovered_no_verdict only (not the full joined total)."""
+    micro = sum(n for yr in summary["micro"].values()
+                for c, n in yr.items() if c in _CONFLICT_CATS)
+    chem = sum(n for sec in summary["chem"].values() for yr in sec.values()
+               for c, n in yr.items() if c in _CONFLICT_CATS)
+    return micro, chem
+
+
 def main() -> int:
     summary = write_all()
-    nm = sum(sum(c.values()) for c in summary["micro"].values())
-    nc = sum(sum(c.values()) for sec in summary["chem"].values() for c in sec.values())
-    print(f"retrieved-data built. micro conflict-rows≈{nm} chem≈{nc}")
+    mc, cc = conflict_totals(summary)
+    print(f"retrieved-data built. conflict rows (value_conflict+recovered_no_verdict): "
+          f"micro={mc} chem={cc}")
     return 0
 
 
