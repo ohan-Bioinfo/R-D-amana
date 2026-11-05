@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Historical · Retrieved Data — explore &amp; evaluate</title>
+<style>:root{--green:#0f6a47;--green-2:#014d34;--peri:#3e6d9e;--gold:#5a275e;
+--field:#e7e8e0;--panel:#fbfcfa;--panel-2:#f4f6f1;--ink:#1b2320;--muted:#6a736d;--hair:#d5dbd2}
+*{box-sizing:border-box}body{margin:0;background:var(--field);color:var(--ink);
+font-family:'Space Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
+background-image:radial-gradient(120% 80% at 50% -10%,#eef1ea,var(--field) 58%);padding:0 0 60px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+header{padding:46px 2px 8px}.kick{font-family:'IBM Plex Mono',monospace;font-size:10.5px;
+letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:600}
+h1{font-weight:700;font-size:clamp(28px,6vw,42px);letter-spacing:-1.3px;margin:6px 0 4px}
+.sub{color:var(--muted);font-size:14px;max-width:70ch;line-height:1.5}
+.crumb{margin:26px 2px 0;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted)}
+.crumb a{color:var(--green);font-weight:600;text-decoration:none}.crumb a:hover{text-decoration:underline}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:22px}
+@media(max-width:820px){.tiles{grid-template-columns:repeat(2,1fr)}}
+.tile{background:var(--panel);border:1px solid var(--hair);border-radius:15px;padding:16px;
+display:flex;flex-direction:column;gap:3px;position:relative;overflow:hidden}
+.tile::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--green);opacity:.7}
+.t-n{font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:24px;letter-spacing:-1px}
+.t-l{font-weight:600;font-size:12.5px;margin-top:3px}.t-s{font-size:10.5px;color:var(--muted);font-family:'IBM Plex Mono',monospace}
+h2{font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--gold);margin:40px 0 0}
+.sh{font-size:12px;color:var(--muted);margin:2px 0 10px}
+table{width:100%;border-collapse:collapse;font-size:13px;background:var(--panel);
+border:1px solid var(--hair);border-radius:12px;overflow:hidden;margin-top:6px}
+th{text-align:left;padding:10px 13px;background:var(--panel-2);color:var(--muted);
+font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.6px;text-transform:uppercase}
+td{padding:9px 13px;border-top:1px solid var(--panel-2);font-variant-numeric:tabular-nums}
+td.src-rec{color:var(--gold);font-weight:600}td.vc{color:#9a2f1c;font-weight:600}td.nv{color:var(--peri);font-weight:600}
+.note{background:var(--panel);border:1px solid var(--hair);border-left:3px solid var(--gold);
+border-radius:12px;padding:15px 17px;margin-top:14px;font-size:13px;line-height:1.55}
+.note b{color:var(--ink)}
+footer{margin-top:44px;color:var(--muted);font-family:'IBM Plex Mono',monospace;font-size:11px;text-align:center}
+</style></head><body><div class="wrap">
+<nav class="crumb"><a href="/">← R&amp;D hub</a> / Historical · Retrieved Data</nav>
+<header><div class="kick">Retrieved archive · aside from live</div>
+<h1>Historical · Retrieved Data</h1>
+<p class="sub">Unified 2018–2026 archive (recovered historical + live), kept separate from the live
+dashboards for exploration, evaluation, and adjustment before any merge. Conflicts are recovered-vs-live
+disagreements on the overlap years 2024/2025.</p></header>
+<div class="tiles"><div class="tile"><span class="t-n">55,567</span><span class="t-l">Samples (2018–2026)</span><span class="t-s">micro + chem, recovered + live</span></div><div class="tile"><span class="t-n">2018–2026</span><span class="t-l">Years covered</span><span class="t-s">2022 absent · 2021 sparse</span></div><div class="tile"><span class="t-n">30,038</span><span class="t-l">Micro samples</span><span class="t-s">7 year-files</span></div><div class="tile"><span class="t-n">25,529</span><span class="t-l">Chem samples</span><span class="t-s">8 sections</span></div><div class="tile"><span class="t-n">4,061</span><span class="t-l">Conflict rows</span><span class="t-s">recovered-vs-live 2024/25</span></div></div>
+<h2>Microbiology — samples by year</h2><div class="sh">source, count, GSO coverage, conflict-flagged rows</div><table><thead><tr><th>Year</th><th>Source</th><th>Samples</th><th>GSO %</th><th>Conflict rows</th></tr></thead><tbody><tr><td class="">2018</td><td class="src-rec">recovered</td><td class="">581</td><td class="">12.0</td><td class="">0</td></tr><tr><td class="">2019</td><td class="src-rec">recovered</td><td class="">908</td><td class="">4.5</td><td class="">0</td></tr><tr><td class="">2020</td><td class="src-rec">recovered</td><td class="">463</td><td class="">2.6</td><td class="">0</td></tr><tr><td class="">2023</td><td class="src-rec">recovered</td><td class="">5424</td><td class="">20.7</td><td class="">0</td></tr><tr><td class="">2024</td><td class="">live</td><td class="">9317</td><td class="">85.3</td><td class="">85</td></tr><tr><td class="">2025</td><td class="">live</td><td class="">11564</td><td class="">53.1</td><td class="">153</td></tr><tr><td class="">2026</td><td class="">live</td><td class="">1781</td><td class="">26.3</td><td class="">0</td></tr></tbody></table>
+<h2>Chemistry — samples by year</h2><div class="sh">aggregated across 8 sections</div><table><thead><tr><th>Year</th><th>Source</th><th>Samples</th><th>Sections</th><th>Conflict rows</th></tr></thead><tbody><tr><td class="">2018</td><td class="src-rec">recovered</td><td class="">807</td><td class="">5</td><td class="">0</td></tr><tr><td class="">2019</td><td class="src-rec">recovered</td><td class="">4865</td><td class="">6</td><td class="">0</td></tr><tr><td class="">2020</td><td class="src-rec">recovered</td><td class="">277</td><td class="">4</td><td class="">0</td></tr><tr><td class="">2021</td><td class="src-rec">recovered</td><td class="">1</td><td class="">1</td><td class="">0</td></tr><tr><td class="">2023</td><td class="src-rec">recovered</td><td class="">3076</td><td class="">5</td><td class="">0</td></tr><tr><td class="">2024</td><td class="">live</td><td class="">6441</td><td class="">7</td><td class="">113</td></tr><tr><td class="">2025</td><td class="">live</td><td class="">9435</td><td class="">7</td><td class="">155</td></tr><tr><td class="">2026</td><td class="">live</td><td class="">627</td><td class="">5</td><td class="">0</td></tr></tbody></table>
+<h2>Recovered-vs-live conflicts (2024/2025)</h2>
+<div class="sh">value conflict = both have a verdict and disagree · no-verdict (VR2) = recovered has no DB verdict</div><table><thead><tr><th>Lab · section</th><th>Year</th><th>Value conflict</th><th>No verdict (VR2)</th><th>Agree</th></tr></thead><tbody><tr><td>chem · aflatoxins</td><td>2024</td><td class="vc">16</td><td class="nv">8</td><td>933</td></tr><tr><td>chem · aflatoxins</td><td>2025</td><td class="vc">0</td><td class="nv">2</td><td>1099</td></tr><tr><td>chem · food_chemistry</td><td>2024</td><td class="vc">33</td><td class="nv">401</td><td>2337</td></tr><tr><td>chem · food_chemistry</td><td>2025</td><td class="vc">9</td><td class="nv">688</td><td>3511</td></tr><tr><td>chem · heavy_metals</td><td>2024</td><td class="vc">16</td><td class="nv">2</td><td>185</td></tr><tr><td>chem · heavy_metals</td><td>2025</td><td class="vc">33</td><td class="nv">5</td><td>847</td></tr><tr><td>chem · honey</td><td>2024</td><td class="vc">1</td><td class="nv">6</td><td>37</td></tr><tr><td>chem · honey</td><td>2025</td><td class="vc">2</td><td class="nv">4</td><td>17</td></tr><tr><td>chem · pesticides</td><td>2024</td><td class="vc">37</td><td class="nv">1103</td><td>733</td></tr><tr><td>chem · pesticides</td><td>2025</td><td class="vc">50</td><td class="nv">1327</td><td>806</td></tr><tr><td>chem · water_analysis</td><td>2024</td><td class="vc">10</td><td class="nv">2</td><td>228</td></tr><tr><td>chem · water_analysis</td><td>2025</td><td class="vc">6</td><td class="nv">0</td><td>317</td></tr><tr><td>micro</td><td>2024</td><td class="vc">85</td><td class="nv">1</td><td>9074</td></tr><tr><td>micro</td><td>2025</td><td class="vc">153</td><td class="nv">61</td><td>11326</td></tr></tbody></table>
+<div class="note"><b>What to evaluate &amp; adjust (historical-upgrade, queued):</b> historical GSO coverage is
+low (~17%; the learned-map pass lifts it to ~55%); chem <b>no-verdict</b> rows need per-test limit tables
+to settle <code>is_valid</code>; ~412 same-year reused-barcode samples need the <code>row_uid</code>
+disambiguator. None of this touches the live dashboards — adjustments land only in this archive.</div>
+<footer>أمانة منطقة الرياض · البحث والتطوير — retrieved-data explorer · regenerate with build_explorer.py</footer>
+</div></body></html>

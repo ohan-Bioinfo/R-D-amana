@@ -615,6 +615,21 @@ body.labpage .portals>.portal:nth-child(3){animation-delay:.12s}
     </a>
   </main>
 
+  <a class="retrieved-link" href="/retrieved-data/explorer.html"
+     style="display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:22px;
+     padding:18px 22px;border-radius:18px;background:var(--panel);border:1px solid var(--hair);
+     border-left:4px solid var(--gold);text-decoration:none;color:inherit">
+    <div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:2px;
+        text-transform:uppercase;color:var(--gold);font-weight:600">Archive · aside from live</div>
+      <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;
+        letter-spacing:-.4px;margin-top:3px">Historical · Retrieved Data</div>
+      <div style="font-size:12.5px;color:var(--muted);margin-top:2px">Unified 2018–2026 (recovered + live)
+        — explore, evaluate &amp; adjust before any merge.</div>
+    </div>
+    <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--gold);white-space:nowrap">Open →</span>
+  </a>
+
 </div>
 
 <footer>
