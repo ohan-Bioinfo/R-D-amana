@@ -269,7 +269,7 @@ def load_reference() -> tuple[dict[str, dict], dict[str, dict]]:
 # failed tests, not the tests run.
 NAME_TO_CODE_2025: dict[str, str] = {
     # Tier 2 curated overrides — pending review sign-off
-    # (see kimi/yolo/2025_gso_code_name_review.md). Keys are normalised with
+    # (see .kimi/yolo/2025_gso_code_name_review.md). Keys are normalised with
     # _norm_name_2025 below.
 }
 
