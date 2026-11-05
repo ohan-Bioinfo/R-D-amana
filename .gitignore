@@ -41,3 +41,6 @@ genome/reports/
 .claude/
 .remember/
 .superpowers/
+
+# Generated live LIMS-import workbook (regenerate with build_import_excel.py)
+Import-Samples-Live.xlsx
