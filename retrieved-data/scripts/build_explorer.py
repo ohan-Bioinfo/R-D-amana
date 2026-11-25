@@ -13,6 +13,7 @@ import pandas as pd
 OUT = Path(__file__).resolve().parents[1]           # retrieved-data/
 DATA = OUT / "data"
 SUMMARY = OUT / "conflicts" / "conflicts_summary.json"
+UPGRADE = OUT / "upgrade_summary.json"
 HTML = OUT / "explorer.html"
 
 PAL = """:root{--green:#0f6a47;--green-2:#014d34;--peri:#3e6d9e;--gold:#5a275e;
@@ -96,6 +97,29 @@ def _conflict_table(summ):
             f'<tbody>{rows}</tbody></table>')
 
 
+def _note() -> str:
+    """Status note, driven by upgrade_summary.json so the numbers can't go stale.
+    Before the lift runs: describe it as pending. After: show achieved coverage."""
+    if UPGRADE.exists():
+        up = json.loads(UPGRADE.read_text()).get("micro", {})
+        spans = ", ".join(
+            f'{y} {round(d["gso_before"]*100)}%&rarr;{round(d["gso_after"]*100)}%'
+            for y, d in sorted(up.items()))
+        return (
+            '<div class="note"><b>Historical GSO lift &mdash; applied (aside, live untouched):</b> '
+            'the learned 2024 name-map was run additively over the recovered micro years '
+            '(every code the recovery already had is preserved; only uncoded rows were filled, '
+            'and nothing is guessed): ' + spans + '. Names the map cannot resolve are listed in '
+            '<code>gaps/gso_uncoded.csv</code> for user-supplied overrides. <b>Still pending:</b> '
+            'chem <b>no-verdict</b> rows need per-test limit tables to settle <code>is_valid</code>. '
+            'All changes land only in this archive.</div>')
+    return (
+        '<div class="note"><b>What to evaluate &amp; adjust (historical-upgrade, queued):</b> '
+        'historical GSO coverage is low (~17%); the learned-map pass is designed to lift it '
+        'additively. Chem <b>no-verdict</b> rows need per-test limit tables to settle '
+        '<code>is_valid</code>. None of this touches the live dashboards.</div>')
+
+
 def build() -> Path:
     summ = json.loads(SUMMARY.read_text()) if SUMMARY.exists() else {"micro": {}, "chem": {}}
     micro, chem = _micro_rows(), _chem_rows()
@@ -108,7 +132,7 @@ def build() -> Path:
                                   ("n", "Samples"), ("n_sections", "Sections"), ("conflicts", "Conflict rows")])
     html = TEMPLATE.replace("__PAL__", PAL).replace("__TILES__", tiles) \
         .replace("__MICRO__", micro_tbl).replace("__CHEM__", chem_tbl) \
-        .replace("__CONFLICTS__", _conflict_table(summ))
+        .replace("__CONFLICTS__", _conflict_table(summ)).replace("__NOTE__", _note())
     HTML.write_text(html, encoding="utf-8")
     print(f"wrote {HTML}  ({HTML.stat().st_size/1024:.0f} KB)")
     return HTML
@@ -159,10 +183,7 @@ disagreements on the overlap years 2024/2025.</p></header>
 <h2>Chemistry — samples by year</h2><div class="sh">aggregated across 8 sections</div>__CHEM__
 <h2>Recovered-vs-live conflicts (2024/2025)</h2>
 <div class="sh">value conflict = both have a verdict and disagree · no-verdict (VR2) = recovered has no DB verdict</div>__CONFLICTS__
-<div class="note"><b>What to evaluate &amp; adjust (historical-upgrade, queued):</b> historical GSO coverage is
-low (~17%; the learned-map pass lifts it to ~55%); chem <b>no-verdict</b> rows need per-test limit tables
-to settle <code>is_valid</code>; ~412 same-year reused-barcode samples need the <code>row_uid</code>
-disambiguator. None of this touches the live dashboards — adjustments land only in this archive.</div>
+__NOTE__
 <footer>أمانة منطقة الرياض · البحث والتطوير — retrieved-data explorer · regenerate with build_explorer.py</footer>
 </div></body></html>"""
 

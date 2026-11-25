@@ -1,0 +1,20 @@
+{
+ "micro": {
+  "2018": {
+   "gso_before": 0.1205,
+   "gso_after": 0.5508
+  },
+  "2019": {
+   "gso_before": 0.0452,
+   "gso_after": 0.3271
+  },
+  "2020": {
+   "gso_before": 0.0259,
+   "gso_after": 0.0929
+  },
+  "2023": {
+   "gso_before": 0.207,
+   "gso_after": 0.6246
+  }
+ }
+}
