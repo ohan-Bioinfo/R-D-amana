@@ -56,3 +56,6 @@ id_rsa*
 *credentials*.json
 service-account*.json
 secrets.*
+
+# Pesticide checker — runtime batch artifacts (uploads, verdicts, approvals)
+chemistry/pesticide_check/batches/
