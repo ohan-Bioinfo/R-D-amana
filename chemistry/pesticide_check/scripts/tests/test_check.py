@@ -1,0 +1,63 @@
+"""Task 3 tests — strict-comparison rules engine.
+Run: microbiology/.venv/bin/python chemistry/pesticide_check/scripts/tests/test_check.py
+"""
+import sys, os
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import pandas as pd
+from check import check_result, ReferenceIndex
+
+REF = ReferenceIndex(pd.DataFrame([
+    {"substance": "2.4-D", "commodity": "Citrus fruits", "mrl_mgkg": 1.0,
+     "remark": "", "is_lod": False, "is_prohibited": False},
+    {"substance": "2.4-D", "commodity": "Eggs", "mrl_mgkg": 0.01,
+     "remark": "At or about the limit of determination", "is_lod": True, "is_prohibited": False},
+    {"substance": "Aldrin and dieldrin, expressed as dieldrin",
+     "commodity": "Cereal-based & other infant/young children foods", "mrl_mgkg": None,
+     "remark": "", "is_lod": False, "is_prohibited": True},
+]))
+
+
+def M(name):
+    return {"matched": name, "score": 100 if name else 0, "suggestions": []}
+
+
+def test_nd_conforming():
+    r = check_result(None, True, M("2.4-D"), M("Citrus fruits"), REF)
+    assert r["verdict"] == "conforming" and r["rule"] == "nd"
+
+def test_over_limit():
+    r = check_result(2.0, False, M("2.4-D"), M("Citrus fruits"), REF)
+    assert r["verdict"] == "non_conforming" and r["rule"] == "mrl" and r["mrl_value"] == 1.0
+
+def test_at_limit_conforming():
+    r = check_result(1.0, False, M("2.4-D"), M("Citrus fruits"), REF)
+    assert r["verdict"] == "conforming" and r["rule"] == "mrl"
+
+def test_default_when_unlisted():
+    r = check_result(0.05, False, M("Chlorpyrifos"), M("Tomato"), REF)
+    assert r["rule"] == "default-0.01" and r["mrl_value"] == 0.01 and r["verdict"] == "non_conforming"
+
+def test_prohibited_detected():
+    r = check_result(0.001, False, M("Aldrin and dieldrin, expressed as dieldrin"),
+                     M("Cereal-based & other infant/young children foods"), REF)
+    assert r["verdict"] == "non_conforming" and r["rule"] == "prohibited"
+
+def test_unmatched_substance():
+    r = check_result(0.5, False, M(None), M("Citrus fruits"), REF)
+    assert r["verdict"] == "needs_review" and r["needs_review"] is True
+
+def test_unmatched_commodity():
+    r = check_result(0.5, False, M("2.4-D"), M(None), REF)
+    assert r["verdict"] == "needs_review" and r["needs_review"] is True
+
+
+def main():
+    tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
+    for t in tests:
+        t()
+        print(f"ok  {t.__name__}")
+    print(f"\nPASS  {len(tests)} tests")
+
+
+if __name__ == "__main__":
+    main()
