@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run pipeline · Genome · R&amp;D</title>
+<style>
+  :root{
+    --green:#006040;--green-2:#004d33;--green-soft:#0a5c40;--gold:#b08a2e;--gold-soft:#c9a24a;
+    --ink:#1b2320;--muted:#6a736d;--panel:#fbfcfa;--field:#eef1ea;--hair:#d5dbd2;
+    --ok:#1E8A5A;--warn:#B9800F;--alert:#A5352B;--slate:#6E90B4;
+    --g-tint:rgba(0,96,64,.08);--gold-tint:rgba(176,138,46,.12);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--field);color:var(--ink);
+    font-family:'Space Grotesk','IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',sans-serif;
+    background-image:radial-gradient(120% 80% at 50% -10%,#f1f4ee,var(--field) 62%);
+    -webkit-font-smoothing:antialiased}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+  .mast{background:linear-gradient(100deg,var(--green),var(--green-soft));color:#fff;
+    padding:24px 0;border-bottom:3px solid var(--gold)}
+  .crumb{font-size:12.5px;margin-bottom:9px;opacity:.9}
+  .crumb a{color:#dcece4;text-decoration:none}.crumb a:hover{text-decoration:underline}
+  .mast h1{margin:0;font-size:23px;font-weight:700;letter-spacing:-.4px;display:flex;align-items:center;gap:10px}
+  .mast p{margin:6px 0 0;opacity:.86;font-size:13.5px;max-width:64ch}
+  .dry{font-size:11.5px;color:#ffe08a;font-weight:650;letter-spacing:.3px}
+  section{padding:26px 0}
+  .lead{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;color:var(--ink);margin:0 0 4px}
+  .lead-sub{font-size:12.5px;color:var(--muted);margin:0 0 18px}
+
+  /* ── pipeline picker ── */
+  .picker{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+  @media(max-width:760px){.picker{grid-template-columns:1fr}}
+  .pcard{position:relative;background:var(--panel);border:1px solid var(--hair);border-radius:18px;
+    padding:20px 20px 18px;display:flex;flex-direction:column;gap:13px;
+    transition:transform .18s cubic-bezier(.2,.7,.2,1),border-color .18s,box-shadow .18s}
+  .pcard::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;border-radius:18px 18px 0 0;
+    background:linear-gradient(90deg,var(--green),var(--gold-soft) 85%)}
+  .pcard.soon::before{background:linear-gradient(90deg,var(--gold-soft),transparent)}
+  .pcard.ready{cursor:pointer}
+  .pcard.ready:hover,.pcard.ready:focus-visible{transform:translateY(-4px);border-color:rgba(0,96,64,.4);
+    box-shadow:0 22px 40px -28px rgba(0,50,34,.55);outline:none}
+  .pcard.sel{border-color:var(--green);box-shadow:0 0 0 2px rgba(0,96,64,.22),0 22px 40px -30px rgba(0,50,34,.5)}
+  .pcard.soon{opacity:.92}
+  .pc-head{display:flex;align-items:center;gap:13px}
+  .pc-ico{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;font-size:24px;flex:0 0 auto;
+    background:var(--g-tint);box-shadow:inset 0 0 0 1px rgba(0,96,64,.14)}
+  .pcard.soon .pc-ico{background:var(--gold-tint);box-shadow:inset 0 0 0 1px rgba(176,138,46,.2)}
+  .pc-title{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;letter-spacing:-.3px;line-height:1.15}
+  .pc-ar{font-family:'IBM Plex Sans Arabic',sans-serif;font-size:12px;color:var(--muted);direction:rtl}
+  .tag{margin-left:auto;align-self:flex-start;font-family:'IBM Plex Mono',monospace;font-size:10px;
+    letter-spacing:.8px;text-transform:uppercase;font-weight:600;padding:4px 9px;border-radius:999px}
+  .tag.ready{background:#e3f0e9;color:var(--ok)}
+  .tag.soon{background:var(--gold-tint);color:#8a6a17}
+  .pc-desc{font-size:12.8px;color:var(--muted);line-height:1.5;margin:0}
+
+  /* ── authored stage-flow figure ── */
+  .flow{display:flex;flex-wrap:wrap;align-items:flex-start;gap:4px 2px;padding:4px 2px 2px}
+  .fnode{display:flex;flex-direction:column;align-items:center;gap:5px;width:58px;text-align:center}
+  .fchip{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:17px;
+    background:#fff;box-shadow:inset 0 0 0 1px var(--hair),0 2px 6px -3px rgba(0,50,34,.3)}
+  .ready .fchip{box-shadow:inset 0 0 0 1px rgba(0,96,64,.28),0 3px 8px -4px rgba(0,80,54,.45)}
+  .flab{font-size:9.5px;line-height:1.2;color:var(--muted);font-family:'IBM Plex Mono',monospace;letter-spacing:.1px}
+  .fedge{flex:0 0 auto;align-self:flex-start;margin-top:17px;color:#c3cdc6}
+  .soon .fchip{filter:grayscale(.25)}
+  /* staggered entrance (one authored moment) */
+  .flow .fnode{opacity:0;transform:translateY(6px);animation:frise .5s cubic-bezier(.2,.7,.2,1) forwards}
+  @keyframes frise{to{opacity:1;transform:none}}
+  @media(prefers-reduced-motion:reduce){.flow .fnode{animation:none;opacity:1;transform:none}}
+
+  .pc-cta{margin-top:auto;display:flex;align-items:center;gap:8px;font-family:'IBM Plex Mono',monospace;
+    font-size:11.5px;font-weight:600;color:var(--green);padding-top:4px}
+  .pcard.soon .pc-cta{color:#8a6a17}
+  .pc-cta .arr{transition:transform .18s}
+  .pcard.ready:hover .pc-cta .arr{transform:translateX(4px)}
+
+  /* ── run form ── */
+  .runwrap{margin-top:22px}
+  .runwrap.hidden{display:none}
+  .panel{background:var(--panel);border:1px solid var(--hair);border-radius:16px;padding:20px;
+    box-shadow:0 20px 50px -42px rgba(0,50,34,.5)}
+  .panel h2{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px;margin:0 0 2px;
+    display:flex;align-items:center;gap:9px}
+  .panel .psub{font-size:12px;color:var(--muted);margin:0 0 6px}
+  label{display:block;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:1.3px;
+    text-transform:uppercase;color:var(--muted);margin:16px 0 6px}
+  select,input[type=text],input[type=number]{width:100%;padding:10px 12px;font-size:14px;
+    border:1px solid var(--hair);border-radius:10px;background:#fff;color:var(--ink);font-family:inherit}
+  select:focus,input:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(0,96,64,.12)}
+  .row{display:flex;gap:14px}.row>div{flex:1}
+  .hint{font-size:12px;color:var(--muted);margin-top:5px}
+  .refresh{margin-left:8px;font-size:11px;background:none;border:0;color:var(--green);cursor:pointer;
+    text-decoration:underline;font-family:inherit}
+  .btn{margin-top:20px;background:var(--green);color:#fff;border:0;border-radius:11px;padding:12px 24px;
+    font-size:14.5px;font-weight:600;cursor:pointer;font-family:inherit;transition:background .15s,transform .1s}
+  .btn:hover{background:var(--green-2)}.btn:active{transform:translateY(1px)}
+  .btn:disabled{background:#9db5ab;cursor:not-allowed}
+  .err{color:var(--alert);font-size:13px;margin-top:12px}
+  .unavail{background:#fdeceb;border:1px solid #e7b9b4;color:#a5352b;border-radius:12px;padding:14px 16px;font-size:13.5px}
+  .statusbar{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .chip{font-size:12px;font-weight:650;padding:3px 11px;border-radius:999px;font-family:'IBM Plex Mono',monospace}
+  .chip.idle{background:#eef1f4;color:var(--muted)}
+  .chip.running{background:#fef5e0;color:var(--warn)}
+  .chip.queued{background:#eef3f7;color:var(--slate)}
+  .chip.done{background:#e3f0e9;color:var(--ok)}
+  .chip.failed,.chip.unavailable{background:#f8e5e3;color:var(--alert)}
+  .spin{width:13px;height:13px;border:2px solid #e9c97a;border-top-color:var(--warn);
+    border-radius:50%;display:inline-block;animation:sp .8s linear infinite}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  pre.log{background:#0d1512;color:#c8e6d6;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;
+    padding:13px 15px;border-radius:10px;max-height:360px;overflow:auto;white-space:pre-wrap;margin:0}
+  .report-link{display:inline-block;margin-top:14px;background:var(--ok);color:#fff;text-decoration:none;
+    padding:10px 20px;border-radius:10px;font-weight:600;font-size:14px}
+</style>
+</head>
+<body>
+  <div class="mast"><div class="wrap">
+    <div class="crumb"><a href="../index.html">← R&amp;D</a> &nbsp;/&nbsp; <a href="index.html">Genome</a> &nbsp;/&nbsp; Run pipeline</div>
+    <h1>🧬 Run a genomics pipeline <span id="dry" class="dry"></span></h1>
+    <p>Choose a pipeline, point it at the folder the sequencer wrote, and run — the analysis and report are produced for you, no terminal needed.</p>
+  </div></div>
+
+  <div class="wrap">
+    <section>
+      <p class="lead">Choose a pipeline</p>
+      <p class="lead-sub">Two workflows share this host; each runs one batch at a time.</p>
+      <div class="picker">
+
+        <div class="pcard ready" id="card-bact" tabindex="0" role="button"
+             aria-label="Full bacterial WGS pipeline — ready"
+             onclick="selectBact()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectBact()}">
+          <span class="tag ready">Ready</span>
+          <div class="pc-head">
+            <div class="pc-ico">🦠</div>
+            <div>
+              <div class="pc-title">Full Bacterial WGS</div>
+              <div class="pc-ar">التسلسل الجينومي الكامل للبكتيريا</div>
+            </div>
+          </div>
+          <p class="pc-desc">De-novo assembly, species ID, AMR &amp; plasmids, MLST typing, phylogeny, core-SNP
+            outbreak clustering and a pan-genome — ending in a full surveillance report.</p>
+          <div class="flow" id="flow-bact"></div>
+          <div class="pc-cta">Configure &amp; run <span class="arr">→</span></div>
+        </div>
+
+        <div class="pcard soon" aria-label="Targeted metagenomics pipeline — in preparation">
+          <span class="tag soon">In preparation</span>
+          <div class="pc-head">
+            <div class="pc-ico">🧫</div>
+            <div>
+              <div class="pc-title">Metagenome / Amplicon</div>
+              <div class="pc-ar">الميتاجينوم المستهدف</div>
+            </div>
+          </div>
+          <p class="pc-desc">Marker-gene community profiling — 16S rRNA &amp; ITS from reads to ASVs, taxonomy
+            and alpha/beta diversity (DADA2). Wiring up next.</p>
+          <div class="flow soon" id="flow-meta"></div>
+          <div class="pc-cta">Pipeline in preparation</div>
+        </div>
+
+      </div>
+
+      <div class="runwrap hidden" id="runwrap">
+        <div class="panel" id="formPanel">
+          <h2>🧫 Full Bacterial WGS — configure</h2>
+          <p class="psub">Isolated per-batch run; your existing results are never touched.</p>
+          <label>Reads folder
+            <button class="refresh" type="button" onclick="loadFolders()">refresh</button>
+          </label>
+          <select id="folder"></select>
+          <div class="hint" id="folderHint"></div>
+          <div class="row">
+            <div><label>Batch name</label><input type="text" id="batch"></div>
+            <div><label>Threads (optional)</label><input type="number" id="threads" placeholder="auto" min="1"></div>
+          </div>
+          <button class="btn" id="runBtn" onclick="startRun()">Run pipeline</button>
+          <div class="err" id="formErr"></div>
+        </div>
+
+        <div class="panel" id="statusPanel" style="display:none;margin-top:16px">
+          <div class="statusbar">
+            <span id="spin"></span>
+            <span class="chip idle" id="stateChip">idle</span>
+            <span id="statusText" style="font-size:13px;color:var(--muted)"></span>
+          </div>
+          <pre class="log" id="log">(no output yet)</pre>
+          <div id="reportBox"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+<script>
+function $(id){return document.getElementById(id)}
+var CHEV='<svg class="fedge" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">'+
+  '<path d="M4 2.5 L8 6 L4 9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+var BACT_STAGES=[
+  ['🧫','QC'],['🧩','Assembly'],['📝','Annotate'],['🔬','Taxonomy'],['🛡️','AMR'],
+  ['🔖','Typing'],['📊','Coverage'],['⭕','Circular'],['🧬','Core-SNP'],['🧮','Pan-genome'],['📄','Report']
+];
+var META_STAGES=[
+  ['🧫','QC / trim'],['✂️','Primers'],['🧪','Denoise'],['🔢','ASV table'],['🔬','Taxonomy'],['📈','Diversity'],['📄','Report']
+];
+function renderFlow(el,stages){
+  if(!el) return;
+  var h='';
+  stages.forEach(function(s,i){
+    h+='<div class="fnode" style="animation-delay:'+(i*45)+'ms">'+
+         '<div class="fchip">'+s[0]+'</div><div class="flab">'+s[1]+'</div></div>';
+    if(i<stages.length-1) h+=CHEV;
+  });
+  el.innerHTML=h;
+}
+function ts(){var d=new Date(),p=n=>String(n).padStart(2,'0');
+  return 'batch_'+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'_'+p(d.getHours())+p(d.getMinutes())+p(d.getSeconds());}
+
+function selectBact(){
+  $('card-bact').classList.add('sel');
+  var rw=$('runwrap'); rw.classList.remove('hidden');
+  if(!$('batch').value) $('batch').value=ts();
+  loadFolders();
+  rw.scrollIntoView({behavior:'smooth',block:'start'});
+}
+async function loadFolders(){
+  var sel=$('folder'); sel.innerHTML='';
+  try{
+    var d=await (await fetch('/api/pipeline/folders')).json();
+    if(d.available===false){ showUnavailable(); return; }
+    if(!d.folders||!d.folders.length){
+      var o=document.createElement('option'); o.value=''; o.textContent='— no read folders in '+d.base+' —';
+      sel.appendChild(o); $('folderHint').textContent='Drop paired-end reads into a subfolder of '+d.base+', then refresh.'; return;
+    }
+    d.folders.forEach(function(f){var o=document.createElement('option');
+      o.value=f.name; o.textContent=f.name+'  ('+f.n_samples+' sample'+(f.n_samples==1?'':'s')+')'; sel.appendChild(o);});
+    $('folderHint').textContent='Scanning '+d.base;
+  }catch(e){ $('folderHint').textContent='Could not reach the server.'; }
+}
+function showUnavailable(){
+  $('formPanel').innerHTML='<div class="unavail">The pipeline runner is not available in this deployment '+
+    '(the analysis environment / <code>analyze_batch.sh</code> was not found on this host).</div>';
+}
+var polling=null;
+async function startRun(){
+  $('formErr').textContent=''; $('runBtn').disabled=true;
+  var body={folder:$('folder').value, batch:$('batch').value, threads:$('threads').value||null};
+  try{
+    var r=await fetch('/api/pipeline/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    var d=await r.json();
+    if(!r.ok){ $('formErr').textContent=d.error||'Could not start.'; $('runBtn').disabled=false; return; }
+    $('statusPanel').style.display='block';
+    if(!polling) polling=setInterval(poll,2000); poll();
+    $('statusPanel').scrollIntoView({behavior:'smooth',block:'nearest'});
+  }catch(e){ $('formErr').textContent='Could not reach the server.'; $('runBtn').disabled=false; }
+}
+async function poll(){
+  try{
+    var s=await (await fetch('/api/pipeline/status')).json();
+    if(s.available===false){ showUnavailable(); clearInterval(polling); return; }
+    var chip=$('stateChip'); chip.className='chip '+s.state; chip.textContent=s.state;
+    $('spin').innerHTML = s.state==='running' ? '<span class="spin"></span>' : '';
+    var txt=''; if(s.batch) txt='batch: '+s.batch; if(s.queued) txt+=(txt?'  ·  ':'')+s.queued+' queued';
+    $('statusText').textContent=txt;
+    $('log').textContent = s.log_tail && s.log_tail.trim() ? s.log_tail : '(no output yet)';
+    $('log').scrollTop=$('log').scrollHeight;
+    var rb=$('reportBox'); rb.innerHTML='';
+    if(s.state==='done'){
+      $('runBtn').disabled=false;
+      if(s.report_url){ var a=document.createElement('a'); a.href=s.report_url; a.target='_blank';
+        a.className='report-link'; a.textContent='View report →'; rb.appendChild(a); }
+      else if(s.dryrun){ rb.innerHTML='<p style="color:var(--ok);font-size:13px">Dry-run completed — wiring OK (no report in dry-run mode).</p>'; }
+      clearInterval(polling); polling=null;
+    } else if(s.state==='failed'){
+      $('runBtn').disabled=false; rb.innerHTML='<p class="err">'+(s.error||'Pipeline failed.')+'</p>';
+      clearInterval(polling); polling=null;
+    }
+  }catch(e){}
+}
+renderFlow($('flow-bact'),BACT_STAGES);
+renderFlow($('flow-meta'),META_STAGES);
+(async function(){
+  try{ var s=await (await fetch('/api/pipeline/status')).json();
+    if(s.dryrun) $('dry').textContent='[dry-run mode]';
+    if(s.available!==false && s.state && s.state!=='idle'){ selectBact();
+      $('statusPanel').style.display='block'; if(!polling) polling=setInterval(poll,2000); poll(); }
+  }catch(e){}
+})();
+</script>
+</body>
+</html>

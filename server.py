@@ -11,10 +11,13 @@ path 404s even once signed in.
 """
 from __future__ import annotations
 import base64
+import json
 import os
 import urllib.parse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+
+import pipeline_bridge as pb
 
 ROOT = Path(__file__).resolve().parent
 USERS = {"alhanof": "alhanouf112", "amjad": "amjad112"}
@@ -32,7 +35,8 @@ TOKEN = "ok"  # demo gate — the credentials above are the only secret
 
 ALLOW_PREFIX = ("microbiology/reports/", "chemistry/reports/", "genome/reports/",
                 "microbiology/app/", "retrieved-data/explorer.html",
-                "microbiology/index.html", "chemistry/index.html", "genome/index.html")
+                "microbiology/index.html", "chemistry/index.html", "genome/index.html",
+                "genome/run.html")
 # Deliverable HTML (dashboards, sunbursts, reports) has no built-in nav — the
 # server injects a floating Hub/Sign-out control so viewers are never stranded.
 # The lab hub + lab index pages have their own nav, so they are excluded.
@@ -99,6 +103,9 @@ class Handler(BaseHTTPRequestHandler):
     def _authed(self) -> bool:
         return f"{COOKIE}={TOKEN}" in (self.headers.get("Cookie") or "")
 
+    def _json(self, code, obj):
+        self._send(code, json.dumps(obj), "application/json")
+
     def _send(self, code, body, ctype="text/html; charset=utf-8", headers=None):
         if isinstance(body, str):
             body = body.encode("utf-8")
@@ -119,6 +126,18 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(302, b"", headers={"Location": "/"})
         if path in ("/healthz", "/health"):
             return self._send(200, b"ok", "text/plain")
+
+        # --- bacterial-WGS pipeline runner (reuses the analysis-repo launcher) ---
+        if path == "/api/pipeline/folders":
+            return self._json(200, pb.folders())
+        if path == "/api/pipeline/status":
+            return self._json(200, pb.status())
+        if path == "/genome/pipeline-report":
+            qs = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
+            rp = pb.report_path((qs.get("batch") or [""])[0])
+            if not rp:
+                return self._send(404, b"Report not found", "text/plain")
+            return self._send(200, Path(rp).read_bytes(), "text/html; charset=utf-8")
 
         rel = "index.html" if path == "/" else urllib.parse.unquote(path.lstrip("/"))
         if rel != "index.html" and not rel.startswith(ALLOW_PREFIX):
@@ -150,6 +169,15 @@ class Handler(BaseHTTPRequestHandler):
                     "Location": "/",
                     "Set-Cookie": f"{COOKIE}={TOKEN}; Path=/; HttpOnly; SameSite=Lax"})
             return self._send(401, login_page("Wrong username or password."))
+        if path == "/api/pipeline/run":
+            n = int(self.headers.get("Content-Length", "0") or 0)
+            try:
+                data = json.loads(self.rfile.read(n) or b"{}")
+            except json.JSONDecodeError:
+                return self._json(400, {"error": "invalid JSON"})
+            code, payload = pb.submit_run(data.get("folder"), data.get("batch"),
+                                          data.get("threads"))
+            return self._json(code, payload)
         return self._send(404, b"Not found", "text/plain")
 
     def log_message(self, *args):
@@ -221,8 +249,11 @@ button:hover{background:var(--green-2)}button:active{transform:translateY(1px)}
 
 def main():
     port = int(os.environ.get("PORT", "8000"))
+    pb.start()  # launch the pipeline worker thread (no-op if pipeline absent)
     httpd = ThreadingHTTPServer(("0.0.0.0", port), Handler)
     print(f"R&D hub serving on 0.0.0.0:{port}  (accounts: {', '.join(USERS)})")
+    print(f"  pipeline runner: {'ready' if pb.AVAILABLE else 'unavailable'}"
+          f"{'  [DRY-RUN]' if pb.DRYRUN else ''}")
     httpd.serve_forever()
 
 

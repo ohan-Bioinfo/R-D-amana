@@ -605,6 +605,7 @@ body.labpage .portals>.portal:nth-child(3){animation-delay:.12s}
       <div class="entries">
         <div class="card-dests">
           <span class="dest">🧬 WGS Run 1</span>
+          <span class="dest">⚙️ Run pipeline</span>
           <span class="dest">🛡️ AMR &amp; Plasmids</span>
           <span class="dest">🔖 MLST Typing</span>
           <span class="dest">📄 Surveillance Report</span>
@@ -954,6 +955,12 @@ __WETLAB_SECTION__
   <!-- reports & explore -->
   <div class="section-head g-sec"><h3>Reports &amp; Explore</h3><span class="sh-sub">deep-dive deliverables</span></div>
   <div class="portals" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:16px">
+    <a class="portal" href="run.html" style="border-color:var(--gold);box-shadow:inset 0 0 0 1px rgba(176,138,46,.25)">
+      <div class="p-ico">⚙️</div>
+      <div class="p-lb">Run pipeline</div>
+      <div class="p-sub">Launch the bacterial WGS pipeline on a new batch of reads — pick the folder, name the batch, watch it run live. No terminal needed.</div>
+      <div class="p-go">Open <span class="arrow">→</span></div>
+    </a>
     <a class="portal" href="reports/wgs_surveillance_report.html">
       <div class="p-ico">📄</div>
       <div class="p-lb">WGS Surveillance Report</div>
