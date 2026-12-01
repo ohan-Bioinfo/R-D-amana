@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فحص متبقيات المبيدات · GSO 382:2021 — Pesticide MRL Check</title>
+<style>
+:root{
+  --green:#0f6a47; --peri:#3e6d9e; --peri-2:#70a5d9;
+  --field:#e7e8e0; --panel:#fbfcfa; --panel-2:#f4f6f1;
+  --ink:#1b2320; --muted:#6a736d; --hair:#d5dbd2;
+  --ok:#0f6a47; --bad:#b4232a; --review:#b0791f;
+  --accent:var(--peri);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--field);color:var(--ink);
+  font-family:'IBM Plex Sans Arabic','Space Grotesk',system-ui,-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 80px}
+header.page{display:flex;flex-direction:column;gap:6px;margin-bottom:22px}
+header.page .ar{font-size:26px;font-weight:700}
+header.page .en{font-size:13px;color:var(--muted);letter-spacing:.3px}
+.card{background:var(--panel);border:1px solid var(--hair);border-radius:16px;padding:20px;margin-bottom:18px}
+.up{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+input[type=file]{font:inherit}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:10px 18px;font-weight:600}
+button.primary{background:var(--peri);color:#fff}
+button.primary:disabled{opacity:.5;cursor:not-allowed}
+button.ghost{background:var(--panel-2);color:var(--ink);border:1px solid var(--hair)}
+.hint{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5}
+.summary{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0 2px}
+.kpi{flex:1;min-width:140px;background:var(--panel-2);border:1px solid var(--hair);border-radius:12px;padding:12px 14px}
+.kpi .n{font-size:24px;font-weight:700}
+.kpi .l{font-size:12px;color:var(--muted)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.chip{padding:6px 14px;border-radius:999px;border:1px solid var(--hair);background:var(--panel-2);
+  font-size:13px;cursor:pointer}
+.chip.active{background:var(--peri);color:#fff;border-color:var(--peri)}
+.tbl{width:100%;overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:860px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--hair);text-align:start;vertical-align:top}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);font-weight:700}
+.verdict{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.v-conforming{background:rgba(15,106,71,.12);color:var(--ok)}
+.v-non_conforming{background:rgba(180,35,42,.12);color:var(--bad)}
+.v-needs_review{background:rgba(176,121,31,.14);color:var(--review)}
+.sugg{font-size:12px;margin-top:4px}
+.sugg select,.sugg input{font:inherit;font-size:12px;padding:4px 6px;border:1px solid var(--hair);border-radius:8px;max-width:220px}
+.row-hidden{display:none}
+.approve-bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.approve-bar input[type=text]{font:inherit;padding:9px 12px;border:1px solid var(--hair);border-radius:10px;min-width:220px}
+.msg{font-size:13px;margin-top:10px}
+.msg.err{color:var(--bad)}
+.msg.ok{color:var(--ok)}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12px}
+a.back{color:var(--peri);font-size:13px;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="page">
+    <div class="ar">فحص مطابقة متبقيات المبيدات</div>
+    <div class="en">Pesticide-Residue Conformity Check · GSO 382:2021 · LC-MS/MS &amp; GC-MS/MS</div>
+    <a class="back" href="../index.html">← رجوع إلى قسم الكيمياء / Back to Chemistry</a>
+  </header>
+
+  <section class="card">
+    <div class="up">
+      <input id="file" type="file" accept=".xlsx">
+      <button id="checkBtn" class="primary" disabled>فحص النتائج · Check</button>
+      <span id="fileName" class="mono"></span>
+    </div>
+    <div class="hint">
+      ارفع ملف Excel لنتائج التحاليل (أعمدة: Sample ID، Sample Name / Sample Category،
+      Detected Pesticide Name، Concentration (ppm)). كل نتيجة تُقارَن بالحد الأقصى المعتمد
+      في GSO 382:2021 (مقارنة صارمة؛ مبيد غير مُدرج ⟵ الحد الافتراضي 0.01 mg/kg).
+      الأسماء غير المطابَقة تُعرَض للمراجعة البشرية ولا يتم تخمينها.
+    </div>
+    <div id="loadMsg" class="msg"></div>
+  </section>
+
+  <section class="card" id="resultCard" style="display:none">
+    <div class="summary" id="summary"></div>
+    <div class="chips" id="chips">
+      <span class="chip active" data-filter="all">الكل · All</span>
+      <span class="chip" data-filter="conforming">مطابق</span>
+      <span class="chip" data-filter="non_conforming">غير مطابق</span>
+      <span class="chip" data-filter="needs_review">قيد المراجعة</span>
+    </div>
+    <div class="tbl">
+      <table>
+        <thead><tr>
+          <th>العينة · Sample</th><th>المبيد · Pesticide</th><th>العينة/السلعة · Commodity</th>
+          <th>التركيز ppm</th><th>MRL · GSO</th><th>القاعدة · Rule</th><th>الحكم · Verdict</th>
+        </tr></thead>
+        <tbody id="verdict-rows"></tbody>
+      </table>
+    </div>
+    <div class="approve-bar">
+      <input id="reviewer" type="text" placeholder="اسم المختص المعتمد · Reviewer name">
+      <button id="approveBtn" class="primary">اعتماد · Approve</button>
+      <button id="downloadNote" class="ghost" type="button" style="display:none"></button>
+    </div>
+    <div id="approveMsg" class="msg"></div>
+  </section>
+</div>
+
+<script>
+let BATCH = null, ROWS = [];
+
+const $ = s => document.querySelector(s);
+const fileEl = $('#file'), checkBtn = $('#checkBtn');
+
+fileEl.addEventListener('change', () => {
+  checkBtn.disabled = !fileEl.files.length;
+  $('#fileName').textContent = fileEl.files.length ? fileEl.files[0].name : '';
+});
+
+function b64(file){
+  return new Promise((res, rej) => {
+    const r = new FileReader();
+    r.onload = () => res(r.result.split(',')[1]);
+    r.onerror = rej;
+    r.readAsDataURL(file);
+  });
+}
+
+checkBtn.addEventListener('click', async () => {
+  const f = fileEl.files[0]; if(!f) return;
+  $('#loadMsg').textContent = 'جارٍ الفحص… · Checking…'; $('#loadMsg').className = 'msg';
+  checkBtn.disabled = true;
+  try{
+    const payload = {filename: f.name, xlsx_base64: await b64(f)};
+    const resp = await fetch('/api/pesticide/check', {method:'POST',
+      headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload)});
+    const data = await resp.json();
+    if(!resp.ok || data.error){ throw new Error(data.error || ('HTTP '+resp.status)); }
+    BATCH = data.batch_id; ROWS = data.rows;
+    renderSummary(data.summary); renderRows();
+    $('#resultCard').style.display = ''; $('#loadMsg').textContent = '';
+  }catch(e){ $('#loadMsg').textContent = 'خطأ · Error: ' + e.message; $('#loadMsg').className = 'msg err'; }
+  checkBtn.disabled = false;
+});
+
+function renderSummary(s){
+  $('#summary').innerHTML = [
+    ['مطابق · Conforming', s.conforming, 'var(--ok)'],
+    ['غير مطابق · Non-conforming', s.non_conforming, 'var(--bad)'],
+    ['قيد المراجعة · Needs review', s.needs_review, 'var(--review)'],
+  ].map(([l,n,c]) => `<div class="kpi"><div class="n" style="color:${c}">${n}</div><div class="l">${l}</div></div>`).join('');
+}
+
+function esc(v){ return (v==null?'':String(v)).replace(/[&<>]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[m])); }
+
+function suggestBox(row, kind){
+  // kind: 'substance' or 'commodity' — only for needs_review rows
+  const sugg = kind==='substance' ? row.substance_suggestions : row.commodity_suggestions;
+  if(!sugg || !sugg.length) return '';
+  const opts = sugg.map(s => `<option value="${esc(s[0])}">${esc(s[0])} (${Math.round(s[1])})</option>`).join('');
+  return `<div class="sugg"><select data-ri="${row.row_index}" data-kind="${kind}">
+    <option value="">— اختر ${kind==='substance'?'المبيد':'السلعة'} —</option>${opts}</select></div>`;
+}
+
+function renderRows(){
+  const active = document.querySelector('.chip.active').dataset.filter;
+  $('#verdict-rows').innerHTML = ROWS.map(r => {
+    const show = active==='all' || r.verdict===active;
+    const mrl = r.mrl_value==null ? '—' : r.mrl_value;
+    const rem = r.remark ? `<div class="hint">${esc(r.remark)}</div>` : '';
+    const pest = r.matched_substance
+      ? `${esc(r.pesticide)} <span class="hint">→ ${esc(r.matched_substance)}</span>`
+      : `${esc(r.pesticide)} ${suggestBox(r,'substance')}`;
+    const comm = r.commodity_matched
+      ? esc(r.commodity_matched)
+      : `${esc(r.sample_name||'')} ${suggestBox(r,'commodity')}`;
+    return `<tr class="${show?'':'row-hidden'}" data-ri="${r.row_index}">
+      <td>${esc(r.sample_id||'')}<div class="hint">${esc(r.sample_name||'')}</div></td>
+      <td>${pest}</td><td>${comm}</td>
+      <td>${r.is_nd?'ND':esc(r.concentration_ppm)}</td>
+      <td>${esc(mrl)}${rem}</td>
+      <td class="mono">${esc(r.rule)}</td>
+      <td><span class="verdict v-${r.verdict}">${({conforming:'مطابق',non_conforming:'غير مطابق',needs_review:'قيد المراجعة'})[r.verdict]}</span></td>
+    </tr>`;
+  }).join('');
+}
+
+document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => {
+  document.querySelectorAll('.chip').forEach(x => x.classList.remove('active'));
+  c.classList.add('active'); renderRows();
+}));
+
+$('#approveBtn').addEventListener('click', async () => {
+  const reviewer = $('#reviewer').value.trim();
+  if(!reviewer){ $('#approveMsg').textContent='يرجى إدخال اسم المختص · reviewer name required'; $('#approveMsg').className='msg err'; return; }
+  // collect confirmed mappings from needs_review selects
+  const new_mappings = [];
+  document.querySelectorAll('.sugg select').forEach(sel => {
+    if(sel.value){
+      const row = ROWS.find(r => r.row_index == sel.dataset.ri);
+      if(sel.dataset.kind==='commodity')
+        new_mappings.push({type:'commodity', key:(row.sample_name||'').toLowerCase(), value:sel.value});
+      else
+        new_mappings.push({type:'alias', key:row.pesticide, value:sel.value});
+    }
+  });
+  $('#approveMsg').textContent = 'جارٍ الاعتماد… · Approving…'; $('#approveMsg').className='msg';
+  try{
+    const resp = await fetch('/api/pesticide/approve', {method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({batch_id:BATCH, reviewer, overrides:[], new_mappings})});
+    const data = await resp.json();
+    if(!resp.ok || data.error) throw new Error(data.error || ('HTTP '+resp.status));
+    $('#approveMsg').textContent = 'تم الاعتماد وحُفظ التقرير · Approved & saved: ' + (data.approved_xlsx||'');
+    $('#approveMsg').className = 'msg ok';
+  }catch(e){ $('#approveMsg').textContent='خطأ · Error: '+e.message; $('#approveMsg').className='msg err'; }
+});
+</script>
+</body>
+</html>

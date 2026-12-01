@@ -296,6 +296,7 @@ def build():
                 .replace("__STAT_N__", lab["stat_n"]).replace("__STAT_U__", lab["stat_u"])
                 .replace("__DESC__", lab["desc"]).replace("__DASH__", lab["dash"])
                 .replace("__GSO__", lab["gso"]).replace("__REPORT__", lab["report"])
+                .replace("__PEST_PORTAL__", PEST_PORTAL if lab.get("pest") else "")
                 .replace("__VIZN__", str(len(lab["viz"]))).replace("__VIZ__", viz))
         out = ROOT / lab["out"]
         out.parent.mkdir(exist_ok=True)
@@ -689,6 +690,7 @@ LAB_BODY = r"""<body class="labpage__ACCENT__">
       <div class="p-sub">Statistics, GSO challenges, numerical ledger, and the enhancement roadmap.</div>
       <div class="p-go">Open <span class="arrow">→</span></div>
     </a>
+__PEST_PORTAL__
   </div>
 
   <div class="section-head">
@@ -1011,6 +1013,13 @@ __WL_ROWS__
 """
 
 
+PEST_PORTAL = """    <a class="portal" href="reports/pesticide-check.html">
+      <div class="p-ico">🧪</div>
+      <div class="p-lb">Pesticide Check</div>
+      <div class="p-sub">Upload LC/GC-MS/MS results — each residue auto-checked against GSO 382:2021 MRLs; review &amp; approve.</div>
+      <div class="p-go">Open <span class="arrow">→</span></div>
+    </a>"""
+
 LABS = [
     dict(
         out="genome/index.html", accent=" genome", ring="genome",
@@ -1042,6 +1051,7 @@ LABS = [
         dash="reports/chemistry_dashboard.html",
         gso="reports/chemistry_dashboard.html#tab=gso&focus=1",
         report="reports/chemistry_comprehensive_report.html",
+        pest=True,
         viz=[
             ("◐", "Sunburst · D3", "reports/chemistry_sunburst2.html", "D3 · sunburst-chart"),
         ],
