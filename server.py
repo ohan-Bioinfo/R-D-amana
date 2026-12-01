@@ -18,6 +18,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 import pipeline_bridge as pb
+import pesticide_bridge as pest
 
 ROOT = Path(__file__).resolve().parent
 USERS = {"alhanof": "alhanouf112", "amjad": "amjad112"}
@@ -132,6 +133,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._json(200, pb.folders())
         if path == "/api/pipeline/status":
             return self._json(200, pb.status())
+        if path == "/api/pesticide/batches":
+            return self._json(200, pest.batches())
         if path == "/genome/pipeline-report":
             qs = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
             rp = pb.report_path((qs.get("batch") or [""])[0])
@@ -177,6 +180,21 @@ class Handler(BaseHTTPRequestHandler):
                 return self._json(400, {"error": "invalid JSON"})
             code, payload = pb.submit_run(data.get("folder"), data.get("batch"),
                                           data.get("threads"))
+            return self._json(code, payload)
+        if path in ("/api/pesticide/check", "/api/pesticide/approve"):
+            n = int(self.headers.get("Content-Length", "0") or 0)
+            try:
+                data = json.loads(self.rfile.read(n) or b"{}")
+            except json.JSONDecodeError:
+                return self._json(400, {"error": "invalid JSON"})
+            if path.endswith("/check"):
+                try:
+                    raw = base64.b64decode(data.get("xlsx_base64", ""))
+                except Exception:
+                    return self._json(400, {"error": "invalid base64 payload"})
+                code, payload = pest.check(raw, data.get("filename", "upload.xlsx"))
+            else:
+                code, payload = pest.approve(data)
             return self._json(code, payload)
         return self._send(404, b"Not found", "text/plain")
 
