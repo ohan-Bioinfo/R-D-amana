@@ -5,7 +5,7 @@ import sys, os, json, tempfile
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from pathlib import Path
 import openpyxl
-from check import run_batch, approve_batch, BATCHES
+from check import run_batch, approve_batch, BATCHES, _parse_conc
 
 HEADERS = ["Sample ID", "Sample Name", "Detected Pesticide Name", "Concentration (ppm)"]
 ROWS = [
@@ -58,6 +58,37 @@ def test_approve_writes_audit():
         approve_batch({"batch_id": bid, "reviewer": "Dr. X", "overrides": [], "new_mappings": []})
         audit = json.loads((BATCHES / bid / "audit.json").read_text(encoding="utf-8"))
         assert audit["reviewer"] == "Dr. X" and "timestamp" in audit
+
+def test_parse_conc_nd_variants():
+    # I1: case-insensitive ND, trailing-dot, and <LOQ/<LOD all resolve to not-detected.
+    for tok in ["ND", "nd", "N.D.", "Nd", "<LOQ", "< LOD", "غير موجود"]:
+        val, is_nd = _parse_conc(tok)
+        assert is_nd is True, f"{tok!r} should be ND, got {(val, is_nd)}"
+    assert _parse_conc("0.5") == (0.5, False)
+
+def test_approve_rejects_bad_batch_id():
+    # I3: path traversal via client-supplied batch_id must be refused.
+    res = approve_batch({"batch_id": "../../etc/evil", "reviewer": "x",
+                         "overrides": [], "new_mappings": []})
+    assert "error" in res
+
+def test_approve_requires_override_reason():
+    with tempfile.TemporaryDirectory() as d:
+        p = Path(d) / "s.xlsx"; _xlsx(ROWS, HEADERS, p)
+        bid = run_batch(str(p))["batch_id"]
+        res = approve_batch({"batch_id": bid, "reviewer": "x",
+                             "overrides": [{"row_index": 0, "verdict": "conforming"}],  # no reason
+                             "new_mappings": []})
+        assert "error" in res and "reason" in res["error"].lower()
+
+def test_approve_out_of_range_override_no_crash():
+    with tempfile.TemporaryDirectory() as d:
+        p = Path(d) / "s.xlsx"; _xlsx(ROWS, HEADERS, p)
+        bid = run_batch(str(p))["batch_id"]
+        res = approve_batch({"batch_id": bid, "reviewer": "x",
+                             "overrides": [{"row_index": 9999, "verdict": "conforming", "reason": "x"}],
+                             "new_mappings": []})
+        assert "error" in res  # rejected cleanly, not an IndexError/500
 
 def test_approve_appends_mapping():
     with tempfile.TemporaryDirectory() as d:

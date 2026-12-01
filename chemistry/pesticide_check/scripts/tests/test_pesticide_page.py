@@ -27,6 +27,11 @@ def test_page_filter_chips():
 def test_landing_links_page():
     assert "reports/pesticide-check.html" in LANDING.read_text(encoding="utf-8")
 
+def test_page_has_override_control():
+    # I5: per-row verdict override with a reason field must exist in the UI.
+    html = PAGE.read_text(encoding="utf-8")
+    assert 'class="ovr-verdict"' in html and 'class="ovr-reason"' in html
+
 
 def main():
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]

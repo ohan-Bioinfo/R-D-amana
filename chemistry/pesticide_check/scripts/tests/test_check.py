@@ -50,6 +50,28 @@ def test_unmatched_commodity():
     r = check_result(0.5, False, M("2.4-D"), M(None), REF)
     assert r["verdict"] == "needs_review" and r["needs_review"] is True
 
+def test_prohibited_substance_no_mrl_needs_review():
+    # C1: Aldrin is prohibited (infant row) but Apple has no MRL row -> must NOT
+    # fall to default-0.01 and pass; a banned substance with no limit -> needs_review.
+    r = check_result(0.009, False, M("Aldrin and dieldrin, expressed as dieldrin"),
+                     M("Apple"), REF)
+    assert r["verdict"] == "needs_review" and r["rule"] == "prohibited-no-mrl"
+
+def test_missing_concentration_needs_review():
+    # M4: a non-ND, unparseable/blank concentration must not be silently conforming.
+    r = check_result(None, False, M("2.4-D"), M("Citrus fruits"), REF)
+    assert r["verdict"] == "needs_review" and r["rule"] == "missing-concentration"
+
+def test_mrl_conflict_stricter_wins():
+    # I2: duplicate (substance, commodity) rows with different MRLs -> keep the stricter.
+    idx = ReferenceIndex(pd.DataFrame([
+        {"substance": "Methyl Bromide", "commodity": "Tree nuts", "mrl_mgkg": 10.0,
+         "remark": "", "is_lod": False, "is_prohibited": False},
+        {"substance": "Methyl Bromide", "commodity": "Tree nuts", "mrl_mgkg": 0.01,
+         "remark": "", "is_lod": False, "is_prohibited": False},
+    ]))
+    assert idx.lookup("Methyl Bromide", "Tree nuts")["mrl_mgkg"] == 0.01
+
 
 def main():
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]

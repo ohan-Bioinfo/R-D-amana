@@ -46,6 +46,8 @@ th{font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted
 .v-needs_review{background:rgba(176,121,31,.14);color:var(--review)}
 .sugg{font-size:12px;margin-top:4px}
 .sugg select,.sugg input{font:inherit;font-size:12px;padding:4px 6px;border:1px solid var(--hair);border-radius:8px;max-width:220px}
+.ovr-verdict,.ovr-reason{font:inherit;font-size:12px;padding:4px 6px;border:1px solid var(--hair);border-radius:8px;display:block}
+.ovr-reason{margin-top:5px;max-width:160px}
 .row-hidden{display:none}
 .approve-bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px}
 .approve-bar input[type=text]{font:inherit;padding:9px 12px;border:1px solid var(--hair);border-radius:10px;min-width:220px}
@@ -92,6 +94,7 @@ a.back{color:var(--peri);font-size:13px;text-decoration:none}
         <thead><tr>
           <th>العينة · Sample</th><th>المبيد · Pesticide</th><th>العينة/السلعة · Commodity</th>
           <th>التركيز ppm</th><th>MRL · GSO</th><th>القاعدة · Rule</th><th>الحكم · Verdict</th>
+          <th>تجاوز · Override</th>
         </tr></thead>
         <tbody id="verdict-rows"></tbody>
       </table>
@@ -180,6 +183,15 @@ function renderRows(){
       <td>${esc(mrl)}${rem}</td>
       <td class="mono">${esc(r.rule)}</td>
       <td><span class="verdict v-${r.verdict}">${({conforming:'مطابق',non_conforming:'غير مطابق',needs_review:'قيد المراجعة'})[r.verdict]}</span></td>
+      <td>
+        <select class="ovr-verdict" data-ri="${r.row_index}">
+          <option value="">— لا تجاوز —</option>
+          <option value="conforming">مطابق</option>
+          <option value="non_conforming">غير مطابق</option>
+          <option value="needs_review">قيد المراجعة</option>
+        </select>
+        <input class="ovr-reason" data-ri="${r.row_index}" type="text" placeholder="السبب · reason">
+      </td>
     </tr>`;
   }).join('');
 }
@@ -203,11 +215,24 @@ $('#approveBtn').addEventListener('click', async () => {
         new_mappings.push({type:'alias', key:row.pesticide, value:sel.value});
     }
   });
+  // collect per-row verdict overrides; a changed verdict needs a reason
+  const overrides = [];
+  let missingReason = false;
+  document.querySelectorAll('.ovr-verdict').forEach(sel => {
+    if(sel.value){
+      const ri = +sel.dataset.ri;
+      const reasonEl = document.querySelector(`.ovr-reason[data-ri="${ri}"]`);
+      const reason = (reasonEl ? reasonEl.value : '').trim();
+      if(!reason) missingReason = true;
+      overrides.push({row_index: ri, verdict: sel.value, reason});
+    }
+  });
+  if(missingReason){ $('#approveMsg').textContent='سبب التجاوز مطلوب لكل حكم مُعدَّل · override reason required'; $('#approveMsg').className='msg err'; return; }
   $('#approveMsg').textContent = 'جارٍ الاعتماد… · Approving…'; $('#approveMsg').className='msg';
   try{
     const resp = await fetch('/api/pesticide/approve', {method:'POST',
       headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({batch_id:BATCH, reviewer, overrides:[], new_mappings})});
+      body: JSON.stringify({batch_id:BATCH, reviewer, overrides, new_mappings})});
     const data = await resp.json();
     if(!resp.ok || data.error) throw new Error(data.error || ('HTTP '+resp.status));
     $('#approveMsg').textContent = 'تم الاعتماد وحُفظ التقرير · Approved & saved: ' + (data.approved_xlsx||'');

@@ -11,6 +11,7 @@ numeric MRL -> default 0.01 for an unlisted (substance, commodity).
 from __future__ import annotations
 import json
 import os
+import re
 import sys
 import time
 from pathlib import Path
@@ -25,6 +26,7 @@ from match import (match_substance, match_commodity, load_aliases,  # noqa: E402
 from _common import parse_nd_to_float  # noqa: E402
 
 BATCHES = Path(__file__).resolve().parents[1] / "batches"
+_BID_RE = re.compile(r"^\d{8}T\d{6}-[0-9a-f]{4}$")   # matches _batch_id() output
 
 # Logical field -> accepted header aliases (chem_pesticides.yaml style).
 COLUMN_ALIASES = {
@@ -64,9 +66,21 @@ class ReferenceIndex:
         self._by_key: dict[tuple[str, str], dict] = {}
         self._substances: list[str] = list(dict.fromkeys(df["substance"].tolist()))
         self._commodities: list[str] = list(dict.fromkeys(df["commodity"].tolist()))
+        self._prohibited_subs: set[str] = set()
         for row in df.to_dict("records"):
-            self._by_key.setdefault(
-                (normalize_name(row["substance"]), normalize_commodity(row["commodity"])), row)
+            nsub, ncom = normalize_name(row["substance"]), normalize_commodity(row["commodity"])
+            if bool(row.get("is_prohibited")):
+                self._prohibited_subs.add(nsub)
+            key = (nsub, ncom)
+            prev = self._by_key.get(key)
+            if prev is None:
+                self._by_key[key] = row
+            else:
+                # Same pair listed twice with different limits -> keep the STRICTER
+                # (smaller) numeric MRL; never arbitrarily drop the safer one (I2).
+                pm, nm = _num(prev.get("mrl_mgkg")), _num(row.get("mrl_mgkg"))
+                if pm is not None and nm is not None and nm < pm:
+                    self._by_key[key] = row
 
     @classmethod
     def from_parquet(cls, path: Path = OUT_PARQUET) -> "ReferenceIndex":
@@ -80,6 +94,9 @@ class ReferenceIndex:
 
     def commodities(self) -> list[str]:
         return self._commodities
+
+    def is_prohibited_substance(self, substance: str) -> bool:
+        return normalize_name(substance) in self._prohibited_subs
 
 
 def _verdict(verdict, rule, mrl_value=None, remark="", reason="", needs_review=False):
@@ -119,6 +136,11 @@ def check_result(conc_ppm: float | None, is_nd: bool,
     if is_nd:
         return _verdict("conforming", "nd", reason="not detected")
 
+    if conc_ppm is None:                     # non-ND but blank/unparseable number (M4)
+        return _verdict("needs_review", "missing-concentration",
+                        reason="concentration missing or unparseable — cannot judge",
+                        needs_review=True)
+
     if row is not None and bool(row.get("is_prohibited")):
         return _verdict("non_conforming", "prohibited",
                         reason="prohibited substance detected (presence forbidden)")
@@ -129,15 +151,34 @@ def check_result(conc_ppm: float | None, is_nd: bool,
         if mrl is None:                      # row exists but no usable numeric limit
             return _verdict("needs_review", "unparseable-mrl", remark=remark,
                             reason="GSO row has no usable numeric MRL", needs_review=True)
-        verdict = "non_conforming" if (conc_ppm is not None and conc_ppm > mrl) else "conforming"
+        verdict = "non_conforming" if conc_ppm > mrl else "conforming"
         note = " (limit at the detection level)" if row.get("is_lod") else ""
         return _verdict(verdict, "mrl", mrl_value=mrl, remark=remark,
                         reason=f"{conc_ppm} vs MRL {mrl} mg/kg{note}")
 
-    # matched substance+commodity but no GSO row -> policy default
-    verdict = "non_conforming" if (conc_ppm is not None and conc_ppm > default_mrl) else "conforming"
+    # No GSO row for this (substance, commodity). A substance on the prohibited list
+    # must never silently pass via the 0.01 default -> escalate to human (C1).
+    if ref.is_prohibited_substance(substance):
+        return _verdict("needs_review", "prohibited-no-mrl",
+                        reason="prohibited-list substance with no MRL for this commodity "
+                               "— needs human decision", needs_review=True)
+
+    verdict = "non_conforming" if conc_ppm > default_mrl else "conforming"
     return _verdict(verdict, "default-0.01", mrl_value=default_mrl,
                     reason=f"no GSO MRL for this pair; default {default_mrl} mg/kg applied")
+
+
+_ND_RE = re.compile(r"^(n\.?d\.?|not\s*detected|<\s*lo[qd])$", re.I)
+_ND_AR = {"غير موجود", "غير موجودة", "غيرموجودة"}
+
+
+def _parse_conc(raw) -> tuple[float | None, bool]:
+    """Concentration parse that recognises not-detected more liberally than the
+    shared helper: case-insensitive ND / N.D. and <LOQ/<LOD, plus Arabic tokens."""
+    s = ("" if raw is None else str(raw)).strip()
+    if s in _ND_AR or _ND_RE.match(s.replace(" ", "")):
+        return 0.0, True
+    return parse_nd_to_float(raw)
 
 
 # --------------------------------------------------------------------------- #
@@ -191,7 +232,7 @@ def run_batch(xlsx_path: str) -> dict:
 
     rows, summary = [], {"conforming": 0, "non_conforming": 0, "needs_review": 0}
     for i, rec in enumerate(df.to_dict("records")):
-        conc, is_nd = parse_nd_to_float(g(rec, "concentration_ppm"))
+        conc, is_nd = _parse_conc(g(rec, "concentration_ppm"))
         subj = match_substance(g(rec, "pesticide_name") or "", subs, aliases)
         comm = match_commodity(g(rec, "sample_category") or "", g(rec, "sample_name") or "", comms, cmap)
         v = check_result(conc, is_nd, subj, comm, ref)
@@ -241,17 +282,28 @@ def approve_batch(payload: dict,
                   cmap_path: Path = REF_DIR / "gso_commodity_map.csv",
                   alias_path: Path = REF_DIR / "pesticide_aliases.csv") -> dict:
     bid = payload.get("batch_id", "")
-    bdir = BATCHES / bid
+    if not _BID_RE.match(bid):               # reject path traversal / malformed ids (I3)
+        return {"error": f"invalid batch id: {bid!r}"}
+    bdir = (BATCHES / bid).resolve()
+    if BATCHES.resolve() not in bdir.parents:  # defence in depth: stay inside batches/
+        return {"error": "batch id escapes batches directory"}
     vfile = bdir / "verdicts.json"
     if not vfile.exists():
         return {"error": f"unknown batch: {bid}"}
     data = json.loads(vfile.read_text(encoding="utf-8"))
     rows = data["rows"]
 
-    for ov in payload.get("overrides", []):
-        idx = ov["row_index"]
+    for ov in payload.get("overrides", []):        # validate every override (I4/I5)
+        idx = ov.get("row_index")
+        if not isinstance(idx, int) or not (0 <= idx < len(rows)):
+            return {"error": f"override row_index out of range: {idx}"}
+        if ov.get("verdict") not in ("conforming", "non_conforming", "needs_review"):
+            return {"error": f"invalid override verdict: {ov.get('verdict')!r}"}
+        reason = (ov.get("reason") or "").strip()
+        if not reason:
+            return {"error": "override reason is required"}
         rows[idx]["verdict"] = ov["verdict"]
-        rows[idx]["override_reason"] = ov.get("reason", "")
+        rows[idx]["override_reason"] = reason
         rows[idx]["overridden"] = True
 
     for m in payload.get("new_mappings", []):
