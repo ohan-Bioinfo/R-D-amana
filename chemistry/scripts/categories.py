@@ -118,7 +118,8 @@ NAME_KEYWORDS = [
     # nuts → sweets (REVERSED 2026-07-04). "سوداني" catches both "فول سوداني" and
     # "فول السوداني" (with the ال article) before the plain "فول"→cereal rule.
     ("لوز", C_SWEET), ("فستق", C_SWEET), ("كاجو", C_SWEET), ("بندق", C_SWEET),
-    ("جوز", C_SWEET), ("مكسرات", C_SWEET), ("ترمس", C_SWEET),
+    ("جوز", C_SWEET), ("عين الجمل", C_SWEET), ("عين جمل", C_SWEET),  # walnut synonyms
+    ("مكسرات", C_SWEET), ("ترمس", C_SWEET),
     ("فول سوداني", C_SWEET), ("سوداني", C_SWEET), ("صنوبر", C_SWEET), ("بيكان", C_SWEET),
     # sesame → miscellaneous (REVERSED). Tahini stays a sauce/spice.
     ("طحينة", C_SPICE), ("طحينه", C_SPICE), ("سمسم", C_MISC),

@@ -40,4 +40,8 @@ check(C.name_group("بهارات سمك", C.C_SPICE, "s-1"), "بهارات سم�
 cat, _ = C.classify("food_chemistry", None, "كشنة بهارات", "spic-0001-r01")
 check(cat, C.C_SPICE, "كشنة -> spices")
 
+# walnut written as «عين الجمل» (synonym for جوز) is a nut -> sweets, not Others
+cat, _ = C.classify("aflatoxins", "المكسرات", "عين الجمل نيء", "c-nut-26-10-1969")
+check(cat, C.C_SWEET, "عين الجمل (walnut) -> sweets/nuts")
+
 print("ALL PASS")

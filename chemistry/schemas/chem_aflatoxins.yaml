@@ -3,6 +3,7 @@ section: aflatoxins
 applies_to:
   2024: "Aflatoxins.xlsx"
   2025: "Copy of  Aflatoxins 2025.xlsx"
+  2026: "Aflatoxins 2026.xlsx"   # built from the Sep-Oct 2026 export via csv_to_raw_xlsx.py
 
 skip_sheets:
   - draft
