@@ -1,9 +1,17 @@
-# Pesticide-Residue MRL Conformity Agent (v1)
+# Pesticide-Residue MRL Conformity Agent (v1.1 — stateless)
 
 Upload an Excel of pesticide-residue results (LC-MS/MS & GC-MS/MS) and get a
 per-result **conforming / non-conforming / needs-review** verdict against the
-approved **GSO 382:2021** MRLs, then review, correct name/commodity matches,
-and approve. Deterministic rules engine — no LLM, no network in the decision path.
+approved **GSO 382:2021** MRLs, instantly, in the browser. Deterministic rules
+engine — no LLM, no network in the decision path.
+
+**Standalone & stateless by design:** no LIMS integration, no reading of the
+historical chemistry data, and **nothing is persisted** — results live only in
+the browser (refresh = clean slate; download a CSV to keep a copy). The *only*
+thing that survives a request is the curated **learning**: when a specialist
+confirms a name/commodity match it is appended to `reference/*.csv` so future
+predictions improve, and a "Remember & re-check" re-runs the same file with the
+new mapping applied.
 
 - **Design spec:** `docs/superpowers/specs/2026-12-01-pesticide-mrl-conformity-agent-design.md`
 - **Plan:** `docs/superpowers/plans/2026-12-01-pesticide-mrl-agent.md`
@@ -19,12 +27,11 @@ chemistry/pesticide_check/
   scripts/
     build_mrl_db.py            # reference CSV -> reference_db/gso_mrl_2021.parquet
     match.py                   # name/commodity normalize + alias + fuzzy suggestions
-    check.py                   # rules engine + batch runner + CLI (check / approve)
+    check.py                   # rules engine + stateless batch runner + learn + CLI (check / learn)
     tests/                     # plain-python assert tests (run with the venv python)
   reference_db/gso_mrl_2021.parquet   # built reference (5,350 rows)
-  batches/<batch_id>/          # runtime: input.xlsx, verdicts.json, approved.xlsx, audit.json  [git-ignored]
 pesticide_bridge.py            # repo-root stdlib bridge: server.py -> venv CLI
-chemistry/reports/pesticide-check.html   # the upload/review/approve page
+chemistry/reports/pesticide-check.html   # the upload / results / download page (stateless)
 ```
 
 ## Build / run

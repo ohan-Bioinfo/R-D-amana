@@ -1,11 +1,11 @@
-"""Task 4 tests — batch runner, approve/audit, CLI helpers.
+"""Task 4 (stateless) tests — batch runner, learn, CLI helpers.
 Run: microbiology/.venv/bin/python chemistry/pesticide_check/scripts/tests/test_batch.py
 """
-import sys, os, json, tempfile
+import sys, os, tempfile
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from pathlib import Path
 import openpyxl
-from check import run_batch, approve_batch, BATCHES, _parse_conc
+from check import run_batch, learn, _parse_conc
 
 HEADERS = ["Sample ID", "Sample Name", "Detected Pesticide Name", "Concentration (ppm)"]
 ROWS = [
@@ -31,6 +31,13 @@ def test_run_batch_summary():
         res = run_batch(str(p))
         assert res["summary"] == {"conforming": 2, "non_conforming": 2, "needs_review": 1}, res.get("summary") or res
 
+def test_run_batch_is_stateless():
+    # No server-side persistence: result is just rows + summary, no batch id / file.
+    with tempfile.TemporaryDirectory() as d:
+        p = Path(d) / "s.xlsx"; _xlsx(ROWS, HEADERS, p)
+        res = run_batch(str(p))
+        assert set(res.keys()) == {"rows", "summary"}
+
 def test_continuation_forward_fill():
     with tempfile.TemporaryDirectory() as d:
         p = Path(d) / "s.xlsx"; _xlsx(ROWS, HEADERS, p)
@@ -51,55 +58,21 @@ def test_non_xlsx_rejected():
         res = run_batch(str(p))
         assert "error" in res
 
-def test_approve_writes_audit():
-    with tempfile.TemporaryDirectory() as d:
-        p = Path(d) / "s.xlsx"; _xlsx(ROWS, HEADERS, p)
-        bid = run_batch(str(p))["batch_id"]
-        approve_batch({"batch_id": bid, "reviewer": "Dr. X", "overrides": [], "new_mappings": []})
-        audit = json.loads((BATCHES / bid / "audit.json").read_text(encoding="utf-8"))
-        assert audit["reviewer"] == "Dr. X" and "timestamp" in audit
-
 def test_parse_conc_nd_variants():
-    # I1: case-insensitive ND, trailing-dot, and <LOQ/<LOD all resolve to not-detected.
     for tok in ["ND", "nd", "N.D.", "Nd", "<LOQ", "< LOD", "غير موجود"]:
         val, is_nd = _parse_conc(tok)
         assert is_nd is True, f"{tok!r} should be ND, got {(val, is_nd)}"
     assert _parse_conc("0.5") == (0.5, False)
 
-def test_approve_rejects_bad_batch_id():
-    # I3: path traversal via client-supplied batch_id must be refused.
-    res = approve_batch({"batch_id": "../../etc/evil", "reviewer": "x",
-                         "overrides": [], "new_mappings": []})
-    assert "error" in res
-
-def test_approve_requires_override_reason():
+def test_learn_appends_commodity_and_alias():
     with tempfile.TemporaryDirectory() as d:
-        p = Path(d) / "s.xlsx"; _xlsx(ROWS, HEADERS, p)
-        bid = run_batch(str(p))["batch_id"]
-        res = approve_batch({"batch_id": bid, "reviewer": "x",
-                             "overrides": [{"row_index": 0, "verdict": "conforming"}],  # no reason
-                             "new_mappings": []})
-        assert "error" in res and "reason" in res["error"].lower()
-
-def test_approve_out_of_range_override_no_crash():
-    with tempfile.TemporaryDirectory() as d:
-        p = Path(d) / "s.xlsx"; _xlsx(ROWS, HEADERS, p)
-        bid = run_batch(str(p))["batch_id"]
-        res = approve_batch({"batch_id": bid, "reviewer": "x",
-                             "overrides": [{"row_index": 9999, "verdict": "conforming", "reason": "x"}],
-                             "new_mappings": []})
-        assert "error" in res  # rejected cleanly, not an IndexError/500
-
-def test_approve_appends_mapping():
-    with tempfile.TemporaryDirectory() as d:
-        p = Path(d) / "s.xlsx"; _xlsx(ROWS, HEADERS, p)
-        bid = run_batch(str(p))["batch_id"]
-        cmap = Path(d) / "cmap.csv"; cmap.write_text("keyword,gso_commodity\n", encoding="utf-8")
-        approve_batch({"batch_id": bid, "reviewer": "X", "overrides": [],
-                       "new_mappings": [{"type": "commodity", "key": "rocket", "value": "Leafy vegetables"}]},
-                      cmap_path=cmap)
-        txt = cmap.read_text(encoding="utf-8")
-        assert "rocket" in txt and "Leafy vegetables" in txt
+        cmap = Path(d) / "cmap.csv"; alias = Path(d) / "alias.csv"
+        res = learn([{"type": "commodity", "key": "rocket leaves", "value": "Leafy vegetables"},
+                     {"type": "alias", "key": "glyphosat", "value": "Glyphosate"}],
+                    cmap_path=cmap, alias_path=alias)
+        assert res["learned"] == 2
+        assert "rocket leaves" in cmap.read_text(encoding="utf-8") and "Leafy vegetables" in cmap.read_text(encoding="utf-8")
+        assert "glyphosat" in alias.read_text(encoding="utf-8") and "Glyphosate" in alias.read_text(encoding="utf-8")
 
 
 def main():

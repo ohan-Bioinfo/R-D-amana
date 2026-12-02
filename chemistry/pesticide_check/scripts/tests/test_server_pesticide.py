@@ -49,12 +49,14 @@ def test_check_route():
         srv.shutdown()
 
 
-def test_batches_route():
+def test_learn_route():
     srv, port = _serve()
     try:
-        req = urllib.request.Request(f"http://127.0.0.1:{port}/api/pesticide/batches")
-        data = json.loads(urllib.request.urlopen(req, timeout=30).read())
-        assert isinstance(data, list)
+        body = json.dumps({"mappings": []}).encode()
+        req = urllib.request.Request(f"http://127.0.0.1:{port}/api/pesticide/learn",
+                                     data=body, method="POST")
+        data = json.loads(urllib.request.urlopen(req, timeout=60).read())
+        assert data.get("ok") is True
     finally:
         srv.shutdown()
 

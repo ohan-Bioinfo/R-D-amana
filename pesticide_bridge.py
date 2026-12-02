@@ -16,7 +16,6 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent
 VENV_PY = REPO / "microbiology" / ".venv" / "bin" / "python"
 CHECK = REPO / "chemistry" / "pesticide_check" / "scripts" / "check.py"
-BATCHES = REPO / "chemistry" / "pesticide_check" / "batches"
 
 
 def _run(args: list[str]) -> tuple[int, dict]:
@@ -46,30 +45,14 @@ def check(xlsx_bytes: bytes, filename: str) -> tuple[int, dict]:
             os.unlink(tmp)
 
 
-def approve(payload: dict) -> tuple[int, dict]:
+def learn(payload: dict) -> tuple[int, dict]:
+    """Persist confirmed name/commodity matches. payload: {mappings: [...]}."""
     tmp = None
     try:
         with tempfile.NamedTemporaryFile(suffix=".json", mode="w", encoding="utf-8", delete=False) as fh:
             json.dump(payload, fh, ensure_ascii=False)
             tmp = fh.name
-        return _run(["approve", tmp])
+        return _run(["learn", tmp])
     finally:
         if tmp and os.path.exists(tmp):
             os.unlink(tmp)
-
-
-def batches() -> list[dict]:
-    out: list[dict] = []
-    if not BATCHES.exists():
-        return out
-    for d in sorted(BATCHES.iterdir(), reverse=True):
-        vf = d / "verdicts.json"
-        if not vf.exists():
-            continue
-        try:
-            data = json.loads(vf.read_text(encoding="utf-8"))
-            out.append({"batch_id": data["batch_id"], "summary": data["summary"],
-                        "approved": (d / "audit.json").exists()})
-        except Exception:
-            continue
-    return out

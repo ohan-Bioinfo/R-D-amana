@@ -2,6 +2,16 @@
 
 **Date:** 2026-12-01 · **Branch:** `pesticide-mrl-agent` (suggested) · **Status:** APPROVED (2026-12-01), spec-review corrections applied — building v1
 
+**v1.1 revision (2026-12-02):** per user direction the tool is **standalone and
+stateless** — no LIMS integration, no reading of historical chemistry data, and
+**nothing is persisted**. The server-side approve/audit + saved-batches flow (§5,
+§9) is **removed**; results are returned inline and shown in the browser (refresh
+clears; a client-side CSV download replaces the saved report). The only persisted
+state is the curated **learning**: a lightweight `/api/pesticide/learn` appends a
+confirmed name/commodity match to `reference/*.csv`, and the page re-runs the same
+file to resolve those rows. The page gains a pipeline figure and a reference panel.
+The reference DB, matching, and strict-comparison rules engine are unchanged.
+
 **Input approach (confirmed):** v1 = specialist **uploads the machine results Excel**
 and we parse/compare against local GSO data. Later phases may add snapshot-a-photo
 or a direct machine link, and the online EU/UK sources. Build now against **local

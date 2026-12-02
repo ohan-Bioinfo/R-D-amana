@@ -13,7 +13,6 @@ import json
 import os
 import re
 import sys
-import time
 from pathlib import Path
 
 import pandas as pd
@@ -25,8 +24,8 @@ from match import (match_substance, match_commodity, load_aliases,  # noqa: E402
                    load_commodity_map, normalize_name, normalize_commodity, REF_DIR)
 from _common import parse_nd_to_float  # noqa: E402
 
-BATCHES = Path(__file__).resolve().parents[1] / "batches"
-_BID_RE = re.compile(r"^\d{8}T\d{6}-[0-9a-f]{4}$")   # matches _batch_id() output
+# Stateless by design: results are returned inline and never persisted. The only
+# thing that outlives a request is the curated learning in reference/*.csv.
 
 # Logical field -> accepted header aliases (chem_pesticides.yaml style).
 COLUMN_ALIASES = {
@@ -200,10 +199,6 @@ def _resolve_columns(cols: list[str]) -> tuple[dict[str, str], list[str]]:
     return mapping, missing
 
 
-def _batch_id() -> str:
-    return time.strftime("%Y%m%dT%H%M%S") + "-" + os.urandom(2).hex()
-
-
 def run_batch(xlsx_path: str) -> dict:
     path = Path(xlsx_path)
     if path.suffix.lower() != ".xlsx":
@@ -255,88 +250,45 @@ def run_batch(xlsx_path: str) -> dict:
         })
         summary[v["verdict"]] += 1
 
-    bid = _batch_id()
-    bdir = BATCHES / bid
-    bdir.mkdir(parents=True, exist_ok=True)
-    try:
-        import shutil
-        shutil.copy(path, bdir / "input.xlsx")
-    except Exception:
-        pass
-    result = {"batch_id": bid, "rows": rows, "summary": summary}
-    (bdir / "verdicts.json").write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
-    return result
+    return {"rows": rows, "summary": summary}   # stateless: nothing written to disk
 
 
-def _append_mapping(path: Path, key: str, value: str) -> None:
+_MAP_HEADERS = {"commodity": ["keyword", "gso_commodity"], "alias": ["uploaded", "gso_substance"]}
+
+
+def _append_mapping(path: Path, key: str, value: str, header: list[str]) -> None:
     import csv
     new = not path.exists() or path.stat().st_size == 0
     with open(path, "a", encoding="utf-8", newline="") as fh:
         w = csv.writer(fh)
         if new:
-            w.writerow(["keyword", "gso_commodity"])
+            w.writerow(header)
         w.writerow([key, value])
 
 
-def approve_batch(payload: dict,
-                  cmap_path: Path = REF_DIR / "gso_commodity_map.csv",
-                  alias_path: Path = REF_DIR / "pesticide_aliases.csv") -> dict:
-    bid = payload.get("batch_id", "")
-    if not _BID_RE.match(bid):               # reject path traversal / malformed ids (I3)
-        return {"error": f"invalid batch id: {bid!r}"}
-    bdir = (BATCHES / bid).resolve()
-    if BATCHES.resolve() not in bdir.parents:  # defence in depth: stay inside batches/
-        return {"error": "batch id escapes batches directory"}
-    vfile = bdir / "verdicts.json"
-    if not vfile.exists():
-        return {"error": f"unknown batch: {bid}"}
-    data = json.loads(vfile.read_text(encoding="utf-8"))
-    rows = data["rows"]
-
-    for ov in payload.get("overrides", []):        # validate every override (I4/I5)
-        idx = ov.get("row_index")
-        if not isinstance(idx, int) or not (0 <= idx < len(rows)):
-            return {"error": f"override row_index out of range: {idx}"}
-        if ov.get("verdict") not in ("conforming", "non_conforming", "needs_review"):
-            return {"error": f"invalid override verdict: {ov.get('verdict')!r}"}
-        reason = (ov.get("reason") or "").strip()
-        if not reason:
-            return {"error": "override reason is required"}
-        rows[idx]["verdict"] = ov["verdict"]
-        rows[idx]["override_reason"] = reason
-        rows[idx]["overridden"] = True
-
-    for m in payload.get("new_mappings", []):
-        if m.get("type") == "commodity":
-            _append_mapping(cmap_path, m["key"], m["value"])
-        elif m.get("type") == "alias":
-            _append_mapping(alias_path, m["key"], m["value"])
-
-    export_cols = ["sample_id", "sample_name", "pesticide", "matched_substance",
-                   "commodity_matched", "concentration_ppm", "mrl_value", "rule",
-                   "verdict", "reason"]
-    pd.DataFrame([{c: r.get(c) for c in export_cols} for r in rows]).to_excel(
-        bdir / "approved.xlsx", index=False)
-
-    audit = {
-        "batch_id": bid,
-        "reviewer": payload.get("reviewer", ""),
-        "timestamp": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
-        "summary": data.get("summary"),
-        "overrides": payload.get("overrides", []),
-        "new_mappings": payload.get("new_mappings", []),
-    }
-    (bdir / "audit.json").write_text(json.dumps(audit, ensure_ascii=False, indent=2), encoding="utf-8")
-    return {"ok": True, "approved_xlsx": str(bdir / "approved.xlsx"), "audit": audit}
+def learn(mappings: list[dict],
+          cmap_path: Path = REF_DIR / "gso_commodity_map.csv",
+          alias_path: Path = REF_DIR / "pesticide_aliases.csv") -> dict:
+    """Persist confirmed matches so future predictions improve. The ONLY state that
+    survives a request. Each mapping: {type: 'commodity'|'alias', key, value}."""
+    learned = 0
+    for m in mappings or []:
+        t, key, value = m.get("type"), (m.get("key") or "").strip(), (m.get("value") or "").strip()
+        if not key or not value or t not in _MAP_HEADERS:
+            continue
+        path = cmap_path if t == "commodity" else alias_path
+        _append_mapping(path, key, value, _MAP_HEADERS[t])
+        learned += 1
+    return {"ok": True, "learned": learned}
 
 
 def main(argv: list[str]) -> int:
     if len(argv) >= 3 and argv[1] == "check":
         res = run_batch(argv[2])
-    elif len(argv) >= 3 and argv[1] == "approve":
-        res = approve_batch(json.loads(Path(argv[2]).read_text(encoding="utf-8")))
+    elif len(argv) >= 3 and argv[1] == "learn":
+        res = learn(json.loads(Path(argv[2]).read_text(encoding="utf-8")).get("mappings", []))
     else:
-        print(json.dumps({"error": "usage: check.py check <xlsx> | approve <payload.json>"}))
+        print(json.dumps({"error": "usage: check.py check <xlsx> | learn <payload.json>"}))
         return 2
     print(json.dumps(res, ensure_ascii=False))
     return 1 if "error" in res else 0

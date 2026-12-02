@@ -133,8 +133,6 @@ class Handler(BaseHTTPRequestHandler):
             return self._json(200, pb.folders())
         if path == "/api/pipeline/status":
             return self._json(200, pb.status())
-        if path == "/api/pesticide/batches":
-            return self._json(200, pest.batches())
         if path == "/genome/pipeline-report":
             qs = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
             rp = pb.report_path((qs.get("batch") or [""])[0])
@@ -181,8 +179,10 @@ class Handler(BaseHTTPRequestHandler):
             code, payload = pb.submit_run(data.get("folder"), data.get("batch"),
                                           data.get("threads"))
             return self._json(code, payload)
-        if path in ("/api/pesticide/check", "/api/pesticide/approve"):
+        if path in ("/api/pesticide/check", "/api/pesticide/learn"):
             n = int(self.headers.get("Content-Length", "0") or 0)
+            if n > 25 * 1024 * 1024:                       # bound upload size (~25 MB)
+                return self._json(413, {"error": "file too large (max 25 MB)"})
             try:
                 data = json.loads(self.rfile.read(n) or b"{}")
             except json.JSONDecodeError:
@@ -194,7 +194,7 @@ class Handler(BaseHTTPRequestHandler):
                     return self._json(400, {"error": "invalid base64 payload"})
                 code, payload = pest.check(raw, data.get("filename", "upload.xlsx"))
             else:
-                code, payload = pest.approve(data)
+                code, payload = pest.learn(data)
             return self._json(code, payload)
         return self._send(404, b"Not found", "text/plain")
 

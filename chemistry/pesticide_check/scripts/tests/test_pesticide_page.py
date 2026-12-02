@@ -1,7 +1,6 @@
-"""Task 7 tests — the upload/review/approve page + portal link.
+"""Page tests — stateless upload/results tool with reference panel + pipeline figure.
 Run: microbiology/.venv/bin/python chemistry/pesticide_check/scripts/tests/test_pesticide_page.py
 """
-import os
 from pathlib import Path
 REPO = Path(__file__).resolve().parents[4]
 PAGE = REPO / "chemistry" / "reports" / "pesticide-check.html"
@@ -13,9 +12,8 @@ def test_page_exists():
 
 def test_page_core_elements():
     html = PAGE.read_text(encoding="utf-8")
-    for token in ['dir="rtl"', 'type="file"', 'id="reviewer"',
-                  '/api/pesticide/check', '/api/pesticide/approve',
-                  'id="verdict-rows"']:
+    for token in ['dir="rtl"', 'type="file"', '/api/pesticide/check',
+                  '/api/pesticide/learn', 'id="verdict-rows"', 'id="downloadBtn"']:
         assert token in html, f"page missing: {token}"
 
 def test_page_filter_chips():
@@ -24,13 +22,20 @@ def test_page_filter_chips():
               'data-filter="needs_review"']:
         assert f in html, f"page missing filter chip: {f}"
 
+def test_page_reference_panel():
+    html = PAGE.read_text(encoding="utf-8")
+    assert 'id="reference"' in html and "GSO 382:2021" in html
+
+def test_page_pipeline_figure():
+    assert 'class="pipeline"' in PAGE.read_text(encoding="utf-8")
+
+def test_page_is_stateless_no_approval():
+    # approval/audit UI was removed in the stateless redesign
+    html = PAGE.read_text(encoding="utf-8")
+    assert 'id="reviewer"' not in html and 'ovr-verdict' not in html
+
 def test_landing_links_page():
     assert "reports/pesticide-check.html" in LANDING.read_text(encoding="utf-8")
-
-def test_page_has_override_control():
-    # I5: per-row verdict override with a reason field must exist in the UI.
-    html = PAGE.read_text(encoding="utf-8")
-    assert 'class="ovr-verdict"' in html and 'class="ovr-reason"' in html
 
 
 def main():

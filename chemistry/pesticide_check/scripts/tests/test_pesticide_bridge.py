@@ -38,6 +38,10 @@ def test_bad_bytes_error():
     code, res = pb.check(b"not a workbook", "x.xlsx")
     assert code >= 400 and "error" in res
 
+def test_learn_roundtrip():
+    code, res = pb.learn({"mappings": []})
+    assert code == 200 and res.get("ok") is True
+
 
 def main():
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
