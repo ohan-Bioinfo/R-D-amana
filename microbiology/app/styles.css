@@ -27,6 +27,7 @@
   --year23: #b96f3a;          /* copper */
   --year24: var(--brand-blue);  /* light blue */
   --year25: var(--green-700); /* brand green */
+  --year26: #6b4e9e;          /* violet */
 
   /* Data-semantic palette — consistent meaning across charts */
   --data-compliant:#649489; --data-indicator:#5a275e; --data-pathogen:#5a275e; --data-neutral:#64748b;
@@ -201,6 +202,7 @@ h2::before { content: "۞"; color: var(--gold-500); margin-right: 8px;
 .chip[data-value="2023"].active { background: var(--year23); border-color: var(--year23); color:#fff; }
 .chip[data-value="2024"].active { background: var(--year24); border-color: var(--year24); color:#fff; }
 .chip[data-value="2025"].active { background: var(--year25); border-color: var(--year25); color:#fff; }
+.chip[data-value="2026"].active { background: var(--year26); border-color: var(--year26); color:#fff; }
 .toggle-row { display: flex; gap: 12px; flex-wrap: wrap; }
 .toggle { padding: 6px 12px; background: #fff; border: 1px solid var(--line);
   border-radius: 8px; font-size: 12px; cursor: pointer; user-select: none; color: var(--fg); }
@@ -291,6 +293,7 @@ footer::before { content: "۞"; color: var(--gold-500); margin-right: 8px;
 .chip[data-value="2023"].active { background: var(--year23); border-color: var(--year23); }
 .chip[data-value="2024"].active { background: var(--year24); border-color: var(--year24); color: var(--ink-900); }
 .chip[data-value="2025"].active { background: var(--year25); border-color: var(--year25); }
+.chip[data-value="2026"].active { background: var(--year26); border-color: var(--year26); color:#fff; }
 
 /* Modal Drawer for Sample Records Inspection */
 .modal-backdrop { position: fixed; inset: 0; background: rgba(10, 25, 18, 0.7); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; z-index: 9999; padding: 20px; }
