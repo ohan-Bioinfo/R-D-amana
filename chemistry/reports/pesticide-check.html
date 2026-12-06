@@ -6,145 +6,192 @@
 <title>فحص متبقيات المبيدات · GSO 382:2021</title>
 <style>
 :root{
-  --green:#0f6a47; --peri:#3e6d9e; --peri-2:#70a5d9; --peri-ink:#24466b;
-  --field:#e7e8e0; --panel:#fbfcfa; --panel-2:#f4f6f1;
-  --ink:#1b2320; --muted:#6a736d; --hair:#d5dbd2;
-  --ok:#0f6a47; --ok-bg:rgba(15,106,71,.12);
-  --bad:#b4232a; --bad-bg:rgba(180,35,42,.12);
-  --review:#b0791f; --review-bg:rgba(176,121,31,.15);
+  --ink:#0e1726; --ink-2:#172238; --ink-3:#22304c;
+  --surface:#f4f6fb; --panel:#ffffff; --panel-2:#f7f9fd; --line:#e3e8f1;
+  --text:#101a2c; --muted:#5f6b80; --muted-2:#8793a6;
+  --onink:#eaf0fb; --onink-muted:#9fb0cc;
+  --accent:#5b8cff; --accent-2:#36d1c4; --accent-ink:#2f58c4;
+  --ok:#0f9d6b; --ok-bg:#e7f6ef; --ok-ring:rgba(15,157,107,.25);
+  --bad:#e5484d; --bad-bg:#fdecec; --bad-ring:rgba(229,72,77,.22);
+  --review:#c98a12; --review-bg:#fbf3e2; --review-ring:rgba(201,138,18,.25);
+  --grad:linear-gradient(115deg,var(--accent),var(--accent-2));
+  --shadow:0 1px 2px rgba(16,26,44,.04),0 8px 24px -12px rgba(16,26,44,.18);
+  --r:16px;
+  --sans:'IBM Plex Sans Arabic','Segoe UI',system-ui,-apple-system,sans-serif;
+  --disp:'Space Grotesk','IBM Plex Sans Arabic',system-ui,sans-serif;
 }
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--field);color:var(--ink);
-  font-family:'IBM Plex Sans Arabic','Space Grotesk',system-ui,-apple-system,sans-serif;
+html,body{margin:0}
+body{background:var(--surface);color:var(--text);font-family:var(--sans);line-height:1.55;
   -webkit-font-smoothing:antialiased}
-.wrap{max-width:1180px;margin:0 auto;padding:26px 20px 90px}
-a.back{color:var(--peri);font-size:13px;text-decoration:none}
-a.back:hover{text-decoration:underline}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px 96px}
+h1,h2,h3{font-family:var(--disp);font-weight:700;letter-spacing:-.4px;margin:0}
+.num{font-family:var(--disp);font-feature-settings:"tnum" 1}
 
-/* header */
-header.page{margin:10px 0 20px}
-header.page h1{font-family:'Space Grotesk',sans-serif;font-size:27px;margin:6px 0 4px;letter-spacing:-.3px}
-header.page .sub{font-size:13.5px;color:var(--muted);max-width:60ch;line-height:1.6}
+/* ---------- console hero ---------- */
+.hero{background:radial-gradient(120% 140% at 85% -10%,#1c2c4a 0%,var(--ink) 55%);
+  color:var(--onink);border-radius:0 0 26px 26px;padding:20px 0 30px;margin-bottom:26px;
+  position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;
+  background:radial-gradient(60% 80% at 92% 0%,rgba(54,209,196,.18),transparent 60%);pointer-events:none}
+.hero-in{max-width:1160px;margin:0 auto;padding:0 20px;position:relative}
+.crumb{display:inline-flex;align-items:center;gap:7px;color:var(--onink-muted);font-size:12.5px;
+  text-decoration:none;padding:7px 0}
+.crumb:hover{color:var(--onink)}
+.crumb .chev{width:6px;height:6px;border-inline-start:1.6px solid currentColor;border-block-start:1.6px solid currentColor;
+  transform:rotate(-135deg)}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;color:var(--onink);
+  background:rgba(91,140,255,.14);border:1px solid rgba(91,140,255,.3);border-radius:999px;padding:4px 12px;margin:4px 0 12px}
+.badge .dot{width:7px;height:7px;border-radius:50%;background:var(--grad);box-shadow:0 0 10px var(--accent-2)}
+.hero h1{font-size:clamp(24px,3.4vw,33px);color:#fff}
+.hero p{max-width:66ch;color:var(--onink-muted);font-size:14px;margin:9px 0 0}
 
-/* panels */
-.card{background:var(--panel);border:1px solid var(--hair);border-radius:16px;padding:20px 22px;margin-bottom:18px}
-.card h2{font-family:'Space Grotesk',sans-serif;font-size:16px;margin:0 0 4px}
-.card .k{font-size:12.5px;color:var(--muted);margin:0 0 14px;line-height:1.6}
+/* ---------- pipeline figure ---------- */
+.pipeline{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:22px}
+.step{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:13px;
+  padding:13px 14px;position:relative;transition:border-color .3s,background .3s,box-shadow .3s}
+.step .n{font-family:var(--disp);font-weight:700;font-size:12px;color:var(--ink);
+  width:25px;height:25px;border-radius:8px;background:var(--grad);display:grid;place-items:center;margin-bottom:9px}
+.step .t{font-weight:600;font-size:13.5px;color:#fff}
+.step .en{font-family:var(--disp);font-size:10px;color:var(--accent-2);letter-spacing:.2px}
+.step .d{font-size:11px;color:var(--onink-muted);margin-top:4px;line-height:1.45}
+.step::after{content:"";position:absolute;inset-inline-start:-10px;top:50%;width:12px;height:2px;
+  background:rgba(255,255,255,.14);transform:translateY(-50%)}
+.step:first-child::after{display:none}
+.pipeline.running .step{animation:pulse 1.5s ease-in-out infinite}
+.pipeline.running .step:nth-child(1){animation-delay:0s}
+.pipeline.running .step:nth-child(2){animation-delay:.18s}
+.pipeline.running .step:nth-child(3){animation-delay:.36s}
+.pipeline.running .step:nth-child(4){animation-delay:.54s}
+.pipeline.running .step:nth-child(5){animation-delay:.72s}
+@keyframes pulse{0%,100%{border-color:rgba(255,255,255,.09);box-shadow:none}
+  50%{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 0 22px -4px var(--accent)}}
+@media(max-width:760px){.pipeline{grid-template-columns:1fr 1fr}.step::after{display:none}}
 
-/* pipeline figure — a real 5-step sequence, RTL */
-.pipeline{display:flex;gap:0;flex-wrap:wrap;align-items:stretch}
-.step{flex:1 1 150px;min-width:140px;position:relative;padding:14px 14px 14px 26px;
-  display:flex;flex-direction:column;gap:5px}
-.step:not(:last-child)::after{content:"";position:absolute;inset-inline-start:-7px;top:50%;
-  width:14px;height:14px;transform:translateY(-50%) rotate(45deg);
-  border-inline-start:2px solid var(--peri-2);border-block-end:2px solid var(--peri-2);background:var(--panel)}
-.step .n{font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:700;color:var(--peri);
-  width:24px;height:24px;border-radius:7px;background:rgba(62,109,158,.12);display:grid;place-items:center}
-.step .t{font-weight:700;font-size:14px}
-.step .d{font-size:11.5px;color:var(--muted);line-height:1.5}
-.step .en{font-size:10.5px;color:var(--peri-ink);font-family:'Space Grotesk',sans-serif}
-@media(max-width:720px){.pipeline{flex-direction:column}
-  .step:not(:last-child)::after{inset-inline-start:18px;top:auto;bottom:-7px;transform:rotate(-45deg)}}
+/* ---------- cards ---------- */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;
+  margin-bottom:18px;box-shadow:var(--shadow)}
+.card h2{font-size:17px}
+.card .k{font-size:13px;color:var(--muted);margin:5px 0 0;line-height:1.6}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12px;color:var(--accent-ink);
+  background:var(--panel-2);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
 
-/* reference strip */
-.ref-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:4px}
-.ref{background:var(--panel-2);border:1px solid var(--hair);border-radius:11px;padding:12px 14px}
-.ref .v{font-family:'Space Grotesk',sans-serif;font-size:19px;font-weight:700;color:var(--peri-ink)}
-.ref .l{font-size:11.5px;color:var(--muted);line-height:1.45;margin-top:2px}
+/* ---------- dropzone + buttons ---------- */
+.drop{margin-top:16px;border:1.6px dashed #c3cde0;border-radius:14px;background:var(--panel-2);
+  padding:26px 20px;text-align:center;cursor:pointer;transition:border-color .2s,background .2s}
+.drop:hover,.drop.over{border-color:var(--accent);background:#eef3ff}
+.drop .ic{width:44px;height:44px;border-radius:12px;background:var(--grad);display:inline-grid;place-items:center;
+  color:#fff;font-size:20px;box-shadow:0 8px 20px -8px var(--accent)}
+.drop .big{font-weight:600;font-size:14.5px;margin-top:11px}
+.drop .sm{font-size:12px;color:var(--muted);margin-top:3px}
+.drop .fname{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--accent-ink);margin-top:8px;min-height:16px}
+.actions{display:flex;gap:11px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.btn{font:inherit;font-weight:600;cursor:pointer;border:1px solid transparent;border-radius:11px;
+  padding:11px 20px;font-size:14px;transition:transform .08s,box-shadow .2s,background .2s,opacity .2s;
+  display:inline-flex;align-items:center;gap:9px}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible{outline:3px solid rgba(91,140,255,.4);outline-offset:2px}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:0 10px 22px -10px var(--accent)}
+.btn-primary:hover{box-shadow:0 12px 26px -8px var(--accent)}
+.btn-primary:disabled{background:#cdd6e6;color:#fff;box-shadow:none;cursor:not-allowed}
+.btn-ghost{background:var(--panel);color:var(--text);border-color:var(--line)}
+.btn-ghost:hover{border-color:#c3cde0;background:var(--panel-2)}
+.btn .spin{width:15px;height:15px;border:2px solid rgba(255,255,255,.5);border-top-color:#fff;border-radius:50%;
+  animation:spin .7s linear infinite;display:none}
+.btn.loading .spin{display:inline-block}
+@keyframes spin{to{transform:rotate(360deg)}}
+.msg{font-size:13px;margin-top:12px}.msg.err{color:var(--bad)}.msg.ok{color:var(--ok)}
 
-/* upload */
-.up{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
-input[type=file]{font:inherit;font-size:13px}
-button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:10px 18px;font-weight:600}
-button.primary{background:var(--peri);color:#fff}
-button.primary:disabled{opacity:.45;cursor:not-allowed}
-button.ghost{background:var(--panel-2);color:var(--ink);border:1px solid var(--hair)}
-.mono{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12px;color:var(--muted)}
-.msg{font-size:13px;margin-top:10px}
-.msg.err{color:var(--bad)} .msg.ok{color:var(--ok)}
+/* ---------- reference ---------- */
+.ref-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:12px;margin-top:14px}
+.ref{background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:14px 15px}
+.ref .v{font-family:var(--disp);font-size:19px;font-weight:700;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.ref .l{font-size:11.5px;color:var(--muted);line-height:1.45;margin-top:3px}
 
-/* results */
-.result-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:4px}
-.summary{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0}
-.kpi{flex:1;min-width:150px;border-radius:12px;padding:13px 15px;border:1px solid var(--hair)}
-.kpi .n{font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:700;line-height:1}
-.kpi .l{font-size:12px;color:var(--muted);margin-top:4px}
-.kpi.ok{background:var(--ok-bg)} .kpi.bad{background:var(--bad-bg)} .kpi.review{background:var(--review-bg)}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}
-.chip{padding:6px 14px;border-radius:999px;border:1px solid var(--hair);background:var(--panel-2);font-size:13px;cursor:pointer}
-.chip.active{background:var(--peri);color:#fff;border-color:var(--peri)}
-.tbl{width:100%;overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:13px;min-width:820px}
-th,td{padding:9px 11px;border-bottom:1px solid var(--hair);text-align:start;vertical-align:top}
-th{font-size:11px;letter-spacing:.3px;color:var(--muted);font-weight:700}
-.verdict{display:inline-block;padding:3px 11px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+/* ---------- results ---------- */
+#resultCard{opacity:0;transform:translateY(10px);transition:opacity .45s,transform .45s}
+#resultCard.show{opacity:1;transform:none}
+.result-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:16px 0}
+@media(max-width:620px){.summary{grid-template-columns:1fr}}
+.kpi{border-radius:14px;padding:16px 18px;border:1px solid var(--line);position:relative;overflow:hidden}
+.kpi .n{font-size:30px;font-weight:700;line-height:1}
+.kpi .l{font-size:12.5px;color:var(--muted);margin-top:5px}
+.kpi.ok{background:var(--ok-bg);box-shadow:inset 0 0 0 1px var(--ok-ring)}.kpi.ok .n{color:var(--ok)}
+.kpi.bad{background:var(--bad-bg);box-shadow:inset 0 0 0 1px var(--bad-ring)}.kpi.bad .n{color:var(--bad)}
+.kpi.review{background:var(--review-bg);box-shadow:inset 0 0 0 1px var(--review-ring)}.kpi.review .n{color:var(--review)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 16px}
+.chip{padding:7px 15px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-size:13px;
+  cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.chip:hover{border-color:#c3cde0}
+.chip.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tbl{width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:13px}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:840px}
+th,td{padding:11px 13px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+thead th{background:var(--panel-2);font-size:11px;color:var(--muted);font-weight:700;position:sticky;top:0}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:var(--panel-2)}
+.verdict{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.verdict::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
 .v-conforming{background:var(--ok-bg);color:var(--ok)}
 .v-non_conforming{background:var(--bad-bg);color:var(--bad)}
 .v-needs_review{background:var(--review-bg);color:var(--review)}
-.note{font-size:11.5px;color:var(--muted);margin-top:3px}
-.sugg{margin-top:5px;display:flex;gap:6px;flex-wrap:wrap}
-.sugg select{font:inherit;font-size:12px;padding:4px 6px;border:1px solid var(--hair);border-radius:8px;max-width:220px}
-.row-hidden{display:none}
-.recheck-bar{margin-top:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.empty{color:var(--muted);font-size:13px;padding:8px 0}
+.note{font-size:11.5px;color:var(--muted-2);margin-top:3px}
+.sugg{margin-top:6px}
+.sugg select{font:inherit;font-size:12px;padding:5px 7px;border:1px solid var(--line);border-radius:8px;max-width:230px;background:var(--panel)}
+.recheck-bar{margin-top:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;
+  background:#eef3ff;border:1px solid #d5e0fb;border-radius:12px;padding:12px 15px}
+.recheck-bar .note{color:var(--accent-ink);margin:0}
+.empty{color:var(--muted);font-size:13px;padding:14px 0;text-align:center}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}
+  #resultCard{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="page">
-    <a class="back" href="../index.html">→ قسم الكيمياء · Chemistry</a>
+<div class="hero">
+  <div class="hero-in">
+    <a class="crumb" href="../index.html"><span class="chev"></span>قسم الكيمياء · Chemistry</a>
+    <div class="badge"><span class="dot"></span>وكيل ذكي للتحقق · AI conformity agent</div>
     <h1>فحص مطابقة متبقيات المبيدات</h1>
-    <div class="sub">ارفع جدول نتائج عينة جديدة (LC-MS/MS · GC-MS/MS) ليقارن النظام كل متبقٍّ
-      بالحد الأقصى المعتمد في المواصفة GSO 382:2021 ويعطيك الحكم فورًا. أداة مستقلة للتحقق فقط —
-      لا ترتبط بنظام LIMS ولا تحفظ أي بيانات؛ عند تحديث الصفحة تبدأ من جديد.</div>
-  </header>
-
-  <!-- PIPELINE FIGURE -->
-  <section class="card">
-    <h2>كيف يعمل · How it works</h2>
-    <p class="k">خمس خطوات من الملف إلى الحكم.</p>
-    <div class="pipeline">
-      <div class="step"><span class="n">١</span><span class="t">رفع الملف</span><span class="en">Upload Excel</span><span class="d">جدول النتائج بصيغة ‎.xlsx‎</span></div>
-      <div class="step"><span class="n">٢</span><span class="t">استخلاص النتائج</span><span class="en">Extract rows</span><span class="d">قراءة الأعمدة وملء صفوف المبيدات المتعددة لكل عينة</span></div>
-      <div class="step"><span class="n">٣</span><span class="t">المطابقة</span><span class="en">Match to GSO</span><span class="d">ربط اسم المبيد ونوع العينة بمرجع GSO؛ غير المؤكد يُعرض للمراجعة</span></div>
-      <div class="step"><span class="n">٤</span><span class="t">مقارنة بالحد</span><span class="en">Compare vs MRL</span><span class="d">مقارنة صارمة للتركيز بالحد الأقصى المسموح</span></div>
-      <div class="step"><span class="n">٥</span><span class="t">الحكم</span><span class="en">Verdict</span><span class="d">مطابق · غير مطابق · قيد المراجعة</span></div>
+    <p>ارفع جدول نتائج عينة جديدة (LC-MS/MS · GC-MS/MS) فيقارن الوكيل كل متبقٍّ بالحد الأقصى المعتمد في
+      المواصفة GSO 382:2021 ويصدر الحكم فورًا. أداة مستقلة للتحقق فقط — لا ترتبط بنظام LIMS ولا تحفظ أي بيانات؛
+      عند تحديث الصفحة تبدأ من جديد.</p>
+    <div class="pipeline" id="pipeline">
+      <div class="step"><div class="n">١</div><div class="t">رفع الملف</div><div class="en">Upload</div><div class="d">جدول النتائج ‎.xlsx‎</div></div>
+      <div class="step"><div class="n">٢</div><div class="t">استخلاص</div><div class="en">Extract</div><div class="d">قراءة الأعمدة وملء الصفوف المتصلة</div></div>
+      <div class="step"><div class="n">٣</div><div class="t">المطابقة</div><div class="en">Match</div><div class="d">ربط المبيد والنوع بمرجع GSO</div></div>
+      <div class="step"><div class="n">٤</div><div class="t">مقارنة بالحد</div><div class="en">Compare</div><div class="d">مقارنة صارمة بالـ MRL</div></div>
+      <div class="step"><div class="n">٥</div><div class="t">الحكم</div><div class="en">Verdict</div><div class="d">مطابق · غير مطابق · مراجعة</div></div>
     </div>
-  </section>
+  </div>
+</div>
 
+<div class="wrap">
   <!-- UPLOAD -->
   <section class="card">
     <h2>ارفع ملف النتائج · Upload results</h2>
-    <p class="k">الأعمدة المتوقعة: <span class="mono">Sample ID</span>, <span class="mono">Sample Name / Sample Category</span>,
-      <span class="mono">Detected Pesticide Name</span>, <span class="mono">Concentration (ppm)</span>.
+    <p class="k">الأعمدة المتوقعة: <span class="mono">Sample ID</span> · <span class="mono">Sample Name</span> ·
+      <span class="mono">Detected Pesticide Name</span> · <span class="mono">Concentration (ppm)</span>.
       «غير مكتشف» يُقبل بصيغ ND · N.D. · &lt;LOQ · غير موجود.</p>
-    <div class="up">
-      <input id="file" type="file" accept=".xlsx">
-      <button id="checkBtn" class="primary" disabled>فحص · Check</button>
-      <span id="fileName" class="mono"></span>
+    <input id="file" type="file" accept=".xlsx" hidden>
+    <div class="drop" id="drop">
+      <div class="ic">↑</div>
+      <div class="big">اسحب الملف هنا أو اضغط للاختيار</div>
+      <div class="sm">Drag an .xlsx here, or click to browse</div>
+      <div class="fname" id="fileName"></div>
+    </div>
+    <div class="actions">
+      <button id="checkBtn" class="btn btn-primary" disabled><span class="spin"></span><span>فحص النتائج · Check</span></button>
     </div>
     <div id="loadMsg" class="msg"></div>
-  </section>
-
-  <!-- REFERENCE -->
-  <section class="card" id="reference">
-    <h2>المرجع المعتمد · What it checks against</h2>
-    <p class="k">المصدر الوحيد للحدود هو المواصفة الخليجية <strong>GSO 382:2021</strong> — اللائحة الفنية للحدود القصوى
-      لمتبقيات مبيدات الآفات. نسخة محلية ثابتة، تعمل دون اتصال؛ مصادر EU/UK ستُضاف لاحقًا كلقطات مؤرّخة.</p>
-    <div class="ref-grid">
-      <div class="ref"><div class="v">5,350</div><div class="l">حدّ MRL · limits</div></div>
-      <div class="ref"><div class="v">590 × 376</div><div class="l">مبيد × نوع عينة · substances × commodities</div></div>
-      <div class="ref"><div class="v">ppm ≡ mg/kg</div><div class="l">لا تحويل للوحدات · no unit conversion</div></div>
-      <div class="ref"><div class="v">&gt; MRL</div><div class="l">مقارنة صارمة: أعلى من الحد ⟵ غير مطابق</div></div>
-      <div class="ref"><div class="v">0.01</div><div class="l">الحد الافتراضي لمبيد غير مُدرج · default mg/kg</div></div>
-    </div>
   </section>
 
   <!-- RESULTS -->
   <section class="card" id="resultCard" style="display:none">
     <div class="result-head">
-      <h2 style="margin:0">النتائج · Results</h2>
-      <button id="downloadBtn" class="ghost" type="button">تنزيل النتائج (CSV) · Download</button>
+      <h2>النتائج · Results</h2>
+      <button id="downloadBtn" class="btn btn-ghost" type="button">⤓ تنزيل (CSV)</button>
     </div>
     <div class="summary" id="summary"></div>
     <div class="chips" id="chips">
@@ -164,7 +211,21 @@ th{font-size:11px;letter-spacing:.3px;color:var(--muted);font-weight:700}
     </div>
     <div class="recheck-bar" id="recheckBar" style="display:none">
       <span class="note">اختر المطابقة الصحيحة للصفوف «قيد المراجعة» ثم:</span>
-      <button id="recheckBtn" class="primary" type="button">تذكّر وأعد الفحص · Remember &amp; re-check</button>
+      <button id="recheckBtn" class="btn btn-primary" type="button"><span class="spin"></span><span>تذكّر وأعد الفحص · Remember &amp; re-check</span></button>
+    </div>
+  </section>
+
+  <!-- REFERENCE -->
+  <section class="card" id="reference">
+    <h2>المرجع المعتمد · What it checks against</h2>
+    <p class="k">المصدر الوحيد للحدود هو المواصفة الخليجية <strong>GSO 382:2021</strong> — اللائحة الفنية للحدود القصوى
+      لمتبقيات مبيدات الآفات. نسخة محلية ثابتة تعمل دون اتصال؛ مصادر EU/UK تُضاف لاحقًا كلقطات مؤرّخة.</p>
+    <div class="ref-grid">
+      <div class="ref"><div class="v num">5,350</div><div class="l">حدّ MRL · limits</div></div>
+      <div class="ref"><div class="v num">590 × 376</div><div class="l">مبيد × نوع عينة · substances × commodities</div></div>
+      <div class="ref"><div class="v">ppm ≡ mg/kg</div><div class="l">لا تحويل للوحدات · no unit conversion</div></div>
+      <div class="ref"><div class="v">&gt; MRL</div><div class="l">مقارنة صارمة: أعلى من الحد ⟵ غير مطابق</div></div>
+      <div class="ref"><div class="v num">0.01</div><div class="l">الحد الافتراضي لمبيد غير مُدرج · default mg/kg</div></div>
     </div>
   </section>
 </div>
@@ -172,13 +233,21 @@ th{font-size:11px;letter-spacing:.3px;color:var(--muted);font-weight:700}
 <script>
 let ROWS = [], SUMMARY = null, LAST_FILE_B64 = null, LAST_FILE_NAME = null;
 const $ = s => document.querySelector(s);
-const fileEl = $('#file'), checkBtn = $('#checkBtn');
+const fileEl = $('#file'), checkBtn = $('#checkBtn'), drop = $('#drop');
+const pipe = $('#pipeline');
 const VLABEL = {conforming:'مطابق', non_conforming:'غير مطابق', needs_review:'قيد المراجعة'};
 
-fileEl.addEventListener('change', () => {
-  checkBtn.disabled = !fileEl.files.length;
-  $('#fileName').textContent = fileEl.files.length ? fileEl.files[0].name : '';
-});
+function setFile(f){
+  if(!f) return;
+  fileEl._picked = f;
+  checkBtn.disabled = false;
+  $('#fileName').textContent = f.name;
+}
+drop.addEventListener('click', () => fileEl.click());
+fileEl.addEventListener('change', () => setFile(fileEl.files[0]));
+['dragenter','dragover'].forEach(ev => drop.addEventListener(ev, e => {e.preventDefault(); drop.classList.add('over');}));
+['dragleave','drop'].forEach(ev => drop.addEventListener(ev, e => {e.preventDefault(); drop.classList.remove('over');}));
+drop.addEventListener('drop', e => { const f = e.dataTransfer.files[0]; if(f && f.name.endsWith('.xlsx')) setFile(f); });
 
 function b64(file){
   return new Promise((res, rej) => {
@@ -189,9 +258,9 @@ function b64(file){
   });
 }
 
-async function runCheck(){
-  $('#loadMsg').textContent = 'جارٍ الفحص… · Checking…'; $('#loadMsg').className = 'msg';
-  checkBtn.disabled = true;
+async function runCheck(btn){
+  $('#loadMsg').textContent = 'جارٍ تحليل النتائج… · Analyzing…'; $('#loadMsg').className = 'msg';
+  btn.classList.add('loading'); btn.disabled = true; pipe.classList.add('running');
   try{
     const resp = await fetch('/api/pesticide/check', {method:'POST',
       headers:{'Content-Type':'application/json'},
@@ -200,24 +269,26 @@ async function runCheck(){
     if(!resp.ok || data.error) throw new Error(data.error || ('HTTP '+resp.status));
     ROWS = data.rows; SUMMARY = data.summary;
     renderSummary(); renderRows();
-    $('#resultCard').style.display = ''; $('#loadMsg').textContent = '';
-    $('#resultCard').scrollIntoView({behavior:'smooth', block:'start'});
+    const card = $('#resultCard'); card.style.display = '';
+    requestAnimationFrame(() => card.classList.add('show'));
+    $('#loadMsg').textContent = '';
+    card.scrollIntoView({behavior:'smooth', block:'start'});
   }catch(e){ $('#loadMsg').textContent = 'خطأ · Error: ' + e.message; $('#loadMsg').className = 'msg err'; }
-  checkBtn.disabled = false;
+  btn.classList.remove('loading'); btn.disabled = false; pipe.classList.remove('running');
 }
 
 checkBtn.addEventListener('click', async () => {
-  const f = fileEl.files[0]; if(!f) return;
+  const f = fileEl._picked; if(!f) return;
   LAST_FILE_B64 = await b64(f); LAST_FILE_NAME = f.name;
-  runCheck();
+  runCheck(checkBtn);
 });
 
 function renderSummary(){
   const s = SUMMARY;
   $('#summary').innerHTML =
-    `<div class="kpi ok"><div class="n">${s.conforming}</div><div class="l">مطابق · Conforming</div></div>
-     <div class="kpi bad"><div class="n">${s.non_conforming}</div><div class="l">غير مطابق · Non-conforming</div></div>
-     <div class="kpi review"><div class="n">${s.needs_review}</div><div class="l">قيد المراجعة · Needs review</div></div>`;
+    `<div class="kpi ok"><div class="n num">${s.conforming}</div><div class="l">مطابق · Conforming</div></div>
+     <div class="kpi bad"><div class="n num">${s.non_conforming}</div><div class="l">غير مطابق · Non-conforming</div></div>
+     <div class="kpi review"><div class="n num">${s.needs_review}</div><div class="l">قيد المراجعة · Needs review</div></div>`;
 }
 
 function esc(v){ return (v==null?'':String(v)).replace(/[&<>"]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m])); }
@@ -250,11 +321,10 @@ function renderRows(){
       <td>${pest}</td><td>${comm}</td>
       <td>${r.is_nd?'ND':esc(r.concentration_ppm)}</td>
       <td>${esc(mrl)}${note}</td>
-      <td class="mono">${esc(r.rule)}</td>
+      <td><span class="mono">${esc(r.rule)}</span></td>
       <td><span class="verdict v-${r.verdict}">${VLABEL[r.verdict]}</span></td>
     </tr>`;
   }).join('');
-  // show the re-check bar only when there are needs_review rows
   $('#recheckBar').style.display = ROWS.some(r => r.verdict==='needs_review') ? '' : 'none';
 }
 
@@ -263,37 +333,28 @@ document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () =
   c.classList.add('active'); renderRows();
 }));
 
-// Remember confirmed matches, then re-run the same file so those rows resolve.
 $('#recheckBtn').addEventListener('click', async () => {
   const mappings = [];
   document.querySelectorAll('.sugg select').forEach(sel => {
-    if(sel.value){
-      mappings.push({
-        type: sel.dataset.kind === 'substance' ? 'alias' : 'commodity',
-        key: sel.dataset.key, value: sel.value});
-    }
+    if(sel.value) mappings.push({
+      type: sel.dataset.kind === 'substance' ? 'alias' : 'commodity',
+      key: sel.dataset.key, value: sel.value});
   });
   if(!mappings.length){ $('#loadMsg').textContent='اختر مطابقة واحدة على الأقل · pick at least one match'; $('#loadMsg').className='msg err'; return; }
   try{
-    await fetch('/api/pesticide/learn', {method:'POST', headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({mappings})});
-    await runCheck();   // re-run with the newly-learned mappings
+    await fetch('/api/pesticide/learn', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({mappings})});
+    await runCheck($('#recheckBtn'));
   }catch(e){ $('#loadMsg').textContent='خطأ · Error: '+e.message; $('#loadMsg').className='msg err'; }
 });
 
-// Client-side download — nothing leaves the browser / nothing stored on the server.
 $('#downloadBtn').addEventListener('click', () => {
-  const cols = ['sample_id','sample_name','pesticide','matched_substance','commodity_matched',
-                'concentration_ppm','mrl_value','rule','verdict'];
-  const head = ['Sample ID','Sample Name','Pesticide','GSO Substance','Commodity',
-                'Concentration (ppm)','MRL (mg/kg)','Rule','Verdict'];
+  const cols = ['sample_id','sample_name','pesticide','matched_substance','commodity_matched','concentration_ppm','mrl_value','rule','verdict'];
+  const head = ['Sample ID','Sample Name','Pesticide','GSO Substance','Commodity','Concentration (ppm)','MRL (mg/kg)','Rule','Verdict'];
   const q = v => '"' + String(v==null?'':v).replace(/"/g,'""') + '"';
   const lines = [head.map(q).join(',')].concat(ROWS.map(r => cols.map(c => q(r[c])).join(',')));
   const blob = new Blob(['﻿' + lines.join('\r\n')], {type:'text/csv;charset=utf-8'});
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'pesticide-results.csv';
-  a.click(); URL.revokeObjectURL(a.href);
+  a.href = URL.createObjectURL(blob); a.download = 'pesticide-results.csv'; a.click(); URL.revokeObjectURL(a.href);
 });
 </script>
 </body>
