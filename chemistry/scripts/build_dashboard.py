@@ -576,6 +576,7 @@ td { font-variant-numeric: tabular-nums }
    font-weight: 600; font-family: 'Tajawal', sans-serif; letter-spacing: 0.3px }
 .badge.y2024 { background: var(--gold-200); color: var(--gold-700) }
 .badge.y2025 { background: var(--green-100); color: var(--green-900) }
+.badge.y2026 { background: #f3e2d4; color: #8a4a1f }
 .badge.valid { background: var(--green-100); color: var(--green-900);
    border-left: 2px solid var(--green-500) }
 .badge.invalid { background: var(--clay-100); color: var(--clay-700);
@@ -1585,7 +1586,7 @@ try {
       return;
     }
     const years = Array.from(new Set(items.flatMap(i => Object.keys(i.byYear).map(Number)))).sort();
-    const YEAR_COLOR = { 2024: '#70a5d9', 2025: '#0f6a47' };
+    const YEAR_COLOR = { 2024: '#70a5d9', 2025: '#0f6a47', 2026: '#a8552b' };
     const labels = items.map(i => i.cat);
     const _gEl = document.getElementById('chart-gso');
     _gEl.style.height = '450px';
@@ -1802,7 +1803,7 @@ try {
       const years = combinedYears();
       if (years.length < 2) { card.style.display = 'none'; return; }
       card.style.display = '';
-      const [y1, y2] = years;
+      const [y1, y2] = years.slice(-2);   // compare the latest two years (so 2026 shows)
       // First: per-section table (using EVENTS per panel — keeps each panel's
       // pass/fail rate visible) plus an aggregate row for total samples.
       // #9 — respect active scope filters at the per-section EVENT level.
@@ -1865,7 +1866,7 @@ try {
       stats[y] = {total: sub.length, invalid: inv,
                   pct: sub.length ? inv * 100 / sub.length : 0};
     });
-    const [y1, y2] = sec.years;
+    const [y1, y2] = sec.years.slice(-2);   // latest two years (so 2026 shows)
     const delta = stats[y2].pct - stats[y1].pct;
     const cls = Math.abs(delta) < 0.5 ? 'flat' : (delta > 0 ? 'up' : 'down');
     const word = Math.abs(delta) < 0.5 ? 'Flat' : (delta > 0 ? 'Worse' : 'Better');
