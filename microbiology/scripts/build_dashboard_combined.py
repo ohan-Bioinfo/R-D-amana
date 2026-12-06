@@ -389,9 +389,12 @@ def build_data(df: pd.DataFrame) -> dict:
         for _c, _m in zip(df["gso_code_canonical"], df["gso_tests_missing"]):
             if pd.isna(_c) or not isinstance(_m, str):
                 continue
+            # _code_tot/_pair are built from 2024 only; a code seen only in a
+            # later year (e.g. 2026-only 'D-4') has no 2024 basis → sporadic,
+            # never a KeyError.
             gap_kind_by_key[(_c, _m)] = (
                 "systematic"
-                if any(_pair[(_c, _t)] / _code_tot[_c] >= 0.9
+                if _code_tot.get(_c, 0) and any(_pair[(_c, _t)] / _code_tot[_c] >= 0.9
                        for _t in _m.split("|"))
                 else "sporadic"
             )

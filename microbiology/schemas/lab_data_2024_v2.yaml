@@ -254,11 +254,13 @@ mappings:
     map_to_true:
       - "صالح"
       - "صالحة"
+      - "Matching"                           # English verdict in the 2026 CSV exports
     map_to_false:
       - "غير صالح"
       - "غير صالحة"
       - "غيرصالح"
       - "غيرصالحة"
+      - "Not Matching"                        # English verdict in the 2026 CSV exports
     on_unknown: flag_keep_null             # raise `validity_value_unrecognised`; result null
 
 # -----------------------------------------------------------------------------

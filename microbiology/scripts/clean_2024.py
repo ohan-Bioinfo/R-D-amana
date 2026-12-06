@@ -31,6 +31,7 @@ SCHEMA_PATH = ROOT / "schemas" / "lab_data_2024_v2.yaml"
 YEAR_CONFIG: dict[int, dict] = {
     2024: {"input_root": ROOT / "2024-original" / "2024"},
     2023: {"input_root": ROOT / "2023"},
+    2026: {"input_root": ROOT / "2026-original" / "2026"},  # daily RE-*.xlsx (Jan–Mar); same shape as 2024
 }
 
 # Module-level state set by main() from CLI args. The helpers (clean_one_file,
