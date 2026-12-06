@@ -102,12 +102,27 @@ h1,h2,h3{font-family:var(--disp);font-weight:700;letter-spacing:-.4px;margin:0}
 @keyframes spin{to{transform:rotate(360deg)}}
 .msg{font-size:13px;margin-top:12px}.msg.err{color:var(--bad)}.msg.ok{color:var(--ok)}
 
-/* ---------- reference ---------- */
-.ref-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:12px;margin-top:14px}
-.ref{background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:14px 15px}
-.ref .v{font-family:var(--disp);font-size:19px;font-weight:700;
-  background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.ref .l{font-size:11.5px;color:var(--muted);line-height:1.45;margin-top:3px}
+/* ---------- reference (multi-source) ---------- */
+.src-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+@media(max-width:680px){.src-grid{grid-template-columns:1fr}}
+.src{display:flex;gap:14px;align-items:flex-start;background:var(--panel-2);border:1px solid var(--line);
+  border-radius:14px;padding:16px 17px;position:relative}
+.src.primary{border-color:#c7d4ef;box-shadow:inset 0 0 0 1px rgba(91,140,255,.18)}
+.src-logo{width:52px;height:52px;flex:none;border-radius:12px}
+.src-tag{font-family:var(--disp);font-size:10.5px;font-weight:700;letter-spacing:.3px;color:var(--accent-ink)}
+.src.primary .src-tag{color:var(--ok)}
+.src-name{font-family:var(--disp);font-size:16px;font-weight:700;margin:2px 0 3px}
+.src-sub{font-size:11.5px;color:var(--muted);line-height:1.5}
+.src-stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.src-stats span{font-size:11px;color:var(--text);background:var(--panel);border:1px solid var(--line);
+  border-radius:999px;padding:2px 9px}
+.ref-rules{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;font-size:12px;color:var(--muted)}
+.ref-rules span{background:var(--panel-2);border:1px solid var(--line);border-radius:9px;padding:6px 11px}
+.ref-rules b{color:var(--accent-ink);font-family:var(--disp)}
+.src-pill{display:inline-block;font-size:10px;font-weight:700;border-radius:999px;padding:1px 7px;margin-top:3px}
+.src-pill.gso{background:#eef3ff;color:var(--accent-ink)}
+.src-pill.eu{background:#eaf0ff;color:#003399}
+.src-pill.default{background:var(--panel-2);color:var(--muted)}
 
 /* ---------- results ---------- */
 #resultCard{opacity:0;transform:translateY(10px);transition:opacity .45s,transform .45s}
@@ -217,15 +232,57 @@ tbody tr:hover td{background:var(--panel-2)}
 
   <!-- REFERENCE -->
   <section class="card" id="reference">
-    <h2>المرجع المعتمد · What it checks against</h2>
-    <p class="k">المصدر الوحيد للحدود هو المواصفة الخليجية <strong>GSO 382:2021</strong> — اللائحة الفنية للحدود القصوى
-      لمتبقيات مبيدات الآفات. نسخة محلية ثابتة تعمل دون اتصال؛ مصادر EU/UK تُضاف لاحقًا كلقطات مؤرّخة.</p>
-    <div class="ref-grid">
-      <div class="ref"><div class="v num">5,350</div><div class="l">حدّ MRL · limits</div></div>
-      <div class="ref"><div class="v num">590 × 376</div><div class="l">مبيد × نوع عينة · substances × commodities</div></div>
-      <div class="ref"><div class="v">ppm ≡ mg/kg</div><div class="l">لا تحويل للوحدات · no unit conversion</div></div>
-      <div class="ref"><div class="v">&gt; MRL</div><div class="l">مقارنة صارمة: أعلى من الحد ⟵ غير مطابق</div></div>
-      <div class="ref"><div class="v num">0.01</div><div class="l">الحد الافتراضي لمبيد غير مُدرج · default mg/kg</div></div>
+    <h2>المراجع المعتمدة · What it checks against</h2>
+    <p class="k">تُقارَن النتائج بتسلسل من المصادر: يُؤخذ حدّ <strong>GSO</strong> أولًا، فإن لم يوجد
+      المبيد/النوع يُرجع إلى <strong>الاتحاد الأوروبي</strong>، ثم الحد الافتراضي. كل مصدر لقطة محلية
+      مؤرّخة تعمل دون اتصال — لا استعلام مباشر — وكل حكم يسجّل المصدر الذي حدّده.</p>
+    <div class="src-grid">
+      <div class="src primary">
+        <svg class="src-logo" viewBox="0 0 60 60" aria-label="GSO">
+          <circle cx="30" cy="30" r="27" fill="none" stroke="#2f58c4" stroke-width="2.5"/>
+          <circle cx="30" cy="30" r="21" fill="#eef3ff"/>
+          <text x="30" y="34" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="15" font-weight="700" fill="#2f58c4">GSO</text>
+        </svg>
+        <div class="src-body">
+          <div class="src-tag">المصدر الأساسي · Primary</div>
+          <div class="src-name">GSO 382:2021</div>
+          <div class="src-sub">محلي · الشرق الأوسط — اللائحة الفنية الخليجية للحدود القصوى لمتبقيات المبيدات</div>
+          <div class="src-stats"><span>5,350 حدّ</span><span>590 مبيد</span><span>376 نوع عينة</span></div>
+        </div>
+      </div>
+      <div class="src">
+        <svg class="src-logo" viewBox="0 0 60 60" aria-label="European Union">
+          <rect x="3" y="3" width="54" height="54" rx="9" fill="#003399"/>
+          <g fill="#ffcc00">
+            <!-- 12 stars in a circle -->
+            <g transform="translate(30 30)">
+              <g transform="rotate(0)   translate(0 -17)"><text y="3" text-anchor="middle" font-size="8">★</text></g>
+              <g transform="rotate(30)  translate(0 -17)"><text y="3" text-anchor="middle" font-size="8">★</text></g>
+              <g transform="rotate(60)  translate(0 -17)"><text y="3" text-anchor="middle" font-size="8">★</text></g>
+              <g transform="rotate(90)  translate(0 -17)"><text y="3" text-anchor="middle" font-size="8">★</text></g>
+              <g transform="rotate(120) translate(0 -17)"><text y="3" text-anchor="middle" font-size="8">★</text></g>
+              <g transform="rotate(150) translate(0 -17)"><text y="3" text-anchor="middle" font-size="8">★</text></g>
+              <g transform="rotate(180) translate(0 -17)"><text y="3" text-anchor="middle" font-size="8">★</text></g>
+              <g transform="rotate(210) translate(0 -17)"><text y="3" text-anchor="middle" font-size="8">★</text></g>
+              <g transform="rotate(240) translate(0 -17)"><text y="3" text-anchor="middle" font-size="8">★</text></g>
+              <g transform="rotate(270) translate(0 -17)"><text y="3" text-anchor="middle" font-size="8">★</text></g>
+              <g transform="rotate(300) translate(0 -17)"><text y="3" text-anchor="middle" font-size="8">★</text></g>
+              <g transform="rotate(330) translate(0 -17)"><text y="3" text-anchor="middle" font-size="8">★</text></g>
+            </g>
+          </g>
+        </svg>
+        <div class="src-body">
+          <div class="src-tag">مصدر احتياطي · Fallback</div>
+          <div class="src-name">EU · Reg. (EC) 396/2005</div>
+          <div class="src-sub">الاتحاد الأوروبي — يُستخدم عند غياب الحد في GSO. يُفعَّل باستيراد لقطة EU (تصدير ‎.xlsx‎).</div>
+          <div class="src-stats"><span>لقطة مؤرّخة</span><span>offline</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="ref-rules">
+      <span><b>&gt; MRL</b> مقارنة صارمة ⟵ غير مطابق</span>
+      <span><b>ppm ≡ mg/kg</b> بلا تحويل</span>
+      <span><b>0.01</b> الحد الافتراضي لمبيد غير مُدرج</span>
     </div>
   </section>
 </div>
@@ -293,6 +350,12 @@ function renderSummary(){
 
 function esc(v){ return (v==null?'':String(v)).replace(/[&<>"]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m])); }
 
+function srcTag(src){
+  if(!src || src==='default') return src==='default' ? `<span class="src-pill default">الحد الافتراضي</span>` : '';
+  const cls = src.startsWith('GSO') ? 'gso' : (src.startsWith('EU') ? 'eu' : 'default');
+  return `<span class="src-pill ${cls}">${esc(src)}</span>`;
+}
+
 function suggestBox(row, kind){
   const sugg = kind==='substance' ? row.substance_suggestions : row.commodity_suggestions;
   if(!sugg || !sugg.length) return '';
@@ -309,6 +372,7 @@ function renderRows(){
   if(!shown.length){ tb.innerHTML = `<tr><td colspan="7" class="empty">لا صفوف ضمن هذا التصنيف.</td></tr>`; }
   else tb.innerHTML = shown.map(r => {
     const mrl = r.mrl_value==null ? '—' : r.mrl_value;
+    const srcPill = srcTag(r.mrl_source);
     const note = r.remark ? `<div class="note">${esc(r.remark)}</div>` : '';
     const pest = r.matched_substance
       ? `${esc(r.pesticide)}<div class="note">→ ${esc(r.matched_substance)}</div>`
@@ -320,7 +384,7 @@ function renderRows(){
       <td>${esc(r.sample_id||'')}<div class="note">${esc(r.sample_name||'')}</div></td>
       <td>${pest}</td><td>${comm}</td>
       <td>${r.is_nd?'ND':esc(r.concentration_ppm)}</td>
-      <td>${esc(mrl)}${note}</td>
+      <td>${esc(mrl)}${srcPill}${note}</td>
       <td><span class="mono">${esc(r.rule)}</span></td>
       <td><span class="verdict v-${r.verdict}">${VLABEL[r.verdict]}</span></td>
     </tr>`;

@@ -67,9 +67,31 @@ for t in chemistry/pesticide_check/scripts/tests/test_*.py; do
 done
 ```
 
-## Extending to EU / UK (phase 2)
+## Sources & hierarchy
 
-The reference row carries `source` / `version`. Add EU/UK snapshots as additional
-dated rows (same schema) and a lookup hierarchy (GSO → EU → UK → default). Capture
-each source as a dated snapshot with a diff-on-refresh step — do **not** query live
-(a verdict must be reproducible against a fixed version). See the design spec §5.
+Limits come from a priority-ordered stack of **dated local snapshots** (never a
+live query — a verdict must stay reproducible against a fixed version):
+
+1. **GSO 382:2021** — Middle East, primary (`reference_db/gso_mrl_2021.parquet`).
+2. **EU — Reg. (EC) 396/2005** — fallback (`reference_db/eu_mrl.parquet`, optional).
+3. **default 0.01 mg/kg** — when neither source lists the (substance, commodity) pair.
+
+`ReferenceIndex` takes the sources in order and returns the first hit, so GSO
+overrides EU for the same pair. Every verdict records which source supplied the
+MRL (shown as a pill in the results table and in the CSV).
+
+### Importing the EU snapshot
+
+The EU database is a rate-limited SPA whose own UI **exports to `.xlsx`** — so EU
+data enters as a file, exactly like GSO (PDF → CSV):
+
+```bash
+# export the EU MRLs from the EU Pesticides DB UI, then:
+microbiology/.venv/bin/python chemistry/pesticide_check/scripts/build_eu_mrl.py <eu_export.xlsx> 2026-12
+# -> writes reference_db/eu_mrl.parquet; the checker picks it up automatically.
+```
+
+Headers are matched by alias (Pesticide/Substance, Product/Commodity, MRL). **Caveat:**
+EU names specific products ("Apples") where GSO uses Codex groups ("Pome fruits");
+grow `gso_commodity_map.csv` to bridge both as EU data lands. UK (phase 3) is a
+scrape-only register and follows the same snapshot pattern.

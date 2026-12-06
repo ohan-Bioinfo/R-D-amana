@@ -26,6 +26,11 @@ def test_page_reference_panel():
     html = PAGE.read_text(encoding="utf-8")
     assert 'id="reference"' in html and "GSO 382:2021" in html
 
+def test_page_shows_both_sources_with_logos():
+    html = PAGE.read_text(encoding="utf-8")
+    assert "GSO 382:2021" in html and "EU" in html          # Middle East + EU sources
+    assert html.count('class="src-logo"') >= 2              # a logo mark per source
+
 def test_page_pipeline_figure():
     assert 'class="pipeline"' in PAGE.read_text(encoding="utf-8")
 

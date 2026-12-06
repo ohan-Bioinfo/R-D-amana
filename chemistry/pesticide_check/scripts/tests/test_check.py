@@ -62,6 +62,27 @@ def test_missing_concentration_needs_review():
     r = check_result(None, False, M("2.4-D"), M("Citrus fruits"), REF)
     assert r["verdict"] == "needs_review" and r["rule"] == "missing-concentration"
 
+def _gso_row(sub, com, mrl, src="GSO 382:2021", ver="2021"):
+    return {"substance": sub, "commodity": com, "mrl_mgkg": mrl, "remark": "",
+            "is_lod": False, "is_prohibited": False, "source": src, "version": ver}
+
+def test_hierarchy_gso_wins_over_eu():
+    idx = ReferenceIndex([
+        pd.DataFrame([_gso_row("2.4-D", "Citrus fruits", 1.0)]),                     # GSO (priority 1)
+        pd.DataFrame([_gso_row("2.4-D", "Citrus fruits", 0.5, "EU (Reg. 396/2005)", "2026-12")]),  # EU
+    ])
+    row = idx.lookup("2.4-D", "Citrus fruits")
+    assert row["mrl_mgkg"] == 1.0 and row["source"] == "GSO 382:2021"
+
+def test_hierarchy_falls_back_to_eu():
+    idx = ReferenceIndex([
+        pd.DataFrame([_gso_row("2.4-D", "Citrus fruits", 1.0)]),
+        pd.DataFrame([_gso_row("Boscalid", "Apple", 2.0, "EU (Reg. 396/2005)", "2026-12")]),
+    ])
+    r = check_result(5.0, False, M("Boscalid"), M("Apple"), idx)
+    assert r["verdict"] == "non_conforming" and r["rule"] == "mrl"
+    assert r["mrl_value"] == 2.0 and r["mrl_source"] == "EU (Reg. 396/2005)"
+
 def test_mrl_conflict_stricter_wins():
     # I2: duplicate (substance, commodity) rows with different MRLs -> keep the stricter.
     idx = ReferenceIndex(pd.DataFrame([

@@ -45,48 +45,70 @@ _REQUIRED_LABELS = {
 }
 
 _REF_CACHE: ReferenceIndex | None = None
+_EU_PARQUET = Path(__file__).resolve().parents[1] / "reference_db" / "eu_mrl.parquet"
 
 
 def _reference() -> "ReferenceIndex":
+    """Load the source hierarchy: GSO 382:2021 (primary) then the EU snapshot if it
+    has been imported (fallback). Drop more dated snapshots in later."""
     global _REF_CACHE
     if _REF_CACHE is None:
-        _REF_CACHE = ReferenceIndex.from_parquet()
+        paths = [OUT_PARQUET]
+        if _EU_PARQUET.exists():
+            paths.append(_EU_PARQUET)
+        _REF_CACHE = ReferenceIndex.from_parquet(paths)
     return _REF_CACHE
 
 
 class ReferenceIndex:
     """(substance, commodity) -> reference row, built from the Task 1 parquet."""
 
-    def __init__(self, df: pd.DataFrame):
-        # Keyed by NORMALIZED (substance, commodity): the GSO data spells the same
-        # pesticide several ways across tables (e.g. "2.4-D" vs "2,4-D (sum of…)"),
-        # and the uploaded name is matched to any of them — normalizing both sides
-        # is what makes the lookup land on the right row. First spelling wins.
-        self._by_key: dict[tuple[str, str], dict] = {}
-        self._substances: list[str] = list(dict.fromkeys(df["substance"].tolist()))
-        self._commodities: list[str] = list(dict.fromkeys(df["commodity"].tolist()))
+    def __init__(self, sources):
+        """`sources` is one DataFrame or a list of DataFrames in PRIORITY order
+        (e.g. [GSO, EU]). Each row keeps its own `source`/`version` columns.
+        Keyed by NORMALIZED (substance, commodity) so spelling variants collapse.
+        Lookup tries each source in order and returns the first hit, so a
+        higher-priority source (GSO) overrides a lower one (EU) for the same pair."""
+        if isinstance(sources, pd.DataFrame):
+            sources = [sources]
+        self._maps: list[dict[tuple[str, str], dict]] = []
+        self._substances: list[str] = []
+        self._commodities: list[str] = []
         self._prohibited_subs: set[str] = set()
-        for row in df.to_dict("records"):
-            nsub, ncom = normalize_name(row["substance"]), normalize_commodity(row["commodity"])
-            if bool(row.get("is_prohibited")):
-                self._prohibited_subs.add(nsub)
-            key = (nsub, ncom)
-            prev = self._by_key.get(key)
-            if prev is None:
-                self._by_key[key] = row
-            else:
-                # Same pair listed twice with different limits -> keep the STRICTER
-                # (smaller) numeric MRL; never arbitrarily drop the safer one (I2).
-                pm, nm = _num(prev.get("mrl_mgkg")), _num(row.get("mrl_mgkg"))
-                if pm is not None and nm is not None and nm < pm:
-                    self._by_key[key] = row
+        seen_s, seen_c = set(), set()
+        for df in sources:
+            m: dict[tuple[str, str], dict] = {}
+            for row in df.to_dict("records"):
+                nsub, ncom = normalize_name(row["substance"]), normalize_commodity(row["commodity"])
+                if bool(row.get("is_prohibited")):
+                    self._prohibited_subs.add(nsub)
+                key = (nsub, ncom)
+                prev = m.get(key)
+                if prev is None:
+                    m[key] = row
+                else:   # same pair twice in ONE source -> keep the stricter numeric MRL (I2)
+                    pm, nm = _num(prev.get("mrl_mgkg")), _num(row.get("mrl_mgkg"))
+                    if pm is not None and nm is not None and nm < pm:
+                        m[key] = row
+                if row["substance"] not in seen_s:
+                    seen_s.add(row["substance"]); self._substances.append(row["substance"])
+                if row["commodity"] not in seen_c:
+                    seen_c.add(row["commodity"]); self._commodities.append(row["commodity"])
+            self._maps.append(m)
 
     @classmethod
-    def from_parquet(cls, path: Path = OUT_PARQUET) -> "ReferenceIndex":
-        return cls(pd.read_parquet(path))
+    def from_parquet(cls, paths=OUT_PARQUET) -> "ReferenceIndex":
+        """Accept one path or a list of paths in priority order."""
+        if isinstance(paths, (str, Path)):
+            paths = [paths]
+        return cls([pd.read_parquet(p) for p in paths])
 
     def lookup(self, substance: str, commodity: str) -> dict | None:
-        return self._by_key.get((normalize_name(substance), normalize_commodity(commodity)))
+        key = (normalize_name(substance), normalize_commodity(commodity))
+        for m in self._maps:                      # priority order: first source wins
+            if key in m:
+                return m[key]
+        return None
 
     def substances(self) -> list[str]:
         return self._substances
@@ -98,13 +120,14 @@ class ReferenceIndex:
         return normalize_name(substance) in self._prohibited_subs
 
 
-def _verdict(verdict, rule, mrl_value=None, remark="", reason="", needs_review=False):
+def _verdict(verdict, rule, mrl_value=None, remark="", reason="", needs_review=False,
+             mrl_source=None, mrl_version=None):
     return {
         "verdict": verdict,
         "rule": rule,
         "mrl_value": mrl_value,
-        "mrl_source": None if needs_review else SOURCE,
-        "mrl_version": None if needs_review else VERSION,
+        "mrl_source": mrl_source,
+        "mrl_version": mrl_version,
         "remark": remark,
         "needs_review": needs_review,
         "reason": reason,
@@ -142,17 +165,20 @@ def check_result(conc_ppm: float | None, is_nd: bool,
 
     if row is not None and bool(row.get("is_prohibited")):
         return _verdict("non_conforming", "prohibited",
+                        mrl_source=row.get("source"), mrl_version=row.get("version"),
                         reason="prohibited substance detected (presence forbidden)")
 
     if row is not None:
         mrl = _num(row.get("mrl_mgkg"))
         remark = (row.get("remark") or "")
+        src, ver = row.get("source"), row.get("version")
         if mrl is None:                      # row exists but no usable numeric limit
             return _verdict("needs_review", "unparseable-mrl", remark=remark,
-                            reason="GSO row has no usable numeric MRL", needs_review=True)
+                            reason="reference row has no usable numeric MRL", needs_review=True)
         verdict = "non_conforming" if conc_ppm > mrl else "conforming"
         note = " (limit at the detection level)" if row.get("is_lod") else ""
         return _verdict(verdict, "mrl", mrl_value=mrl, remark=remark,
+                        mrl_source=src, mrl_version=ver,
                         reason=f"{conc_ppm} vs MRL {mrl} mg/kg{note}")
 
     # No GSO row for this (substance, commodity). A substance on the prohibited list
@@ -164,7 +190,8 @@ def check_result(conc_ppm: float | None, is_nd: bool,
 
     verdict = "non_conforming" if conc_ppm > default_mrl else "conforming"
     return _verdict(verdict, "default-0.01", mrl_value=default_mrl,
-                    reason=f"no GSO MRL for this pair; default {default_mrl} mg/kg applied")
+                    mrl_source="default", mrl_version=None,
+                    reason=f"no listed MRL for this pair; default {default_mrl} mg/kg applied")
 
 
 _ND_RE = re.compile(r"^(n\.?d\.?|not\s*detected|<\s*lo[qd])$", re.I)

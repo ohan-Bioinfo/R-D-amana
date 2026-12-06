@@ -12,6 +12,21 @@ confirmed name/commodity match to `reference/*.csv`, and the page re-runs the sa
 file to resolve those rows. The page gains a pipeline figure and a reference panel.
 The reference DB, matching, and strict-comparison rules engine are unchanged.
 
+**v1.2 revision (2026-12-06): multi-source hierarchy.** The reference is now a
+priority-ordered stack of **dated local snapshots**, each row carrying its own
+`source`/`version`: **GSO 382:2021 (Middle East, primary) → EU Reg. 396/2005
+(fallback) → default 0.01**. `ReferenceIndex` takes a list of sources and
+`lookup` returns the first hit, so GSO overrides EU for the same pair; every
+verdict records which source supplied the MRL (shown as a pill in the table).
+EU enters as a snapshot like GSO did: the EU DB is a rate-limited SPA whose UI
+exports to `.xlsx`, so `build_eu_mrl.py` ingests that export → `eu_mrl.parquet`
+(no live query — a verdict must stay reproducible against a fixed version). The
+checker auto-loads the EU snapshot when present. The reference panel shows both
+sources with their logos (GSO badge + EU emblem). **Known caveat:** EU uses
+specific product names (e.g. "Apples") where GSO uses Codex groups ("Pome
+fruits"); the commodity map must bridge both vocabularies as EU data lands —
+unmatched commodities stay `needs_review`, never guessed.
+
 **Input approach (confirmed):** v1 = specialist **uploads the machine results Excel**
 and we parse/compare against local GSO data. Later phases may add snapshot-a-photo
 or a direct machine link, and the online EU/UK sources. Build now against **local
