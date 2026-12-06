@@ -64,6 +64,16 @@ def test_parse_conc_nd_variants():
         assert is_nd is True, f"{tok!r} should be ND, got {(val, is_nd)}"
     assert _parse_conc("0.5") == (0.5, False)
 
+def test_group_inheritance_lemon_to_citrus():
+    # GSO lists 2.4-D under the group "Citrus fruits" (MRL 1.0) and also has a narrow
+    # "Lemon" commodity with no 2.4-D row. A lemon sample must inherit the group's
+    # MRL, not fall to default-0.01.
+    with tempfile.TemporaryDirectory() as d:
+        p = Path(d) / "s.xlsx"
+        _xlsx([["lem-1", "Lemon", "2.4-D", "0.5"]], HEADERS, p)
+        row = run_batch(str(p))["rows"][0]
+        assert row["rule"] == "mrl" and str(row["mrl_source"]).startswith("GSO"), row
+
 def test_learn_appends_commodity_and_alias():
     with tempfile.TemporaryDirectory() as d:
         cmap = Path(d) / "cmap.csv"; alias = Path(d) / "alias.csv"

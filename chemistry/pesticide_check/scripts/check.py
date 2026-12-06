@@ -257,6 +257,14 @@ def run_batch(xlsx_path: str) -> dict:
         conc, is_nd = _parse_conc(g(rec, "concentration_ppm"))
         subj = match_substance(g(rec, "pesticide_name") or "", subs, aliases)
         comm = match_commodity(g(rec, "sample_category") or "", g(rec, "sample_name") or "", comms, cmap)
+        # Group inheritance: GSO MRLs are commodity-GROUP based. If the matched
+        # commodity is a narrow one with no row for this substance but maps to a
+        # broader group that does, judge against the group (specific still wins when
+        # it has its own row). Only switches when the group actually has a limit.
+        if subj.get("matched") and comm.get("matched") and ref.lookup(subj["matched"], comm["matched"]) is None:
+            grp = cmap.get(normalize_commodity(comm["matched"]))
+            if grp and grp != comm["matched"] and ref.lookup(subj["matched"], grp) is not None:
+                comm = {**comm, "matched": grp}
         v = check_result(conc, is_nd, subj, comm, ref)
         rows.append({
             "row_index": i,
