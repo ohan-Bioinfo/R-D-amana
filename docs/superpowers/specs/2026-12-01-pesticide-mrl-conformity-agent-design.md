@@ -18,10 +18,13 @@ priority-ordered stack of **dated local snapshots**, each row carrying its own
 (fallback) → default 0.01**. `ReferenceIndex` takes a list of sources and
 `lookup` returns the first hit, so GSO overrides EU for the same pair; every
 verdict records which source supplied the MRL (shown as a pill in the table).
-EU enters as a snapshot like GSO did: the EU DB is a rate-limited SPA whose UI
-exports to `.xlsx`, so `build_eu_mrl.py` ingests that export → `eu_mrl.parquet`
-(no live query — a verdict must stay reproducible against a fixed version). The
-checker auto-loads the EU snapshot when present. The reference panel shows both
+EU enters as a snapshot like GSO did — and is now **shipped**: `build_eu_mrl.py`
+ingests the official EU open-data MRL dataset (European Commission SANTE datalake,
+`pesticide-residues-mrls-download`, CSV/NDJSON) → `eu_mrl.parquet` = **299,303
+currently-applicable EU limits** (version `v3.0-2026-12`), keeping only
+`applicability_text == "Applicable"`. No live query — a verdict must stay
+reproducible against a fixed version. The checker auto-loads the EU snapshot when
+present. The reference panel shows both
 sources with their logos (GSO badge + EU emblem). **Known caveat:** EU uses
 specific product names (e.g. "Apples") where GSO uses Codex groups ("Pome
 fruits"); the commodity map must bridge both vocabularies as EU data lands —

@@ -80,18 +80,29 @@ live query — a verdict must stay reproducible against a fixed version):
 overrides EU for the same pair. Every verdict records which source supplied the
 MRL (shown as a pill in the results table and in the CSV).
 
-### Importing the EU snapshot
+### The EU snapshot (shipped)
 
-The EU database is a rate-limited SPA whose own UI **exports to `.xlsx`** — so EU
-data enters as a file, exactly like GSO (PDF → CSV):
+`reference_db/eu_mrl.parquet` is a dated snapshot of the **official EU open-data
+MRL dataset** (299,303 currently-applicable limits, 667 substances × 304 products,
+version `v3.0-2026-12`). Source: the European Commission SANTE datalake —
 
-```bash
-# export the EU MRLs from the EU Pesticides DB UI, then:
-microbiology/.venv/bin/python chemistry/pesticide_check/scripts/build_eu_mrl.py <eu_export.xlsx> 2026-12
-# -> writes reference_db/eu_mrl.parquet; the checker picks it up automatically.
+```
+https://api.datalake.sante.service.ec.europa.eu/sante/pesticides/pesticide-residues-mrls-download?language_code=EN&format=csv&api-version=v3.0
 ```
 
-Headers are matched by alias (Pesticide/Substance, Product/Commodity, MRL). **Caveat:**
-EU names specific products ("Apples") where GSO uses Codex groups ("Pome fruits");
-grow `gso_commodity_map.csv` to bridge both as EU data lands. UK (phase 3) is a
-scrape-only register and follows the same snapshot pattern.
+It's a large (~150 MB) slow download that includes historical regulation versions;
+`build_eu_mrl.py` ingests it and keeps only `applicability_text == "Applicable"`:
+
+```bash
+# download the CSV once (slow; ~12 min), then:
+microbiology/.venv/bin/python chemistry/pesticide_check/scripts/build_eu_mrl.py <eu_download.csv> v3.0-<yyyy-mm>
+# -> rewrites reference_db/eu_mrl.parquet; the checker auto-loads it as the fallback.
+```
+
+The importer auto-detects the datalake NDJSON/CSV (fields `pesticide_residue_name`,
+`product_name`, `mrl_value_only`, `mrl_lod`) and also accepts a generic
+Pesticide/Product/MRL export. To refresh, re-download and re-run with a new version
+tag. **Caveat:** EU names specific products ("Watermelons", "Kumquats") while GSO
+uses Codex groups ("Citrus fruits"); EU is consulted when the matched commodity name
+exists in the EU set. Grow `gso_commodity_map.csv` (and, later, a GSO↔EU commodity
+crosswalk) to widen EU coverage. UK (phase 3) follows the same snapshot pattern.

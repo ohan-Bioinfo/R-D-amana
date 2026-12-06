@@ -31,6 +31,26 @@ def test_eu_source_and_values():
         assert "EU" in row.source and row.version == "2026-12"
 
 
+NDJSON = "\n".join([
+    '{"pesticide_residue_name":"Boscalid ","product_name":"Apples","mrl_value_only":"2","mrl_value":"2","mrl_lod":"","applicability_text":"Applicable"}',
+    '{"pesticide_residue_name":"Superseded ","product_name":"Apples","mrl_value_only":"9","mrl_value":"9","mrl_lod":"","applicability_text":"Not applicable"}',
+    '{"pesticide_residue_name":"Chlorpyrifos ","product_name":"Oranges","mrl_value_only":"0.01","mrl_value":"0.01*","mrl_lod":"*","applicability_text":"Applicable"}',
+])
+
+
+def test_ndjson_applicable_only_and_lod():
+    from build_eu_mrl import build_dataframe_ndjson, _is_datalake_ndjson
+    with tempfile.TemporaryDirectory() as d:
+        p = Path(d) / "eu.ndjson"; p.write_text(NDJSON, encoding="utf-8")
+        assert _is_datalake_ndjson(p) is True
+        df = build_dataframe_ndjson(p, version="v3.0")
+        assert len(df) == 2                                   # "Not applicable" row dropped
+        bos = df[df.substance == "Boscalid"].iloc[0]
+        assert bos.mrl_mgkg == 2.0 and bos.commodity == "Apples"
+        chl = df[df.substance == "Chlorpyrifos"].iloc[0]
+        assert bool(chl.is_lod) is True and chl.mrl_mgkg == 0.01
+
+
 def main():
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     for t in tests:

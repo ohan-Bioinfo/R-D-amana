@@ -11,6 +11,7 @@ export in and run:
 picks it up automatically as the fallback below GSO 382:2021.
 """
 from __future__ import annotations
+import json
 import sys
 from pathlib import Path
 
@@ -70,12 +71,106 @@ def build_dataframe(path: str | Path, source: str = SOURCE, version: str = "impo
     return df
 
 
+def _is_datalake_ndjson(path: Path) -> bool:
+    """SANTE open-data bulk download: one JSON object per line with EU field names."""
+    if Path(path).suffix.lower() in (".xlsx", ".xls"):
+        return False
+    try:
+        with open(path, encoding="utf-8") as fh:
+            for ln in fh:
+                ln = ln.strip()
+                if ln:
+                    return "pesticide_residue_name" in json.loads(ln)
+    except Exception:
+        return False
+    return False
+
+
+def _datalake_kind(path: Path) -> str | None:
+    """Return 'ndjson', 'csv' (SANTE datalake), or None (treat as a generic export)."""
+    path = Path(path)
+    if path.suffix.lower() in (".xlsx", ".xls"):
+        return None
+    if _is_datalake_ndjson(path):
+        return "ndjson"
+    try:
+        with open(path, encoding="utf-8") as fh:
+            header = fh.readline()
+        if "pesticide_residue_name" in header and "product_name" in header:
+            return "csv"
+    except Exception:
+        pass
+    return None
+
+
+def _build_from_datalake(records, source: str, version: str, applicable_only: bool) -> pd.DataFrame:
+    """Shared mapping for SANTE datalake records (NDJSON lines or CSV rows). Keeps only
+    currently-applicable MRLs by default (the dataset carries historical versions too)."""
+    recs, mrl_vals = [], []
+    for r in records:
+        if applicable_only and str(r.get("applicability_text", "")).strip().lower() != "applicable":
+            continue
+        sub = (r.get("pesticide_residue_name") or "").strip()
+        com = (r.get("product_name") or "").strip()
+        if not sub or not com:
+            continue
+        raw = r.get("mrl_value_only")
+        mrl, prohibited, unparseable = parse_mrl("" if raw is None else str(raw))
+        is_lod = str(r.get("mrl_lod", "")).strip() == "*" or str(r.get("mrl_value", "")).strip().endswith("*")
+        mrl_vals.append(mrl)
+        recs.append({
+            "category": "EU MRL",
+            "substance": sub,
+            "commodity": com,
+            "mrl_raw": r.get("mrl_value"),
+            "is_lod": is_lod,
+            "is_prohibited": prohibited,
+            "is_unparseable": unparseable,
+            "remark": (r.get("pesticide_residue_footnote") or "").strip(),
+            "source": source,
+            "version": version,
+        })
+    df = pd.DataFrame.from_records(recs)
+    df.insert(3, "mrl_mgkg", pd.Series(mrl_vals, dtype=object))
+    return df
+
+
+def _ndjson_records(path):
+    with open(path, encoding="utf-8") as fh:
+        for ln in fh:
+            ln = ln.strip()
+            if not ln:
+                continue
+            try:
+                yield json.loads(ln)
+            except Exception:
+                continue
+
+
+def build_dataframe_ndjson(path: str | Path, source: str = SOURCE, version: str = "import",
+                           applicable_only: bool = True) -> pd.DataFrame:
+    return _build_from_datalake(_ndjson_records(path), source, version, applicable_only)
+
+
+def build_dataframe_datalake_csv(path: str | Path, source: str = SOURCE, version: str = "import",
+                                 applicable_only: bool = True) -> pd.DataFrame:
+    src = pd.read_csv(path, dtype=str, keep_default_na=False)
+    return _build_from_datalake(src.to_dict("records"), source, version, applicable_only)
+
+
 def main(argv: list[str]) -> int:
     if len(argv) < 2:
-        print("usage: build_eu_mrl.py <export.xlsx|csv> [version]")
+        print("usage: build_eu_mrl.py <export.xlsx|csv|ndjson> [version]")
         return 2
     version = argv[2] if len(argv) > 2 else "import"
-    df = build_dataframe(argv[1], version=version)
+    path = Path(argv[1])
+    kind = _datalake_kind(path)
+    if kind == "ndjson":
+        df = build_dataframe_ndjson(path, version=version)
+    elif kind == "csv":
+        df = build_dataframe_datalake_csv(path, version=version)
+    else:
+        df = build_dataframe(path, version=version)
     OUT_PARQUET.parent.mkdir(parents=True, exist_ok=True)
     df.to_parquet(OUT_PARQUET, index=False)
     print(f"wrote {OUT_PARQUET}  ({len(df)} EU rows, version={version}, "
