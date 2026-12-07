@@ -7,9 +7,9 @@ Wants=network-online.target
 Type=simple
 User=lab
 Group=lab
-WorkingDirectory=/home/lab/storage/Data-Analysis-Muhannad
+WorkingDirectory=/home/lab/storage/Data-Analysis
 Environment=PORT=8080
-ExecStart=/usr/bin/python3 /home/lab/storage/Data-Analysis-Muhannad/server.py
+ExecStart=/usr/bin/python3 /home/lab/storage/Data-Analysis/server.py
 Restart=always
 RestartSec=3
 

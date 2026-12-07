@@ -5,8 +5,8 @@
 # detached (own session) so it keeps running after cron reaps this script.
 # Binds 0.0.0.0:8080, logs to deploy/dashboard.log.
 set -u
-cd /home/lab/storage/Data-Analysis-Muhannad || exit 1
-LOG=/home/lab/storage/Data-Analysis-Muhannad/deploy/dashboard.log
+cd /home/lab/storage/Data-Analysis || exit 1
+LOG=/home/lab/storage/Data-Analysis/deploy/dashboard.log
 
 # Already listening on :8080? nothing to do.
 if ss -tln 2>/dev/null | grep -qE '(0\.0\.0\.0|\*|\[::\]):8080'; then
