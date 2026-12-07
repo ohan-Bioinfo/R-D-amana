@@ -3,23 +3,21 @@
 - **Schema:** `lab_data_2024_v2`
 - **Source:** `2024-original/2024/**/*.xlsx`
 - **Total files seen:** 40
-- **Files processed:** 39
-- **Files skipped:** 1
-- **Long rows out:** 25736
-- **Wide rows out (samples):** 5288
+- **Files processed:** 40
+- **Files skipped:** 0
+- **Long rows out:** 25748
+- **Wide rows out (samples):** 5292
 
 ## Skipped files
 
-| reason | count | files |
-|---|---:|---|
-| `sheet_date_unparseable` | 1 | Jan/RE-15-01-26.xlsx |
+_none_
 
 ## Per-month summary
 
 | month | files | skipped | rows_in | long_rows_out | flags |
 |---|---:|---:|---:|---:|---:|
 | `Feb` | 14 | 0 | 13891 | 4914 | 3426 |
-| `Jan` | 14 | 1 | 1380 | 1099 | 833 |
+| `Jan` | 14 | 0 | 2364 | 1111 | 837 |
 | `Mar` | 5 | 0 | 4987 | 779 | 586 |
 | `csv` | 7 | 0 | 18944 | 18944 | 42718 |
 
@@ -27,7 +25,7 @@
 
 | flag | count |
 |---|---:|
-| `test_value_unrecognised` | 19025 |
+| `test_value_unrecognised` | 19029 |
 | `final_report_unmapped` | 18894 |
 | `result_numeric_comparison_prefix:>` | 3275 |
 | `limit_numeric_comparison_prefix:≤` | 2170 |
@@ -38,9 +36,9 @@
 
 ## Wide-output validity summary
 
-- Samples: **5288**
-- Valid: **3969** (75.1%)
-- Invalid: **1258** (23.8%)
+- Samples: **5292**
+- Valid: **3969** (75.0%)
+- Invalid: **1262** (23.8%)
 - Unknown: **61**
 
 ## Per-file audit (all files)
@@ -69,7 +67,7 @@
 | `Jan` | `RE-12-01-26.xlsx` | 16 | 2026-01-12 | 100 | 99 | 79 | 1 |  |
 | `Jan` | `RE-13-01-26.xlsx` | 16 | 2026-01-13 | 94 | 93 | 65 | 1 |  |
 | `Jan` | `RE-14-01-26.xlsx` | 16 | 2026-01-14 | 103 | 102 | 57 | 1 |  |
-| `Jan` | `RE-15-01-26.xlsx` | 16 | - | 0 | 0 | 0 | 0 | sheet_date_unparseable |
+| `Jan` | `RE-15-01-26.xlsx` | 16 | 2026-01-15 | 984 | 12 | 4 | 972 |  |
 | `Jan` | `RE-18-01-26.xlsx` | 16 | 2026-01-18 | 75 | 74 | 77 | 1 |  |
 | `Jan` | `RE-19-01-26.xlsx` | 16 | 2026-01-19 | 350 | 81 | 62 | 269 |  |
 | `Jan` | `RE-20-01-26.xlsx` | 16 | 2026-01-20 | 71 | 70 | 45 | 1 |  |

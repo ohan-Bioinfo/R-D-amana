@@ -56,6 +56,7 @@ FILENAME_PATTERNS = [
     re.compile(r"^(?P<dd>\d{2})(?P<mm>\d{2})(?P<yyyy>\d{4})\.xlsx$"),
     re.compile(r"^(?P<dd>\d{2})(?P<mm>\d{2})(?P<yy>\d{2})\s*-+\s*\d*\s*-?\.xlsx$"),
     re.compile(r"^Results\s+(?P<dd>\d{2})(?P<mm>\d{2})(?P<yy>\d{2})(\s*\(\d+\))?\.xlsx$"),  # 2023 Aug uses 'Results NNNNNN.xlsx' (+ optional " (N)" suffix)
+    re.compile(r"^RE-(?P<dd>\d{2})-(?P<mm>\d{2})-(?P<yy>\d{2})_?\.xlsx$"),  # 2026 daily RE-DD-MM-YY.xlsx (banner sometimes an unfilled 00/00 template)
 ]
 
 
@@ -587,9 +588,22 @@ def aggregate_to_wide(long_df: pd.DataFrame) -> pd.DataFrame:
         failed_unique = sorted({f for f in failed if f is not None})
         return failed_unique
 
-    grouped = long_df.groupby(["source_file", "m_s_no"], dropna=False, sort=True)
+    # Sample key: prefer numeric M.S.No; fall back to barcode so a sheet that
+    # omits M.S.No (e.g. the 2026 RE-15 water sheet, ids 'W-9'..'W-12' → non-
+    # numeric → null) splits into its real samples instead of collapsing to one.
+    # Numeric-M.S.No rows key as "ms:<n>", an identical partition to grouping on
+    # m_s_no, so 2024/2025 output is unchanged.
+    long_df = long_df.copy()
+    long_df["_skey"] = [
+        f"ms:{int(m)}" if pd.notna(m)
+        else (f"bc:{str(b).strip().lower()}" if isinstance(b, str) and str(b).strip() else None)
+        for m, b in zip(long_df["m_s_no"], long_df["barcode"])
+    ]
+    grouped = long_df.groupby(["source_file", "_skey"], dropna=False, sort=True)
     out_rows = []
-    for (sf, msno), g in grouped:
+    for (sf, _skey), g in grouped:
+        msno = first_non_null(g["m_s_no"])
+        bc_first = first_non_null(g["barcode"])
         invalid_tests = []
         for t, v in zip(g["test"], g["validity"]):
             # v comes from a pandas BooleanArray — use equality + NA-aware check
@@ -617,10 +631,12 @@ def aggregate_to_wide(long_df: pd.DataFrame) -> pd.DataFrame:
             # Fall back to gso_code when m_s_no is missing, and to source_file+row
             # only when both are missing, so every sample has a non-null ID.
             "sample_id": (f"{sf}_{int(msno)}" if pd.notna(msno)
+                          else f"{sf}_{bc_first}" if bc_first is not None
                           else first_non_null(g["gso_code"])
                           if first_non_null(g["gso_code"]) is not None
                           else f"{sf}_row{int(g['row_excel'].min())}"),
             "sample_id_raw": (str(int(msno)) if pd.notna(msno)
+                              else str(bc_first) if bc_first is not None
                               else first_non_null(g["gso_code"])
                               if first_non_null(g["gso_code"]) is not None
                               else f"row{int(g['row_excel'].min())}"),
