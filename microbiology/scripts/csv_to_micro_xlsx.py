@@ -35,6 +35,20 @@ OUT_DIR = ROOT / "2026-original" / "2026" / "csv"
 
 _BC = re.compile(r"^[A-Z]+-[A-Z]+-(\d\d)-(\d\d)-\d+$")
 
+# Chemistry tests mixed into these combined SENAITE exports — they belong to the
+# chemistry dashboard (see chemistry/scripts/csv_chem_extract.py), not micro, so
+# they're skipped here to keep micro test-stats/panel-completeness clean.
+CHEM_TESTS = frozenset({
+    "Temperature C", "PH", "Electrical conductivity", "Total dissolved salt TDS ppm",
+    "Dissolved Oxygen", "Turbidity (NTU)", "Free chlorine", "total chlorine",
+    "Total Hardness", "Total Alkalinity", "Carbonate", "Floride", "Chloride",
+    "Nitrite", "Bromide", "Nitrate", "Phosphate", "Sulphate", "Sodium",
+    "Ammonium", "Potassium", "Magnesium", "Calcium",
+    "Moisture", "HMF", "Maltose", "Fructose + Glucose", "Fructose", "Sucrose",
+    "Glucose", "diastase enzyme", "Acidity", "Concentration", "Sensory Tests",
+    "textures test", "Detection of pesticide residues",
+})
+
 # clean_2024 header aliases (exact). Confirmatory Vitek/Vidas/RT-PCR are optional
 # and ~always blank here, so omitted.
 OUT_HEADERS = ["Barcodes", "M.S.No", "S.No", "GSO code", "Sample Name",
@@ -62,16 +76,18 @@ def parse_records(data_rows) -> list[dict]:
             cur = {"barcode": r[0].strip(), "s_no": r[1].strip(),
                    "gso_code": r[2].strip(), "sample_name": r[4].strip(),
                    "final_report": (r[15].strip() if len(r) > 15 else "")}
-            recs.append({**_sample_cols(cur),
-                         "conc_10_1": r[5], "conc_10_2": r[6], "conc_10_3": r[7],
-                         "test": r[8].strip(), "limit_raw": r[9], "result_raw": r[10],
-                         "validity": (r[14].strip() if len(r) > 14 else "")})
+            if r[8].strip() not in CHEM_TESTS:
+                recs.append({**_sample_cols(cur),
+                             "conc_10_1": r[5], "conc_10_2": r[6], "conc_10_3": r[7],
+                             "test": r[8].strip(), "limit_raw": r[9], "result_raw": r[10],
+                             "validity": (r[14].strip() if len(r) > 14 else "")})
         elif cur is not None:                                  # continuation test (10-field)
             g = (r + [""] * 10)[:10]
-            recs.append({**_sample_cols(cur),
-                         "conc_10_1": g[0], "conc_10_2": g[1], "conc_10_3": g[2],
-                         "test": g[3].strip(), "limit_raw": g[4], "result_raw": g[5],
-                         "validity": g[9].strip()})
+            if g[3].strip() not in CHEM_TESTS:
+                recs.append({**_sample_cols(cur),
+                             "conc_10_1": g[0], "conc_10_2": g[1], "conc_10_3": g[2],
+                             "test": g[3].strip(), "limit_raw": g[4], "result_raw": g[5],
+                             "validity": g[9].strip()})
     return recs
 
 

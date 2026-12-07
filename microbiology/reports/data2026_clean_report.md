@@ -5,8 +5,8 @@
 - **Total files seen:** 40
 - **Files processed:** 40
 - **Files skipped:** 0
-- **Long rows out:** 25748
-- **Wide rows out (samples):** 5292
+- **Long rows out:** 21527
+- **Wide rows out (samples):** 5290
 
 ## Skipped files
 
@@ -19,27 +19,26 @@ _none_
 | `Feb` | 14 | 0 | 13891 | 4914 | 3426 |
 | `Jan` | 14 | 0 | 2364 | 1111 | 837 |
 | `Mar` | 5 | 0 | 4987 | 779 | 586 |
-| `csv` | 7 | 0 | 18944 | 18944 | 42718 |
+| `csv` | 7 | 0 | 14723 | 14723 | 32478 |
 
 ## Flag distribution (long rows)
 
 | flag | count |
 |---|---:|
-| `test_value_unrecognised` | 19029 |
-| `final_report_unmapped` | 18894 |
+| `test_value_unrecognised` | 14808 |
+| `final_report_unmapped` | 14673 |
 | `result_numeric_comparison_prefix:>` | 3275 |
-| `limit_numeric_comparison_prefix:≤` | 2170 |
+| `limit_numeric_comparison_prefix:≤` | 2154 |
 | `iso_method_outside_gso1016` | 2128 |
-| `validity_value_unrecognised` | 1782 |
 | `limit_numeric_comparison_prefix:<` | 243 |
 | `result_numeric_comparison_prefix:<` | 46 |
 
 ## Wide-output validity summary
 
-- Samples: **5292**
-- Valid: **3969** (75.0%)
-- Invalid: **1262** (23.8%)
-- Unknown: **61**
+- Samples: **5290**
+- Valid: **4011** (75.8%)
+- Invalid: **1184** (22.4%)
+- Unknown: **95**
 
 ## Per-file audit (all files)
 
@@ -80,8 +79,8 @@ _none_
 | `Mar` | `RE-05-03-26.xlsx` | 16 | 2026-03-02 | 995 | 135 | 78 | 860 |  |
 | `csv` | `CSV-2026-04.xlsx` | 2 | 2026-04-01 | 395 | 395 | 940 | 0 |  |
 | `csv` | `CSV-2026-05.xlsx` | 2 | 2026-05-01 | 398 | 398 | 923 | 0 |  |
-| `csv` | `CSV-2026-06.xlsx` | 2 | 2026-06-01 | 1330 | 1330 | 2997 | 0 |  |
-| `csv` | `CSV-2026-07.xlsx` | 2 | 2026-07-01 | 6107 | 6107 | 13278 | 0 |  |
-| `csv` | `CSV-2026-08.xlsx` | 2 | 2026-08-01 | 5272 | 5272 | 11966 | 0 |  |
-| `csv` | `CSV-2026-09.xlsx` | 2 | 2026-09-01 | 5432 | 5432 | 12614 | 0 |  |
+| `csv` | `CSV-2026-06.xlsx` | 2 | 2026-06-01 | 888 | 888 | 2056 | 0 |  |
+| `csv` | `CSV-2026-07.xlsx` | 2 | 2026-07-01 | 5085 | 5085 | 11076 | 0 |  |
+| `csv` | `CSV-2026-08.xlsx` | 2 | 2026-08-01 | 4084 | 4084 | 8890 | 0 |  |
+| `csv` | `CSV-2026-09.xlsx` | 2 | 2026-09-01 | 3863 | 3863 | 8593 | 0 |  |
 | `csv` | `CSV-2026-10.xlsx` | 2 | 2026-10-01 | 10 | 10 | 0 | 0 |  |
