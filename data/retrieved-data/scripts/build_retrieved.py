@@ -9,10 +9,10 @@ import re
 from pathlib import Path
 import pandas as pd
 
-REPO = Path(__file__).resolve().parents[2]
-OUT = REPO / "retrieved-data"
-RECOV = REPO / "Lims-data-retrived" / "cleaned_recovery"
-VALID = REPO / "Lims-data-retrived" / "_validation"
+REPO = Path(__file__).resolve().parents[3]   # repo root (retrieved-data now under data/)
+OUT = REPO / "data" / "retrieved-data"
+RECOV = REPO / "data" / "Lims-data-retrived" / "cleaned_recovery"
+VALID = REPO / "data" / "Lims-data-retrived" / "_validation"
 MICRO_LIVE = REPO / "microbiology" / "cleaned"
 CHEM_LIVE = REPO / "chemistry" / "cleaned"
 

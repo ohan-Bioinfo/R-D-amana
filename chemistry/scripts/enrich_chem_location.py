@@ -25,7 +25,7 @@ from _common import normalise_text  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent          # chemistry/
 CLEAN_DIR = ROOT / "cleaned"
-MASTER = ROOT.parent / "Lims-data-retrived" / "_raw_parquet" / "Samples.parquet"
+MASTER = ROOT.parent / "data" / "Lims-data-retrived" / "_raw_parquet" / "Samples.parquet"
 
 
 def load_client_map(master: Path = MASTER) -> dict[str, str]:

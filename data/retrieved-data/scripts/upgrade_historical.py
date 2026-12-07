@@ -21,7 +21,7 @@ from pathlib import Path
 import pandas as pd
 
 OUT = Path(__file__).resolve().parents[1]          # retrieved-data/
-REPO = OUT.parent                                   # repo root
+REPO = OUT.parent.parent                            # repo root (retrieved-data now under data/)
 MICRO_DIR = OUT / "data" / "micro"
 GAPS_DIR = OUT / "gaps"
 SUMMARY = OUT / "upgrade_summary.json"

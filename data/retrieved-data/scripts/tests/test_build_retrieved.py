@@ -74,9 +74,11 @@ def test_unify_micro_schema_and_tags():
 def test_unify_chem_per_section_schema():
     _, _, ckeys = B.conflicts_chem()
     frames = B.unify_chem(ckeys)
-    # pesticides exists for recovered (2018-2020,2023) + live (2024-2026)
+    # pesticides exists for recovered (2018-2020,2023) + live (2024,2025).
+    # live pesticides 2026 was removed from the main dashboard (recovery dump
+    # dropped; only /home/lab/storage/2026 sources kept), so 2026 is not expected.
     pest_years = {y for (s, y) in frames if s == "pesticides"}
-    assert {2018, 2019, 2020, 2023, 2024, 2025, 2026} <= pest_years
+    assert {2018, 2019, 2020, 2023, 2024, 2025} <= pest_years
     pest_cols = {tuple(f.columns) for (s, y), f in frames.items() if s == "pesticides"}
     assert len(pest_cols) == 1, "pesticides year frames must share one column set"
     assert set(frames[("pesticides", 2019)]["source"]) == {"recovered"}

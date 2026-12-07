@@ -5,7 +5,7 @@ from pathlib import Path
 import openpyxl
 import build_import_excel as B
 
-TEMPLATE = Path(__file__).resolve().parent / "datatobeexport" / "Import-Samples.xlsx"
+TEMPLATE = Path(__file__).resolve().parent / "data" / "datatobeexport" / "Import-Samples.xlsx"
 
 
 def _rows():

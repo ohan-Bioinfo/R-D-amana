@@ -3,8 +3,8 @@
     "2024": {
       "agree": 9074,
       "recovered_only": 520,
-      "live_only": 157,
       "value_conflict": 85,
+      "live_only": 157,
       "recovered_no_verdict": 1
     },
     "2025": {
@@ -18,9 +18,9 @@
   "chem": {
     "food_chemistry": {
       "2024": {
+        "recovered_only": 997,
         "agree": 2337,
         "recovered_no_verdict": 401,
-        "recovered_only": 997,
         "value_conflict": 33,
         "live_only": 5
       },
@@ -42,70 +42,70 @@
       },
       "2025": {
         "recovered_no_verdict": 1327,
-        "agree": 806,
         "value_conflict": 50,
+        "agree": 806,
         "recovered_only": 49,
         "live_only": 2
       }
     },
     "aflatoxins": {
       "2024": {
-        "agree": 933,
         "recovered_only": 125,
+        "agree": 933,
         "live_only": 154,
-        "value_conflict": 16,
-        "recovered_no_verdict": 8
+        "recovered_no_verdict": 8,
+        "value_conflict": 16
       },
       "2025": {
         "agree": 1099,
-        "recovered_only": 60,
         "live_only": 55,
+        "recovered_only": 60,
         "recovered_no_verdict": 2
       }
     },
     "heavy_metals": {
       "2024": {
-        "live_only": 17,
-        "recovered_only": 11,
         "agree": 185,
+        "recovered_only": 11,
         "value_conflict": 16,
+        "live_only": 17,
         "recovered_no_verdict": 2
       },
       "2025": {
-        "agree": 847,
         "recovered_only": 55,
-        "live_only": 33,
+        "agree": 847,
+        "value_conflict": 33,
         "recovered_no_verdict": 5,
-        "value_conflict": 33
+        "live_only": 33
       }
     },
     "honey": {
       "2024": {
-        "recovered_only": 55,
-        "agree": 37,
         "recovered_no_verdict": 6,
-        "live_only": 1,
-        "value_conflict": 1
+        "agree": 37,
+        "value_conflict": 1,
+        "recovered_only": 55,
+        "live_only": 1
       },
       "2025": {
-        "recovered_only": 21,
         "agree": 17,
+        "recovered_only": 21,
+        "recovered_no_verdict": 4,
         "live_only": 2,
-        "value_conflict": 2,
-        "recovered_no_verdict": 4
+        "value_conflict": 2
       }
     },
     "water_analysis": {
       "2024": {
+        "value_conflict": 10,
         "agree": 228,
         "recovered_only": 52,
-        "value_conflict": 10,
-        "recovered_no_verdict": 2,
-        "live_only": 9
+        "live_only": 9,
+        "recovered_no_verdict": 2
       },
       "2025": {
-        "agree": 317,
         "recovered_only": 31,
+        "agree": 317,
         "live_only": 9,
         "value_conflict": 6
       }

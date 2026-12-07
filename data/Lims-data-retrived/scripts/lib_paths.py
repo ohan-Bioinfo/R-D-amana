@@ -2,8 +2,8 @@ from pathlib import Path
 import sys
 import pandas as pd
 
-REPO = Path(__file__).resolve().parents[2]            # .../Data-Analysis-Muhannad
-RECOV = REPO / "Lims-data-retrived"
+REPO = Path(__file__).resolve().parents[3]            # .../Data-Analysis-Muhannad (folder lives under data/)
+RECOV = REPO / "data" / "Lims-data-retrived"
 RAW = RECOV / "_raw_parquet"
 CLEANED = RECOV / "cleaned_recovery"
 VALID = RECOV / "_validation"

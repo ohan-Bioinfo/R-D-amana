@@ -35,7 +35,7 @@ COOKIE = "rnd_auth"
 TOKEN = "ok"  # demo gate — the credentials above are the only secret
 
 ALLOW_PREFIX = ("microbiology/reports/", "chemistry/reports/", "genome/reports/",
-                "microbiology/app/", "retrieved-data/explorer.html",
+                "microbiology/app/", "data/retrieved-data/explorer.html",
                 "microbiology/index.html", "chemistry/index.html", "genome/index.html",
                 "genome/run.html")
 # Deliverable HTML (dashboards, sunbursts, reports) has no built-in nav — the

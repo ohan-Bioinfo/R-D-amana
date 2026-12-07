@@ -27,8 +27,8 @@ def cleaned_dirs(repo) -> dict:
     return {"micro": repo / "microbiology" / "cleaned",
             "chem": repo / "chemistry" / "cleaned",
             "micro_long": {2024: repo / "microbiology" / "cleaned" / "data2024_long.parquet",
-                           2025: repo / "Lims-data-retrived" / "_validation" / "micro_long_2025.parquet",
-                           2026: repo / "Lims-data-retrived" / "_extract" / "micro" / "micro_long_2026.parquet"}}
+                           2025: repo / "data" / "Lims-data-retrived" / "_validation" / "micro_long_2025.parquet",
+                           2026: repo / "data" / "Lims-data-retrived" / "_extract" / "micro" / "micro_long_2026.parquet"}}
 
 
 def _isna(v) -> bool:
@@ -285,9 +285,9 @@ def write_manifest(samples, tests, r: Resolvers, out_json, export_date) -> None:
 
 def main(export_date: dt.date | None = None) -> int:
     export_date = export_date or dt.date.fromisoformat(os.environ.get("EXPORT_DATE", "2026-10-28"))
-    repo = Path(__file__).resolve().parents[2]
-    out = repo / "datatobeexport" / "output"
-    r = load_resolvers(repo / "datatobeexport" / "reference")
+    repo = Path(__file__).resolve().parents[3]   # repo root (datatobeexport now under data/)
+    out = repo / "data" / "datatobeexport" / "output"
+    r = load_resolvers(repo / "data" / "datatobeexport" / "reference")
     dirs = cleaned_dirs(repo)
     years = [2024, 2025, 2026]
     samples = build_samples(dirs, r, export_date, years)
