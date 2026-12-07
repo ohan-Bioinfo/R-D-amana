@@ -28,7 +28,7 @@ from pathlib import Path
 from openpyxl import Workbook
 
 ROOT = Path(__file__).resolve().parent.parent          # chemistry/
-SRC_GLOB = str(ROOT.parent / "microbiology" / "2026-original" / "2026" / "source_csv" / "Sample-*.csv")
+SRC_GLOB = str(ROOT.parent / "microbiology" / "raw" / "2026" / "source_csv" / "Sample-*.csv")
 OUT_DIR = ROOT / "raw" / "2026" / "drive_chem"
 
 _BC = re.compile(r"^[A-Z]+-[A-Z]+-(\d\d)-(\d\d)-\d+$")

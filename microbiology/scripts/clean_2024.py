@@ -29,9 +29,9 @@ SCHEMA_PATH = ROOT / "schemas" / "lab_data_2024_v2.yaml"
 # Per-year config. INPUT_ROOT picks up the variant directory layout the user
 # happened to organise each year's files under.
 YEAR_CONFIG: dict[int, dict] = {
-    2024: {"input_root": ROOT / "2024-original" / "2024"},
+    2024: {"input_root": ROOT / "raw" / "2024"},
     2023: {"input_root": ROOT / "2023"},
-    2026: {"input_root": ROOT / "2026-original" / "2026"},  # daily RE-*.xlsx (Jan–Mar); same shape as 2024
+    2026: {"input_root": ROOT / "raw" / "2026"},  # daily RE-*.xlsx (Jan–Mar); same shape as 2024
 }
 
 # Module-level state set by main() from CLI args. The helpers (clean_one_file,
@@ -730,7 +730,7 @@ def write_report(audits: list[dict], long_df: pd.DataFrame, wide_df: pd.DataFram
     succeeded = [a for a in audits if not a["skip_reason"]]
     lines.append("# 2024 lab-data cleaning report\n")
     lines.append(f"- **Schema:** `lab_data_2024_v2`")
-    lines.append(f"- **Source:** `2024-original/2024/**/*.xlsx`")
+    lines.append(f"- **Source:** `raw/2024/**/*.xlsx`")
     lines.append(f"- **Total files seen:** {total_files}")
     lines.append(f"- **Files processed:** {len(succeeded)}")
     lines.append(f"- **Files skipped:** {len(skipped)}")

@@ -30,8 +30,8 @@ from openpyxl import Workbook
 
 ROOT = Path(__file__).resolve().parent.parent          # microbiology/
 # the original SENAITE exports, preserved in-repo for reproducibility
-SRC_GLOB = str(ROOT / "2026-original" / "2026" / "source_csv" / "Sample-*.csv")
-OUT_DIR = ROOT / "2026-original" / "2026" / "csv"
+SRC_GLOB = str(ROOT / "raw" / "2026" / "source_csv" / "Sample-*.csv")
+OUT_DIR = ROOT / "raw" / "2026" / "csv"
 
 _BC = re.compile(r"^[A-Z]+-[A-Z]+-(\d\d)-(\d\d)-\d+$")
 

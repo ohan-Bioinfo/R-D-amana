@@ -12,7 +12,7 @@
 
 Reads:
   cleaned/data2025.parquet
-  2025-original/Annual Report 2025.xlsx
+  raw/2025/Annual Report 2025.xlsx
 """
 from __future__ import annotations
 
@@ -26,7 +26,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
 PARQUET = ROOT / "cleaned" / "data2025.parquet"
-REPORT_XLSX = ROOT / "2025-original" / "Annual Report 2025.xlsx"
+REPORT_XLSX = ROOT / "raw" / "2025" / "Annual Report 2025.xlsx"
 OUT_ROOT = ROOT / "summary"
 FIG_DIR = OUT_ROOT / "figures"
 

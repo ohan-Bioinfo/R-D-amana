@@ -2,7 +2,7 @@
 
 Reads:
   cleaned/data2025.parquet
-  2025-original/Annual Report 2025.xlsx
+  raw/2025/Annual Report 2025.xlsx
 
 Writes:
   reports/data2025_vs_annual_report.md       — narrative comparison
@@ -18,7 +18,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
 PARQUET = ROOT / "cleaned" / "data2025.parquet"
-REPORT_XLSX = ROOT / "2025-original" / "Annual Report 2025.xlsx"
+REPORT_XLSX = ROOT / "raw" / "2025" / "Annual Report 2025.xlsx"
 OUT_MD = ROOT / "reports" / "data2025_vs_annual_report.md"
 OUT_CSV = ROOT / "reports" / "data2025_vs_annual_report.csv"
 
@@ -169,7 +169,7 @@ def main() -> None:
     md = []
     md.append("# Comparison: cleaned/data2025.parquet vs Annual Report 2025\n")
     md.append("Comparing only the **MICRO** stream from the report (CHEM is outside our data scope).\n")
-    md.append(f"Report file: `2025-original/Annual Report 2025.xlsx`")
+    md.append(f"Report file: `raw/2025/Annual Report 2025.xlsx`")
     md.append(f"Our parquet: `cleaned/data2025.parquet` ({ours_total:,} rows)\n")
 
     md.append("## Totals\n")
