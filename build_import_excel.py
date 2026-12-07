@@ -13,8 +13,8 @@ import pandas as pd
 import openpyxl
 
 ROOT = Path(__file__).resolve().parent
-TEMPLATE = ROOT / "Import-Samples.xlsx"
-OUTPUT = ROOT / "Import-Samples-Live.xlsx"
+TEMPLATE = ROOT / "datatobeexport" / "Import-Samples.xlsx"
+OUTPUT = ROOT / "datatobeexport" / "Import-Samples-Live.xlsx"
 MICRO_LIVE = ROOT / "microbiology" / "cleaned"
 CHEM_LIVE = ROOT / "chemistry" / "cleaned"
 MICRO_YEARS = (2024, 2025, 2026)
