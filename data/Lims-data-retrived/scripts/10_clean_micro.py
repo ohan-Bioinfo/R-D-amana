@@ -231,7 +231,7 @@ def _samples() -> pd.DataFrame:
 @functools.lru_cache(maxsize=1)
 def _test_classification() -> tuple[frozenset, frozenset]:
     import yaml
-    path = P.REPO / "microbiology" / "schemas" / "lab_data_2025_v1.yaml"
+    path = P.REPO / "departments" / "microbiology" / "schemas" / "lab_data_2025_v1.yaml"
     with open(path, encoding="utf-8") as f:
         tc = yaml.safe_load(f)["test_classification"]
     return frozenset(tc["pathogen"]), frozenset(tc["indicator"])
@@ -247,7 +247,7 @@ def _learned_name_codes() -> dict:
     """Tier-1 normalised sample-name -> GSO code, learned from the 2024 long
     parquet (names mapping to exactly one canonical code)."""
     d24 = pd.read_parquet(
-        P.REPO / "microbiology" / "cleaned" / "data2024_long.parquet",
+        P.REPO / "departments" / "microbiology" / "cleaned" / "data2024_long.parquet",
         columns=["sample_name", "gso_code_canonical"])
     d24 = d24[d24["gso_code_canonical"].notna()]
     d24["n"] = d24["sample_name"].map(enrich_gso._norm_name_2025)

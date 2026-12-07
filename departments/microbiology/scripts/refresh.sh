@@ -12,5 +12,5 @@ echo "▶ 4/5 enrich GSO";    "$PY" scripts/enrich_gso.py
 echo "▶ 5/5 build dashboard & interactive deliverables"
 "$PY" scripts/build_dashboard_combined.py
 "$PY" scripts/build_micro_sunburst2.py
-"$PY" ../build_landing.py
+"$PY" ../../build_landing.py
 echo "✔ all microbiology deliverables refreshed"

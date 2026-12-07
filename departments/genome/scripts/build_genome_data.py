@@ -23,8 +23,8 @@ from pathlib import Path
 # Pipeline results live outside the repo on the lab server.
 ANALYSIS_DIR = Path("/home/lab/storage/analysis")
 WETLAB_XLSX = ANALYSIS_DIR / "wetLab" / "DNA-QC_Isolates.xlsx"
-REPO = Path(__file__).resolve().parents[2]          # …/Data-Analysis-Muhannad
-GENOME = REPO / "genome"
+REPO = Path(__file__).resolve().parents[3]          # …/Data-Analysis-Muhannad
+GENOME = REPO / "departments" / "genome"
 DATA_OUT = GENOME / "data" / "genome_run1.json"
 REPORTS_OUT = GENOME / "reports"
 QC_OUT = REPORTS_OUT / "qc"

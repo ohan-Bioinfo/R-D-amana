@@ -13,8 +13,8 @@ REPO = Path(__file__).resolve().parents[3]   # repo root (retrieved-data now und
 OUT = REPO / "data" / "retrieved-data"
 RECOV = REPO / "data" / "Lims-data-retrived" / "cleaned_recovery"
 VALID = REPO / "data" / "Lims-data-retrived" / "_validation"
-MICRO_LIVE = REPO / "microbiology" / "cleaned"
-CHEM_LIVE = REPO / "chemistry" / "cleaned"
+MICRO_LIVE = REPO / "departments" / "microbiology" / "cleaned"
+CHEM_LIVE = REPO / "departments" / "chemistry" / "cleaned"
 
 MICRO_RECOV_YEARS = [2018, 2019, 2020, 2023]
 MICRO_LIVE_YEARS = [2024, 2025, 2026]

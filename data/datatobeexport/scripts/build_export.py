@@ -24,9 +24,9 @@ CHEM_SECTIONS = ["food_chemistry", "pesticides", "aflatoxins", "heavy_metals",
 
 def cleaned_dirs(repo) -> dict:
     repo = Path(repo)
-    return {"micro": repo / "microbiology" / "cleaned",
-            "chem": repo / "chemistry" / "cleaned",
-            "micro_long": {2024: repo / "microbiology" / "cleaned" / "data2024_long.parquet",
+    return {"micro": repo / "departments" / "microbiology" / "cleaned",
+            "chem": repo / "departments" / "chemistry" / "cleaned",
+            "micro_long": {2024: repo / "departments" / "microbiology" / "cleaned" / "data2024_long.parquet",
                            2025: repo / "data" / "Lims-data-retrived" / "_validation" / "micro_long_2025.parquet",
                            2026: repo / "data" / "Lims-data-retrived" / "_extract" / "micro" / "micro_long_2026.parquet"}}
 

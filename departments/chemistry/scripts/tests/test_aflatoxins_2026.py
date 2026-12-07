@@ -15,7 +15,7 @@ SCRIPTS = os.path.dirname(HERE)
 sys.path.insert(0, SCRIPTS)
 import csv_to_raw_xlsx as X  # noqa: E402
 
-AFLA_CSV = (Path(HERE).resolve().parents[2]   # repo root
+AFLA_CSV = (Path(HERE).resolve().parents[3]   # repo root
             / "data" / "source-drops" / "2026" / "Copy of  Aflatoxins 2025 - OCt-2026 .csv")
 
 

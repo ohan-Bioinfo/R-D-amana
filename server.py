@@ -34,15 +34,15 @@ USERS = {u.strip().lower(): p.strip().lower() for u, p in USERS.items()}
 COOKIE = "rnd_auth"
 TOKEN = "ok"  # demo gate — the credentials above are the only secret
 
-ALLOW_PREFIX = ("microbiology/reports/", "chemistry/reports/", "genome/reports/",
-                "microbiology/app/", "data/retrieved-data/explorer.html",
-                "microbiology/index.html", "chemistry/index.html", "genome/index.html",
-                "genome/run.html")
+ALLOW_PREFIX = ("departments/microbiology/reports/", "departments/chemistry/reports/", "departments/genome/reports/",
+                "departments/microbiology/app/", "data/retrieved-data/explorer.html",
+                "departments/microbiology/index.html", "departments/chemistry/index.html", "departments/genome/index.html",
+                "departments/genome/run.html")
 # Deliverable HTML (dashboards, sunbursts, reports) has no built-in nav — the
 # server injects a floating Hub/Sign-out control so viewers are never stranded.
 # The lab hub + lab index pages have their own nav, so they are excluded.
-DELIVERABLE_PREFIX = ("microbiology/reports/", "chemistry/reports/",
-                      "genome/reports/", "microbiology/app/")
+DELIVERABLE_PREFIX = ("departments/microbiology/reports/", "departments/chemistry/reports/",
+                      "departments/genome/reports/", "departments/microbiology/app/")
 MIME = {".html": "text/html; charset=utf-8", ".css": "text/css",
         ".js": "application/javascript", ".jpg": "image/jpeg",
         ".jpeg": "image/jpeg", ".png": "image/png", ".svg": "image/svg+xml",
@@ -86,9 +86,9 @@ def _b64(rel: str) -> str:
     return base64.b64encode(f.read_bytes()).decode() if f.exists() else ""
 
 
-_ff = ROOT / "microbiology" / "vendor" / "fonts_inline.css"
+_ff = ROOT / "departments" / "microbiology" / "vendor" / "fonts_inline.css"
 FONTS = "<style>%s</style>" % _ff.read_text(encoding="utf-8") if _ff.exists() else ""
-LOGO = "data:image/jpeg;base64," + _b64("microbiology/assets/riyadh_emblem.jpg")
+LOGO = "data:image/jpeg;base64," + _b64("departments/microbiology/assets/riyadh_emblem.jpg")
 
 
 def login_page(error: str = "") -> str:

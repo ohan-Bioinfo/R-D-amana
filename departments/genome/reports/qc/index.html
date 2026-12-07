@@ -1,0 +1,99 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QC Explore · WGS Run 1 — R&amp;D</title>
+<style>
+:root{--green:#0f6a47;--green-2:#014d34;--accent:#5a275e;--accent-line:rgba(90,39,94,.4);
+  --field:#e7e8e0;--panel:#fbfcfa;--panel-2:#f4f6f1;--ink:#1b2320;--muted:#6a736d;--hair:#d5dbd2}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--field);color:var(--ink);
+  font-family:'Space Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
+  background-image:radial-gradient(120% 80% at 50% -10%,#eef1ea,var(--field) 58%);padding:0 0 48px}
+.wrap{max-width:900px;margin:0 auto;padding:0 24px}
+header{padding:48px 4px 8px}
+.kick{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--accent);font-weight:600}
+h1{font-weight:700;font-size:clamp(28px,6vw,40px);letter-spacing:-1.2px;margin:6px 0 4px}
+.sub{color:var(--muted);font-size:14px;max-width:60ch;line-height:1.5}
+.crumb{margin:28px 4px 0;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted)}
+.crumb a{color:var(--accent);font-weight:600;text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:22px}
+.qc{display:flex;align-items:center;gap:14px;padding:15px 16px;border-radius:14px;background:var(--panel);
+  border:1px solid var(--hair);text-decoration:none;color:inherit;
+  transition:transform .16s,border-color .16s,box-shadow .16s}
+.qc:hover{transform:translateY(-3px);border-color:var(--accent-line);
+  box-shadow:0 16px 34px -18px rgba(27,35,32,.3)}
+.qc-iso{flex:0 0 auto;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;
+  font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:15px;color:var(--accent);
+  background:var(--panel-2);border:1px solid var(--hair)}
+.qc-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.qc-txt b{font-size:12.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qc-txt em{font-style:italic;font-size:12px;color:var(--muted)}
+.qc-go{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--accent);letter-spacing:.4px}
+footer{margin-top:40px;color:var(--muted);font-family:'IBM Plex Mono',monospace;font-size:11px;
+  text-align:center;padding:0 24px}
+</style></head>
+<body>
+<div class="wrap">
+  <nav class="crumb"><a href="/genome/index.html">← Genome</a> / QC Explore</nav>
+  <header>
+    <div class="kick">Whole-Genome Sequencing · Run 1</div>
+    <h1>QC Explore</h1>
+    <p class="sub">Interactive MultiQC reports — one per isolate. Read quality, adapter content,
+      duplication, and per-base statistics from FastQC, aggregated by MultiQC. 10 samples.</p>
+  </header>
+  <div class="grid">
+    <a class="qc" href="M-FFV-26-09-432_S2_L001_multiqc.html">
+      <span class="qc-iso">432</span>
+      <span class="qc-txt"><b>M-FFV-26-09-432_S2_L001</b><em>Escherichia coli</em></span>
+      <span class="qc-go">MultiQC →</span>
+    </a>
+    <a class="qc" href="M-FFV-26-09-321_S10_L001_multiqc.html">
+      <span class="qc-iso">321</span>
+      <span class="qc-txt"><b>M-FFV-26-09-321_S10_L001</b><em>Pseudomonas aeruginosa</em></span>
+      <span class="qc-go">MultiQC →</span>
+    </a>
+    <a class="qc" href="M-FFV-26-09-433_S8_L001_multiqc.html">
+      <span class="qc-iso">433</span>
+      <span class="qc-txt"><b>M-FFV-26-09-433_S8_L001</b><em>Pseudomonas aeruginosa</em></span>
+      <span class="qc-go">MultiQC →</span>
+    </a>
+    <a class="qc" href="M-FFV-26-09-457_S1_L001_multiqc.html">
+      <span class="qc-iso">457</span>
+      <span class="qc-txt"><b>M-FFV-26-09-457_S1_L001</b><em>Escherichia coli</em></span>
+      <span class="qc-go">MultiQC →</span>
+    </a>
+    <a class="qc" href="M-FFV-26-09-474_S9_L001_multiqc.html">
+      <span class="qc-iso">474</span>
+      <span class="qc-txt"><b>M-FFV-26-09-474_S9_L001</b><em>Pseudomonas aeruginosa</em></span>
+      <span class="qc-go">MultiQC →</span>
+    </a>
+    <a class="qc" href="M-FFV-26-09-531_S4_L001_multiqc.html">
+      <span class="qc-iso">531</span>
+      <span class="qc-txt"><b>M-FFV-26-09-531_S4_L001</b><em>Salmonella enterica</em></span>
+      <span class="qc-go">MultiQC →</span>
+    </a>
+    <a class="qc" href="M-FFV-26-09-569_S3_L001_multiqc.html">
+      <span class="qc-iso">569</span>
+      <span class="qc-txt"><b>M-FFV-26-09-569_S3_L001</b><em>Escherichia coli</em></span>
+      <span class="qc-go">MultiQC →</span>
+    </a>
+    <a class="qc" href="M-FFV-26-09-617_S6_L001_multiqc.html">
+      <span class="qc-iso">617</span>
+      <span class="qc-txt"><b>M-FFV-26-09-617_S6_L001</b><em>Escherichia coli</em></span>
+      <span class="qc-go">MultiQC →</span>
+    </a>
+    <a class="qc" href="M-FFV-26-09-615_S5_L001_multiqc.html">
+      <span class="qc-iso">615</span>
+      <span class="qc-txt"><b>M-FFV-26-09-615_S5_L001</b><em>Cronobacter spp.</em></span>
+      <span class="qc-go">MultiQC →</span>
+    </a>
+    <a class="qc" href="M-FFV-26-09-823_S7_L001_multiqc.html">
+      <span class="qc-iso">823</span>
+      <span class="qc-txt"><b>M-FFV-26-09-823_S7_L001</b><em>Escherichia coli</em></span>
+      <span class="qc-go">MultiQC →</span>
+    </a>
+  </div>
+</div>
+<footer>أمانة منطقة الرياض · البحث والتطوير — WGS QC · MultiQC</footer>
+</body></html>

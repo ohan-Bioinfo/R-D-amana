@@ -23,8 +23,8 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from lib_paths import RECOV, VALID, REPO
 
-EXIST_MICRO = REPO / "microbiology" / "cleaned"
-EXIST_CHEM = REPO / "chemistry" / "cleaned"
+EXIST_MICRO = REPO / "departments" / "microbiology" / "cleaned"
+EXIST_CHEM = REPO / "departments" / "chemistry" / "cleaned"
 REPORT = RECOV / "RECONCILIATION.md"
 
 YEARS = [2024, 2025]

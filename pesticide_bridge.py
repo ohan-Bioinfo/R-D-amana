@@ -14,8 +14,8 @@ import tempfile
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent
-VENV_PY = REPO / "microbiology" / ".venv" / "bin" / "python"
-CHECK = REPO / "chemistry" / "pesticide_check" / "scripts" / "check.py"
+VENV_PY = REPO / "departments" / "microbiology" / ".venv" / "bin" / "python"
+CHECK = REPO / "departments" / "chemistry" / "pesticide_check" / "scripts" / "check.py"
 
 
 def _run(args: list[str]) -> tuple[int, dict]:

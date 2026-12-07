@@ -18,7 +18,7 @@ VALIDATE_YEARS = [2024, 2025]
 EXTRACT_YEARS = [2026]
 
 def add_repo_scripts():
-    for p in (REPO / "microbiology" / "scripts", REPO / "chemistry" / "scripts"):
+    for p in (REPO / "departments" / "microbiology" / "scripts", REPO / "departments" / "chemistry" / "scripts"):
         s = str(p)
         if s not in sys.path:
             sys.path.insert(0, s)

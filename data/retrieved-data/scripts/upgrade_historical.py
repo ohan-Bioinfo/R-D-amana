@@ -26,11 +26,11 @@ MICRO_DIR = OUT / "data" / "micro"
 GAPS_DIR = OUT / "gaps"
 SUMMARY = OUT / "upgrade_summary.json"
 OVERRIDES_CSV = OUT / "maps" / "gso_name_overrides.csv"   # user-supplied, optional
-LONG24 = REPO / "microbiology" / "cleaned" / "data2024_long.parquet"
+LONG24 = REPO / "departments" / "microbiology" / "cleaned" / "data2024_long.parquet"
 
 HIST_MICRO_YEARS = [2018, 2019, 2020, 2023]
 
-sys.path.insert(0, str(REPO / "microbiology" / "scripts"))
+sys.path.insert(0, str(REPO / "departments" / "microbiology" / "scripts"))
 import enrich_gso as eg  # noqa: E402
 
 _SWAB_KW = ("مسح", "swab")  # مسحة / مسحه / مسحات all contain مسح

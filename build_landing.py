@@ -13,10 +13,10 @@ from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-FONTS = ROOT / "microbiology" / "vendor" / "fonts_inline.css"
-LOGO = ROOT / "microbiology" / "assets" / "riyadh_emblem.jpg"
+FONTS = ROOT / "departments" / "microbiology" / "vendor" / "fonts_inline.css"
+LOGO = ROOT / "departments" / "microbiology" / "assets" / "riyadh_emblem.jpg"
 OUT = ROOT / "index.html"
-GENOME_DATA = ROOT / "genome" / "data" / "genome_run1.json"
+GENOME_DATA = ROOT / "departments" / "genome" / "data" / "genome_run1.json"
 
 # Per-genus colours drawn from the dashboard palette, used in the donut,
 # legend, AMR bars and isolate ledger so a species reads the same everywhere.
@@ -250,7 +250,7 @@ def build():
                base64.b64encode(rnd_file.read_bytes()).decode("ascii")) if rnd_file.exists() else ""
 
     pipeline_img = ("data:image/jpeg;base64," +
-                    base64.b64encode((ROOT / "genome/pipeline_3d.jpg").read_bytes()).decode("ascii")) if (ROOT / "genome/pipeline_3d.jpg").exists() else ""
+                    base64.b64encode((ROOT / "departments/genome/pipeline_3d.jpg").read_bytes()).decode("ascii")) if (ROOT / "departments/genome/pipeline_3d.jpg").exists() else ""
 
     gdata = _load_genome_data()
 
@@ -537,7 +537,7 @@ body.labpage .portals>.portal:nth-child(3){animation-delay:.12s}
 
   <main class="labs">
     <!-- Microbiology -->
-    <a class="lab micro" href="microbiology/index.html">
+    <a class="lab micro" href="departments/microbiology/index.html">
       <div class="lab-top">
         <div class="emblem-shield micro">
           <div class="emblem-img" style="background-image:url('__LOGO__')"></div>
@@ -563,7 +563,7 @@ body.labpage .portals>.portal:nth-child(3){animation-delay:.12s}
     </a>
 
     <!-- Chemistry -->
-    <a class="lab chem" href="chemistry/index.html">
+    <a class="lab chem" href="departments/chemistry/index.html">
       <div class="lab-top">
         <div class="emblem-shield chem">
           <div class="emblem-img" style="background-image:url('__LOGO__')"></div>
@@ -589,7 +589,7 @@ body.labpage .portals>.portal:nth-child(3){animation-delay:.12s}
     </a>
 
     <!-- Genome -->
-    <a class="lab genome" href="genome/index.html">
+    <a class="lab genome" href="departments/genome/index.html">
       <div class="lab-top">
         <div class="emblem-shield genome">
           <div class="emblem-img" style="background-image:url('__LOGO__')"></div>
@@ -1022,13 +1022,13 @@ PEST_PORTAL = """    <a class="portal" href="reports/pesticide-check.html">
 
 LABS = [
     dict(
-        out="genome/index.html", accent=" genome", ring="genome",
+        out="departments/genome/index.html", accent=" genome", ring="genome",
         name="Genome", ar="الجينوم",
         stat_n="", stat_u="", desc="", dash="", gso="", report="", viz=[]
     ),
 
     dict(
-        out="microbiology/index.html", accent="", ring="micro",
+        out="departments/microbiology/index.html", accent="", ring="micro",
         name="Microbiology", ar="الأحياء الدقيقة",
         stat_n="20,881", stat_u="samples · 5 sectors · 2024–2025",
         desc="Pathogen &amp; indicator screening across Riyadh's sectors — compliance, "
@@ -1043,7 +1043,7 @@ LABS = [
         ],
     ),
     dict(
-        out="chemistry/index.html", accent=" chem", ring="chem",
+        out="departments/chemistry/index.html", accent=" chem", ring="chem",
         name="Chemistry", ar="الكيمياء",
         stat_n="15,876", stat_u="records · 8 sections · 2024–2025",
         desc="Heavy metals, pesticides, aflatoxins, water &amp; more — limit exceedances "

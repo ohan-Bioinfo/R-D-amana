@@ -95,7 +95,7 @@ def test_write_gso_gaps_excludes_swabs():
 
 def test_main_writes_summary_and_leaves_live_untouched():
     import subprocess
-    live = ["microbiology/cleaned", "chemistry/cleaned", "data/Lims-data-retrived/cleaned_recovery"]
+    live = ["departments/microbiology/cleaned", "departments/chemistry/cleaned", "data/Lims-data-retrived/cleaned_recovery"]
     repo = HERE.parents[4]
     before = subprocess.run(["git", "status", "--porcelain", *live], cwd=repo,
                             capture_output=True, text=True).stdout
