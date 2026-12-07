@@ -4,6 +4,7 @@ section: water_analysis
 applies_to:
   2024: "Water analysis section.xlsx"
   2025: "Copy of Water analysis section 2025.xlsx"
+  2026: "drive_chem/water_analysis_2026.xlsx"   # pivoted from the drive Sample CSVs
 
 skip_sheets:
   - invalid samples

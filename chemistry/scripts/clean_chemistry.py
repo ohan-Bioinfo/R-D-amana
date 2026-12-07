@@ -83,10 +83,12 @@ def water_redcell_failed_map(src_path: Path) -> dict[str, str]:
     return {k: "|".join(v) for k, v in out.items() if v}
 
 VALIDITY_TRUE_TOKENS  = ("مطابق", "matched", "valid", "vaild", "صالح", "compliant",
-                         "لا يوجد", "لايوجد")  # "none found" — compliant non-detect verdict
+                         "لا يوجد", "لايوجد",  # "none found" — compliant non-detect verdict
+                         "matching")           # English verdict in the 2026 drive Sample CSVs
 VALIDITY_FALSE_TOKENS = ("غير مطابق", "غيرمطابق", "not matched", "invalid", "invaild",
                          "غير صالح", "غيرصالح",
-                         "non-compliant", "non compliant", "noncompliant")
+                         "non-compliant", "non compliant", "noncompliant",
+                         "not matching")  # checked before TRUE "matching" (substring-safe)
 NON_VALIDITY_TOKENS   = ("مرفوض", "غير صالح للتحليل", "ولم يتم إستلام",
                          "no specification", "raw_meat")
 
