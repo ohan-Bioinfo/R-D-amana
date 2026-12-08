@@ -65,6 +65,18 @@ def test_allocate_sums_to_target_and_nonnegative():
     assert abs(sum(a.values()) - 1000) <= 2
 
 
+def test_blind_spots_flags_only_micro_light_sectors():
+    secs = [{"en": "A", "micro": 1, "total": 10},   # 10% micro -> blind spot
+            {"en": "B", "micro": 8, "total": 10},    # 80% micro -> not
+            {"en": "C", "micro": 0, "total": 0}]     # empty -> not (no div0)
+    assert M.blind_spots(secs) == ["A"]
+
+
+def test_blind_spots_empty_on_real_data():
+    # after the 2024 location recovery, no located sector is <20% micro
+    assert M.build_payload()["blind_spots"] == []
+
+
 def test_allocate_empty_when_no_priority():
     secs = M._with_priority([{"en": "A", "nc_pct": 0, "cov": 0}])
     # single sector, zero spread -> priorities all 0 -> empty allocation

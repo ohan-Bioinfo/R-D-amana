@@ -208,8 +208,8 @@ function kpis(){
     ['Sectors covered','5','Riyadh Amanah branches','var(--green)'],
     ['Highest-risk sector',top.en,top.nc_pct+'% non-compliant','var(--red)'],
     ['Biggest coverage gap',gap.en,gap.cov+'% of sampling','var(--orange)'],
-    ['Micro blind spots','2','West &amp; South (chem-heavy)','var(--orange)'],
-    ['Recommended focus','East + South','risk hotspot + blind spot','var(--accent)'],
+    ['Micro blind spots', fmt(d.blind_spots.length), d.blind_spots.length? d.blind_spots.join(' & ')+' (<20% micro)':'all sectors have micro coverage','var(--orange)'],
+    ['Recommended focus', top.en+' + '+gap.en, 'risk hotspot + biggest coverage gap','var(--accent)'],
   ];
   document.getElementById('kpis').innerHTML = cards.map(c=>
     `<div class="kpi"><div class="bar" style="background:${c[3]}"></div>

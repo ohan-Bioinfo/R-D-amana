@@ -181,7 +181,7 @@
 </div>
 
 <script>
-const DATA = {"total": 39139, "micro": 26171, "chem": 12968, "located": 34379, "unlocated": 4760, "nc_total": 7982, "known": 38818, "nc_pct": 20.6, "sectors": [{"ar": "فرع أمانة في المنطقة الوسطى", "en": "Central", "cov": 35.8, "total": 12324, "micro": 7980, "chem": 4344, "nc": 2357, "known": 12267, "nc_pct": 19.2, "priority": 0.4211}, {"ar": "فرع أمانة في الغرب", "en": "West", "cov": 24.9, "total": 8572, "micro": 5213, "chem": 3359, "nc": 1754, "known": 8545, "nc_pct": 20.5, "priority": 0.6018}, {"ar": "فرع أمانة في الشرق", "en": "East", "cov": 19.9, "total": 6856, "micro": 5178, "chem": 1678, "nc": 1564, "known": 6849, "nc_pct": 22.8, "priority": 0.7221}, {"ar": "فرع أمانة في الشمال", "en": "North", "cov": 13.5, "total": 4646, "micro": 3070, "chem": 1576, "nc": 974, "known": 4634, "nc_pct": 21.0, "priority": 0.772}, {"ar": "فرع أمانة في الجنوب", "en": "South", "cov": 5.8, "total": 1981, "micro": 879, "chem": 1102, "nc": 318, "known": 1903, "nc_pct": 16.7, "priority": 0.7852}], "unassigned": {"total": 4760, "micro": 3851, "chem": 909, "nc": 1015, "known": 4620, "nc_pct": 22.0}, "years": [{"year": 2024, "total": 14681, "micro": 9317, "chem": 5364, "nc": 3200, "known": 14501, "nc_pct": 22.1}, {"year": 2025, "total": 18891, "micro": 11564, "chem": 7327, "nc": 3509, "known": 18890, "nc_pct": 18.6}, {"year": 2026, "total": 5567, "micro": 5290, "chem": 277, "nc": 1273, "known": 5427, "nc_pct": 23.5}]};
+const DATA = {"total": 39139, "micro": 26171, "chem": 12968, "located": 34379, "unlocated": 4760, "nc_total": 7982, "known": 38818, "nc_pct": 20.6, "sectors": [{"ar": "فرع أمانة في المنطقة الوسطى", "en": "Central", "cov": 35.8, "total": 12324, "micro": 7980, "chem": 4344, "nc": 2357, "known": 12267, "nc_pct": 19.2, "priority": 0.4211}, {"ar": "فرع أمانة في الغرب", "en": "West", "cov": 24.9, "total": 8572, "micro": 5213, "chem": 3359, "nc": 1754, "known": 8545, "nc_pct": 20.5, "priority": 0.6018}, {"ar": "فرع أمانة في الشرق", "en": "East", "cov": 19.9, "total": 6856, "micro": 5178, "chem": 1678, "nc": 1564, "known": 6849, "nc_pct": 22.8, "priority": 0.7221}, {"ar": "فرع أمانة في الشمال", "en": "North", "cov": 13.5, "total": 4646, "micro": 3070, "chem": 1576, "nc": 974, "known": 4634, "nc_pct": 21.0, "priority": 0.772}, {"ar": "فرع أمانة في الجنوب", "en": "South", "cov": 5.8, "total": 1981, "micro": 879, "chem": 1102, "nc": 318, "known": 1903, "nc_pct": 16.7, "priority": 0.7852}], "blind_spots": [], "unassigned": {"total": 4760, "micro": 3851, "chem": 909, "nc": 1015, "known": 4620, "nc_pct": 22.0}, "years": [{"year": 2024, "total": 14681, "micro": 9317, "chem": 5364, "nc": 3200, "known": 14501, "nc_pct": 22.1}, {"year": 2025, "total": 18891, "micro": 11564, "chem": 7327, "nc": 3509, "known": 18890, "nc_pct": 18.6}, {"year": 2026, "total": 5567, "micro": 5290, "chem": 277, "nc": 1273, "known": 5427, "nc_pct": 23.5}]};
 const RISKCOL = p => p>=20?'var(--red)':p>=12?'var(--orange)':'var(--green)';
 const RISKLBL = p => p>=20?'HIGH':p>=12?'MODERATE':'LOW';
 // map geometry: schematic Riyadh — Central middle, compass sectors around
@@ -208,8 +208,8 @@ function kpis(){
     ['Sectors covered','5','Riyadh Amanah branches','var(--green)'],
     ['Highest-risk sector',top.en,top.nc_pct+'% non-compliant','var(--red)'],
     ['Biggest coverage gap',gap.en,gap.cov+'% of sampling','var(--orange)'],
-    ['Micro blind spots','2','West &amp; South (chem-heavy)','var(--orange)'],
-    ['Recommended focus','East + South','risk hotspot + blind spot','var(--accent)'],
+    ['Micro blind spots', fmt(d.blind_spots.length), d.blind_spots.length? d.blind_spots.join(' & ')+' (<20% micro)':'all sectors have micro coverage','var(--orange)'],
+    ['Recommended focus', top.en+' + '+gap.en, 'risk hotspot + biggest coverage gap','var(--accent)'],
   ];
   document.getElementById('kpis').innerHTML = cards.map(c=>
     `<div class="kpi"><div class="bar" style="background:${c[3]}"></div>

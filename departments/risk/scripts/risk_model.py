@@ -52,6 +52,11 @@ def _with_priority(sectors: list[dict]) -> list[dict]:
     return out
 
 
+def blind_spots(sectors: list[dict], thresh: float = 0.2) -> list:
+    """English names of sectors whose micro share is below `thresh` (micro-deficient)."""
+    return [s["en"] for s in sectors if s["total"] and s["micro"] / s["total"] < thresh]
+
+
 def allocate(sectors: list[dict], target: int) -> dict:
     """Distribute `target` samples across sectors proportional to priority."""
     total = sum(s["priority"] for s in sectors)
@@ -168,6 +173,7 @@ def build_payload(root: Path = ROOT) -> dict:
         "known": known,
         "nc_pct": nc_pct(nc, known),
         "sectors": sectors,
+        "blind_spots": blind_spots(sectors),
         "unassigned": _bucket(unassigned),
         "years": years,
     }
