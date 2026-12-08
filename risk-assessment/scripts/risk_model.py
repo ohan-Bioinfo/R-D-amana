@@ -33,6 +33,16 @@ def nc_pct(nc: int, known: int) -> float:
     return round(100 * nc / known, 1) if known else 0.0
 
 
+def norm_muni(s):
+    """Normalise a municipality string: drop the 'بلدية' (municipality) prefix + whitespace."""
+    if s is None or (isinstance(s, float)):
+        return None
+    t = " ".join(str(s).split())
+    if t.startswith("بلدية"):
+        t = t[len("بلدية"):].strip()
+    return t or None
+
+
 def priority(nc_p: float, cov: float, max_nc: float, max_cov: float) -> float:
     """Next-cycle priority = 0.5*risk + 0.5*gap, each normalised. 0.0 if no spread."""
     if not max_nc or not max_cov:
@@ -77,10 +87,12 @@ def collapse_chem(df: pd.DataFrame) -> pd.DataFrame:
     Preserves `year` (min) when present.
     """
     agg = {
-        "sector": ("sector", _first_nonnull),
         "nc": ("is_valid", lambda s: bool((s == False).any())),  # noqa: E712
         "known": ("is_valid", lambda s: bool(s.notna().any())),
     }
+    for col in ("sector", "municipality", "facility_name"):
+        if col in df.columns:
+            agg[col] = (col, _first_nonnull)
     if "year" in df.columns:
         agg["year"] = ("year", "min")
     return df.groupby("sample_id", dropna=False).agg(**agg).reset_index()
@@ -103,6 +115,8 @@ def load_samples(root: Path = ROOT) -> pd.DataFrame:
             "sample_id": df.get("sample_id"),
             "dept": "micro",
             "en": df["sector"].map(SECTOR_EN) if "sector" in df.columns else None,
+            "muni": df["municipality"].map(norm_muni) if "municipality" in df.columns else None,
+            "estab": df["facility_name"] if "facility_name" in df.columns else None,
             "nc": df["is_valid"] == False,  # noqa: E712
             "known": df["is_valid"].notna(),
             "year": yr,
@@ -112,7 +126,8 @@ def load_samples(root: Path = ROOT) -> pd.DataFrame:
     chem_parts = []
     for p in glob.glob(str(root / "departments" / "chemistry" / "cleaned" / "chem_*_[0-9][0-9][0-9][0-9].parquet")):
         df = pd.read_parquet(p)
-        keep = df[["sample_id", "sector", "is_valid"]].copy()
+        cols = [c for c in ("sample_id", "sector", "is_valid", "municipality", "facility_name") if c in df.columns]
+        keep = df[cols].copy()
         keep = keep[keep["sample_id"].notna()]  # a unique sample needs a key
         keep["year"] = _year_from_name(p)
         chem_parts.append(keep)
@@ -121,7 +136,9 @@ def load_samples(root: Path = ROOT) -> pd.DataFrame:
         frames.append(pd.DataFrame({
             "sample_id": chem["sample_id"],
             "dept": "chem",
-            "en": chem["sector"].map(SECTOR_EN),
+            "en": chem["sector"].map(SECTOR_EN) if "sector" in chem.columns else None,
+            "muni": chem["municipality"].map(norm_muni) if "municipality" in chem.columns else None,
+            "estab": chem["facility_name"] if "facility_name" in chem.columns else None,
             "nc": chem["nc"],
             "known": chem["known"],
             "year": chem["year"],
@@ -143,6 +160,27 @@ def _bucket(df: pd.DataFrame) -> dict:
     }
 
 
+def _establishments(d: pd.DataFrame, top: int = 8) -> list:
+    """Top establishments within a group, by non-compliance then volume."""
+    de = d[d["estab"].notna()]
+    out = []
+    for name, e in de.groupby("estab"):
+        nc, kn = int(e["nc"].sum()), int(e["known"].sum())
+        out.append({"name": str(name), "total": int(len(e)), "nc": nc, "nc_pct": nc_pct(nc, kn)})
+    # rank by actual failures first (actionable repeat-offenders), then volume, then rate
+    out.sort(key=lambda x: (-x["nc"], -x["total"], -x["nc_pct"]))
+    return out[:top]
+
+
+def _municipalities(d: pd.DataFrame) -> list:
+    """Municipalities within a sector group, each with its top establishments."""
+    out = []
+    for name, m in d[d["muni"].notna()].groupby("muni"):
+        out.append({"name": str(name), **_bucket(m), "estabs": _establishments(m)})
+    out.sort(key=lambda x: -x["total"])
+    return out
+
+
 def build_payload(root: Path = ROOT) -> dict:
     df = load_samples(root)
     located = df[df["en"].notna()]
@@ -152,7 +190,8 @@ def build_payload(root: Path = ROOT) -> dict:
     for en, d in located.groupby("en"):
         b = _bucket(d)
         ar = next((k for k, v in SECTOR_EN.items() if v == en), en)
-        sectors.append({"ar": ar, "en": en, "cov": round(100 * len(d) / len(located), 1), **b})
+        sectors.append({"ar": ar, "en": en, "cov": round(100 * len(d) / len(located), 1),
+                        "munis": _municipalities(d), **b})
     sectors = _with_priority(sectors)
     sectors.sort(key=lambda s: -s["total"])
 

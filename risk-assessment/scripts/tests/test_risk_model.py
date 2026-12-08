@@ -77,6 +77,28 @@ def test_blind_spots_empty_on_real_data():
     assert M.build_payload()["blind_spots"] == []
 
 
+def test_norm_muni_strips_baladi_prefix():
+    assert M.norm_muni("بلدية العليا") == "العليا"
+    assert M.norm_muni("العليا") == "العليا"
+    assert M.norm_muni("  بلدية  نمار ") == "نمار"
+    assert M.norm_muni(None) is None
+
+
+def test_payload_has_municipalities_under_each_sector():
+    p = M.build_payload()
+    for s in p["sectors"]:
+        assert "munis" in s and len(s["munis"]) >= 1, s["en"]
+        assert all("nc_pct" in m and "total" in m and "estabs" in m for m in s["munis"])
+        # municipality totals can't exceed the sector (rows with null muni are dropped)
+        assert sum(m["total"] for m in s["munis"]) <= s["total"]
+
+
+def test_establishments_listed_where_recorded():
+    p = M.build_payload()
+    any_estab = any(mu["estabs"] for s in p["sectors"] for mu in s["munis"])
+    assert any_estab, "no establishments surfaced anywhere"
+
+
 def test_allocate_empty_when_no_priority():
     secs = M._with_priority([{"en": "A", "nc_pct": 0, "cov": 0}])
     # single sector, zero spread -> priorities all 0 -> empty allocation

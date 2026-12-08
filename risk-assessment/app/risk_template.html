@@ -87,6 +87,26 @@
   .rec.warn{background:#faf3e4;border-color:#c98a1a44}
   .rec.crit{background:#faeceb;border-color:#b3261e44}
   .rec h4{font-family:'Space Grotesk',sans-serif;margin:0 0 4px;font-size:13px}
+  /* location drill-down */
+  .loc{margin-top:16px;border-top:1px solid var(--hair);padding-top:12px}
+  .loch{font-size:11.5px;color:var(--muted);margin-bottom:7px}
+  .loch b{color:var(--brand)}
+  .muni{border:1px solid var(--hair);border-radius:9px;margin-bottom:5px;cursor:pointer;overflow:hidden}
+  .muni.open{border-color:var(--brand)}
+  .mrowx{display:flex;align-items:center;gap:9px;padding:8px 11px;font-size:12.5px}
+  .muni:hover .mrowx{background:var(--field)}
+  .mn2{flex:0 0 118px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mbar{flex:1;height:9px;background:var(--field);border-radius:5px;overflow:hidden}
+  .mbar i{display:block;height:100%}
+  .mv{flex:0 0 46px;text-align:right;color:var(--muted)}
+  .mpct{flex:0 0 42px;text-align:right;font-weight:600}
+  .chev{flex:0 0 12px;color:var(--muted)}
+  .estabs{padding:4px 11px 10px;background:var(--paper2)}
+  .eh{font-size:10.5px;color:var(--muted);margin:4px 0 6px;letter-spacing:.2px}
+  .erow{display:flex;align-items:center;gap:9px;padding:4px 0;font-size:12px;border-top:1px dotted var(--hair)}
+  .en2{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ev{flex:0 0 60px;text-align:right;color:var(--muted)}
+  .epct{flex:0 0 86px;text-align:right;font-weight:600}
 
   /* ── bars/charts ── */
   .brow{display:flex;align-items:center;gap:11px;margin:10px 0;font-size:12.5px}
@@ -200,7 +220,7 @@ const laMin=Math.min(...lats)-.04, laMax=Math.max(...lats)+.04,
 const lensX=lon=>LX-LR*0.72+(lon-loMin)/(loMax-loMin)*(LR*1.44);
 const lensY=lat=>LY-LR*0.72+(laMax-lat)/(laMax-laMin)*(LR*1.44);
 
-let MODE='sampling', SEL='East';
+let MODE='sampling', SEL='East', SELMUNI=null;
 
 function kpis(){
   const d=DATA, top=[...d.sectors].sort((a,b)=>b.nc_pct-a.nc_pct)[0],
@@ -269,7 +289,31 @@ function drawMap(){
     :MODE==='risk'?'Fill = non-compliance rate · hatched = too little data to trust'
     :'Fill = recommended sampling priority (risk × gap)';
 }
-function selectSector(en){SEL=en;drawMap();drawPanel();}
+function selectSector(en){SEL=en;SELMUNI=null;drawMap();drawPanel();}
+function selectMuni(n){SELMUNI=SELMUNI===n?null:n;drawPanel();}
+function locBlock(s){
+  const munis=s.munis||[];
+  if(!munis.length) return '';
+  const mx=Math.max(...munis.map(m=>m.total));
+  const rows=munis.map(m=>{
+    const open=SELMUNI===m.name;
+    const est=(open&&m.estabs.length)?`<div class="estabs">`+
+      `<div class="eh">Establishments · المنشآت — ranked by failures${m.estabs.length>=8?' (top 8)':''}</div>`+
+      m.estabs.map(e=>`<div class="erow"><span class="en2">${e.name}</span>
+        <span class="ev mono">${fmt(e.total)} smp</span>
+        <span class="epct mono" style="color:${RISKCOL(e.nc_pct)}">${e.nc_pct}% · ${e.nc} nc</span></div>`).join('')
+      +`</div>`:(open?`<div class="estabs"><div class="eh" style="color:var(--muted)">No establishment names recorded for this municipality (micro 2024/2026 carry sector+municipality only).</div></div>`:'');
+    return `<div class="muni ${open?'open':''}" onclick="selectMuni('${m.name.replace(/'/g,"\\'")}')">
+      <div class="mrowx">
+        <span class="mn2">${m.name}</span>
+        <span class="mbar"><i style="width:${m.total/mx*100}%;background:${RISKCOL(m.nc_pct)}"></i></span>
+        <span class="mv mono">${fmt(m.total)}</span>
+        <span class="mpct mono" style="color:${RISKCOL(m.nc_pct)}">${m.nc_pct}%</span>
+        <span class="chev">${open?'▾':'▸'}</span>
+      </div>${est}</div>`;
+  }).join('');
+  return `<div class="loc"><div class="loch">Municipalities · البلديات <b>(${munis.length})</b> — click to see shops</div>${rows}</div>`;
+}
 
 function drawPanel(){
   const s=DATA.sectors.find(x=>x.en===SEL), insuff=s.cov<10;
@@ -292,7 +336,8 @@ function drawPanel(){
       <div class="pbar"><i style="width:${Math.min(s.nc_pct,100)}%;background:${RISKCOL(s.nc_pct)}"></i></div></div>
     <div class="prow">Coverage — <b>${s.cov}%</b> of all located sampling
       <div class="pbar"><i style="width:${s.cov/maxBy('cov')*100}%;background:var(--plum)"></i></div></div>
-    <div class="rec ${rc}">${rec}</div>`;
+    <div class="rec ${rc}">${rec}</div>
+    ${locBlock(s)}`;
 }
 function bars(id,key,colfn,suf){
   const mx=maxBy(key);
