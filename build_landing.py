@@ -312,10 +312,10 @@ __FONTS__
 :root{
   --green:#0f6a47; --green-2:#014d34; --green-3:#649489;
   --peri:#3e6d9e; --peri-2:#70a5d9;
-  --gold:#5a275e; --gold-light:#d9aede;
+  --gold:#006a46; --gold-light:#8bc6ab;
   --field:#e7e8e0; --panel:#fbfcfa; --panel-2:#f4f6f1;
   --ink:#1b2320; --muted:#6a736d; --hair:#d5dbd2;
-  --accent:#5a275e; --accent-line:rgba(90,39,94, 0.4); --tint:rgba(90,39,94, 0.12);
+  --accent:#006a46; --accent-line:rgba(0,106,70, 0.4); --tint:rgba(0,106,70, 0.12);
 }
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--field);color:var(--ink);
@@ -324,7 +324,7 @@ html,body{margin:0;background:var(--field);color:var(--ink);
 body{min-height:100vh;display:flex;flex-direction:column;
   background-image:
     radial-gradient(120% 80% at 50% -10%, #eef1ea 0%, var(--field) 58%),
-    radial-gradient(50% 50% at 100% 0%, rgba(90,39,94,.06), transparent 60%);}
+    radial-gradient(50% 50% at 100% 0%, rgba(0,106,70,.06), transparent 60%);}
 .wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 28px 40px;flex:1}
 a{color:inherit;text-decoration:none}
 
@@ -333,14 +333,14 @@ header.hero{padding:44px 4px 26px;position:relative}
 .brandline{display:flex;align-items:center;gap:16px}
 .emblem{width:64px;height:64px;border-radius:50%;flex:0 0 auto;
   background:#fff center/92% no-repeat;
-  box-shadow:0 0 14px rgba(90,39,94,0.15), 0 3px 10px -4px rgba(0,60,40,.35), inset 0 0 0 1px var(--hair)}
+  box-shadow:0 0 14px rgba(0,106,70,0.15), 0 3px 10px -4px rgba(0,60,40,.35), inset 0 0 0 1px var(--hair)}
 .brandline .ar{font-family:'Tajawal',sans-serif;font-weight:700;font-size:17px;
   color:var(--gold);direction:rtl;line-height:1.3}
 .brandline .ar small{display:block;font-weight:500;color:var(--muted);font-size:13px}
 .wordmark{margin:22px 0 0;display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap}
 .wordmark h1{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:76px;
   letter-spacing:-2px;margin:0;line-height:.9;
-  background:linear-gradient(180deg,#014d34,#5a275e);-webkit-background-clip:text;
+  background:linear-gradient(180deg,#014d34,#006a46);-webkit-background-clip:text;
   background-clip:text;-webkit-text-fill-color:transparent}
 .wordmark .amp{color:var(--gold)}
 .wordmark .sub{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:12.5px;
@@ -378,19 +378,19 @@ header.hero{padding:44px 4px 26px;position:relative}
   background:linear-gradient(90deg,var(--accent),transparent 70%)}
 .lab:hover{transform:translateY(-4px);box-shadow:0 24px 50px -20px rgba(27,35,32,.28);
   border-color:var(--accent-line)}
-.lab.micro{--accent:var(--gold);--accent2:var(--green-3);--accent-line:rgba(90,39,94,0.5);
-  --tint:rgba(90,39,94,.12)}
+.lab.micro{--accent:var(--gold);--accent2:var(--green-3);--accent-line:rgba(0,106,70,0.5);
+  --tint:rgba(0,106,70,.12)}
 .lab.chem{--accent:var(--peri-2);--accent2:var(--peri);--accent-line:rgba(112,165,217,0.5);
   --tint:rgba(62,109,158,.15)}
-.lab.genome{--accent:var(--gold);--accent2:var(--gold-light);--accent-line:rgba(90,39,94,0.5);
-  --tint:rgba(90,39,94,.15)}
+.lab.genome{--accent:var(--gold);--accent2:var(--gold-light);--accent-line:rgba(0,106,70,0.5);
+  --tint:rgba(0,106,70,.15)}
 
 .lab-top{display:flex;align-items:center;gap:18px}
 .emblem-shield{width:76px;height:76px;border-radius:20px;flex:0 0 auto;position:relative;
-  background:linear-gradient(135deg, rgba(15,106,71,0.4), rgba(90,39,94,0.25));
+  background:linear-gradient(135deg, rgba(15,106,71,0.4), rgba(0,106,70,0.25));
   border:1px solid var(--hair);display:grid;place-items:center;
   box-shadow:0 8px 24px -6px rgba(27,35,32,0.18);transition:transform .3s, box-shadow .3s}
-.lab:hover .emblem-shield{transform:scale(1.05);box-shadow:0 12px 30px -4px rgba(90,39,94,0.3)}
+.lab:hover .emblem-shield{transform:scale(1.05);box-shadow:0 12px 30px -4px rgba(0,106,70,0.3)}
 .emblem-shield .emblem-img{width:46px;height:46px;border-radius:50%;background:#fff center/90% no-repeat;
   box-shadow:0 0 10px rgba(27,35,32,0.15);border:1px solid var(--gold)}
 .emblem-shield .badge-ico{position:absolute;bottom:-4px;right:-4px;font-size:16px;background:var(--field);
@@ -452,9 +452,9 @@ footer{border-top:1px solid var(--hair)}
 .lab:focus-visible{outline:none;box-shadow:0 0 0 3px var(--accent-line)}
 
 /* ══ per-lab landing page ══ */
-body.labpage{--accent:var(--gold);--accent2:var(--green-3);--accent-line:rgba(90,39,94,0.5);--tint:rgba(90,39,94,.12)}
+body.labpage{--accent:var(--gold);--accent2:var(--green-3);--accent-line:rgba(0,106,70,0.5);--tint:rgba(0,106,70,.12)}
 body.labpage.chem{--accent:var(--peri-2);--accent2:var(--peri);--accent-line:rgba(112,165,217,0.5);--tint:rgba(62,109,158,.15)}
-body.labpage.genome{--accent:var(--gold);--accent2:var(--gold-light);--accent-line:rgba(90,39,94,0.5);--tint:rgba(90,39,94,.15)}
+body.labpage.genome{--accent:var(--gold);--accent2:var(--gold-light);--accent-line:rgba(0,106,70,0.5);--tint:rgba(0,106,70,.15)}
 .crumb{display:flex;align-items:center;gap:9px;margin:30px 2px 0;
   font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted)}
 .crumb a{color:var(--accent);font-weight:600}
@@ -808,10 +808,10 @@ GENOME_BODY = r"""<body class="labpage genome">
 .pipe-node{display:flex;flex-direction:column;align-items:center;gap:11px;position:relative;flex:1;text-align:center;min-width:92px}
 .pipe-node .icon-wrap{width:58px;height:58px;border-radius:18px;background:linear-gradient(135deg,var(--panel),var(--panel-2));
   border:1px solid var(--accent-line);display:grid;place-items:center;font-size:25px;color:var(--accent);
-  box-shadow:0 10px 22px -10px rgba(90,39,94,.3);position:relative;z-index:2;transition:transform .2s,box-shadow .2s}
+  box-shadow:0 10px 22px -10px rgba(0,106,70,.3);position:relative;z-index:2;transition:transform .2s,box-shadow .2s}
 .pipe-node .icon-wrap .done{position:absolute;bottom:-5px;right:-5px;width:19px;height:19px;border-radius:50%;
   background:var(--green);color:#fff;font-size:11px;display:grid;place-items:center;border:2px solid var(--field)}
-.pipe-node:hover .icon-wrap{transform:translateY(-4px) scale(1.05);box-shadow:0 16px 30px -8px rgba(90,39,94,.4);border-color:var(--accent)}
+.pipe-node:hover .icon-wrap{transform:translateY(-4px) scale(1.05);box-shadow:0 16px 30px -8px rgba(0,106,70,.4);border-color:var(--accent)}
 .pipe-node .label{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:12.5px;color:var(--ink);letter-spacing:-.2px}
 .pipe-edge{flex:0 0 auto;width:clamp(14px,3vw,38px);height:3px;border-radius:2px;margin-top:28px;position:relative;
   background:linear-gradient(90deg,var(--accent-line),var(--accent));opacity:.8}
