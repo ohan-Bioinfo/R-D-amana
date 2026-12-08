@@ -14,6 +14,8 @@ def test_build_writes_inlined_report():
     assert out.exists(), out
     html = out.read_text(encoding="utf-8")
     assert "__DATA__" not in html, "placeholder not replaced"
+    assert "__LOGO__" not in html, "emblem placeholder not replaced"
+    assert "data:image/jpeg;base64," in html, "emblem not embedded"
     assert '"total": 39139' in html, "expected total missing"
     assert "Central" in html
 

@@ -7,12 +7,14 @@
 <meta http-equiv="refresh" content="900">
 <style>
   :root{
-    --paper:#fbfcfa; --paper2:#f4f6f1; --panel:#ffffff; --field:#eef1ec;
-    --hair:#d5dbd2; --ink:#1b2320; --muted:#6a736d; --dim:#9aa39c;
-    --plum:#5a275e; --plum-2:#7a4b8a; --plum-tint:#f2eaf3;
-    --micro:#3e6d9e; --chem:#5a275e;
-    --red:#b3261e; --orange:#c98a1a; --green:#0f6a47; --grey:#8a8f88;
-    --accent:#5a275e; --accent2:#7a4b8a; --blue:#3e6d9e;
+    /* Riyadh Region Municipality brand — green #006a46 + periwinkle, from Brand-kit */
+    --paper:#fbfcfa; --paper2:#f1f5f0; --panel:#ffffff; --field:#eaf1ec;
+    --hair:#d2dcd4; --ink:#17241d; --muted:#5f6d64; --dim:#93a097;
+    --brand:#006a46; --brand-dark:#014d34;
+    --plum:#006a46; --plum-2:#0f8a5b; --plum-tint:#e4f1ea;   /* legacy names → brand green */
+    --peri:#4a7fb5; --micro:#4a7fb5; --chem:#0a7d54;
+    --red:#c0392b; --orange:#d79a2b; --green:#1f9e67; --grey:#8a8f88;
+    --accent:#006a46; --accent2:#0f8a5b; --blue:#4a7fb5;
   }
   *{box-sizing:border-box}
   html,body{margin:0;background:var(--paper2);color:var(--ink);
@@ -23,8 +25,7 @@
 
   /* ── brand header ── */
   header{display:flex;align-items:center;gap:18px;padding:20px 2px 18px;border-bottom:2px solid var(--plum)}
-  .emblem{width:54px;height:54px;border-radius:50%;background:var(--plum);color:#f0d9f4;
-    display:grid;place-items:center;font-size:26px;box-shadow:0 0 0 4px var(--plum-tint)}
+  .emblem{width:62px;height:62px;object-fit:contain;flex:none}
   header h1{font-family:'Space Grotesk',sans-serif;font-size:25px;margin:0;font-weight:700;letter-spacing:-.3px}
   header .kick{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:2.5px;
     text-transform:uppercase;color:var(--plum);font-weight:600}
@@ -100,8 +101,8 @@
   .slider input{flex:1;accent-color:var(--plum)}
   .slider .sv{font-family:'IBM Plex Mono',monospace;font-size:26px;font-weight:600;width:96px;text-align:right;color:var(--plum)}
   #csvbtn{float:right;font-size:11.5px;font-weight:600;color:var(--plum);background:var(--plum-tint);
-    border:1px solid #5a275e33;border-radius:8px;padding:5px 12px;cursor:pointer}
-  #csvbtn:hover{background:#e9dcec}
+    border:1px solid #006a4633;border-radius:8px;padding:5px 12px;cursor:pointer}
+  #csvbtn:hover{background:#d8ebe0}
   table{width:100%;border-collapse:collapse;font-size:12.5px}
   th,td{text-align:right;padding:9px 11px;border-bottom:1px solid var(--hair);font-variant-numeric:tabular-nums}
   th:first-child,td:first-child{text-align:left}
@@ -115,9 +116,9 @@
 <body>
 <div class="wrap">
   <header>
-    <div class="emblem">۞</div>
+    <img class="emblem" src="__LOGO__" alt="أمانة منطقة الرياض — Riyadh Region Municipality">
     <div>
-      <div class="kick">مختبرات أمانة منطقة الرياض · R&amp;D</div>
+      <div class="kick">أمانة منطقة الرياض · Riyadh Region Municipality · R&amp;D</div>
       <h1>Integrated Risk Assessment</h1>
       <div class="ar">تقييم المخاطر المتكامل — الأحياء الدقيقة والكيمياء</div>
     </div>
@@ -225,7 +226,7 @@ function dotColor(s){
   if(MODE==='risk') return s.cov<10?'var(--grey)':RISKCOL(s.nc_pct);
   const t = MODE==='sampling' ? s.total/maxBy('total') : s.priority/maxBy('priority');
   const a = (0.3+0.6*t).toFixed(2);
-  return MODE==='sampling'?`rgba(90,39,94,${a})`:`rgba(62,109,158,${a})`;
+  return MODE==='sampling'?`rgba(0,106,70,${a})`:`rgba(74,127,181,${a})`;
 }
 function drawMap(){
   const maxTot=maxBy('total');
