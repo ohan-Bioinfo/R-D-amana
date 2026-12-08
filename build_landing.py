@@ -549,7 +549,7 @@ body.labpage .portals>.portal:nth-child(3){animation-delay:.12s}
           <div class="ar">الأحياء الدقيقة</div>
         </div>
       </div>
-      <div class="stat"><span class="n">20,881</span><span class="u">samples · 5 sectors · 2024–2025</span></div>
+      <div class="stat"><span class="n">26,171</span><span class="u">samples · 5 sectors · 2024–2026</span></div>
       <div class="desc">Pathogen &amp; indicator screening across Riyadh's sectors — compliance, severity, and the organism behind each failure.</div>
       <div class="entries">
         <div class="card-dests">
@@ -575,7 +575,7 @@ body.labpage .portals>.portal:nth-child(3){animation-delay:.12s}
           <div class="ar">الكيمياء</div>
         </div>
       </div>
-      <div class="stat"><span class="n">15,876</span><span class="u">records · 8 sections · 2024–2025</span></div>
+      <div class="stat"><span class="n">16,153</span><span class="u">records · 8 sections · 2024–2026</span></div>
       <div class="desc">Heavy metals, pesticides, aflatoxins, water &amp; more — limit exceedances and the analyte that failed each assay.</div>
       <div class="entries">
         <div class="card-dests">
@@ -1030,7 +1030,7 @@ LABS = [
     dict(
         out="departments/microbiology/index.html", accent="", ring="micro",
         name="Microbiology", ar="الأحياء الدقيقة",
-        stat_n="20,881", stat_u="samples · 5 sectors · 2024–2025",
+        stat_n="26,171", stat_u="samples · 5 sectors · 2024–2026",
         desc="Pathogen &amp; indicator screening across Riyadh's sectors — compliance, "
              "severity, and the organism behind each failure.",
         dash="reports/microbiology_dashboard.html",
@@ -1045,7 +1045,7 @@ LABS = [
     dict(
         out="departments/chemistry/index.html", accent=" chem", ring="chem",
         name="Chemistry", ar="الكيمياء",
-        stat_n="15,876", stat_u="records · 8 sections · 2024–2025",
+        stat_n="16,153", stat_u="records · 8 sections · 2024–2026",
         desc="Heavy metals, pesticides, aflatoxins, water &amp; more — limit exceedances "
              "and the analyte that failed each assay.",
         dash="reports/chemistry_dashboard.html",
