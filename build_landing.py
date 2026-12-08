@@ -617,6 +617,22 @@ body.labpage .portals>.portal:nth-child(3){animation-delay:.12s}
     </a>
   </main>
 
+  <!-- risk-card: keep headline in sync with risk_model.build_payload (total/sectors) -->
+  <a class="risk-link" href="/departments/risk/reports/risk_dashboard.html"
+     style="display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:22px;
+     padding:18px 22px;border-radius:18px;background:var(--panel);border:1px solid var(--hair);
+     border-left:4px solid #e5484d;text-decoration:none;color:inherit">
+    <div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:2px;
+        text-transform:uppercase;color:#e5484d;font-weight:600">Integrated · decision support</div>
+      <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;
+        letter-spacing:-.4px;margin-top:3px">Risk Assessment &amp; Sampling Strategy</div>
+      <div style="font-size:12.5px;color:var(--muted);margin-top:2px">39,139 samples · micro × chem · 5 sectors
+        — where risk concentrates &amp; where to sample next. <span class="ar">تقييم المخاطر والتخطيط للعينات</span></div>
+    </div>
+    <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;color:#e5484d;white-space:nowrap">Open →</span>
+  </a>
+
   <a class="retrieved-link" href="/data/retrieved-data/explorer.html"
      style="display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:22px;
      padding:18px 22px;border-radius:18px;background:var(--panel);border:1px solid var(--hair);

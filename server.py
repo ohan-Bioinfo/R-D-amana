@@ -35,6 +35,7 @@ COOKIE = "rnd_auth"
 TOKEN = "ok"  # demo gate — the credentials above are the only secret
 
 ALLOW_PREFIX = ("departments/microbiology/reports/", "departments/chemistry/reports/", "departments/genome/reports/",
+                "departments/risk/reports/",
                 "departments/microbiology/app/", "data/retrieved-data/explorer.html",
                 "departments/microbiology/index.html", "departments/chemistry/index.html", "departments/genome/index.html",
                 "departments/genome/run.html")
