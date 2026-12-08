@@ -106,3 +106,18 @@ def load_aliases(path: Path = REF_DIR / "pesticide_aliases.csv") -> dict[str, st
 
 def load_commodity_map(path: Path = REF_DIR / "gso_commodity_map.csv") -> dict[str, str]:
     return _load_two_col(path, normalize_commodity)
+
+
+def load_crosswalk(path: Path = REF_DIR / "gso_eu_commodity_crosswalk.csv") -> list[tuple[str, str]]:
+    """GSO<->EU commodity equivalences: (gso_commodity, eu_commodity) pairs. Used so an
+    EU-source fallback can be reached under the EU's own name for the same commodity."""
+    import csv
+    pairs: list[tuple[str, str]] = []
+    if not Path(path).exists():
+        return pairs
+    with open(path, encoding="utf-8-sig", newline="") as fh:
+        for row in csv.reader(fh):
+            if len(row) < 2 or not row[0].strip() or row[0].strip().lower() == "gso_commodity":
+                continue
+            pairs.append((row[0].strip(), row[1].strip()))
+    return pairs

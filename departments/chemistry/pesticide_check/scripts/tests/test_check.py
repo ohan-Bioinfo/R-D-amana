@@ -83,6 +83,17 @@ def test_hierarchy_falls_back_to_eu():
     assert r["verdict"] == "non_conforming" and r["rule"] == "mrl"
     assert r["mrl_value"] == 2.0 and r["mrl_source"] == "EU (Reg. 396/2005)"
 
+def test_crosswalk_bridges_to_eu():
+    # GSO has no row for this (substance, GSO-commodity); EU has it under the EU name.
+    # The crosswalk equivalence lets the EU fallback resolve it.
+    idx = ReferenceIndex([
+        pd.DataFrame([_gso_row("2.4-D", "Citrus fruits", 1.0)]),
+        pd.DataFrame([_gso_row("Captan", "Melons", 0.03, "EU (Reg. 396/2005)", "2026-12")]),
+    ], equiv={"melons except watermelon": ["melons"]})   # normalized GSO -> EU
+    r = check_result(0.1, False, M("Captan"), M("Melons, except watermelon"), idx)
+    assert r["verdict"] == "non_conforming" and r["mrl_value"] == 0.03
+    assert str(r["mrl_source"]).startswith("EU")
+
 def test_mrl_conflict_stricter_wins():
     # I2: duplicate (substance, commodity) rows with different MRLs -> keep the stricter.
     idx = ReferenceIndex(pd.DataFrame([

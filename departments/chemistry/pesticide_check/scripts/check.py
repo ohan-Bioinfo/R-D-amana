@@ -21,7 +21,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))  # chemistry/scripts/_common
 from build_mrl_db import SOURCE, VERSION, OUT_PARQUET  # noqa: E402
 from match import (match_substance, match_commodity, load_aliases,  # noqa: E402
-                   load_commodity_map, normalize_name, normalize_commodity, REF_DIR)
+                   load_commodity_map, load_crosswalk, normalize_name, normalize_commodity, REF_DIR)
 from _common import parse_nd_to_float  # noqa: E402
 
 # Stateless by design: results are returned inline and never persisted. The only
@@ -56,19 +56,27 @@ def _reference() -> "ReferenceIndex":
         paths = [OUT_PARQUET]
         if _EU_PARQUET.exists():
             paths.append(_EU_PARQUET)
-        _REF_CACHE = ReferenceIndex.from_parquet(paths)
+        equiv: dict[str, list[str]] = {}
+        for g, e in load_crosswalk():            # bidirectional GSO<->EU commodity equivalence
+            ng, ne = normalize_commodity(g), normalize_commodity(e)
+            equiv.setdefault(ng, []).append(ne)
+            equiv.setdefault(ne, []).append(ng)
+        _REF_CACHE = ReferenceIndex.from_parquet(paths, equiv=equiv)
     return _REF_CACHE
 
 
 class ReferenceIndex:
     """(substance, commodity) -> reference row, built from the Task 1 parquet."""
 
-    def __init__(self, sources):
+    def __init__(self, sources, equiv: dict[str, list[str]] | None = None):
         """`sources` is one DataFrame or a list of DataFrames in PRIORITY order
         (e.g. [GSO, EU]). Each row keeps its own `source`/`version` columns.
         Keyed by NORMALIZED (substance, commodity) so spelling variants collapse.
         Lookup tries each source in order and returns the first hit, so a
-        higher-priority source (GSO) overrides a lower one (EU) for the same pair."""
+        higher-priority source (GSO) overrides a lower one (EU) for the same pair.
+        `equiv` maps a normalized commodity to equivalent normalized commodities
+        (the GSO<->EU crosswalk), tried only when the direct key misses."""
+        self._equiv = equiv or {}
         if isinstance(sources, pd.DataFrame):
             sources = [sources]
         self._maps: list[dict[tuple[str, str], dict]] = []
@@ -97,18 +105,34 @@ class ReferenceIndex:
             self._maps.append(m)
 
     @classmethod
-    def from_parquet(cls, paths=OUT_PARQUET) -> "ReferenceIndex":
+    def from_parquet(cls, paths=OUT_PARQUET, equiv=None) -> "ReferenceIndex":
         """Accept one path or a list of paths in priority order."""
         if isinstance(paths, (str, Path)):
             paths = [paths]
-        return cls([pd.read_parquet(p) for p in paths])
+        return cls([pd.read_parquet(p) for p in paths], equiv=equiv)
+
+    def _hit(self, m, nsub, ncom):
+        if (nsub, ncom) in m:
+            return m[(nsub, ncom)]
+        for alt in self._equiv.get(ncom, ()):     # GSO<->EU crosswalk equivalence
+            if (nsub, alt) in m:
+                return m[(nsub, alt)]
+        return None
 
     def lookup(self, substance: str, commodity: str) -> dict | None:
-        key = (normalize_name(substance), normalize_commodity(commodity))
-        for m in self._maps:                      # priority order: first source wins
-            if key in m:
-                return m[key]
+        nsub, ncom = normalize_name(substance), normalize_commodity(commodity)
+        for m in self._maps:                      # priority order; crosswalk tried within each
+            r = self._hit(m, nsub, ncom)
+            if r is not None:
+                return r
         return None
+
+    def lookup_primary(self, substance: str, commodity: str) -> dict | None:
+        """Look up ONLY in the highest-priority source (GSO). Used so GSO's own
+        group-inheritance is exhausted before any EU fallback."""
+        if not self._maps:
+            return None
+        return self._hit(self._maps[0], normalize_name(substance), normalize_commodity(commodity))
 
     def substances(self) -> list[str]:
         return self._substances
@@ -261,9 +285,9 @@ def run_batch(xlsx_path: str) -> dict:
         # commodity is a narrow one with no row for this substance but maps to a
         # broader group that does, judge against the group (specific still wins when
         # it has its own row). Only switches when the group actually has a limit.
-        if subj.get("matched") and comm.get("matched") and ref.lookup(subj["matched"], comm["matched"]) is None:
+        if subj.get("matched") and comm.get("matched") and ref.lookup_primary(subj["matched"], comm["matched"]) is None:
             grp = cmap.get(normalize_commodity(comm["matched"]))
-            if grp and grp != comm["matched"] and ref.lookup(subj["matched"], grp) is not None:
+            if grp and grp != comm["matched"] and ref.lookup_primary(subj["matched"], grp) is not None:
                 comm = {**comm, "matched": grp}
         v = check_result(conc, is_nd, subj, comm, ref)
         rows.append({

@@ -2,8 +2,9 @@
 Run: microbiology/.venv/bin/python chemistry/pesticide_check/scripts/tests/test_pesticide_page.py
 """
 from pathlib import Path
-REPO = Path(__file__).resolve().parents[4]
-PAGE = REPO / "chemistry" / "reports" / "pesticide-check.html"
+REPO = next(a for a in Path(__file__).resolve().parents if (a / "server.py").exists())
+# page lives beside its own package (resilient to the departments/ layout)
+PAGE = Path(__file__).resolve().parents[3] / "reports" / "pesticide-check.html"
 LANDING = REPO / "build_landing.py"
 
 

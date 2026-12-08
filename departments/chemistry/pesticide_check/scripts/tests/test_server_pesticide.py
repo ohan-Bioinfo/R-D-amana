@@ -3,7 +3,7 @@ Run: microbiology/.venv/bin/python chemistry/pesticide_check/scripts/tests/test_
 """
 import sys, os, json, base64, tempfile, threading, urllib.request
 from pathlib import Path
-REPO = Path(__file__).resolve().parents[4]
+REPO = next(a for a in Path(__file__).resolve().parents if (a / "server.py").exists())
 sys.path.insert(0, str(REPO))
 import openpyxl
 from http.server import ThreadingHTTPServer
