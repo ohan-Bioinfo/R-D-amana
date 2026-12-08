@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Risk Assessment — Mockup</title>
+<style>
+  :root{
+    --bg:#0e1420; --bg2:#141d2e; --panel:#182334; --panel2:#1e2c42;
+    --hair:#2a3a54; --ink:#eaf0f8; --muted:#8fa0bb; --dim:#6a7c98;
+    --accent:#c9a24b; --accent2:#7b4b8a;
+    --red:#e5484d; --orange:#e8922e; --green:#3fae6e; --grey:#55657f; --blue:#4a86d8;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:
+     radial-gradient(1200px 600px at 20% -10%, #1a2740 0%, transparent 60%),
+     radial-gradient(1000px 500px at 100% 0%, #211a33 0%, transparent 55%), var(--bg);
+     color:var(--ink);font-family:'Segoe UI',system-ui,-apple-system,sans-serif}
+  .wrap{max-width:1760px;margin:0 auto;padding:18px 22px 40px}
+  /* header */
+  header{display:flex;align-items:center;gap:20px;padding:6px 2px 16px;border-bottom:1px solid var(--hair)}
+  .lg{width:52px;height:52px;border-radius:13px;display:grid;place-items:center;font-size:26px;
+     background:linear-gradient(135deg,var(--accent2),#432a52);box-shadow:0 6px 22px #0007}
+  header h1{font-size:23px;margin:0;font-weight:700;letter-spacing:.3px}
+  header .sub{font-size:12.5px;color:var(--muted);margin-top:3px}
+  .ar{font-size:13px;color:var(--accent);direction:rtl}
+  .stamp{margin-left:auto;text-align:right;font-size:12px;color:var(--muted);line-height:1.7}
+  .stamp b{color:var(--ink);font-size:15px}
+  .mock-tag{display:inline-block;background:#4a2b2d;color:#ffb4b6;border:1px solid #e5484d55;
+     font-size:10.5px;font-weight:700;letter-spacing:.8px;padding:2px 8px;border-radius:6px;margin-left:8px;vertical-align:middle}
+  /* kpi strip */
+  .kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:18px 0}
+  .kpi{background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--hair);
+     border-radius:15px;padding:14px 16px;position:relative;overflow:hidden}
+  .kpi .l{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.7px}
+  .kpi .v{font-size:30px;font-weight:800;margin-top:6px;font-variant-numeric:tabular-nums}
+  .kpi .s{font-size:11.5px;color:var(--muted);margin-top:2px}
+  .kpi .bar{position:absolute;left:0;top:0;bottom:0;width:4px}
+  /* main grid */
+  .grid{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;margin-top:4px}
+  .card{background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--hair);
+     border-radius:17px;padding:18px 20px}
+  .card h3{margin:0 0 3px;font-size:14px;letter-spacing:.4px}
+  .card .cs{font-size:11.5px;color:var(--muted);margin-bottom:14px}
+  /* map modes */
+  .modes{display:flex;gap:7px;margin-bottom:14px}
+  .mode{flex:1;text-align:center;font-size:12px;font-weight:600;padding:8px 6px;border-radius:10px;
+     background:var(--bg2);border:1px solid var(--hair);color:var(--muted);cursor:pointer;transition:.15s}
+  .mode.active{background:var(--accent2);color:#fff;border-color:transparent}
+  .mode small{display:block;font-size:9.5px;font-weight:400;opacity:.8;margin-top:1px}
+  /* schematic map */
+  .map{position:relative;aspect-ratio:1.35/1;background:
+     repeating-linear-gradient(0deg,#ffffff06 0 1px,transparent 1px 44px),
+     repeating-linear-gradient(90deg,#ffffff06 0 1px,transparent 1px 44px),var(--bg);
+     border:1px solid var(--hair);border-radius:14px;overflow:hidden}
+  .sec{position:absolute;border-radius:14px;cursor:pointer;border:2px solid #0006;
+     display:flex;flex-direction:column;align-items:center;justify-content:center;
+     color:#fff;transition:.2s;text-shadow:0 1px 3px #0009}
+  .sec:hover{filter:brightness(1.12);transform:scale(1.02);z-index:5}
+  .sec.sel{outline:3px solid #fff;outline-offset:1px;z-index:6}
+  .sec .sn{font-size:15px;font-weight:800}
+  .sec .sv{font-size:12.5px;font-weight:600;opacity:.95;margin-top:2px}
+  .sec .badge{position:absolute;top:6px;right:8px;font-size:9px;background:#0008;padding:1px 6px;border-radius:5px;letter-spacing:.5px}
+  .hatch{background-image:repeating-linear-gradient(45deg,#ffffff18 0 6px,transparent 6px 12px)}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:11.5px;color:var(--muted)}
+  .legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+  /* sector panel */
+  #panel .pt{display:flex;align-items:baseline;gap:10px}
+  #panel .pt .pn{font-size:21px;font-weight:800}
+  #panel .pt .par{font-size:14px;color:var(--accent);direction:rtl;margin-left:auto}
+  .mrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+  .m{background:var(--bg2);border:1px solid var(--hair);border-radius:11px;padding:10px 12px}
+  .m .mn{font-size:21px;font-weight:800;font-variant-numeric:tabular-nums}
+  .m .ml{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-top:2px}
+  .pbar{height:11px;border-radius:6px;background:var(--bg2);overflow:hidden;margin:3px 0 1px;border:1px solid var(--hair)}
+  .pbar i{display:block;height:100%}
+  .prow{font-size:12px;color:var(--muted);margin-top:10px}
+  .prow b{color:var(--ink)}
+  .rec{margin-top:14px;padding:12px 14px;background:#1a2a22;border:1px solid #3fae6e44;border-radius:11px;font-size:12.5px;line-height:1.55}
+  .rec.warn{background:#2a2119;border-color:#e8922e55}
+  .rec.crit{background:#2a1a1c;border-color:#e5484d55}
+  .rec h4{margin:0 0 4px;font-size:12px;letter-spacing:.5px;text-transform:uppercase}
+  /* charts */
+  .brow{display:flex;align-items:center;gap:10px;margin:9px 0;font-size:12px}
+  .brow .bl{width:68px;color:var(--muted)}
+  .brow .bt{flex:1;height:20px;background:var(--bg2);border-radius:6px;overflow:hidden;border:1px solid var(--hair)}
+  .brow .bt i{display:block;height:100%;border-radius:6px}
+  .brow .bv{width:58px;text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+  /* planner */
+  .planner{margin-top:16px}
+  .slider{display:flex;align-items:center;gap:14px;margin:6px 0 16px}
+  .slider input{flex:1;accent-color:var(--accent)}
+  .slider .sv{font-size:26px;font-weight:800;width:92px;text-align:right;color:var(--accent)}
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  th,td{text-align:right;padding:8px 10px;border-bottom:1px solid var(--hair);font-variant-numeric:tabular-nums}
+  th:first-child,td:first-child{text-align:left}
+  th{color:var(--muted);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.5px}
+  td .tag{font-size:10px;padding:1px 7px;border-radius:5px;font-weight:700}
+  .foot{margin-top:22px;font-size:11px;color:var(--dim);text-align:center;line-height:1.7}
+  @media(max-width:1100px){.kpis{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="lg">🧬</div>
+    <div>
+      <h1>Integrated Risk Assessment <span class="mock-tag">MOCKUP</span></h1>
+      <div class="sub">Microbiology × Chemistry · Riyadh Amanah Laboratories · 2024–2026</div>
+      <div class="ar">لوحة تقييم المخاطر المتكاملة — أمانة منطقة الرياض</div>
+    </div>
+    <div class="stamp">
+      <b id="clock">—</b><br>
+      <span id="covstamp"></span>
+    </div>
+  </header>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="grid">
+    <!-- MAP -->
+    <div class="card">
+      <h3>Sector Map</h3>
+      <div class="cs" id="mapsub">Click a sector to inspect · schematic 5-sector layout</div>
+      <div class="modes">
+        <div class="mode active" data-mode="sampling" onclick="setMode('sampling')">Sampling<small>how much collected</small></div>
+        <div class="mode" data-mode="risk" onclick="setMode('risk')">Risk<small>non-compliance %</small></div>
+        <div class="mode" data-mode="future" onclick="setMode('future')">Future<small>where to sample next</small></div>
+      </div>
+      <div class="map" id="map"></div>
+      <div class="legend" id="legend"></div>
+    </div>
+
+    <!-- SECTOR PANEL -->
+    <div class="card" id="panel"></div>
+  </div>
+
+  <div class="grid" style="margin-top:16px">
+    <div class="card">
+      <h3>Risk Ranking — Non-compliance by sector</h3>
+      <div class="cs">share of tested samples that failed (compliance)</div>
+      <div id="riskbars"></div>
+      <h3 style="margin-top:18px">Sampling Coverage</h3>
+      <div class="cs">share of all located samples drawn from each sector</div>
+      <div id="covbars"></div>
+    </div>
+    <div class="card">
+      <h3>Annual Trend</h3>
+      <div class="cs">total samples &amp; non-compliance rate per year</div>
+      <div id="trend"></div>
+      <h3 style="margin-top:18px">Micro vs Chem split</h3>
+      <div class="cs">by sector</div>
+      <div id="split"></div>
+    </div>
+  </div>
+
+  <!-- PLANNER -->
+  <div class="card planner">
+    <h3>Future Sampling Strategy — Next-cycle allocation</h3>
+    <div class="cs">priority = 50% risk (non-compliance) + 50% gap (low coverage). Drag to set the target, allocation recomputes.</div>
+    <div class="slider">
+      <span>Target samples next cycle</span>
+      <input type="range" id="target" min="200" max="5000" step="100" value="1500" oninput="plan()">
+      <span class="sv" id="tval">1,500</span>
+    </div>
+    <table id="plantbl"></table>
+  </div>
+
+  <div class="foot">
+    MOCKUP for layout review — figures are live from our cleaned parquets (42,324 records, 2024–2026).<br>
+    Priority scoring &amp; allocation logic are a first proposal, to be finalized in the design.
+  </div>
+</div>
+
+<script>
+const DATA = {
+ "total": 42324,
+ "micro": 26171,
+ "chem": 16153,
+ "located": 25551,
+ "unlocated": 16773,
+ "nc_total": 8219,
+ "known": 42003,
+ "nc_pct": 19.6,
+ "sectors": [
+  {
+   "ar": "فرع أمانة في المنطقة الوسطى",
+   "en": "Central",
+   "total": 10825,
+   "micro": 6237,
+   "chem": 4588,
+   "nc": 1832,
+   "nc_pct": 17.0,
+   "cov": 42.4
+  },
+  {
+   "ar": "فرع أمانة في الشرق",
+   "en": "East",
+   "total": 5965,
+   "micro": 4145,
+   "chem": 1820,
+   "nc": 1316,
+   "nc_pct": 22.1,
+   "cov": 23.3
+  },
+  {
+   "ar": "فرع أمانة في الشمال",
+   "en": "North",
+   "total": 4083,
+   "micro": 2248,
+   "chem": 1835,
+   "nc": 704,
+   "nc_pct": 17.2,
+   "cov": 16.0
+  },
+  {
+   "ar": "فرع أمانة في الغرب",
+   "en": "West",
+   "total": 3494,
+   "micro": 306,
+   "chem": 3188,
+   "nc": 288,
+   "nc_pct": 8.3,
+   "cov": 13.7
+  },
+  {
+   "ar": "فرع أمانة في الجنوب",
+   "en": "South",
+   "total": 1184,
+   "micro": 158,
+   "chem": 1026,
+   "nc": 96,
+   "nc_pct": 8.1,
+   "cov": 4.6
+  }
+ ],
+ "years": [
+  {
+   "year": 2024,
+   "total": 15758,
+   "micro": 9317,
+   "chem": 6441,
+   "nc": 3202,
+   "nc_pct": 20.6
+  },
+  {
+   "year": 2025,
+   "total": 20999,
+   "micro": 11564,
+   "chem": 9435,
+   "nc": 3744,
+   "nc_pct": 17.8
+  },
+  {
+   "year": 2026,
+   "total": 5567,
+   "micro": 5290,
+   "chem": 277,
+   "nc": 1273,
+   "nc_pct": 23.5
+  }
+ ]
+};
+const RISKCOL = p => p>=20?'var(--red)':p>=12?'var(--orange)':'var(--green)';
+const RISKLBL = p => p>=20?'HIGH':p>=12?'MODERATE':'LOW';
+// map geometry: schematic Riyadh — Central middle, compass sectors around
+const GEO = {
+  Central:{left:'34%',top:'34%',width:'32%',height:'32%'},
+  North:  {left:'30%',top:'3%', width:'40%',height:'26%'},
+  South:  {left:'30%',top:'71%',width:'40%',height:'26%'},
+  East:   {left:'70%',top:'30%',width:'27%',height:'40%'},
+  West:   {left:'3%', top:'30%',width:'27%',height:'40%'},
+};
+let MODE='sampling', SEL='East';
+const maxBy=k=>Math.max(...DATA.sectors.map(s=>s[k]));
+const fmt=n=>n.toLocaleString('en-US');
+
+function kpis(){
+  const d=DATA, top=[...d.sectors].sort((a,b)=>b.nc_pct-a.nc_pct)[0];
+  const gap=[...d.sectors].sort((a,b)=>a.cov-b.cov)[0];
+  const cards=[
+    ['Total records',fmt(d.total),'2024–2026 · micro+chem','var(--accent)'],
+    ['Microbiology',fmt(d.micro),Math.round(100*d.micro/d.total)+'% of records','var(--blue)'],
+    ['Chemistry',fmt(d.chem),Math.round(100*d.chem/d.total)+'% of records','var(--accent2)'],
+    ['Non-compliant',fmt(d.nc_total),d.nc_pct+'% overall rate','var(--red)'],
+    ['Located',Math.round(100*d.located/d.total)+'%',fmt(d.unlocated)+' grey / insufficient','var(--grey)'],
+    ['Sectors covered','5','Riyadh Amanah branches','var(--green)'],
+    ['Highest-risk sector',top.en,top.nc_pct+'% non-compliant','var(--red)'],
+    ['Biggest coverage gap',gap.en,gap.cov+'% of sampling','var(--orange)'],
+    ['Micro blind spots','2','West &amp; South (chem-heavy)','var(--orange)'],
+    ['Recommended focus','East + South','risk hotspot + blind spot','var(--accent)'],
+  ];
+  document.getElementById('kpis').innerHTML = cards.map(c=>
+    `<div class="kpi"><div class="bar" style="background:${c[3]}"></div>
+      <div class="l">${c[0]}</div><div class="v">${c[1]}</div><div class="s">${c[2]}</div></div>`).join('');
+  document.getElementById('covstamp').innerHTML =
+    `${fmt(d.located)} located · ${fmt(d.unlocated)} grey (${Math.round(100*d.unlocated/d.total)}%)`;
+}
+
+function priority(s){ // 0..1
+  const risk = s.nc_pct / maxBy('nc_pct');
+  const gap  = 1 - (s.cov / maxBy('cov'));
+  return 0.5*risk + 0.5*gap;
+}
+function drawMap(){
+  const map=document.getElementById('map'); map.innerHTML='';
+  const maxTot=maxBy('total'), maxPri=Math.max(...DATA.sectors.map(priority));
+  DATA.sectors.forEach(s=>{
+    const g=GEO[s.en]; const el=document.createElement('div');
+    el.className='sec'+(s.en===SEL?' sel':'');
+    let col,val,badge='';
+    if(MODE==='sampling'){ const t=s.total/maxTot; col=`rgba(74,134,216,${0.3+0.6*t})`; val=fmt(s.total)+' smp'; }
+    else if(MODE==='risk'){ col=RISKCOL(s.nc_pct); val=s.nc_pct+'% NC';
+       if(s.cov<10){el.classList.add('hatch'); badge='<span class="badge">LOW DATA</span>';} }
+    else { const pr=priority(s)/maxPri; col=`rgba(201,162,75,${0.25+0.7*pr})`; val='prio '+Math.round(100*priority(s))+''; }
+    Object.assign(el.style,{left:g.left,top:g.top,width:g.width,height:g.height,background:col});
+    el.innerHTML=`${badge}<div class="sn">${s.en}</div><div class="sv">${val}</div>`;
+    el.onclick=()=>{SEL=s.en;drawMap();drawPanel();};
+    map.appendChild(el);
+  });
+  const legs = MODE==='sampling'? [['var(--blue)','more samples']]
+    : MODE==='risk'? [['var(--green)','low <12%'],['var(--orange)','moderate 12–20%'],['var(--red)','high ≥20%'],['var(--grey)','hatched = insufficient data']]
+    : [['var(--accent)','higher next-cycle priority']];
+  document.getElementById('legend').innerHTML = legs.map(l=>`<span><i style="background:${l[0]}"></i>${l[1]}</span>`).join('');
+  document.getElementById('mapsub').textContent =
+    MODE==='sampling'?'Shade = historical sample volume':MODE==='risk'?'Shade = non-compliance rate · hatch = too little data to trust':'Shade = recommended sampling priority (risk × gap)';
+}
+function drawPanel(){
+  const s=DATA.sectors.find(x=>x.en===SEL);
+  const insuff = s.cov<10;
+  const lvl = insuff?'INSUFFICIENT DATA':RISKLBL(s.nc_pct);
+  const lvlc = insuff?'var(--grey)':RISKCOL(s.nc_pct);
+  let rec, rc;
+  if(insuff){ rec=`<h4>⚠ Insufficient coverage</h4>Only ${s.cov}% of sampling and ${fmt(s.micro)} micro samples. Cannot establish a reliable risk profile — <b>not</b> safe-by-default. Priority for baseline sampling.`; rc='crit'; }
+  else if(s.nc_pct>=20){ rec=`<h4>🔴 Risk hotspot</h4>${s.nc_pct}% non-compliance on ${fmt(s.total)} samples. Sustain / increase sampling to track the failure trend.`; rc='crit'; }
+  else if(s.micro/s.total<0.2){ rec=`<h4>🟠 Micro blind spot</h4>Chem-heavy (${fmt(s.chem)} chem vs ${fmt(s.micro)} micro). Add microbiology sampling to balance the profile.`; rc='warn'; }
+  else { rec=`<h4>🟢 Well characterized</h4>${s.nc_pct}% non-compliance across ${fmt(s.total)} samples with ${s.cov}% coverage. Maintain routine cadence.`; rc=''; }
+  document.getElementById('panel').innerHTML=`
+    <div class="pt"><span class="pn">${s.en}</span>
+      <span class="tag" style="background:${lvlc}33;color:${lvlc};border:1px solid ${lvlc}">${lvl}</span>
+      <span class="par">${s.ar}</span></div>
+    <div class="mrow">
+      <div class="m"><div class="mn">${fmt(s.total)}</div><div class="ml">Total samples</div></div>
+      <div class="m"><div class="mn" style="color:var(--blue)">${fmt(s.micro)}</div><div class="ml">Microbiology</div></div>
+      <div class="m"><div class="mn" style="color:var(--accent2)">${fmt(s.chem)}</div><div class="ml">Chemistry</div></div>
+    </div>
+    <div class="prow">Non-compliant <b>${fmt(s.nc)}</b> of tested — <b>${s.nc_pct}%</b>
+      <div class="pbar"><i style="width:${s.nc_pct}%;background:${RISKCOL(s.nc_pct)}"></i></div></div>
+    <div class="prow">Coverage — <b>${s.cov}%</b> of all located sampling
+      <div class="pbar"><i style="width:${s.cov/maxBy('cov')*100}%;background:var(--accent)"></i></div></div>
+    <div class="rec ${rc}">${rec}</div>`;
+}
+function bars(id,key,colfn,suffix){
+  const mx=maxBy(key);
+  document.getElementById(id).innerHTML=[...DATA.sectors].sort((a,b)=>b[key]-a[key]).map(s=>
+    `<div class="brow"><span class="bl">${s.en}</span>
+      <span class="bt"><i style="width:${s[key]/mx*100}%;background:${colfn(s)}"></i></span>
+      <span class="bv">${s[key]}${suffix}</span></div>`).join('');
+}
+function trend(){
+  const mx=Math.max(...DATA.years.map(y=>y.total));
+  document.getElementById('trend').innerHTML=DATA.years.map(y=>
+    `<div class="brow"><span class="bl">${y.year}</span>
+      <span class="bt"><i style="width:${y.total/mx*100}%;background:var(--blue)"></i></span>
+      <span class="bv">${fmt(y.total)}</span></div>
+     <div class="brow"><span class="bl" style="font-size:10px">NC ${y.nc_pct}%</span>
+      <span class="bt" style="height:8px"><i style="width:${y.nc_pct/25*100}%;background:var(--red)"></i></span>
+      <span class="bv"></span></div>`).join('');
+}
+function split(){
+  document.getElementById('split').innerHTML=[...DATA.sectors].sort((a,b)=>b.total-a.total).map(s=>{
+    const m=100*s.micro/s.total;
+    return `<div class="brow"><span class="bl">${s.en}</span>
+      <span class="bt"><i style="width:${m}%;background:var(--blue);float:left"></i><i style="width:${100-m}%;background:var(--accent2);float:left"></i></span>
+      <span class="bv">${Math.round(m)}/${Math.round(100-m)}</span></div>`;}).join('')
+    +`<div class="legend"><span><i style="background:var(--blue)"></i>micro</span><span><i style="background:var(--accent2)"></i>chem</span></div>`;
+}
+function plan(){
+  const T=+document.getElementById('target').value;
+  document.getElementById('tval').textContent=fmt(T);
+  const sum=DATA.sectors.reduce((a,s)=>a+priority(s),0);
+  const rows=[...DATA.sectors].map(s=>({...s,alloc:Math.round(T*priority(s)/sum)}))
+    .sort((a,b)=>b.alloc-a.alloc);
+  document.getElementById('plantbl').innerHTML=
+    `<tr><th>Sector</th><th>Current cov%</th><th>Risk NC%</th><th>Priority</th><th>Next micro</th><th>Next chem</th><th>Total next</th></tr>`+
+    rows.map(s=>{
+      // tilt micro-deficient sectors toward micro
+      const microShare = s.micro/s.total < 0.2 ? 0.6 : 0.5;
+      const mi=Math.round(s.alloc*microShare), ch=s.alloc-mi;
+      const insuff=s.cov<10;
+      const tag=insuff?['GAP','var(--grey)']:s.nc_pct>=20?['HOTSPOT','var(--red)']:s.nc_pct>=12?['WATCH','var(--orange)']:['ROUTINE','var(--green)'];
+      return `<tr><td>${s.en} <span class="tag" style="background:${tag[1]}33;color:${tag[1]}">${tag[0]}</span></td>
+        <td>${s.cov}%</td><td>${s.nc_pct}%</td><td>${Math.round(100*priority(s))}</td>
+        <td style="color:var(--blue)">${fmt(mi)}</td><td style="color:var(--accent2)">${fmt(ch)}</td>
+        <td><b>${fmt(s.alloc)}</b></td></tr>`;}).join('');
+}
+function setMode(m){MODE=m;document.querySelectorAll('.mode').forEach(e=>e.classList.toggle('active',e.dataset.mode===m));drawMap();}
+function tick(){const d=new Date();document.getElementById('clock').textContent=
+  d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'})+' · '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});}
+
+kpis();drawMap();drawPanel();
+bars('riskbars','nc_pct',s=>RISKCOL(s.nc_pct),'%');
+bars('covbars','cov',()=>'var(--accent)','%');
+trend();split();plan();tick();setInterval(tick,30000);
+</script>
+</body>
+</html>

@@ -5,7 +5,7 @@ to UNIQUE PHYSICAL SAMPLES (chemistry is deduplicated across assay sections),
 maps the five Arabic branch sectors to English, and returns a single JSON
 payload for the dashboard. No HTML here — see build_risk_dashboard.py.
 
-Run tests: departments/microbiology/.venv/bin/python departments/risk/scripts/tests/test_risk_model.py
+Run tests: departments/microbiology/.venv/bin/python risk-assessment/scripts/tests/test_risk_model.py
 """
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ from pathlib import Path
 
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parents[3]  # scripts->risk->departments->repo root
+ROOT = Path(__file__).resolve().parents[2]  # scripts->risk-assessment->repo root
 
 # The five municipal branch sectors, Arabic -> English. Anything else
 # (null, future "Special"/unmapped) is UNASSIGNED, never a sixth sector.

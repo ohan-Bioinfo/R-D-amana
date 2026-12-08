@@ -4,7 +4,7 @@ Computes the sample-level payload (risk_model.build_payload) and inlines it
 into the self-contained template, writing one HTML file. No hard-coded
 numbers — everything recomputes from the cleaned parquets.
 
-Run: departments/microbiology/.venv/bin/python departments/risk/scripts/build_risk_dashboard.py
+Run: departments/microbiology/.venv/bin/python risk-assessment/scripts/build_risk_dashboard.py
 """
 from __future__ import annotations
 
@@ -14,9 +14,9 @@ from pathlib import Path
 
 from risk_model import ROOT, build_payload
 
-TEMPLATE = ROOT / "departments" / "risk" / "app" / "risk_template.html"
-EMBLEM = ROOT / "departments" / "risk" / "assets" / "amanah_emblem.jpg"
-OUT = ROOT / "departments" / "risk" / "reports" / "risk_dashboard.html"
+TEMPLATE = ROOT / "risk-assessment" / "app" / "risk_template.html"
+EMBLEM = ROOT / "risk-assessment" / "assets" / "amanah_emblem.jpg"
+OUT = ROOT / "risk-assessment" / "reports" / "risk_dashboard.html"
 
 
 def _data_uri(path: Path) -> str:

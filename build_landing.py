@@ -618,7 +618,7 @@ body.labpage .portals>.portal:nth-child(3){animation-delay:.12s}
   </main>
 
   <!-- risk-card: keep headline in sync with risk_model.build_payload (total/sectors) -->
-  <a class="risk-link" href="/departments/risk/reports/risk_dashboard.html"
+  <a class="risk-link" href="/risk-assessment/reports/risk_dashboard.html"
      style="display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:22px;
      padding:18px 22px;border-radius:18px;background:var(--panel);border:1px solid var(--hair);
      border-left:4px solid #e5484d;text-decoration:none;color:inherit">
