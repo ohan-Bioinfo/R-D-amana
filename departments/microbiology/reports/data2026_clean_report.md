@@ -1,7 +1,7 @@
 # 2024 lab-data cleaning report
 
 - **Schema:** `lab_data_2024_v2`
-- **Source:** `2024-original/2024/**/*.xlsx`
+- **Source:** `raw/2024/**/*.xlsx`
 - **Total files seen:** 40
 - **Files processed:** 40
 - **Files skipped:** 0

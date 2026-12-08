@@ -204,7 +204,7 @@ function toggleFacilityNames() {
   const btn = document.getElementById('btn_toggle_facility');
   if (btn) {
     btn.classList.toggle('active', state.show_facility);
-    btn.textContent = state.show_facility ? '👁️ إظهار أسماء المنشآت (Show Names)' : '🙈 إخفاء أسماء المنشآت (Hide Names)';
+    btn.textContent = state.show_facility ? 'إظهار أسماء المنشآت (Show Names)' : 'إخفاء أسماء المنشآت (Hide Names)';
     btn.style.background = state.show_facility ? 'var(--gold-200)' : 'var(--sand-200)';
     btn.style.color = state.show_facility ? 'var(--gold-800)' : 'var(--muted)';
   }
@@ -1053,7 +1053,7 @@ function renderKpis(rowsBase) {
         : 'no data',
       cls: '' },
     { label: 'Highest-risk chain',
-      value: '<span style="font-size:14px; font-weight:600">' + truncate(highestRiskChain.key, 30) + '</span>',
+      value: '<span style="font-size:14px; font-weight:600">' + (highestRiskChain.key ? (state.show_facility ? truncate(highestRiskChain.key, 30) : 'سلسلة منشآت #1') : 'no data') + '</span>',
       sub: highestRiskChain.key ? fmtNum(highestRiskChain.count) + ' non-compliant samples' : 'no data',
       cls: '' },
     { label: 'Top failing test',
@@ -1619,7 +1619,7 @@ function renderChains(rows) {
   const top = stats.slice(0, 15).reverse();
   if (top.length === 0) {
     purgeChartE('chart_chains');
-    document.getElementById('chart_chains').innerHTML = '<div class="muted" style="padding:30px">No chain data in current view (2024 has no facility data).</div>';
+    document.getElementById('chart_chains').innerHTML = '<div class="muted" style="padding:30px">No chain data in current view (2024 &amp; 2026 have no facility data).</div>';
     return;
   }
   const getChainName = (s, idx) => {
