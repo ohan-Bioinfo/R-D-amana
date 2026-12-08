@@ -61,10 +61,6 @@
   .sec circle{transition:.18s}
   .sec:hover circle{filter:brightness(.94)}
   .sec text{pointer-events:none;font-family:'Space Grotesk',sans-serif}
-  .locator{position:absolute;right:12px;bottom:12px;width:132px;padding:8px 9px 6px;
-    background:rgba(255,255,255,.82);backdrop-filter:blur(2px);border:1px solid var(--hair);border-radius:11px}
-  .locator svg{width:100%;height:auto}
-  .locator .cap{font-size:9.5px;color:var(--muted);text-align:center;margin-top:3px;letter-spacing:.2px}
   .legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:13px;font-size:11.5px;color:var(--muted)}
   .legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
   .unassigned{margin-top:14px;padding:12px 15px;border:1px dashed var(--grey);border-radius:12px;background:var(--paper2)}
@@ -132,7 +128,7 @@
 
   <div class="grid">
     <div class="panel">
-      <h3>Where risk concentrates — Riyadh sectors</h3>
+      <h3>Where risk concentrates — Saudi Arabia · Riyadh Amanah</h3>
       <div class="cs" id="mapsub">Dot size = sample volume · click a sector to inspect</div>
       <div class="modes">
         <div class="mode active" data-mode="sampling" onclick="setMode('sampling')">Sampling<small>volume collected</small></div>
@@ -141,7 +137,6 @@
       </div>
       <div class="mapwrap">
         <div id="map"></div>
-        <div class="locator" id="locator"></div>
       </div>
       <div class="legend" id="legend"></div>
       <div class="unassigned" id="unassigned"></div>
@@ -191,15 +186,18 @@ const RISKLBL=p=>p>=20?'HIGH':p>=12?'MODERATE':'LOW';
 const priority=s=>s.priority;              // server-computed in risk_model.py
 const maxBy=k=>Math.max(...DATA.sectors.map(s=>s[k]));
 
-// Real sector centroids (lat, lon) — Riyadh Amanah branches
+// Saudi Arabia outline (equirectangular, viewBox 660×549) + Riyadh anchor point
+const SAU="M258.8,535.1 L254.9,521.1 L245.8,511.1 L243.5,498.0 L228.0,486.2 L212.0,458.5 L203.5,431.7 L182.7,409.0 L169.3,403.6 L149.4,372.2 L145.9,349.3 L147.2,329.8 L130.0,293.2 L115.9,280.4 L99.7,273.5 L89.8,254.7 L91.4,247.2 L83.1,230.1 L74.3,222.8 L62.6,198.2 L44.3,171.7 L29.0,149.0 L14.0,149.2 L18.7,131.1 L20.0,119.6 L23.7,106.4 L57.2,111.7 L70.2,101.5 L77.3,89.7 L100.3,85.1 L105.2,74.1 L115.2,68.5 L85.2,35.5 L145.4,19.0 L151.1,14.0 L187.3,22.9 L232.1,46.0 L316.8,112.3 L372.6,114.9 L399.4,118.1 L406.9,133.8 L428.1,132.9 L439.9,161.4 L454.7,168.9 L459.8,180.5 L480.3,194.3 L482.1,207.9 L479.1,218.9 L482.9,230.0 L491.6,239.2 L495.6,250.0 L500.1,258.1 L509.2,264.6 L517.5,262.3 L523.2,274.9 L524.3,282.5 L535.9,315.9 L626.2,332.5 L632.2,325.5 L646.0,348.9 L626.0,414.8 L535.8,447.7 L449.2,460.4 L421.2,475.2 L399.6,509.8 L385.6,515.3 L378.1,504.3 L366.6,505.9 L337.5,502.6 L332.0,499.4 L297.3,500.1 L289.2,503.1 L276.9,494.5 L268.9,510.7 L272.0,524.6 L258.8,535.1 Z";
+const NVW=660, NVH=549, RIYADH=[376.9,260.4];
+// Riyadh sector centroids (lat,lon) — shown in the Riyadh detail lens
 const CENTROIDS={East:[24.7275,46.7840],North:[24.8400,46.6900],West:[24.6300,46.6033],
                  Central:[24.6740,46.6950],South:[24.5470,46.7800]};
-const MW=560, MH=440, PAD=70;
+const LX=165, LY=398, LR=120;   // detail-lens centre + radius (placed over the empty south-west)
 const lats=Object.values(CENTROIDS).map(c=>c[0]), lons=Object.values(CENTROIDS).map(c=>c[1]);
 const laMin=Math.min(...lats)-.04, laMax=Math.max(...lats)+.04,
       loMin=Math.min(...lons)-.03, loMax=Math.max(...lons)+.03;
-const projX=lon=>PAD+(lon-loMin)/(loMax-loMin)*(MW-2*PAD);
-const projY=lat=>PAD+(laMax-lat)/(laMax-laMin)*(MH-2*PAD);
+const lensX=lon=>LX-LR*0.72+(lon-loMin)/(loMax-loMin)*(LR*1.44);
+const lensY=lat=>LY-LR*0.72+(laMax-lat)/(laMax-laMin)*(LR*1.44);
 
 let MODE='sampling', SEL='East';
 
@@ -231,36 +229,42 @@ function dotColor(s){
 }
 function drawMap(){
   const maxTot=maxBy('total');
-  const rings=[0.9,0.62,0.34].map(f=>`<circle cx="${MW/2}" cy="${MH/2}" r="${f*MH/2}" fill="none" stroke="#5a275e" stroke-opacity="0.06"/>`).join('');
+  // national Riyadh marker — coloured by overall non-compliance
+  const rc=RISKCOL(DATA.nc_pct), lensEdge=[LX+LR*0.70, LY-LR*0.70];
+  const national=`
+    <path d="${SAU}" fill="var(--plum-tint)" stroke="var(--plum)" stroke-width="1.6" stroke-opacity=".55"/>
+    <line x1="${RIYADH[0]}" y1="${RIYADH[1]}" x2="${lensEdge[0]}" y2="${lensEdge[1]}" stroke="var(--plum)" stroke-opacity=".4" stroke-dasharray="4 3"/>
+    <circle cx="${RIYADH[0]}" cy="${RIYADH[1]}" r="15" fill="none" stroke="${rc}" stroke-opacity=".45"/>
+    <circle cx="${RIYADH[0]}" cy="${RIYADH[1]}" r="7" fill="${rc}" stroke="#fff" stroke-width="1.5"/>
+    <text x="${RIYADH[0]+13}" y="${RIYADH[1]+4}" font-size="15" font-weight="700" fill="var(--ink)" font-family="'Space Grotesk',sans-serif">Riyadh · الرياض</text>
+    <text x="${RIYADH[0]+13}" y="${RIYADH[1]+20}" font-size="11.5" fill="var(--muted)">${DATA.nc_pct}% non-compliant overall</text>`;
+  // detail lens — the five Riyadh sectors
   const dots=DATA.sectors.map(s=>{
     const c=CENTROIDS[s.en]; if(!c) return '';
-    const x=projX(c[1]), y=projY(c[0]), r=16+30*Math.sqrt(s.total/maxTot);
-    const hatch=(MODE==='risk'&&s.cov<10)?'fill="url(#hatch)"':`fill="${dotColor(s)}"`;
-    const sel=s.en===SEL?`<circle cx="${x}" cy="${y}" r="${r+6}" fill="none" stroke="var(--plum)" stroke-width="2"/>`:'';
+    const x=lensX(c[1]), y=lensY(c[0]), r=10+20*Math.sqrt(s.total/maxTot);
+    const fill=(MODE==='risk'&&s.cov<10)?'fill="url(#hatch)"':`fill="${dotColor(s)}"`;
+    const sel=s.en===SEL?`<circle cx="${x}" cy="${y}" r="${r+5}" fill="none" stroke="var(--plum)" stroke-width="2"/>`:'';
     const val=MODE==='sampling'?fmt(s.total):MODE==='risk'?s.nc_pct+'%':'P'+Math.round(100*s.priority);
     return `<g class="sec" onclick="selectSector('${s.en}')">${sel}
-      <circle cx="${x}" cy="${y}" r="${r}" ${hatch} fill-opacity="0.92" stroke="#fff" stroke-width="2"/>
-      <text x="${x}" y="${y-3}" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">${s.en}</text>
-      <text x="${x}" y="${y+14}" text-anchor="middle" font-size="12" fill="#fff" opacity=".92">${val}</text></g>`;
+      <circle cx="${x}" cy="${y}" r="${r}" ${fill} fill-opacity="0.92" stroke="#fff" stroke-width="2"/>
+      <text x="${x}" y="${y-2}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">${s.en}</text>
+      <text x="${x}" y="${y+12}" text-anchor="middle" font-size="10.5" fill="#fff" opacity=".92">${val}</text></g>`;
   }).join('');
+  const lens=`
+    <circle cx="${LX}" cy="${LY}" r="${LR}" fill="#fff" stroke="var(--plum)" stroke-opacity=".5" stroke-dasharray="3 3"/>
+    <text x="${LX}" y="${LY-LR+16}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--plum)" font-family="'Space Grotesk',sans-serif">Riyadh — 5 sectors</text>
+    ${dots}`;
   document.getElementById('map').innerHTML=
-    `<svg viewBox="0 0 ${MW} ${MH}" role="img" aria-label="Riyadh sector risk map">
+    `<svg viewBox="0 0 ${NVW} ${NVH}" role="img" aria-label="Saudi Arabia risk map — Riyadh sectors">
       <defs><pattern id="hatch" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
         <rect width="7" height="7" fill="#8a8f88"/><line x1="0" y1="0" x2="0" y2="7" stroke="#fff" stroke-width="2"/></pattern></defs>
-      ${rings}${dots}</svg>`;
-  // compass + Saudi locator
-  document.getElementById('locator').innerHTML=
-    `<svg viewBox="0 0 110 92" aria-label="Saudi Arabia locator">
-      <path d="M30 10 L72 7 L88 21 L89 34 Q84 38 89 45 L99 53 L90 67 L64 88 L38 85 Q29 66 42 46 Q25 33 30 10 Z"
-        fill="var(--plum-tint)" stroke="var(--plum)" stroke-opacity=".5" stroke-width="1.5"/>
-      <circle cx="60" cy="46" r="4" fill="var(--red)"/><circle cx="60" cy="46" r="8" fill="none" stroke="var(--red)" stroke-opacity=".4"/>
-     </svg><div class="cap">الرياض · Riyadh, KSA</div>`;
+      ${national}${lens}</svg>`;
   const legs=MODE==='sampling'?[['var(--plum)','larger / darker = more samples']]
     :MODE==='risk'?[['var(--green)','low <12%'],['var(--orange)','moderate 12–20%'],['var(--red)','high ≥20%'],['var(--grey)','hatched = insufficient data']]
     :[['var(--micro)','darker = higher next-cycle priority']];
   document.getElementById('legend').innerHTML=legs.map(l=>`<span><i style="background:${l[0]}"></i>${l[1]}</span>`).join('');
   document.getElementById('mapsub').textContent=
-    MODE==='sampling'?'Dot size = sample volume · click a sector to inspect'
+    MODE==='sampling'?'Saudi Arabia · all sampling is Riyadh Amanah — the lens shows its 5 sectors (dot size = volume)'
     :MODE==='risk'?'Fill = non-compliance rate · hatched = too little data to trust'
     :'Fill = recommended sampling priority (risk × gap)';
 }
